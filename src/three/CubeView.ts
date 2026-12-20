@@ -116,6 +116,12 @@ export class CubeView {
   /** khoảng cách camera để cả khối và mũi tên nằm gọn trong khung */
   private camDist = 11;
   disposed = false;
+  /** true: ô không liên quan tô xám hẳn */
+  greyOut = true;
+  setGreyOut(v: boolean) {
+    this.greyOut = v;
+    this.paint();
+  }
 
   constructor(private host: HTMLElement, state: CubeState) {
     this.state = state;
@@ -188,8 +194,11 @@ export class CubeView {
       m.color.setHex(COLOR_HEX[this.state[f.index]]);
       const dim = focus && !focus.has(f.index);
       m.opacity = 1;
-      // làm mờ nhẹ: vẫn nhận ra màu để so với Rubik thật
-      if (dim) m.color.lerp(new THREE.Color(0xe9edf4), 0.15);
+      // "Màu cần xem": ô không liên quan tô xám hẳn để bé không bị phân tâm; "Đủ màu": chỉ mờ nhẹ để so với Rubik thật
+      if (dim) {
+        if (this.greyOut) m.color.setHex(0xc9d0dc);
+        else m.color.lerp(new THREE.Color(0xe9edf4), 0.15);
+      }
     }
     this.paintMarks();
   }

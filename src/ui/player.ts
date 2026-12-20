@@ -13,7 +13,8 @@
 import { applyAlg, invertAlg, findPiece, type CubeState, type Move } from '../core/cube';
 import { moveSay, moveShort } from '../core/moveText';
 import { moveWhy, stepWhy, homeWhy } from '../core/explain';
-import { homeFacelets, pieceHome, type PlanStep, type StageId, crossEdges, whiteCorners, middleEdges } from '../core/solver';
+import { homeFacelets, pieceHome, type PlanStep, type StageId, crossEdges, whiteCorners, middleEdges, STAGES } from '../core/solver';
+import { goalImage } from './screens';
 import { CubeView } from '../three/CubeView';
 import { load, save, setCube, log, SPEED_MS, type Mode, type Speed } from '../store';
 import { say } from '../voice';
@@ -77,7 +78,8 @@ function stepFocus(s: CubeState, step: PlanStep | undefined): number[] | undefin
   }
   const t = findPiece(s, step.target);
   if (t) f.push(...t.faceletOf.values());
-  f.push(...homeFacelets(s, step.target).values());
+  // nhà còn trống: để xám (chỉ có hình ngôi nhà), để bé thấy "chỗ trống" chứ không phải màu viên đang tạm ở đó
+  if (pieceHome(s, step.target)) f.push(...homeFacelets(s, step.target).values());
   return f;
 }
 
@@ -100,6 +102,9 @@ export function playerScreen(o: PlayerOpts): Screen {
   let jFocus: number | undefined;
   /** Đoán trước: lượt nào (chỉ số unit) bé đã chạm dấu hỏi để xem kết quả */
   let revealed = -1;
+  /** Bước (bạn) nào đã xem phần mở đầu: mục tiêu → nhà trống → tìm ngôi sao */
+  const introDone = new Set<number>();
+  let fullColor = data.settings.fullColor === true;
   const guessOn = data.settings.guess !== false;
   const t0 = Date.now();
   let lostCount = 0;
@@ -108,6 +113,7 @@ export function playerScreen(o: PlayerOpts): Screen {
   const root = h('div', { class: 'screen' });
   const gl = h('div', { class: 'gl' });
   const view = new CubeView(gl, state);
+  view.greyOut = data.settings.fullColor !== true;
   const overlay = h('div', { class: 'overlay' });
   const controls = h('div', { class: 'controls' });
   const stage3d = h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, overlay, controls);
@@ -250,8 +256,13 @@ export function playerScreen(o: PlayerOpts): Screen {
     const pauseBtn = h('button', { class: 'chip', 'aria-label': paused ? 'Chạy tiếp' : 'Tạm dừng', on: { click: () => { paused = !paused; render(); } } }, icon(paused ? 'play' : 'pause'));
     const replayBtn = h('button', { class: 'chip', 'aria-label': 'Xem lại', on: { click: () => { paused = false; stopLoop(); playLoop(); } } }, icon('replay'));
     // Bé chỉ cần 2 nút: dừng/chạy và xem lại. Tốc độ chỉnh ở Góc bố mẹ; góc nhìn tự về chuẩn.
-    controls.append(pauseBtn, replayBtn);
+    const colorBtn = h('button', { class: 'chip' + (fullColor ? '' : ' on'), 'aria-label': fullColor ? 'Đang đủ màu. Chạm để chỉ tô màu cần xem' : 'Đang chỉ tô màu cần xem. Chạm để xem đủ màu', 'aria-pressed': String(!fullColor), on: { click: () => { fullColor = !fullColor; const d = load(); d.settings.fullColor = fullColor; save(d); view.setGreyOut(!fullColor); render(); } } }, icon('eye'));
+    controls.append(colorBtn, pauseBtn, replayBtn);
 
+    if (!verifying && !u.undo && !o.noWhy && mode !== 'stage' && step.kind === 'piece' && step.target && !introDone.has(u.step) && units.findIndex((x) => x.step === u.step) === idx) {
+      renderIntro(step);
+      return;
+    }
     if (verifying) {
       clear(overlay);
       overlay.append(holdBadge(up, centerColor(state, 'F'), centerColor(state, 'R')));
@@ -284,6 +295,7 @@ export function playerScreen(o: PlayerOpts): Screen {
     const guessing = guessOn && mode === 'step' && !!why1?.movesStar && revealed !== idx && !verifying;
     side.append(teacher(guessing ? main : main, guessing ? 'Con đoán xem bạn ngôi sao sẽ đi đâu? Rồi chạm dấu hỏi để xem nhé.' : sub));
     const t = step?.target;
+    const greyKeep = (st: CubeState) => { if (fullColor) return undefined; const f = stepFocus(st, step); return f ? (i: number) => f.includes(i) : undefined; };
     const starOf = (st: CubeState) => (t ? [...(findPiece(st, t)?.faceletOf.values() ?? [])] : []);
     const homeOf = (st: CubeState) => (t && !pieceHome(st, t) ? [...homeFacelets(st, t).values()] : []);
 
@@ -364,11 +376,11 @@ export function playerScreen(o: PlayerOpts): Screen {
         'div',
         { class: 'card ba' + (homeRow ? ' withhome' : '') },
         homeRow,
-        h('div', { class: 'cap' }, h('span', {}, 'Trước'), isoCube(before, { size: 150, star: starOf(before), home: homeOf(before), layer: u.moves.length === 1 ? u.moves[0] : undefined, label: 'Rubik trước khi xoay' })),
+        h('div', { class: 'cap' }, h('span', {}, 'Trước'), isoCube(before, { size: 150, star: starOf(before), home: homeOf(before), layer: u.moves.length === 1 ? u.moves[0] : undefined, keep: greyKeep(before), label: 'Rubik trước khi xoay' })),
         h('div', { class: 'arrow' }, svgArrow()),
         guessing
           ? h('button', { class: 'cap guess', 'aria-label': 'Con đoán xong rồi, chạm để xem', on: { click: reveal } }, h('span', {}, 'Sau'), h('div', { class: 'qmark' }, '?'))
-          : h('div', { class: 'cap' }, h('span', {}, 'Sau'), isoCube(after, { size: 150, star: starOf(after), home: homeOf(after), label: 'Rubik sau khi xoay' })),
+          : h('div', { class: 'cap' }, h('span', {}, 'Sau'), isoCube(after, { size: 150, star: starOf(after), home: homeOf(after), keep: greyKeep(after), label: 'Rubik sau khi xoay' })),
       ),
       ...actions,
     );
@@ -395,6 +407,44 @@ export function playerScreen(o: PlayerOpts): Screen {
       view.setMarks(marksFor(state, step));
       view.showArrow(u.moves[0]);
     }
+  }
+
+  /**
+   * Mở đầu mỗi bạn (cô dẫn): 1) mục tiêu của chặng, 2) nhà nào còn trống, 3) bạn ngôi sao nào hợp
+   * với nhà đó và vì sao (màu của bạn = màu các tâm quanh nhà). Chỉ tô màu những ô liên quan.
+   */
+  function renderIntro(step: PlanStep) {
+    stopLoop();
+    const t = step.target!;
+    view.setState(state);
+    view.showArrow(undefined);
+    phase.textContent = '';
+    const home = [...homeFacelets(state, t).values()];
+    const star = [...(findPiece(state, t)?.faceletOf.values() ?? [])];
+    const done = stepFocus(state, { ...step, target: t }) ?? [];
+    // 3D: xám hết, chỉ tâm + bạn đã về nhà + nhà trống + ngôi sao
+    view.setMarks({ star, home, focus: done });
+    const hw = homeWhy(state, t);
+    const keepHome = (i: number) => done.includes(i) && !star.includes(i);
+    const keepAll = (i: number) => done.includes(i);
+    const card = (n: number, title: string, body: Element, cap: string) =>
+      h('div', { class: 'icard' }, h('div', { class: 'ihead' }, h('span', { class: 'node' }, String(n)), h('b', {}, title)), body, h('small', {}, cap));
+    const goal = goalImage(step.stage, 120);
+    say(`Mục tiêu: ${STAGES[step.stage - 1].name}. Còn thiếu một nhà. ${hw.text} Con tìm bạn ngôi sao nhé!`);
+    side.append(
+      teacher(`${STAGES[step.stage - 1].name}: còn thiếu một nhà!`, `Nhà giữa tâm ${t.map((c) => COLOR_NAME_P[c]).join(' và tâm ')}, nên bạn ${t.map((c) => COLOR_NAME_P[c]).join('–')} ⭐ về được.`, false),
+      h('div', { class: 'intro' },
+        card(1, 'Mục tiêu', goal, STAGES[step.stage - 1].name),
+        card(2, '🏠 Nhà trống', isoCube(state, { size: 130, home, keep: keepHome, label: 'Nhà còn trống' }), `giữa tâm ${t.map((c) => COLOR_NAME_P[c]).join(' và tâm ')}`),
+        card(3, '⭐ Bạn hợp nhà', isoCube(state, { size: 130, star, home, keep: keepAll, label: 'Bạn ngôi sao hợp với nhà' }), `bạn ${t.map((c) => COLOR_NAME_P[c]).join('–')}`),
+      ),
+      h('button', { class: 'big', on: { click: () => { introDone.add(currentUnit()!.step); render(); } } }, icon('route'), 'Đi đường về nhà'),
+      h('div', { class: 'card homewhy-big', role: 'img', 'aria-label': hw.text },
+        h('span', { class: 'hwpiece' }, '⭐', ...t.map((c) => swatch(c))),
+        h('span', { class: 'hweq', 'aria-hidden': 'true' }, '='),
+        h('span', { class: 'hwpiece' }, '🏠', ...t.map((c) => h('span', { class: 'hwc' }, swatch(c), h('small', {}, 'tâm')))),
+      ),
+    );
   }
 
   function renderVerify(step: PlanStep, _after: CubeState) {
@@ -507,6 +557,7 @@ export function playerScreen(o: PlayerOpts): Screen {
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const COLOR_NAME_P: Record<string, string> = { W: 'trắng', Y: 'vàng', R: 'đỏ', O: 'cam', G: 'xanh lá', B: 'xanh dương' };
 function svgArrow() {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 56 40');

@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 2.0.9 – 20/12/2026
+Phần Học đi theo khung anh Cường đề ra: mục tiêu → nhà còn trống → tìm ngôi sao hợp nhà và vì sao → đường về nhà.
+- Mở đầu mỗi bạn (chặng 1–3): 3 thẻ ① Mục tiêu (hình chặng), ② 🏠 Nhà trống, ③ ⭐ Bạn hợp nhà, và dòng ⭐ màu của bạn = 🏠 các tâm quanh nhà. Bấm "Đi đường về nhà" mới vào các lượt xoay.
+- Chỉ tô màu những ô liên quan (tâm, các bạn đã về nhà, bạn ngôi sao); còn lại xám để bé không bị phân tâm, cả trong khối 3D và hình Trước → Sau. Nhà còn trống để xám, chỉ có hình ngôi nhà. Nút con mắt dưới khối 3D để xem đủ màu khi cần so với Rubik thật (app nhớ lựa chọn).
+- Học: cô dẫn từng bước như trên. Bài tập "Chọn nhà, tìm bạn": bé tự chọn nhà, tự tìm bạn, tự chọn đường.
+
 ## 2.0.8 – 20/12/2026
 - Chặng 1 có hai cấp độ, chọn trong Góc bố mẹ → Cài đặt:
   - Cơ bản (mặc định): cách chuẩn, mỗi bạn trắng đi 3 chặng nhỏ dễ giải thích: xuống tầng dưới → đi vòng tới ngay dưới nhà → lên nhà (trắng nhìn xuống đất thì xoay mặt nhà 2 lần). Bạn đã về nhà không bao giờ bị lạc sau mỗi bạn. Trung bình khoảng 11,6 lượt.
