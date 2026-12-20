@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.0.3 – 20/12/2026
+Sửa lỗi "cứ nhấp nháy báo sai" dù màu đọc đúng ảnh.
+- Nguyên nhân: khi chụp, bé cầm lệch 90/180 độ ở vài mặt (lần thử thật: mặt trắng, xanh lá, vàng). Từng mặt đúng màu nhưng ghép lại thành khối không có thật.
+- Sau khi chụp đủ 6 mặt, app tự thử 4 hướng cho mỗi mặt và chọn cách xoay ít mặt nhất để khối hợp lệ. Mặt được xoay có dấu ↻, ảnh chụp xoay theo. Không đổi màu ô nào. Kiểm thử với đúng khối anh chụp và với 15 khối xáo ngẫu nhiên bị xoay lệch.
+- Khối đã hợp lệ thì không còn ô nào nhấp nháy.
+- Khi vẫn sai thật: hiện hình viên không có thật (các màu của viên, gạch chéo đỏ) kèm lời giải thích, và tiêu đề không còn nói "nhấp nháy" khi không có ô nào nhấp nháy.
+
 ## 2.0.2 – 20/12/2026
 Làm lại phần chụp và đọc màu (bé bỏ app vì đọc sai và khó sửa).
 - Sau MỖI lần chụp: ảnh vừa chụp đặt cạnh 9 ô cô đọc được. Ô nào khác ảnh, chạm vào ô đó là đổi sang màu đoán tiếp theo. "Đúng rồi" mới sang mặt sau. Kết quả cuối giữ đúng những gì đã xác nhận.

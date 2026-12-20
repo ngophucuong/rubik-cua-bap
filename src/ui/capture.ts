@@ -10,7 +10,8 @@
  * Mặt trắng chụp đầu tiên để cân bằng trắng theo ánh đèn trong nhà.
  */
 import { FACES, applyAlg, centerIndex, type Color, type CubeState, type FaceName } from '../core/cube';
-import { validateState, COLOR_NAME } from '../core/validate';
+import { validateState, COLOR_NAME, type ValidationIssue } from '../core/validate';
+import { fixFaceRotations, rotateFaces, rotSource } from '../core/orient';
 import { COLOR_CSS } from '../three/CubeView';
 import { say } from '../voice';
 import { h, clear } from './dom';
@@ -35,6 +36,7 @@ export function captureScreen(expected: CubeState, onBack: () => void, onDone: (
   const guesses: (Guess | undefined)[] = new Array(54);
   const tapped = new Set<number>();
   let k = 0;
+  let turned: FaceName[] = [];
   let stream: MediaStream | undefined;
   const video = h('video', { class: 'cam', autoplay: true, playsinline: true, muted: true });
   const flash = h('div', { class: 'camflash' });
@@ -166,7 +168,7 @@ export function captureScreen(expected: CubeState, onBack: () => void, onDone: (
     );
   }
 
-  /** Đủ 6 mặt: cân lại các ô chưa chạm để mỗi màu đủ 9 ô; ô bị đổi thì nhấp nháy. */
+  /** Đủ 6 mặt: cân lại các ô chưa chạm để mỗi màu đủ 9 ô, rồi tự xoay mặt bị cầm lệch. */
   function finish() {
     const centers = FACES.map((F) => centerOf(F));
     const all = classifyAll(samples as RGB[], centers);
@@ -175,28 +177,81 @@ export function captureScreen(expected: CubeState, onBack: () => void, onDone: (
     for (let i = 0; i < 54; i++) if (i % 9 !== 4 && !tapped.has(i)) guesses[i] = { ...all.guesses[i], ranked: [colors[i], ...all.guesses[i].ranked.filter((c) => c !== colors[i])] };
     const changed = new Set<number>();
     for (let i = 0; i < 54; i++) if (before[i] !== colors[i]) changed.add(i);
+    autoTurn();
     renderResult(changed);
+  }
+
+  /** Bé cầm lệch 90/180 độ: màu đúng nhưng ghép sai. Thử xoay từng mặt cho khối hợp lệ. */
+  function autoTurn(): boolean {
+    if (validateState(colors).ok) return true;
+    const fix = fixFaceRotations(colors);
+    if (!fix) return false;
+    const q = fix.rots;
+    colors.splice(0, 54, ...rotateFaces(colors, q));
+    const g2 = rotateFaces(guesses, q), s2 = rotateFaces(samples, q);
+    g2.forEach((x, i) => (guesses[i] = x));
+    s2.forEach((x, i) => (samples[i] = x));
+    const tapIdx = [...tapped];
+    tapped.clear();
+    for (const i of tapIdx) {
+      const f = Math.floor(i / 9), src = rotSource(q[f]);
+      tapped.add(f * 9 + src.indexOf(i % 9));
+    }
+    FACES.forEach((F, f) => {
+      if (!q[f]) return;
+      const ph = photos[f];
+      if (ph) {
+        const c = document.createElement('canvas');
+        c.width = c.height = 240;
+        const g = c.getContext('2d')!;
+        g.translate(120, 120);
+        g.rotate((q[f] * Math.PI) / 2);
+        g.drawImage(ph, -120, -120);
+        photos[f] = c;
+      }
+      if (!turned.includes(F)) turned.push(F);
+    });
+    return true;
+  }
+
+  /** Giải thích bằng hình vì sao khối chưa đúng: các màu của viên không có thật, gạch chéo. */
+  function whyCard(issue: ValidationIssue) {
+    const cs = issue.facelets.length && issue.facelets.length <= 3 ? issue.facelets.map((i) => colors[i]) : [];
+    return h('div', { class: 'card row', style: 'justify-content:center;gap:12px;flex-wrap:wrap' },
+      cs.length
+        ? h('div', { class: 'row', style: 'gap:4px;position:relative' }, ...cs.map((c) => swatch(c)), h('span', { class: 'nox', 'aria-hidden': 'true' }, '✕'))
+        : h('span', { class: 'nox', 'aria-hidden': 'true', style: 'position:static' }, '✕'),
+      h('span', { class: 'muted', style: 'max-width:420px' }, issue.message),
+    );
   }
 
   function renderResult(blink: Set<number>) {
     clear(root);
     const v = validateState(colors);
-    const bad = new Set<number>([...blink, ...(v.ok ? [] : v.issues.flatMap((x) => x.facelets).filter((i) => i % 9 !== 4))]);
-    const ok = v.ok && blink.size === 0;
+    // Khối hợp lệ thì không nhấp nháy gì nữa: hợp lệ là bằng chứng mạnh rằng màu đúng.
+    const bad = v.ok ? new Set<number>() : new Set<number>([...blink, ...v.issues.flatMap((x) => x.facelets)].filter((i) => i % 9 !== 4));
+    const turnedNote = turned.length ? `Con cầm hơi lệch ${turned.length} mặt, cô đã tự xoay lại cho khớp rồi.` : undefined;
+    const cell = Math.max(26, Math.min(34, Math.floor((window.innerWidth - 120) / 7)));
     root.append(
-      topBar(ok ? 'Cô đọc xong rồi!' : 'Xem lại các ô nhấp nháy', () => { stop(); onBack(); }),
-      teacher(ok ? 'Rubik của con đúng như hình này rồi!' : 'Ô nhấp nháy có thể sai. So với ảnh, chạm vào ô để đổi màu.', undefined),
-      h('div', { class: 'card scroll' }, h('div', { class: 'faces-review' }, ...ORDER.map((f) => compare(FACES.indexOf(f), Math.max(26, Math.min(34, Math.floor((window.innerWidth - 120) / 7))), bad)))),
+      topBar(v.ok ? 'Cô đọc xong rồi!' : bad.size ? 'Sửa các ô nhấp nháy' : 'Rubik chưa khớp', () => { stop(); onBack(); }),
+      teacher(v.ok ? 'Rubik của con đúng như hình này rồi!' : 'Ô nhấp nháy có thể sai. So với ảnh, chạm vào ô để đổi màu.', v.ok ? turnedNote : 'Nếu khó quá, bấm Chụp lại từ đầu.'),
+      ...(v.ok ? [] : [whyCard(v.issues[0])]),
+      h('div', { class: 'card scroll' }, h('div', { class: 'faces-review' }, ...ORDER.map((f) => {
+        const el = compare(FACES.indexOf(f), cell, bad);
+        if (turned.includes(f)) el.prepend(h('span', { class: 'turned', title: 'Cô đã xoay lại mặt này' }, '↻'));
+        return el;
+      }))),
       h('div', { class: 'row' },
         h('button', { class: 'pill outline grow', on: { click: restart } }, icon('camera'), 'Chụp lại từ đầu'),
         h('button', { class: 'big green grow', on: { click: () => {
-          const r = validateState(colors);
-          if (r.ok) onDone([...colors]);
-          else { say('Vẫn còn ô chưa đúng. Con xem các ô nhấp nháy nhé.', true); renderResult(new Set(r.issues.flatMap((x) => x.facelets))); }
+          if (autoTurn()) { const r = validateState(colors); if (r.ok) { onDone([...colors]); return; } }
+          say('Vẫn còn ô chưa đúng. Con xem hình viên bị gạch nhé.', true);
+          renderResult(new Set());
         } } }, icon('check'), 'Đúng rồi, học tiếp'),
       ),
     );
-    if (!ok) say('Có vài ô cô chưa chắc. Con so với ảnh và chạm vào ô nhấp nháy để đổi màu nhé.');
+    if (v.ok && turned.length) say(turnedNote!);
+    else if (!v.ok) say('Có vài ô cô chưa chắc. Con so với ảnh và chạm vào ô nhấp nháy để đổi màu nhé.');
   }
 
   function restart() {
@@ -204,6 +259,7 @@ export function captureScreen(expected: CubeState, onBack: () => void, onDone: (
     samples.fill(undefined);
     photos.fill(undefined);
     tapped.clear();
+    turned = [];
     colors.splice(0, 54, ...expected);
     renderLive();
     start();
