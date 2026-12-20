@@ -284,7 +284,7 @@ function openStage(st: StageId) {
 }
 
 export function learnStage(st: StageId, back: () => void, chain = false) {
-  const plan = (s: CubeState) => planStage(st, s).steps;
+  const plan = (s: CubeState) => planStage(st, s, load().settings.level ?? 'basic').steps;
   show(
     playerScreen({
       title: `Chặng ${st} · ${STAGES[st - 1].name}`,
@@ -746,6 +746,7 @@ export function parentScreen(tab: 'cube' | 'progress' | 'settings' = 'cube'): Sc
     body.append(
       toggle('Giọng cô (tiếng Việt)', d.settings.voice, () => { d.settings.voice = !d.settings.voice; save(d); show(parentScreen('settings')); }),
       h('div', { class: 'kv' }, h('span', {}, 'Chế độ mặc định'), h('div', { class: 'row wrap' }, ...(['step', 'group', 'stage', 'journey'] as const).map((m) => h('button', { class: 'pill' + (d.settings.mode === m ? ' on' : ' outline'), on: { click: () => { d.settings.mode = m; save(d); show(parentScreen('settings')); } } }, m === 'step' ? 'Từng bước' : m === 'group' ? 'Theo nhóm' : m === 'stage' ? 'Cả chặng' : 'Hành trình')))),
+      h('div', { class: 'kv' }, h('span', {}, 'Cấp độ chặng 1'), h('div', { class: 'row wrap' }, ...(['basic', 'advanced'] as const).map((v) => h('button', { class: 'pill' + ((d.settings.level ?? 'basic') === v ? ' on' : ' outline'), on: { click: () => { d.settings.level = v; save(d); show(parentScreen('settings')); } } }, v === 'basic' ? 'Cơ bản (cách chuẩn, giải thích từng lượt)' : 'Nâng cao (đường ngắn nhất)')))),
       h('div', { class: 'kv' }, h('span', {}, 'Cho bé đoán trước kết quả lượt xoay'), h('div', { class: 'row wrap' }, ...([true, false] as const).map((v) => h('button', { class: 'pill' + ((d.settings.guess !== false) === v ? ' on' : ' outline'), on: { click: () => { d.settings.guess = v; save(d); show(parentScreen('settings')); } } }, v ? 'Có' : 'Không')))),
       h('div', { class: 'kv' }, h('span', {}, 'Tốc độ animation'), h('div', { class: 'row wrap' }, ...(['slow', 'mid', 'fast'] as const).map((m) => h('button', { class: 'pill' + (d.settings.speed === m ? ' on' : ' outline'), on: { click: () => { d.settings.speed = m; save(d); show(parentScreen('settings')); } } }, m === 'slow' ? 'Chậm' : m === 'mid' ? 'Vừa' : 'Nhanh')))),
       h('div', { class: 'row wrap' },

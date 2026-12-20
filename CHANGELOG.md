@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.0.8 – 20/12/2026
+- Chặng 1 có hai cấp độ, chọn trong Góc bố mẹ → Cài đặt:
+  - Cơ bản (mặc định): cách chuẩn, mỗi bạn trắng đi 3 chặng nhỏ dễ giải thích: xuống tầng dưới → đi vòng tới ngay dưới nhà → lên nhà (trắng nhìn xuống đất thì xoay mặt nhà 2 lần). Bạn đã về nhà không bao giờ bị lạc sau mỗi bạn. Trung bình khoảng 11,6 lượt.
+  - Nâng cao: đường đi ngắn nhất như trước, trung bình khoảng 8,3 lượt.
+  Kiểm thử với 60 khối ngẫu nhiên cho cả hai cấp, và với 30 khối kiểm tra mỗi bạn ở cấp Cơ bản đều kết thúc bằng lượt "về nhà".
+- Chặng 2–7 vốn đã là cách chuẩn (công thức quen thuộc), hai cấp giống nhau.
+
 ## 2.0.7 – 20/12/2026
 Sửa các lỗi tìm được khi rà toàn bộ bản 2.0.5–2.0.6.
 - Mũi tên nằm rõ trên đúng tầng: U/U' là vòng trên mặt trên, R/R' trên mặt phải, F trên mặt trước, B trên mặt sau (camera quay ra sau), L ở cột trái và D ở hàng dưới của mặt trước. Mũi tên ẩn khi khối đang xoay để không bị viên nào đè. Có kiểm thử vị trí cho từng mặt.

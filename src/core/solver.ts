@@ -467,6 +467,91 @@ function planStage1(s0: CubeState): StagePlan {
   return { stage: 1, steps, start: s0, end: s };
 }
 
+/**
+ * Chặng 1 – cách CƠ BẢN (chuẩn, giải thích được từng lượt), mỗi bạn trắng đi 3 chặng nhỏ:
+ *  1. Xuống tầng dưới: ở tầng trên thì xoay mặt bên của bạn 2 lần; ở tầng giữa thì xoay mặt bên
+ *     để thả bạn xuống, xoay tầng dưới đưa bạn ra, rồi xoay trả mặt bên (bạn đã về nhà không bị lạc).
+ *  2. Đi vòng tầng dưới tới ngay dưới nhà.
+ *  3. Lên nhà: màu trắng nhìn xuống đất thì xoay mặt nhà 2 lần; trắng nhìn ra ngoài thì dùng một
+ *     chuỗi ngắn (tìm trong mặt nhà, hai mặt hai bên và tầng dưới) mà không làm lạc bạn đã về nhà.
+ */
+const SIDE_OF: Record<string, FaceName> = { '1,0,0': 'R', '-1,0,0': 'L', '0,0,1': 'F', '0,0,-1': 'B' };
+const RIGHT_OF_FACE: Partial<Record<FaceName, FaceName>> = { F: 'R', R: 'B', B: 'L', L: 'F' };
+const LEFT_OF_FACE: Partial<Record<FaceName, FaceName>> = { F: 'L', L: 'B', B: 'R', R: 'F' };
+const sideFaceOf = (p: readonly number[]) => SIDE_OF[[Math.sign(p[0]), 0, Math.sign(p[2])].join()] ;
+
+function basicCrossEdge(s0: CubeState, e: Color[]): Move[] {
+  const out: Move[] = [];
+  let s = s0;
+  const go = (ms: Move[]) => { out.push(...ms); s = applyAlg(s, ms); };
+  const others = () => crossEdges(s).filter((x) => !(x[0] === e[0] && x[1] === e[1]) && pieceHome(s0, x));
+  const keepOk = (t: CubeState, keep: Color[][]) => keep.every((x) => pieceHome(t, x));
+  const keep = crossEdges(s0).filter((x) => !(x[0] === e[0] && x[1] === e[1]) && pieceHome(s0, x));
+  void others;
+  // 1. xuống tầng dưới
+  let p = findPiece(s, e)!.piece.pos;
+  if (p[1] === 1) {
+    go([{ base: sideFaceOf(p)!, turns: 2 }]);
+  } else if (p[1] === 0) {
+    const A = SIDE_OF[[p[0], 0, 0].join()] ?? SIDE_OF[[0, 0, p[2]].join()]!;
+    const drop = ([1, -1] as const).map((t) => ({ base: A, turns: t }) as Move).find((m) => findPiece(applyAlg(s, [m]), e)!.piece.pos[1] === -1)!;
+    go([drop]);
+    // tầng dưới đưa bạn ra khỏi cột của mặt A, rồi trả mặt A về
+    go([{ base: 'D', turns: 1 }, { base: A, turns: (drop.turns === 1 ? -1 : 1) as 1 | -1 }]);
+  }
+  // 2. đi vòng tầng dưới tới ngay dưới nhà
+  const h = homePos(s, e);
+  for (let q = 0; q < 4; q++) {
+    p = findPiece(s, e)!.piece.pos;
+    if (p[0] === h[0] && p[2] === h[2]) break;
+    go([{ base: 'D', turns: 1 }]);
+  }
+  // gộp D D D → D'
+  // 3. lên nhà
+  const C = sideFaceOf(h)!;
+  const white = findPiece(s, e)!.faceletOf.get(e[0])!;
+  if (FACELETS[white].face === 'D') go([{ base: C, turns: 2 }]);
+  else {
+    const faces: FaceName[] = [C, RIGHT_OF_FACE[C]!, LEFT_OF_FACE[C]!, 'D'];
+    const cand: Move[] = faces.flatMap((f) => [1, -1, 2].map((t) => ({ base: f, turns: t }) as Move));
+    let found: Move[] | undefined;
+    const dfs = (t: CubeState, path: Move[], depth: number): boolean => {
+      if (pieceHome(t, e) && keepOk(t, keep)) { found = [...path]; return true; }
+      if (depth === 0) return false;
+      for (const m of cand) {
+        if (path.length && path[path.length - 1].base === m.base) continue;
+        path.push(m);
+        if (dfs(applyAlg(t, [m]), path, depth - 1)) return true;
+        path.pop();
+      }
+      return false;
+    };
+    for (let d = 1; d <= 5 && !found; d++) dfs(s, [], d);
+    if (!found) throw new Error('không tìm được đường lên nhà');
+    go(found);
+  }
+  return simplifyMoves(out);
+}
+
+function planStage1Basic(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureWhiteUp(s0, steps, 1);
+  for (let guard = 0; guard < 4 && !crossDone(s); guard++) {
+    // bạn nào cần ít lượt nhất thì làm trước
+    let best: { edge: Color[]; mv: Move[] } | undefined;
+    for (const e of crossEdges(s)) {
+      if (pieceHome(s, e)) continue;
+      const mv = basicCrossEdge(s, e);
+      if (!best || mv.length < best.mv.length) best = { edge: e, mv };
+    }
+    const mv = best!.mv;
+    steps.push({ stage: 1, kind: 'piece', target: best!.edge, moves: mv, groups: chunk(mv), say: `Mình đưa ${friendName(best!.edge)} về nhà nhé!` });
+    s = applyAlg(s, mv);
+  }
+  assertGoal(crossDone(s), 'chặng 1');
+  return { stage: 1, steps, start: s0, end: s };
+}
+
 // ---------------------------------------------------------------------------
 // Chặng 2: góc trắng — "ra, vào" (R' D' R D) lặp lại, trắng ở trên
 // ---------------------------------------------------------------------------
@@ -729,7 +814,11 @@ function tidy(p: StagePlan): StagePlan {
 
 const COLOR_NAME_S: Record<Color, string> = { W: 'trắng', Y: 'vàng', R: 'đỏ', O: 'cam', G: 'xanh lá', B: 'xanh dương' };
 
-export function planStage(stage: StageId, s: CubeState): StagePlan {
+/** Cấp độ: cơ bản = cách chuẩn giải thích được từng lượt; nâng cao = đường đi ngắn nhất. */
+export type Level = 'basic' | 'advanced';
+
+export function planStage(stage: StageId, s: CubeState, level: Level = 'basic'): StagePlan {
+  if (stage === 1 && level === 'basic') return tidy(planStage1Basic(s));
   return tidy(planStageRaw(stage, s));
 }
 
@@ -765,11 +854,11 @@ function planStageRaw(stage: StageId, s: CubeState): StagePlan {
 }
 
 /** Lời giải hoàn chỉnh từ trạng thái hiện tại: các chặng từ chặng hiện tại đến hết. */
-export function planAll(s0: CubeState): StagePlan[] {
+export function planAll(s0: CubeState, level: Level = 'basic'): StagePlan[] {
   const out: StagePlan[] = [];
   let s = s0;
   for (let st = currentStage(s); st !== 8; st = currentStage(s)) {
-    const p = planStage(st, s);
+    const p = planStage(st, s, level);
     out.push(p);
     s = p.end;
     if (out.length > 8) throw new Error('Solver lặp');

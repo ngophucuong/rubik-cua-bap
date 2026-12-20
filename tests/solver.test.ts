@@ -70,17 +70,21 @@ describe('solver LBL', () => {
 
   it('mỗi bước chặng 1 giữ nguyên các cạnh chữ thập đã đúng', () => {
     for (let k = 0; k < 20; k++) {
-      const p = planStage(1, scr(k));
-      let s = p.start;
-      let prev = crossCount(p.start);
-      for (const st of p.steps) {
-        s = applyAlg(s, st.moves);
-        const count = crossCount(s);
-        expect(count).toBe(prev + 1);
-        prev = count;
+      for (const level of ['advanced', 'basic'] as const) {
+        const p = planStage(1, scr(k), level);
+        let s = p.start;
+        let prev = crossCount(p.start);
+        for (const st of p.steps) {
+          s = applyAlg(s, st.moves);
+          const count = crossCount(s);
+          // nâng cao: đúng thêm 1 bạn mỗi bước; cơ bản: ít nhất 1 (có khi tiện đường về thêm bạn khác)
+          if (level === 'advanced') expect(count).toBe(prev + 1);
+          else expect(count).toBeGreaterThanOrEqual(prev + 1);
+          prev = count;
+        }
+        expect(crossDone(s)).toBe(true);
+        expect(p.steps.every((st) => st.moves.length <= (level === 'advanced' ? 9 : 12))).toBe(true);
       }
-      expect(crossDone(s)).toBe(true);
-      expect(p.steps.every((st) => st.moves.length <= 9)).toBe(true);
     }
   });
 
@@ -150,5 +154,48 @@ describe('lời giải gọn cho bé', () => {
       }
     }
     expect(bad).toBe(0);
+  });
+});
+
+describe('chặng 1 hai cấp độ', () => {
+  it('Cơ bản và Nâng cao đều xong chữ thập trắng, không làm lạc bạn đã về nhà sau mỗi bạn', async () => {
+    const { planStage, crossEdges, pieceHome } = await import('../src/core/solver');
+    const { applyAlg, randomScramble, seededRng, solvedState } = await import('../src/core/cube');
+    const rng = seededRng(99);
+    let basicLen = 0, advLen = 0;
+    for (let t = 0; t < 60; t++) {
+      const s0 = applyAlg(solvedState(), randomScramble(25, rng));
+      for (const level of ['basic', 'advanced'] as const) {
+        const p = planStage(1, s0, level);
+        let s = s0;
+        let homeBefore = 0;
+        for (const st of p.steps) {
+          s = applyAlg(s, st.moves);
+          const home = crossEdges(s).filter((e) => pieceHome(s, e)).length;
+          if (st.kind === 'piece') expect(home).toBeGreaterThan(homeBefore);
+          homeBefore = home;
+          if (level === 'basic') basicLen += st.moves.length; else advLen += st.moves.length;
+        }
+        expect(crossEdges(s).every((e) => pieceHome(s, e))).toBe(true);
+      }
+    }
+    // cơ bản dài hơn nhưng không quá 2 lần
+    expect(basicLen).toBeGreaterThanOrEqual(advLen);
+    expect(basicLen).toBeLessThan(advLen * 2.2);
+    process.stdout.write(`XX basic ${basicLen / 60} advanced ${advLen / 60}\n`);
+  });
+
+  it('Cơ bản: mỗi bạn đi theo thứ tự xuống tầng dưới → dưới nhà → về nhà (lý do từng lượt)', async () => {
+    const { planStage } = await import('../src/core/solver');
+    const { moveWhy } = await import('../src/core/explain');
+    const { applyAlg, randomScramble, seededRng, solvedState } = await import('../src/core/cube');
+    const rng = seededRng(5);
+    for (let t = 0; t < 30; t++) {
+      let s = applyAlg(solvedState(), randomScramble(25, rng));
+      for (const st of planStage(1, s, 'basic').steps) {
+        const kinds = st.moves.map((m) => { const w = moveWhy(s, st, m); s = applyAlg(s, [m]); return w.kind; });
+        if (st.kind === 'piece') expect(kinds[kinds.length - 1]).toBe('home');
+      }
+    }
   });
 });

@@ -28,7 +28,7 @@ export interface JournalEntry {
 export interface AppData {
   v: 1;
   cube: { state: Color[]; front: Color; right: Color; updatedAt: number };
-  settings: { voice: boolean; mode: Mode; speed: Speed; guess?: boolean };
+  settings: { voice: boolean; mode: Mode; speed: Speed; guess?: boolean; level?: 'basic' | 'advanced' };
   progress: Partial<Record<StageId, StageProgress>>;
   journal: JournalEntry[];
   cleanStreak: number; // số nhóm liên tiếp làm đúng không cần trợ giúp (gợi ý Explorer)
