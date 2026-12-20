@@ -12,6 +12,7 @@
  */
 import { applyAlg, invertAlg, findPiece, type CubeState, type Move } from '../core/cube';
 import { moveSay, moveShort } from '../core/moveText';
+import { moveWhy, stepWhy, homeWhy } from '../core/explain';
 import { homeFacelets, pieceHome, type PlanStep, type StageId, crossEdges, whiteCorners, middleEdges } from '../core/solver';
 import { CubeView } from '../three/CubeView';
 import { load, save, setCube, log, SPEED_MS, type Mode, type Speed } from '../store';
@@ -19,7 +20,7 @@ import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
 import { isoCube } from './iso';
-import { holdBadge, teacher, topBar } from './components';
+import { holdBadge, teacher, topBar, swatch } from './components';
 import type { Screen } from './router';
 import { centerColor } from '../core/cube';
 
@@ -90,6 +91,9 @@ export function playerScreen(o: PlayerOpts): Screen {
   let verifying = false;
   /** Hành trình: đang xem 3D lượt nào (-1 = cả đường; undefined = chỉ xem hình tĩnh) */
   let jFocus: number | undefined;
+  /** Đoán trước: lượt nào (chỉ số unit) bé đã chạm dấu hỏi để xem kết quả */
+  let revealed = -1;
+  const guessOn = data.settings.guess !== false;
   const t0 = Date.now();
   let lostCount = 0;
   let undoCount = 0;
@@ -244,20 +248,23 @@ export function playerScreen(o: PlayerOpts): Screen {
       return;
     }
 
-    // lời cô
+    // lời cô: LÀM GÌ (to) + VÌ SAO (nhỏ), đọc cả hai
     let main: string;
     let sub: string | undefined;
+    const why1 = u.moves.length === 1 && !u.undo ? moveWhy(state, step, u.moves[0]) : undefined;
     if (u.undo) {
       main = 'Mình xoay ngược lại nhé!';
       sub = u.moves.length === 1 ? moveSay(u.moves[0]) : `Làm theo ${u.moves.length} lượt`;
-    } else if (u.moves.length === 1) {
+    } else if (why1) {
       main = moveSay(u.moves[0]) + '!';
-      sub = step.say;
+      sub = 'Vì sao? ' + why1.text;
     } else {
       main = step.say;
-      sub = mode === 'stage' ? `Xem hết cả chặng (${u.moves.length} lượt), rồi con làm theo nhé` : `Làm ${u.moves.length} lượt liền nhau`;
+      sub = stepWhy(state, step);
     }
-    side.append(teacher(main, sub));
+    // Đoán trước: lượt làm bạn ngôi sao đổi chỗ thì che hình "Sau" cho bé đoán
+    const guessing = guessOn && mode === 'step' && !!why1?.movesStar && revealed !== idx && !verifying;
+    side.append(teacher(guessing ? main : main, guessing ? 'Con đoán xem bạn ngôi sao sẽ đi đâu? Rồi chạm dấu hỏi để xem nhé.' : sub));
     const t = step?.target;
     const starOf = (st: CubeState) => (t ? [...(findPiece(st, t)?.faceletOf.values() ?? [])] : []);
     const homeOf = (st: CubeState) => (t && !pieceHome(st, t) ? [...homeFacelets(st, t).values()] : []);
@@ -292,6 +299,7 @@ export function playerScreen(o: PlayerOpts): Screen {
               h('b', {}, moveShort(m)),
               h('button', { class: 'pill outline', 'aria-label': `Xem lượt ${k + 1} bằng 3D`, on: { click: () => { jFocus = k; render(); } } }, icon('play'), 'Xem'),
             ),
+            h('div', { class: 'jwhy' }, moveWhy(st, step, m).text),
             h('div', { class: 'ba' },
               h('div', { class: 'cap' }, isoCube(st, { size: 150, star: starOf(st), home: homeOf(st), layer: m, keep: keepB, label: 'Trước khi xoay' }), h('span', {}, 'Trước')),
               h('div', { class: 'arrow' }, svgArrow()),
@@ -320,14 +328,29 @@ export function playerScreen(o: PlayerOpts): Screen {
       return;
     }
 
+    // Nhà của bạn ở đâu, vì sao: màu của viên khớp màu tâm (dòng đầu của thẻ Trước → Sau)
+    let homeRow: HTMLElement | null = null;
+    if (t && !u.undo) {
+      const hw = homeWhy(state, t);
+      homeRow = h('button', { class: 'homewhy', 'aria-label': hw.text, on: { click: () => say(hw.text, true) } },
+        h('span', { class: 'hwpiece' }, '⭐', ...t.map((c) => swatch(c, true))),
+        h('span', { class: 'hweq', 'aria-hidden': 'true' }, '➜'),
+        h('span', { class: 'hwpiece' }, '🏠', ...t.map((c) => h('span', { class: 'hwc' }, swatch(c, true), h('small', {}, 'tâm')))),
+        icon('speaker'),
+      );
+    }
     // Trước → Sau của lượt này (tầng xoay viền tím, mũi tên trên ô)
+    const reveal = () => { revealed = idx; say(why1 ? why1.text : '', true); render(); };
     side.append(
       h(
         'div',
-        { class: 'card ba' },
+        { class: 'card ba' + (homeRow ? ' withhome' : '') },
+        homeRow,
         h('div', { class: 'cap' }, h('span', {}, 'Trước'), isoCube(before, { size: 150, star: starOf(before), home: homeOf(before), layer: u.moves.length === 1 ? u.moves[0] : undefined, label: 'Rubik trước khi xoay' })),
         h('div', { class: 'arrow' }, svgArrow()),
-        h('div', { class: 'cap' }, h('span', {}, 'Sau'), isoCube(after, { size: 150, star: starOf(after), home: homeOf(after), label: 'Rubik sau khi xoay' })),
+        guessing
+          ? h('button', { class: 'cap guess', 'aria-label': 'Con đoán xong rồi, chạm để xem', on: { click: reveal } }, h('span', {}, 'Sau'), h('div', { class: 'qmark' }, '?'))
+          : h('div', { class: 'cap' }, h('span', {}, 'Sau'), isoCube(after, { size: 150, star: starOf(after), home: homeOf(after), label: 'Rubik sau khi xoay' })),
       ),
       ...actions,
     );
@@ -339,7 +362,13 @@ export function playerScreen(o: PlayerOpts): Screen {
       );
     }
     stopLoop();
-    if (!paused) playLoop();
+    const guessingNow = guessOn && mode === 'step' && !!why1?.movesStar && revealed !== idx;
+    if (guessingNow) {
+      view.setState(state);
+      view.setMarks(marksFor(state, step));
+      view.showArrow(u.moves[0]);
+      setPhase('now');
+    } else if (!paused) playLoop();
     else {
       view.setState(state);
       view.setMarks(marksFor(state, step));

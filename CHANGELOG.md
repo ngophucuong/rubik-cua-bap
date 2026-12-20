@@ -1,5 +1,14 @@
 # Nhật ký thay đổi
 
+## 2.0.6 – 20/12/2026
+Bài học giải thích VÌ SAO, không chỉ đưa đáp án (để bé không học vẹt).
+- Lý do cho từng lượt, tính từ chính vị trí viên trước và sau lượt xoay (src/core/explain.ts, có kiểm thử với 40 lời giải): đưa bạn lên cao hơn, xuống dưới để đi đường không đụng bạn đã về nhà, tới ngay dưới nhà, đi vòng quanh, tạm cho bạn đã về nhà tránh đường, xoay trả lại cho bạn đã về nhà khỏi lạc, về đúng nhà. Chặng 3–7 nói ý của cả công thức.
+- Lời cô có 2 phần: làm gì (chữ to) và "Vì sao?" (chữ nhỏ), cô đọc cả hai.
+- Dòng "Nhà ở đâu, vì sao" trên thẻ Trước → Sau: ⭐ màu của viên ➜ 🏠 các tâm cùng màu. Chạm để nghe cô giải thích.
+- Đoán trước: lượt làm bạn ngôi sao đổi chỗ thì hình "Sau" bị che bằng dấu hỏi, khối 3D đứng yên ở hình hiện tại với mũi tên; bé đoán rồi chạm dấu hỏi mới xem animation và lý do. Bố mẹ tắt được trong Góc bố mẹ.
+- Hành trình: mỗi thẻ có thêm một dòng lý do.
+- Nút dừng/xem lại nổi ở góc khối 3D để khối to hơn trên điện thoại.
+
 ## 2.0.5 – 20/12/2026
 - Ngôi sao, ngôi nhà, số gắn vào viên nhỏ nên xoay cùng viên trong animation (trước đây đứng yên khi tầng xoay).
 - Nút bước ⭐ ①─②─③ 🏠 trên khối 3D: các lượt để đưa bạn đang học về nhà, lượt đang làm tô đậm, lượt xong có dấu ✓.

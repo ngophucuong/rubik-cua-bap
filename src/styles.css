@@ -236,3 +236,27 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
   .split > .col .ba .cap svg { width: 104px; }
   .split > .col .ba { padding: 8px 12px; }
 }
+/* Nhà ở đâu, vì sao */
+.homewhy { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 14px; }
+.hwpiece { display: inline-flex; align-items: center; gap: 4px; font-size: 22px; }
+.hwc { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.hwc small { font-size: 11px; color: var(--ink2); font-weight: 800; }
+.hweq { font-size: 24px; font-weight: 900; color: var(--orange); }
+.homewhy .round { width: 40px; height: 40px; min-height: 40px; font-weight: 900; font-size: 20px; }
+/* Đoán trước */
+.ba .guess { background: none; border: 0; padding: 0; }
+.qmark { width: clamp(100px, 19vmin, 170px); aspect-ratio: 1; border-radius: 24px; background: #FFF1E6; border: 4px dashed var(--orange); display: grid; place-items: center; font-size: 64px; font-weight: 900; color: var(--orange); animation: qpulse 1.4s ease-in-out infinite; }
+@keyframes qpulse { 50% { transform: scale(1.06); } }
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) { .qmark { width: 104px; font-size: 48px; } }
+.jwhy { font-size: 15px; color: var(--ink2); font-weight: 700; padding: 0 10px; text-align: center; }
+.ba.withhome { flex-wrap: wrap; }
+.ba.withhome > .homewhy { flex: 1 0 100%; background: #F3F6FC; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.homewhy .ic { width: 22px; height: 22px; color: var(--blue, #2F6FEB); }
+/* nút dừng/xem lại nổi ở góc khối, nhãn pha ở góc trái để khối 3D có thêm chỗ */
+.stage3d .controls { position: absolute; right: 10px; bottom: 10px; padding: 0; }
+.stage3d .phase { left: 12px; bottom: 14px; transform: none; }
+@media (max-aspect-ratio: 1/1) and (max-width: 640px) {
+  .split > .col .teacher p { font-size: 18px; }
+  .split > .col .teacher .sub { font-size: 14px; }
+  .split > .col { gap: 10px; }
+}
