@@ -2,7 +2,7 @@
 import { solvedState, type Color, type CubeState } from './core/cube';
 import type { StageId } from './core/solver';
 
-export type Mode = 'step' | 'group' | 'stage';
+export type Mode = 'step' | 'group' | 'stage' | 'journey';
 export type Speed = 'slow' | 'mid' | 'fast';
 
 export interface StageProgress {

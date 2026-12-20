@@ -1,6 +1,6 @@
 {
   "name": "rubik-cua-bap",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Rubik của Bắp – PWA học giải Rubik 3x3 cho trẻ 5 tuổi",
   "main": "index.js",
   "scripts": {

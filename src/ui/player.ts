@@ -11,7 +11,7 @@
  *  - Con bị lạc: chụp lại / nhập lại, tính lại đường đi từ trạng thái thật.
  */
 import { applyAlg, invertAlg, findPiece, type CubeState, type Move } from '../core/cube';
-import { moveSay } from '../core/moveText';
+import { moveSay, moveShort } from '../core/moveText';
 import { homeFacelets, pieceHome, type PlanStep, type StageId, crossEdges, whiteCorners, middleEdges } from '../core/solver';
 import { CubeView } from '../three/CubeView';
 import { load, save, setCube, log, SPEED_MS, type Mode, type Speed } from '../store';
@@ -49,6 +49,10 @@ export function buildUnits(steps: PlanStep[], mode: Mode): Unit[] {
     return out;
   }
   steps.forEach((s, i) => {
+    if (mode === 'journey') {
+      if (s.moves.length) out.push({ moves: s.moves, step: i, lastOfStep: true });
+      return;
+    }
     const parts = mode === 'step' ? s.moves.map((m) => [m]) : s.groups;
     parts.forEach((p, k) => out.push({ moves: p, step: i, lastOfStep: k === parts.length - 1 }));
   });
@@ -84,6 +88,8 @@ export function playerScreen(o: PlayerOpts): Screen {
   let paused = false;
   let loopToken = 0;
   let verifying = false;
+  /** Hành trình: đang xem 3D lượt nào (-1 = cả đường; undefined = chỉ xem hình tĩnh) */
+  let jFocus: number | undefined;
   const t0 = Date.now();
   let lostCount = 0;
   let undoCount = 0;
@@ -97,7 +103,7 @@ export function playerScreen(o: PlayerOpts): Screen {
   const side = h('div', { class: 'col' });
   const split = h('div', { class: 'split' }, stage3d, side);
 
-  const modeBtn = (m: Mode, ic: 'foot' | 'feet' | 'route', label: string) =>
+  const modeBtn = (m: Mode, ic: 'foot' | 'feet' | 'route' | 'home', label: string) =>
     h(
       'button',
       {
@@ -121,14 +127,15 @@ export function playerScreen(o: PlayerOpts): Screen {
 
   const header = () =>
     topBar(
-      o.title,
+      o.title.split(' · ')[0],
       () => {
         o.onBack();
       },
-      o.allowModes === false ? null : h('div', { class: 'row', role: 'group', 'aria-label': 'Cách học', style: 'gap:6px;flex-wrap:wrap;justify-content:flex-end' }, modeBtn('step', 'foot', 'Từng bước'), modeBtn('group', 'feet', 'Theo nhóm'), modeBtn('stage', 'route', 'Cả chặng')),
+      o.allowModes === false ? null : h('div', { class: 'row', role: 'group', 'aria-label': 'Cách học', style: 'gap:6px;flex-wrap:wrap;justify-content:flex-end' }, modeBtn('step', 'foot', 'Từng bước'), modeBtn('group', 'feet', 'Theo nhóm'), modeBtn('stage', 'route', 'Cả chặng'), modeBtn('journey', 'home', 'Hành trình')),
     );
 
   function replan() {
+    jFocus = undefined;
     steps = o.plan(state);
     units = buildUnits(steps, mode);
     idx = 0;
@@ -154,20 +161,21 @@ export function playerScreen(o: PlayerOpts): Screen {
     phase.textContent = p === 'now' ? '✋ Như Rubik của con' : '➜ Sau khi xoay';
   }
 
-  async function playLoop() {
+  async function playLoop(only?: { moves: Move[]; from: CubeState }) {
     const my = ++loopToken;
     const u = currentUnit();
     if (!u) return;
     const step = steps[u.step];
     const ms = SPEED_MS[speed];
+    const moves = only?.moves ?? u.moves;
     while (my === loopToken) {
-      let s = state;
+      let s = only?.from ?? state;
       view.setState(s);
       view.setMarks(marksFor(s, step));
       // Giữ lâu ở hình GIỐNG Rubik trên tay bé (trước khi xoay), rồi mới diễn và báo rõ là "sau".
       setPhase('now');
       let first = true;
-      for (const m of u.moves) {
+      for (const m of moves) {
         if (my !== loopToken) return;
         view.showArrow(m);
         await wait(first ? Math.max(2200, ms * 1.6) : ms * 0.7);
@@ -205,12 +213,25 @@ export function playerScreen(o: PlayerOpts): Screen {
     const before = state;
     const after = applyAlg(state, u.moves);
 
+    // Các nút bước: ⭐ ①─②─③ 🏠 cho các lượt đưa bạn này về nhà (đặt trên khối 3D)
+    const mine = units.map((x, i) => ({ x, i })).filter((e) => e.x.step === u.step);
+    const tgt = step?.target;
+    const nodesEl = !u.undo && mine.length > 1 && mode !== 'journey'
+      ? h('div', { class: 'nodes', role: 'list', 'aria-label': 'Các bước' },
+          tgt ? h('span', { class: 'nstar', 'aria-hidden': 'true' }, '⭐') : null,
+          ...mine.flatMap((e, k) => [
+            k ? h('span', { class: 'nline' + (e.i <= idx ? ' done' : '') }) : null,
+            h('span', { class: 'node' + (e.i < idx ? ' done' : e.i === idx ? ' now' : ''), role: 'listitem', 'aria-label': `Bước ${k + 1}` }, e.i < idx ? '✓' : String(k + 1)),
+          ]),
+          tgt ? h('span', { class: 'nstar', 'aria-hidden': 'true' }, '🏠') : null,
+        )
+      : undefined;
     // lớp phủ trên khối 3D: cách cầm + tiến độ
     const up = centerColor(state, 'U');
     overlay.append(
       holdBadge(up, centerColor(state, 'F'), centerColor(state, 'R')),
-      // tiến độ: thanh màu cam, không đè lên khối
-      h('div', { class: 'progress', role: 'progressbar', 'aria-label': `Bước ${idx + 1} trên ${units.length}`, 'aria-valuemin': '0', 'aria-valuemax': String(units.length), 'aria-valuenow': String(idx) }, h('span', { style: `width:${Math.round((100 * idx) / Math.max(1, units.length))}%` })),
+      // tiến độ: các nút bước của bạn đang đưa về nhà, hoặc thanh màu cam
+      nodesEl ?? h('div', { class: 'progress', role: 'progressbar', 'aria-label': `Bước ${idx + 1} trên ${units.length}`, 'aria-valuemin': '0', 'aria-valuemax': String(units.length), 'aria-valuenow': String(idx) }, h('span', { style: `width:${Math.round((100 * idx) / Math.max(1, units.length))}%` })),
     );
     // điều khiển animation
     const pauseBtn = h('button', { class: 'chip', 'aria-label': paused ? 'Chạy tiếp' : 'Tạm dừng', on: { click: () => { paused = !paused; render(); } } }, icon(paused ? 'play' : 'pause'));
@@ -237,8 +258,11 @@ export function playerScreen(o: PlayerOpts): Screen {
       sub = mode === 'stage' ? `Xem hết cả chặng (${u.moves.length} lượt), rồi con làm theo nhé` : `Làm ${u.moves.length} lượt liền nhau`;
     }
     side.append(teacher(main, sub));
+    const t = step?.target;
+    const starOf = (st: CubeState) => (t ? [...(findPiece(st, t)?.faceletOf.values() ?? [])] : []);
+    const homeOf = (st: CubeState) => (t && !pieceHome(st, t) ? [...homeFacelets(st, t).values()] : []);
 
-    side.append(
+    const actions = [
       h('button', { class: 'big', on: { click: done } }, icon('check'), 'Con làm xong rồi'),
       h(
         'div',
@@ -246,19 +270,66 @@ export function playerScreen(o: PlayerOpts): Screen {
         h('button', { class: 'pill outline grow', disabled: history.length === 0 && !undoUnit ? true : undefined, style: history.length === 0 && !undoUnit ? 'opacity:.45' : '', on: { click: undo } }, icon('undo'), 'Hoàn tác'),
         h('button', { class: 'pill danger grow', on: { click: lost } }, icon('lost'), 'Con bị lạc'),
       ),
-    );
-    // Trước → Sau
-    const t = step?.target;
-    const starB = t ? [...(findPiece(before, t)?.faceletOf.values() ?? [])] : [];
-    const starA = t ? [...(findPiece(after, t)?.faceletOf.values() ?? [])] : [];
+    ];
+
+    const journey = mode === 'journey' && !u.undo;
+    split.classList.toggle('journey', journey);
+    split.classList.toggle('watching', journey && jFocus !== undefined);
+    if (journey) {
+      // Hành trình: mỗi lượt một thẻ tĩnh Trước → Sau, giống "Đường 1" anh Cường thích
+      const cards: HTMLElement[] = [];
+      let st = before;
+      u.moves.forEach((m, k) => {
+        const nx = applyAlg(st, [m]);
+        const fB = stepFocus(st, step), fA = stepFocus(nx, step);
+        const keepB = fB ? (i: number) => fB.includes(i) : undefined;
+        const keepA = fA ? (i: number) => fA.includes(i) : undefined;
+        const last = k === u.moves.length - 1;
+        cards.push(
+          h('div', { class: 'jcard' + (jFocus === k ? ' on' : '') },
+            h('div', { class: 'jhead' },
+              h('span', { class: 'node' }, String(k + 1)),
+              h('b', {}, moveShort(m)),
+              h('button', { class: 'pill outline', 'aria-label': `Xem lượt ${k + 1} bằng 3D`, on: { click: () => { jFocus = k; render(); } } }, icon('play'), 'Xem'),
+            ),
+            h('div', { class: 'ba' },
+              h('div', { class: 'cap' }, isoCube(st, { size: 150, star: starOf(st), home: homeOf(st), layer: m, keep: keepB, label: 'Trước khi xoay' }), h('span', {}, 'Trước')),
+              h('div', { class: 'arrow' }, svgArrow()),
+              h('div', { class: 'cap' }, isoCube(nx, { size: 150, star: starOf(nx), home: homeOf(nx), keep: keepA, label: 'Sau khi xoay' }), h('span', {}, last && t ? '🏠 Về nhà!' : 'Sau')),
+            ),
+          ),
+        );
+        st = nx;
+      });
+      side.append(
+        h('div', { class: 'jlist' }, ...cards),
+        h('div', { class: 'row' },
+          h('button', { class: 'pill outline grow', on: { click: () => { jFocus = -1; render(); } } }, icon('play'), 'Xem cả đường'),
+        ),
+        ...actions,
+      );
+      stopLoop();
+      if (jFocus === undefined) return;
+      if (jFocus >= 0) {
+        // phát lại đúng lượt đang chọn (playLoop đã được gọi ở nút Xem; gọi lại sau khi vẽ lại)
+        const from = applyAlg(before, u.moves.slice(0, jFocus));
+        playLoop({ moves: [u.moves[jFocus]], from });
+        return;
+      }
+      playLoop();
+      return;
+    }
+
+    // Trước → Sau của lượt này (tầng xoay viền tím, mũi tên trên ô)
     side.append(
       h(
         'div',
         { class: 'card ba' },
-        h('div', { class: 'cap' }, h('span', {}, 'Trước'), isoCube(before, { size: 150, star: starB, label: 'Rubik trước khi xoay' })),
+        h('div', { class: 'cap' }, h('span', {}, 'Trước'), isoCube(before, { size: 150, star: starOf(before), home: homeOf(before), layer: u.moves.length === 1 ? u.moves[0] : undefined, label: 'Rubik trước khi xoay' })),
         h('div', { class: 'arrow' }, svgArrow()),
-        h('div', { class: 'cap' }, h('span', {}, 'Sau'), isoCube(after, { size: 150, star: starA, label: 'Rubik sau khi xoay' })),
+        h('div', { class: 'cap' }, h('span', {}, 'Sau'), isoCube(after, { size: 150, star: starOf(after), home: homeOf(after), label: 'Rubik sau khi xoay' })),
       ),
+      ...actions,
     );
 
     // gợi ý Explorer sau 3 nhóm làm đúng liên tiếp (không bắt buộc)
@@ -306,6 +377,7 @@ export function playerScreen(o: PlayerOpts): Screen {
       render();
       return;
     }
+    jFocus = undefined;
     history.push({ state, idx });
     state = applyAlg(state, u.moves);
     setCube(state);

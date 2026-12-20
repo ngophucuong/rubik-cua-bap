@@ -741,7 +741,7 @@ export function parentScreen(tab: 'cube' | 'progress' | 'settings' = 'cube'): Sc
     });
     body.append(
       toggle('Giọng cô (tiếng Việt)', d.settings.voice, () => { d.settings.voice = !d.settings.voice; save(d); show(parentScreen('settings')); }),
-      h('div', { class: 'kv' }, h('span', {}, 'Chế độ mặc định'), h('div', { class: 'row wrap' }, ...(['step', 'group', 'stage'] as const).map((m) => h('button', { class: 'pill' + (d.settings.mode === m ? ' on' : ' outline'), on: { click: () => { d.settings.mode = m; save(d); show(parentScreen('settings')); } } }, m === 'step' ? 'Từng bước' : m === 'group' ? 'Theo nhóm' : 'Cả chặng')))),
+      h('div', { class: 'kv' }, h('span', {}, 'Chế độ mặc định'), h('div', { class: 'row wrap' }, ...(['step', 'group', 'stage', 'journey'] as const).map((m) => h('button', { class: 'pill' + (d.settings.mode === m ? ' on' : ' outline'), on: { click: () => { d.settings.mode = m; save(d); show(parentScreen('settings')); } } }, m === 'step' ? 'Từng bước' : m === 'group' ? 'Theo nhóm' : m === 'stage' ? 'Cả chặng' : 'Hành trình')))),
       h('div', { class: 'kv' }, h('span', {}, 'Tốc độ animation'), h('div', { class: 'row wrap' }, ...(['slow', 'mid', 'fast'] as const).map((m) => h('button', { class: 'pill' + (d.settings.speed === m ? ' on' : ' outline'), on: { click: () => { d.settings.speed = m; save(d); show(parentScreen('settings')); } } }, m === 'slow' ? 'Chậm' : m === 'mid' ? 'Vừa' : 'Nhanh')))),
       h('div', { class: 'row wrap' },
         h('button', { class: 'pill outline', on: { click: () => downloadJson() } }, icon('download'), 'Xuất dữ liệu học'),

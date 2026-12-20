@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.0.5 – 20/12/2026
+- Ngôi sao, ngôi nhà, số gắn vào viên nhỏ nên xoay cùng viên trong animation (trước đây đứng yên khi tầng xoay).
+- Nút bước ⭐ ①─②─③ 🏠 trên khối 3D: các lượt để đưa bạn đang học về nhà, lượt đang làm tô đậm, lượt xong có dấu ✓.
+- Hình Trước → Sau cho từng lượt luôn hiện ngay dưới lời cô (trên điện thoại không phải cuộn), tầng sắp xoay viền tím và có mũi tên trắng trên nền tím chỉ chiều xoay, kèm ngôi sao và ngôi nhà.
+- Chế độ mới "Hành trình" (nút ngôi nhà ở trên cùng, và trong Góc bố mẹ): mỗi bạn là một chuỗi thẻ tĩnh 2,5D, mỗi lượt một thẻ có số thứ tự, nhãn ngắn (Cột phải ↑, Hàng trên ←…), hình Trước → Sau, thẻ cuối "🏠 Về nhà!"; các viên không liên quan tô xám. Nút "Xem" ở mỗi thẻ mở 3D diễn đúng lượt đó, "Xem cả đường" diễn cả chuỗi.
+- Tiêu đề ngắn lại ("Chặng 1") để không chiếm 3 dòng trên điện thoại.
+
 ## 2.0.4 – 20/12/2026
 Rà lại cả đường đi chụp → khối → hình 3D → mũi tên, sau khi anh thử thật thấy hình 3D không khớp Rubik trên tay.
 - Bấm Học: chưa biết Rubik thật thì hỏi bằng hình (đang xáo → chụp; đã xếp xong → xáo cùng cô). Chụp xong luôn hiện hình Rubik nhìn từ trước và từ sau, kèm màu tâm ở trên và màu tâm nhìn vào con, hỏi "Giống không?" để bé cầm đúng hướng trước khi học.

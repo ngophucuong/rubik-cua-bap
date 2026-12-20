@@ -200,14 +200,21 @@ export class CubeView {
     return { p: new THREE.Vector3(...f.pos).add(n.clone().multiplyScalar(lift)), n };
   }
 
+  private markMeshes: THREE.Mesh[] = [];
+
   private paintMarks() {
-    this.markGroup.clear();
+    for (const m of this.markMeshes) m.removeFromParent();
+    this.markMeshes = [];
+    // Ngôi sao, ngôi nhà, số gắn VÀO viên nhỏ chứa ô đó, nên xoay cùng viên trong animation.
     const place = (i: number, tex: THREE.Texture, size: number) => {
-      const { p, n } = this.faceletWorld(i, 0.52);
+      const f = FACELETS[i];
+      const cubie = this.cubies.find((c) => c.pos[0] === f.pos[0] && c.pos[1] === f.pos[1] && c.pos[2] === f.pos[2])!;
+      const n = new THREE.Vector3(...f.normal);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: true }));
-      m.position.copy(p);
-      m.lookAt(p.clone().add(n));
-      this.markGroup.add(m);
+      m.position.copy(n.clone().multiplyScalar(0.505));
+      m.lookAt(n.clone().multiplyScalar(2)); // trước khi gắn: hướng theo pháp tuyến trong toạ độ viên
+      cubie.group.add(m);
+      this.markMeshes.push(m);
     };
     for (const i of this.marks.home ?? []) place(i, this.homeTex, 0.5);
     for (const i of this.marks.star ?? []) place(i, this.starTex, 0.5);

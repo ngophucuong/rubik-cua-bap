@@ -28,3 +28,18 @@ export function moveSay(m: Move): string {
   const t = TEXT[k] ?? k;
   return m.turns === 2 ? t + ', HAI lần' : t + ', một lần';
 }
+
+const SHORT: Record<string, string> = {
+  R: 'Cột phải ↑', "R'": 'Cột phải ↓', L: 'Cột trái ↓', "L'": 'Cột trái ↑',
+  U: 'Hàng trên ←', "U'": 'Hàng trên →', D: 'Hàng dưới →', "D'": 'Hàng dưới ←',
+  F: 'Mặt trước ↻', "F'": 'Mặt trước ↺', B: 'Mặt sau ↺', "B'": 'Mặt sau ↻',
+  y: 'Quay cả khối ←', "y'": 'Quay cả khối →', x: 'Lật cả khối ra sau', "x'": 'Lật cả khối ra trước', z: 'Nghiêng cả khối ↻', "z'": 'Nghiêng cả khối ↺',
+};
+
+/** Nhãn ngắn kèm mũi tên cho thẻ Hành trình (nhìn từ phía trước, cùng chiều với moveSay). */
+export function moveShort(m: Move): string {
+  if (m.base === 'z' && m.turns === 2) return 'Lật cả khối';
+  const k = m.base + (m.turns === -1 ? "'" : '');
+  const t = SHORT[k] ?? k;
+  return m.turns === 2 ? t + ' ×2' : t;
+}
