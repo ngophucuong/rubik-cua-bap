@@ -1,5 +1,19 @@
 # Nhật ký thay đổi
 
+## 2.0.7 – 20/12/2026
+Sửa các lỗi tìm được khi rà toàn bộ bản 2.0.5–2.0.6.
+- Mũi tên nằm rõ trên đúng tầng: U/U' là vòng trên mặt trên, R/R' trên mặt phải, F trên mặt trước, B trên mặt sau (camera quay ra sau), L ở cột trái và D ở hàng dưới của mặt trước. Mũi tên ẩn khi khối đang xoay để không bị viên nào đè. Có kiểm thử vị trí cho từng mặt.
+- Lật/quay cả khối: khung tím bao cả khối, mũi tên to và dày hơn, khác hẳn xoay mặt trước.
+- Màn "Giống không?" gắn ngôi sao đúng bạn vừa làm xong (trước đây là bạn kế tiếp), không còn nhãn "Sau khi xoay" và nút bước của bạn sau.
+- Ngôi sao ở mặt khuất (dưới, trái, sau) thì khối 3D tự quay cho thấy.
+- Cả chặng: ngôi sao gắn đúng từng bạn theo từng lượt; lời cô nói số bạn sẽ về nhà.
+- "Xếp xong → Xáo": bắt đầu từ khối đã giải. Khi xáo không đổi được chế độ (trước đây đổi chế độ thì báo đã xáo xong).
+- "Thử lại bước này" chạy lại lượt đang làm.
+- Lời giải gộp các lượt liền nhau cùng mặt (U U → U2, U U U' → U). Chặng 3 nói "vào nhà giữa tâm A và tâm B" thay cho trái/phải dễ nhầm. Chặng 4 có hình chấm → chữ L → đường thẳng → chữ thập, tô đậm hình đang có.
+- Khối chụp bị xoắn góc/lật cạnh: không nhấp nháy cả 24 ô nữa, chỉ hiện giải thích.
+- Bố cục: iPad mini dọc không còn vỡ tiêu đề, nút Hoàn tác/Con bị lạc trong màn hình; điện thoại thấy nút Giống/Khác và "Con làm xong rồi"; nhãn và nút trên khối 3D không đè lên khối.
+- Bài tập: ô "Giải cả Rubik" có hình riêng (đang xáo → xếp xong). Giải phóng bộ nhớ ngôi sao/nhà/số khi vẽ lại.
+
 ## 2.0.6 – 20/12/2026
 Bài học giải thích VÌ SAO, không chỉ đưa đáp án (để bé không học vẹt).
 - Lý do cho từng lượt, tính từ chính vị trí viên trước và sau lượt xoay (src/core/explain.ts, có kiểm thử với 40 lời giải): đưa bạn lên cao hơn, xuống dưới để đi đường không đụng bạn đã về nhà, tới ngay dưới nhà, đi vòng quanh, tạm cho bạn đã về nhà tránh đường, xoay trả lại cho bạn đã về nhà khỏi lạc, về đúng nhà. Chặng 3–7 nói ý của cả công thức.

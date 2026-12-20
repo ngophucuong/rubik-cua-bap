@@ -53,27 +53,23 @@ describe('Mũi tên trùng chiều animation', () => {
     }
   });
 
-  it('mũi tên R đi từ mặt trước lên mặt trên; U đi sang trái', () => {
-    const r = arrowPath({ base: 'R', turns: 1 });
-    expect(r.points[0][2]).toBeGreaterThan(1.5);
-    expect(r.tip[1]).toBeGreaterThan(1.2);
+  it('mũi tên nằm trên đúng tầng xoay: U trên mặt trên, R trên mặt phải, L ở cột trái, D ở hàng dưới', () => {
+    for (const p of arrowPath({ base: 'U', turns: 1 }).points) expect(p[1]).toBeCloseTo(1.8);
+    for (const p of arrowPath({ base: 'U', turns: -1 }).points) expect(p[1]).toBeCloseTo(1.8);
+    for (const p of arrowPath({ base: 'R', turns: 1 }).points) expect(p[0]).toBeCloseTo(1.8);
+    for (const p of arrowPath({ base: 'R', turns: -1 }).points) expect(p[0]).toBeCloseTo(1.8);
+    for (const p of arrowPath({ base: 'L', turns: 1 }).points) expect(p[0]).toBeCloseTo(-1);
+    for (const p of arrowPath({ base: 'D', turns: -1 }).points) expect(p[1]).toBeCloseTo(-1);
+    // U: tầng trên quay sang trái nhìn từ trước → đầu mũi tên lệch trái so với đuôi
     const u = arrowPath({ base: 'U', turns: 1 });
     expect(u.tip[0]).toBeLessThan(u.points[0][0]);
+    // R: cột phải đẩy lên → trên mặt phải, đầu mũi tên cao hơn đuôi
+    const r = arrowPath({ base: 'R', turns: 1 });
+    expect(r.tip[1]).toBeGreaterThan(r.points[0][1]);
   });
 
-  it('mũi tên nằm hẳn ngoài khối, các viên đang xoay không che được', () => {
-    for (const m of MOVES) {
-      const g = moveGeometry(m);
-      for (const p of arrowPath(m).points) {
-        const v = new Vector3(...p);
-        if (g.axis === 2) expect(Math.abs(v.z)).toBeGreaterThan(1.75); // vòng tròn trước mặt F/B
-        else {
-          // khoảng cách tới trục xoay lớn hơn góc xa nhất của tầng (1.5·√2 ≈ 2.12)
-          const off = v.clone().sub(new Vector3(...g.axisVec).multiplyScalar(v.dot(new Vector3(...g.axisVec))));
-          expect(off.length()).toBeGreaterThan(2.3);
-        }
-      }
-    }
+  it('mũi tên luôn nằm ngoài khối (khối từ -1.5 đến 1.5) để không bị viên nào che', () => {
+    for (const m of MOVES) for (const p of arrowPath(m).points) expect(Math.max(...p.map(Math.abs))).toBeGreaterThan(1.6);
   });
 
   it('animation dùng cùng trục với logic', () => {

@@ -672,7 +672,7 @@ function planStage3(s0: CubeState): StagePlan {
       if (!best || len < best.len) best = { e, path, len };
     }
     assertGoal(!!best, 'tìm cạnh tầng giữa');
-    const st = macrosToSteps(3, best!.path, best!.e, (m) => (m.name.startsWith('R') ? `Đưa ${friendName(best!.e)} xuống bên phải` : `Đưa ${friendName(best!.e)} xuống bên trái`), 'piece');
+    const st = macrosToSteps(3, best!.path, best!.e, () => `Đưa ${friendName(best!.e)} xuống tầng giữa, vào nhà giữa tâm ${COLOR_NAME_S[best!.e[0]]} và tâm ${COLOR_NAME_S[best!.e[1]]}`, 'piece');
     for (const x of st) {
       steps.push(x);
       s = applyAlg(s, x.moves);
@@ -696,7 +696,44 @@ function planLL(stage: StageId, s0: CubeState, algs: { name: string; alg: string
   return { stage, steps, start: s0, end: s };
 }
 
+/**
+ * Gộp các lượt liền nhau cùng mặt: U U → U2, U U U' → U, U U' → (bỏ). Giúp bé không phải làm
+ * "U rồi lại U" như hai bước riêng. Trạng thái cuối không đổi.
+ */
+export function simplifyMoves(ms: Move[]): Move[] {
+  const out: Move[] = [];
+  for (const m of ms) {
+    const last = out[out.length - 1];
+    if (last && last.base === m.base) {
+      const q = (((last.turns === 2 ? 2 : last.turns) + (m.turns === 2 ? 2 : m.turns)) % 4 + 4) % 4;
+      out.pop();
+      if (q === 1) out.push({ base: m.base, turns: 1 });
+      else if (q === 2) out.push({ base: m.base, turns: 2 });
+      else if (q === 3) out.push({ base: m.base, turns: -1 });
+    } else out.push(m);
+  }
+  return out;
+}
+
+function tidy(p: StagePlan): StagePlan {
+  for (const st of p.steps) {
+    const sm = simplifyMoves(st.moves);
+    if (sm.length !== st.moves.length) {
+      st.moves = sm;
+      st.groups = chunk(sm);
+    }
+  }
+  p.steps = p.steps.filter((st) => st.moves.length || st.kind === 'flip');
+  return p;
+}
+
+const COLOR_NAME_S: Record<Color, string> = { W: 'trắng', Y: 'vàng', R: 'đỏ', O: 'cam', G: 'xanh lá', B: 'xanh dương' };
+
 export function planStage(stage: StageId, s: CubeState): StagePlan {
+  return tidy(planStageRaw(stage, s));
+}
+
+function planStageRaw(stage: StageId, s: CubeState): StagePlan {
   switch (stage) {
     case 1:
       return planStage1(s);

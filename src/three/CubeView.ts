@@ -203,7 +203,13 @@ export class CubeView {
   private markMeshes: THREE.Mesh[] = [];
 
   private paintMarks() {
-    for (const m of this.markMeshes) m.removeFromParent();
+    for (const m of this.markMeshes) {
+      m.removeFromParent();
+      m.geometry.dispose();
+      const mat = m.material as THREE.MeshBasicMaterial;
+      if (mat.map && mat.map !== this.starTex && mat.map !== this.homeTex) mat.map.dispose();
+      mat.dispose();
+    }
     this.markMeshes = [];
     // Ngôi sao, ngôi nhà, số gắn VÀO viên nhỏ chứa ô đó, nên xoay cùng viên trong animation.
     const place = (i: number, tex: THREE.Texture, size: number) => {
@@ -271,25 +277,49 @@ export class CubeView {
       this.layerBox = lines;
       this.scene.add(lines);
     }
+    const whole = g.layers.length !== 1;
+    if (whole) {
+      // lật/quay CẢ khối: khung tím bao cả khối, mũi tên to hơn
+      const lines = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.2, 3.2, 3.2)), new THREE.LineBasicMaterial({ color: 0x6d3fd1 }));
+      this.layerBox = lines;
+      this.scene.add(lines);
+    }
     const a = arrowPath(m, 40);
     const curve = new THREE.CatmullRomCurve3(a.points.map((p) => new THREE.Vector3(...p)));
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.1, 12, false), new THREE.MeshBasicMaterial({ color: 0xd35400 }));
-    const outline = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.15, 12, false), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide }));
-    const head = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.55, 20), new THREE.MeshBasicMaterial({ color: 0xd35400 }));
+    const r = whole ? 0.16 : 0.1;
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, r, 12, false), new THREE.MeshBasicMaterial({ color: 0xd35400 }));
+    const outline = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, r + 0.05, 12, false), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide }));
+    const head = new THREE.Mesh(new THREE.ConeGeometry(whole ? 0.42 : 0.3, whole ? 0.75 : 0.55, 20), new THREE.MeshBasicMaterial({ color: 0xd35400 }));
     const dir = new THREE.Vector3(...a.tipDir);
     head.position.copy(new THREE.Vector3(...a.tip).add(dir.clone().multiplyScalar(0.18)));
     head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
     this.arrowGroup.add(outline, tube, head);
-    // mặt sau: xoay camera ra sau cho con thấy
-    if (m.base === 'B') this.lookFrom(new THREE.Vector3(-4.6, 4.4, -6.6));
-    else if (this.camTarget && this.camTarget.z < 0) this.resetView();
+    this.arrowGroup.visible = true;
+    this.autoView(m);
+  }
+
+  /** Góc nhìn chuẩn = như bé cầm. Chỉ đổi khi cần thấy: xoay mặt sau, hoặc ngôi sao nằm ở mặt khuất. */
+  private homeView = this.defaultCam.clone();
+  private autoView(m?: Move) {
+    let v = this.defaultCam.clone();
+    const stars = this.marks.star ?? [];
+    const visible = stars.some((i) => ['U', 'F', 'R'].includes(FACELETS[i].face));
+    if (m?.base === 'B') v = new THREE.Vector3(-4.6, 4.4, -6.6);
+    else if (stars.length && !visible) {
+      const f = FACELETS[stars[0]].face;
+      if (f === 'D') v = new THREE.Vector3(4.6, -4.4, 6.6);
+      else if (f === 'L') v = new THREE.Vector3(-4.6, 4.4, 6.6);
+      else if (f === 'B') v = new THREE.Vector3(-4.6, 4.4, -6.6);
+    }
+    this.homeView = v;
+    if (this.camera.position.clone().normalize().distanceTo(v.clone().normalize()) > 0.05) this.lookFrom(v);
   }
 
   lookFrom(v: THREE.Vector3) {
     this.camTarget = v.clone();
   }
   resetView() {
-    this.camTarget = this.defaultCam.clone();
+    this.camTarget = this.homeView.clone();
   }
 
   /** Chạy animation một phép xoay; khi xong, trạng thái logic chuyển sang trạng thái mới. */
@@ -299,6 +329,7 @@ export class CubeView {
     const pivot = new THREE.Group();
     this.root.add(pivot);
     for (const c of this.cubies) if (inLayer(c.pos, g)) pivot.attach(c.group);
+    this.arrowGroup.visible = false; // mũi tên chỉ hiện khi khối đứng yên, không để viên đang xoay đè lên
     const next = applyMove(this.state, m);
     return new Promise((resolve) => {
       this.anim = { move: m, t0: performance.now(), dur: durationMs * (Math.abs(g.quarter) === 2 ? 1.5 : 1), pivot, resolve, next };

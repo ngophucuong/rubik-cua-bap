@@ -225,7 +225,9 @@ export function captureScreen(expected: CubeState, onBack: () => void, onDone: (
     clear(root);
     const v = validateState(colors);
     // Khối hợp lệ thì không nhấp nháy gì nữa: hợp lệ là bằng chứng mạnh rằng màu đúng.
-    const bad = v.ok ? new Set<number>() : new Set<number>([...blink, ...v.issues.flatMap((x) => x.facelets)].filter((i) => i % 9 !== 4));
+    // Xoắn góc / lật cạnh / chẵn lẻ là lỗi của CẢ khối, không chỉ ra được ô nào: không nhấp nháy cả 24 ô.
+    const local = v.issues.filter((x) => !['twist', 'flip', 'parity'].includes(x.code));
+    const bad = v.ok ? new Set<number>() : new Set<number>([...blink, ...local.flatMap((x) => x.facelets)].filter((i) => i % 9 !== 4));
     const turnedNote = turned.length ? `Con cầm hơi lệch ${turned.length} mặt, cô đã tự xoay lại cho khớp rồi.` : undefined;
     const cell = Math.max(26, Math.min(34, Math.floor((window.innerWidth - 120) / 7)));
     root.append(

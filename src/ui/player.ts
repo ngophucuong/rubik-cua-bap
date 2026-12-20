@@ -29,6 +29,8 @@ export interface Unit {
   step: number; // chỉ số bước (PlanStep)
   lastOfStep: boolean;
   undo?: boolean;
+  /** Cả chặng: lượt thứ j thuộc bước nào (để gắn đúng ngôi sao cho từng bạn) */
+  stepOf?: number[];
 }
 
 export interface PlayerOpts {
@@ -38,7 +40,9 @@ export interface PlayerOpts {
   plan: (s: CubeState) => PlanStep[];
   onBack: () => void;
   onFinish: (result: { lost: number; undos: number; ms: number }) => void;
-  onLost: (expected: CubeState, resume: (actual: CubeState) => void, canUndo: boolean, doUndo: () => void) => void;
+  /** Không giải thích vì sao (ví dụ khi xáo trộn) */
+  noWhy?: boolean;
+  onLost: (expected: CubeState, resume: (actual: CubeState) => void, canUndo: boolean, doUndo: () => void, retry: () => void) => void;
   allowModes?: boolean;
 }
 
@@ -46,7 +50,8 @@ export function buildUnits(steps: PlanStep[], mode: Mode): Unit[] {
   const out: Unit[] = [];
   if (mode === 'stage') {
     const all = steps.flatMap((s) => s.moves);
-    if (all.length) out.push({ moves: all, step: steps.length - 1, lastOfStep: true });
+    const stepOf = steps.flatMap((s, i) => s.moves.map(() => i));
+    if (all.length) out.push({ moves: all, step: steps.findIndex((s) => s.moves.length), lastOfStep: true, stepOf });
     return out;
   }
   steps.forEach((s, i) => {
@@ -89,6 +94,8 @@ export function playerScreen(o: PlayerOpts): Screen {
   let paused = false;
   let loopToken = 0;
   let verifying = false;
+  /** bước vừa làm xong, để màn "Giống không?" gắn sao đúng bạn */
+  let verifyStep: PlanStep | undefined;
   /** Hành trình: đang xem 3D lượt nào (-1 = cả đường; undefined = chỉ xem hình tĩnh) */
   let jFocus: number | undefined;
   /** Đoán trước: lượt nào (chỉ số unit) bé đã chạm dấu hỏi để xem kết quả */
@@ -174,22 +181,24 @@ export function playerScreen(o: PlayerOpts): Screen {
     const moves = only?.moves ?? u.moves;
     while (my === loopToken) {
       let s = only?.from ?? state;
+      const stepAt = (j: number) => (only ? step : steps[u.stepOf?.[j] ?? u.step]);
       view.setState(s);
-      view.setMarks(marksFor(s, step));
+      view.setMarks(marksFor(s, stepAt(0)));
       // Giữ lâu ở hình GIỐNG Rubik trên tay bé (trước khi xoay), rồi mới diễn và báo rõ là "sau".
       setPhase('now');
       let first = true;
-      for (const m of moves) {
+      for (const [j, m] of moves.entries()) {
         if (my !== loopToken) return;
+        view.setMarks(marksFor(s, stepAt(j)));
         view.showArrow(m);
         await wait(first ? Math.max(2200, ms * 1.6) : ms * 0.7);
         first = false;
-        setPhase('after');
         if (my !== loopToken) return;
+        setPhase('after');
         while (paused && my === loopToken) await wait(100);
         await view.animateMove(m, ms);
         s = applyAlg(s, [m]);
-        view.setMarks(marksFor(s, step));
+        view.setMarks(marksFor(s, stepAt(j)));
       }
       view.showArrow(undefined);
       await wait(1100);
@@ -244,20 +253,29 @@ export function playerScreen(o: PlayerOpts): Screen {
     controls.append(pauseBtn, replayBtn);
 
     if (verifying) {
-      renderVerify(step, after);
+      clear(overlay);
+      overlay.append(holdBadge(up, centerColor(state, 'F'), centerColor(state, 'R')));
+      renderVerify(verifyStep ?? step, after);
       return;
     }
 
     // lời cô: LÀM GÌ (to) + VÌ SAO (nhỏ), đọc cả hai
     let main: string;
     let sub: string | undefined;
-    const why1 = u.moves.length === 1 && !u.undo ? moveWhy(state, step, u.moves[0]) : undefined;
+    const why1 = u.moves.length === 1 && !u.undo && !o.noWhy ? moveWhy(state, step, u.moves[0]) : undefined;
     if (u.undo) {
       main = 'Mình xoay ngược lại nhé!';
       sub = u.moves.length === 1 ? moveSay(u.moves[0]) : `Làm theo ${u.moves.length} lượt`;
     } else if (why1) {
       main = moveSay(u.moves[0]) + '!';
       sub = 'Vì sao? ' + why1.text;
+    } else if (o.noWhy) {
+      main = u.moves.length === 1 ? moveSay(u.moves[0]) + '!' : step.say;
+      sub = step.say;
+    } else if (mode === 'stage' && u.stepOf) {
+      const friends = [...new Set(u.stepOf)].map((i) => steps[i]).filter((x) => x.target).length;
+      main = friends ? `Cả chặng: đưa ${friends} bạn về nhà, từng bạn một` : 'Xem hết cả chặng nhé';
+      sub = `Ngôi sao chỉ bạn đang đi (${u.moves.length} lượt). Xem hết rồi con làm theo nhé.`;
     } else {
       main = step.say;
       sub = stepWhy(state, step);
@@ -355,6 +373,9 @@ export function playerScreen(o: PlayerOpts): Screen {
       ...actions,
     );
 
+    // Chặng 4: hình chấm → chữ L → đường thẳng → chữ thập, tô đậm hình đang có
+    if (step.stage === 4) side.append(yellowShapes(state));
+
     // gợi ý Explorer sau 3 nhóm làm đúng liên tiếp (không bắt buộc)
     if (mode === 'step' && load().cleanStreak >= 3 && o.allowModes !== false) {
       side.append(
@@ -381,9 +402,10 @@ export function playerScreen(o: PlayerOpts): Screen {
     view.setState(state);
     view.showArrow(undefined);
     view.setMarks(marksFor(state, step));
+    phase.textContent = ''; // không ghi "Sau khi xoay" ở màn hỏi Giống không
     side.append(
       teacher('Rubik của con có giống hình này không?', 'Nhìn mặt trên, mặt trước và mặt bên phải nhé'),
-      h('div', { class: 'card', style: 'display:flex;justify-content:center' }, isoCube(state, { size: 220, star: step?.target ? [...(findPiece(state, step.target)?.faceletOf.values() ?? [])] : [], label: 'Rubik đúng sau bước này' })),
+      h('div', { class: 'card verify-iso', style: 'display:flex;justify-content:center' }, isoCube(state, { size: 200, star: step?.target ? [...(findPiece(state, step.target)?.faceletOf.values() ?? [])] : [], label: 'Rubik đúng sau bước này' })),
       h(
         'div',
         { class: 'row' },
@@ -420,6 +442,7 @@ export function playerScreen(o: PlayerOpts): Screen {
       d.cleanStreak++;
       save(d);
       verifying = true;
+      verifyStep = steps[u.stepOf ? u.stepOf[u.stepOf.length - 1] : u.step];
     }
     render();
   }
@@ -454,6 +477,13 @@ export function playerScreen(o: PlayerOpts): Screen {
       history.length > 0,
       () => {
         undo();
+      },
+      () => {
+        // Thử lại bước này: hiện lại từ đầu lượt đang làm, chạy lại animation
+        paused = false;
+        revealed = -1;
+        verifying = false;
+        render();
       },
     );
   }
@@ -490,4 +520,33 @@ function svgArrow() {
   p.setAttribute('stroke-linejoin', 'round');
   s.append(p);
   return s;
+}
+
+/** Các hình trên mặt vàng ở chặng 4, tô đậm hình Rubik đang có. */
+function yellowShapes(s: CubeState) {
+  const Y = s[4];
+  const up = [1, 3, 5, 7].map((i) => s[i] === Y);
+  const n = up.filter(Boolean).length;
+  const cur = n === 4 ? 3 : n === 2 ? ((up[0] && up[3]) || (up[1] && up[2]) ? 2 : 1) : 0;
+  const shapes: { name: string; cells: number[] }[] = [
+    { name: 'Chấm', cells: [4] },
+    { name: 'Chữ L', cells: [1, 3, 4] },
+    { name: 'Đường thẳng', cells: [3, 4, 5] },
+    { name: 'Chữ thập', cells: [1, 3, 4, 5, 7] },
+  ];
+  const box = (cells: number[], on: boolean) => {
+    const sz = 16;
+    const rects = Array.from({ length: 9 }, (_, i) => `<rect x="${(i % 3) * (sz + 2) + 2}" y="${Math.floor(i / 3) * (sz + 2) + 2}" width="${sz}" height="${sz}" rx="3" fill="${cells.includes(i) ? '#F7C531' : '#D5DAE3'}" stroke="#1B1F2A" stroke-width="1.5"/>`).join('');
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    el.setAttribute('viewBox', '0 0 58 58');
+    el.setAttribute('width', on ? '64' : '52');
+    el.innerHTML = rects;
+    return el;
+  };
+  return h('div', { class: 'card shapes', role: 'img', 'aria-label': `Mặt vàng đang là hình ${shapes[cur].name}` },
+    ...shapes.flatMap((sh, i) => [
+      i ? h('span', { class: 'arrowsm', 'aria-hidden': 'true' }, '➜') : null,
+      h('div', { class: 'shape' + (i === cur ? ' now' : i < cur ? ' done' : '') }, box(sh.cells, i === cur), h('small', {}, sh.name)),
+    ]),
+  );
 }

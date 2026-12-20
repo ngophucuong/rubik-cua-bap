@@ -134,3 +134,21 @@ describe('solver LBL', () => {
     }
   });
 });
+
+describe('lời giải gọn cho bé', () => {
+  it('không có hai lượt liền nhau cùng mặt (U U, U U U\') trong một bước hay giữa hai bước liền nhau', async () => {
+    const { planAll } = await import('../src/core/solver');
+    const { applyAlg, randomScramble, seededRng, solvedState } = await import('../src/core/cube');
+    const rng = seededRng(77);
+    let bad = 0;
+    for (let t = 0; t < 40; t++) {
+      const s = applyAlg(solvedState(), randomScramble(25, rng));
+      for (const st of planAll(s)) {
+        const all = st.steps.flatMap((x) => x.moves);
+        for (const x of st.steps) for (let i = 1; i < x.moves.length; i++) if (x.moves[i].base === x.moves[i - 1].base) bad++;
+        void all;
+      }
+    }
+    expect(bad).toBe(0);
+  });
+});

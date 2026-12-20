@@ -320,7 +320,7 @@ export function learnStage(st: StageId, back: () => void, chain = false) {
 // ---------------------------------------------------------------------------
 
 function lostFlow(_reopen?: () => void) {
-  return (expected: CubeState, resume: (actual: CubeState) => void, canUndo: boolean, doUndo: () => void) => {
+  return (expected: CubeState, resume: (actual: CubeState) => void, canUndo: boolean, doUndo: () => void, retry: () => void) => {
     const base = depth(); // màn đang học nằm ở đây
     const afterRecapture = (actual: CubeState) => {
       popTo(base);
@@ -342,7 +342,7 @@ function lostFlow(_reopen?: () => void) {
         { class: 'grid-tiles' },
         canUndo ? h('button', { class: 'tile', on: { click: () => { popTo(base); doUndo(); } } }, icon('undo', 'iso'), h('span', {}, 'Xoay ngược lại bước vừa rồi')) : null,
         h('button', { class: 'tile', on: { click: () => push(captureScreen(expected, () => popTo(base + 1), afterRecapture)) } }, icon('camera', 'iso'), h('span', {}, 'Chụp lại Rubik')),
-        h('button', { class: 'tile', on: { click: () => popTo(base) } }, icon('replay', 'iso'), h('span', {}, 'Thử lại bước này')),
+        h('button', { class: 'tile', on: { click: () => { popTo(base); retry(); } } }, icon('replay', 'iso'), h('span', {}, 'Thử lại bước này')),
       ),
     );
     push({ el });
@@ -358,10 +358,14 @@ export function scrambleScreen(back: () => void): Screen {
     const moves = randomScramble(n);
     log({ type: 'scramble', moves: moves.map((m) => m.base + (m.turns === -1 ? "'" : m.turns === 2 ? '2' : '')).join(' ') });
     const steps: PlanStep[] = [{ stage: 1, kind: 'alg', moves, groups: chunk(moves), say: 'Xáo trộn theo cô nhé!' }];
+    // Bé nói Rubik đã xếp xong: bắt đầu xáo từ khối đã giải (không dùng khối cũ còn lưu)
+    setCube(solvedState());
     let first = true;
     show(
       playerScreen({
         title: 'Xáo trộn cùng cô',
+        allowModes: false,
+        noWhy: true,
         plan: () => {
           if (first) {
             first = false;
@@ -408,7 +412,7 @@ export function practiceScreen(): Screen {
     { id: 4, name: 'Tạo chữ thập vàng', img: () => goalImage(4) },
     { id: 5, name: 'Hoàn thành mặt vàng', img: () => goalImage(5) },
     { id: 6, name: 'Giải tầng cuối', img: () => goalImage(7) },
-    { id: 'all', name: 'Giải cả Rubik', img: () => goalImage(8) },
+    { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
     { id: 'lost', name: 'Con bị lạc – tìm đường về nhà', img: () => icon('route', 'iso') },
   ];
   const el = h(

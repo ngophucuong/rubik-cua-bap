@@ -20,22 +20,39 @@ export function rotateAxisAngle(p: Vec3, k: Vec3, a: number): Vec3 {
 }
 
 /**
- * Điểm bắt đầu của mũi tên. Đặt sao cho GIỮA cung nằm ở chỗ dễ thấy nhất từ góc nhìn
- * mặc định (trước–phải–trên) và nằm hẳn ra ngoài khối, để các viên đang xoay không che:
- *  - R/L/x: giữa cung ở cạnh trước–trên; U/D/y: ở cạnh trước–phải (bán kính 2.45 > góc khối 2.12).
- *  - F/B/z: vòng tròn nằm trước mặt, cách mặt 0.3.
+ * Điểm bắt đầu của mũi tên. Mũi tên phải nằm RÕ trên tầng sẽ xoay:
+ *  - U, R, F (mặt thấy được từ góc nhìn chuẩn) và B (camera quay ra sau): vòng tròn nằm ngay trên mặt đó.
+ *  - L, D (mặt khuất): mũi tên chạy trên mặt trước, đúng cột trái / hàng dưới.
+ *  - Lật/quay cả khối: vòng lớn bao ngoài cả khối, to và dày hơn để khác hẳn xoay một mặt.
+ * Giữa cung đặt ở chỗ dễ thấy nhất; cung đối xứng quanh điểm giữa. Khi khối đang xoay thì mũi tên
+ * được ẩn (CubeView), nên các viên đang xoay không đè lên nó.
  */
 export function arrowStart(m: Move): Vec3 {
   const g = moveGeometry(m);
   const k = g.axisVec;
   const total = arrowAngle(m);
-  const layer = g.layers.length === 1 ? 1 : 0; // vị trí tầng theo trục có dấu
   let mid: Vec3;
-  if (g.axis === 0) mid = [layer * k[0], 1.73, 1.73];
-  else if (g.axis === 1) mid = [1.73, layer * k[1], 1.73];
-  else {
-    const z = g.layers.length === 1 ? 1.8 * k[2] : 1.8;
-    mid = [0.92 * Math.sign(z), 0.92, z]; // ở mặt sau camera nhìn từ phía sau nên lật trái phải
+  if (g.layers.length !== 1) {
+    // cả khối: vòng lớn bán kính 2.7, nằm trước mặt trước (z) hoặc qua góc trước–trên/phải
+    if (g.axis === 2) mid = [1.9, 1.9, 1.9];
+    else if (g.axis === 0) mid = [1.9, 1.9, 1.9];
+    else mid = [1.9, 1.9, 1.9];
+    // giữ đúng khoảng cách tới trục: chiếu bỏ thành phần dọc trục rồi phóng tới bán kính 2.7, đặt trước mặt
+    const along = mid[g.axis];
+    const perp = mid.map((x, i) => (i === g.axis ? 0 : x));
+    const L = Math.hypot(...perp);
+    mid = perp.map((x, i) => (i === g.axis ? (g.axis === 2 ? 1.9 : along * 0) : (x / L) * 2.7)) as unknown as Vec3;
+  } else {
+    const c = (v: number[]) => v as unknown as Vec3;
+    switch (m.base) {
+      case 'U': mid = c([0.85, 1.8, 0.85]); break;
+      case 'R': mid = c([1.8, 0.85, 0.85]); break;
+      case 'F': mid = c([0.85, 0.85, 1.8]); break;
+      case 'B': mid = c([-0.85, 0.85, -1.8]); break; // camera quay ra sau khi xoay mặt sau
+      case 'L': mid = c([-1, 0, 2.0]); break; // trên mặt trước, đúng cột trái
+      case 'D': mid = c([0, -1, 2.0]); break; // trên mặt trước, đúng hàng dưới
+      default: mid = c([k[0] * 1.8, k[1] * 1.8, k[2] * 1.8]);
+    }
   }
   return rotateAxisAngle(mid, k, -total / 2);
 }
