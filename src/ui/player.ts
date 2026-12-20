@@ -147,6 +147,13 @@ export function playerScreen(o: PlayerOpts): Screen {
     return { star: t ? [...t.faceletOf.values()] : [], home: pieceHome(s, step.target) ? [] : [...homeFacelets(s, step.target).values()], focus: stepFocus(s, step) };
   }
 
+  const phase = h('div', { class: 'phase' });
+  stage3d.append(phase);
+  function setPhase(p: 'now' | 'after') {
+    phase.className = 'phase ' + p;
+    phase.textContent = p === 'now' ? '✋ Như Rubik của con' : '➜ Sau khi xoay';
+  }
+
   async function playLoop() {
     const my = ++loopToken;
     const u = currentUnit();
@@ -157,10 +164,15 @@ export function playerScreen(o: PlayerOpts): Screen {
       let s = state;
       view.setState(s);
       view.setMarks(marksFor(s, step));
+      // Giữ lâu ở hình GIỐNG Rubik trên tay bé (trước khi xoay), rồi mới diễn và báo rõ là "sau".
+      setPhase('now');
+      let first = true;
       for (const m of u.moves) {
         if (my !== loopToken) return;
         view.showArrow(m);
-        await wait(ms * 0.7);
+        await wait(first ? Math.max(2200, ms * 1.6) : ms * 0.7);
+        first = false;
+        setPhase('after');
         if (my !== loopToken) return;
         while (paused && my === loopToken) await wait(100);
         await view.animateMove(m, ms);
@@ -168,7 +180,7 @@ export function playerScreen(o: PlayerOpts): Screen {
         view.setMarks(marksFor(s, step));
       }
       view.showArrow(undefined);
-      await wait(1300);
+      await wait(1100);
       while (paused && my === loopToken) await wait(100);
     }
   }
@@ -197,19 +209,14 @@ export function playerScreen(o: PlayerOpts): Screen {
     const up = centerColor(state, 'U');
     overlay.append(
       holdBadge(up, centerColor(state, 'F'), centerColor(state, 'R')),
-      h(
-        'div',
-        { class: 'dots', 'aria-label': `Bước ${idx + 1} trên ${units.length}` },
-        ...units.slice(0, 24).map((_, i) => h('span', { class: 'dot' + (i < idx ? ' done' : i === idx ? ' now' : '') })),
-      ),
+      // tiến độ: thanh màu cam, không đè lên khối
+      h('div', { class: 'progress', role: 'progressbar', 'aria-label': `Bước ${idx + 1} trên ${units.length}`, 'aria-valuemin': '0', 'aria-valuemax': String(units.length), 'aria-valuenow': String(idx) }, h('span', { style: `width:${Math.round((100 * idx) / Math.max(1, units.length))}%` })),
     );
     // điều khiển animation
     const pauseBtn = h('button', { class: 'chip', 'aria-label': paused ? 'Chạy tiếp' : 'Tạm dừng', on: { click: () => { paused = !paused; render(); } } }, icon(paused ? 'play' : 'pause'));
     const replayBtn = h('button', { class: 'chip', 'aria-label': 'Xem lại', on: { click: () => { paused = false; stopLoop(); playLoop(); } } }, icon('replay'));
-    const sp = (v: Speed, ic: 'turtle' | 'rabbit' | 'feet', label: string) =>
-      h('button', { class: 'chip' + (speed === v ? ' on' : ''), 'aria-label': label, 'aria-pressed': String(speed === v), on: { click: () => { speed = v; const d = load(); d.settings.speed = v; save(d); render(); } } }, icon(ic));
-    const viewBtn = h('button', { class: 'chip', 'aria-label': 'Nhìn lại từ phía trước', on: { click: () => view.resetView() } }, icon('eye'));
-    controls.append(pauseBtn, replayBtn, sp('slow', 'turtle', 'Chậm'), sp('mid', 'feet', 'Vừa'), sp('fast', 'rabbit', 'Nhanh'), viewBtn);
+    // Bé chỉ cần 2 nút: dừng/chạy và xem lại. Tốc độ chỉnh ở Góc bố mẹ; góc nhìn tự về chuẩn.
+    controls.append(pauseBtn, replayBtn);
 
     if (verifying) {
       renderVerify(step, after);
@@ -231,6 +238,15 @@ export function playerScreen(o: PlayerOpts): Screen {
     }
     side.append(teacher(main, sub));
 
+    side.append(
+      h('button', { class: 'big', on: { click: done } }, icon('check'), 'Con làm xong rồi'),
+      h(
+        'div',
+        { class: 'row' },
+        h('button', { class: 'pill outline grow', disabled: history.length === 0 && !undoUnit ? true : undefined, style: history.length === 0 && !undoUnit ? 'opacity:.45' : '', on: { click: undo } }, icon('undo'), 'Hoàn tác'),
+        h('button', { class: 'pill danger grow', on: { click: lost } }, icon('lost'), 'Con bị lạc'),
+      ),
+    );
     // Trước → Sau
     const t = step?.target;
     const starB = t ? [...(findPiece(before, t)?.faceletOf.values() ?? [])] : [];
@@ -245,15 +261,6 @@ export function playerScreen(o: PlayerOpts): Screen {
       ),
     );
 
-    side.append(
-      h('button', { class: 'big', on: { click: done } }, icon('check'), 'Con làm xong rồi'),
-      h(
-        'div',
-        { class: 'row' },
-        h('button', { class: 'pill outline grow', disabled: history.length === 0 && !undoUnit ? true : undefined, style: history.length === 0 && !undoUnit ? 'opacity:.45' : '', on: { click: undo } }, icon('undo'), 'Hoàn tác'),
-        h('button', { class: 'pill danger grow', on: { click: lost } }, icon('lost'), 'Con bị lạc'),
-      ),
-    );
     // gợi ý Explorer sau 3 nhóm làm đúng liên tiếp (không bắt buộc)
     if (mode === 'step' && load().cleanStreak >= 3 && o.allowModes !== false) {
       side.append(

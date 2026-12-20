@@ -19,20 +19,30 @@ export function rotateAxisAngle(p: Vec3, k: Vec3, a: number): Vec3 {
   return [p[0] * c + cx * s + k[0] * d * (1 - c), p[1] * c + cy * s + k[1] * d * (1 - c), p[2] * c + cz * s + k[2] * d * (1 - c)];
 }
 
-/** Điểm bắt đầu của mũi tên: trên phần tầng nhìn thấy được từ phía trước–trên. */
+/**
+ * Điểm bắt đầu của mũi tên. Đặt sao cho GIỮA cung nằm ở chỗ dễ thấy nhất từ góc nhìn
+ * mặc định (trước–phải–trên) và nằm hẳn ra ngoài khối, để các viên đang xoay không che:
+ *  - R/L/x: giữa cung ở cạnh trước–trên; U/D/y: ở cạnh trước–phải (bán kính 2.45 > góc khối 2.12).
+ *  - F/B/z: vòng tròn nằm trước mặt, cách mặt 0.3.
+ */
 export function arrowStart(m: Move): Vec3 {
   const g = moveGeometry(m);
-  const a = g.axisVec;
-  const R = 1.62; // ngay ngoài bề mặt khối (khối từ -1.5 đến 1.5)
-  if (g.layers.length === 3) {
-    // xoay cả khối: vòng lớn
-    if (g.axis === 2) return [-1.2, 1.2, 1.7];
-    return g.axis === 0 ? [1.7, -0.4, R] : [0.5, 1.7, R];
+  const k = g.axisVec;
+  const total = arrowAngle(m);
+  const layer = g.layers.length === 1 ? 1 : 0; // vị trí tầng theo trục có dấu
+  let mid: Vec3;
+  if (g.axis === 0) mid = [layer * k[0], 1.73, 1.73];
+  else if (g.axis === 1) mid = [1.73, layer * k[1], 1.73];
+  else {
+    const z = g.layers.length === 1 ? 1.8 * k[2] : 1.8;
+    mid = [0.92 * Math.sign(z), 0.92, z]; // ở mặt sau camera nhìn từ phía sau nên lật trái phải
   }
-  if (g.axis === 0) return [a[0] * 1.0, -0.35, R]; // R/L: bắt đầu ở mặt trước
-  if (g.axis === 1) return [0.55, a[1] * 1.0, R]; // U/D: bắt đầu ở mặt trước
-  // F/B: vòng tròn trong mặt
-  return [-1.05, 1.05, a[2] * 1.62];
+  return rotateAxisAngle(mid, k, -total / 2);
+}
+
+function arrowAngle(m: Move): number {
+  const g = moveGeometry(m);
+  return g.angle * (Math.abs(g.quarter) === 2 ? 0.9 : 0.8);
 }
 
 export interface ArrowPath {
@@ -45,7 +55,7 @@ export interface ArrowPath {
 export function arrowPath(m: Move, samples = 24): ArrowPath {
   const g = moveGeometry(m);
   const k = g.axisVec;
-  const total = g.angle * (Math.abs(g.quarter) === 2 ? 0.9 : 0.8);
+  const total = arrowAngle(m);
   const p0 = arrowStart(m);
   const pts: Vec3[] = [];
   for (let i = 0; i <= samples; i++) pts.push(rotateAxisAngle(p0, k, (total * i) / samples));

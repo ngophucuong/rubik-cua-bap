@@ -61,6 +61,21 @@ describe('Mũi tên trùng chiều animation', () => {
     expect(u.tip[0]).toBeLessThan(u.points[0][0]);
   });
 
+  it('mũi tên nằm hẳn ngoài khối, các viên đang xoay không che được', () => {
+    for (const m of MOVES) {
+      const g = moveGeometry(m);
+      for (const p of arrowPath(m).points) {
+        const v = new Vector3(...p);
+        if (g.axis === 2) expect(Math.abs(v.z)).toBeGreaterThan(1.75); // vòng tròn trước mặt F/B
+        else {
+          // khoảng cách tới trục xoay lớn hơn góc xa nhất của tầng (1.5·√2 ≈ 2.12)
+          const off = v.clone().sub(new Vector3(...g.axisVec).multiplyScalar(v.dot(new Vector3(...g.axisVec))));
+          expect(off.length()).toBeGreaterThan(2.3);
+        }
+      }
+    }
+  });
+
   it('animation dùng cùng trục với logic', () => {
     for (const m of MOVES) {
       const q = animationQuaternion(m, 1);

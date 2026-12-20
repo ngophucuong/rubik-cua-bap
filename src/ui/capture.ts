@@ -11,6 +11,7 @@
  */
 import { FACES, applyAlg, centerIndex, type Color, type CubeState, type FaceName } from '../core/cube';
 import { validateState, COLOR_NAME, type ValidationIssue } from '../core/validate';
+import { ORDER, SHOW, UP_OF } from '../core/captureGeometry';
 import { fixFaceRotations, rotateFaces, rotSource } from '../core/orient';
 import { COLOR_CSS } from '../three/CubeView';
 import { say } from '../voice';
@@ -22,11 +23,6 @@ import { balance, classifyAll, classifyFace, medianRGB, type Guess, type RGB } f
 import { colorEditor } from './editor';
 import type { Screen } from './router';
 
-const ORDER: FaceName[] = ['U', 'F', 'R', 'B', 'L', 'D'];
-
-/** Cách đưa mặt `f` về phía trước để camera thấy (chỉ để vẽ hình hướng dẫn). */
-const SHOW: Record<FaceName, string> = { F: '', R: 'y', B: 'y2', L: "y'", U: "x'", D: 'x' };
-const UP_OF: Record<FaceName, FaceName> = { U: 'B', D: 'F', F: 'U', R: 'U', B: 'U', L: 'U' };
 
 export function captureScreen(expected: CubeState, onBack: () => void, onDone: (s: CubeState) => void): Screen {
   const root = h('div', { class: 'screen' });

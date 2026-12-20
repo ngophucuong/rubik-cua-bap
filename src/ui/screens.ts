@@ -109,7 +109,7 @@ function goLearn() {
 }
 
 function captureThenLearn(back: () => void) {
-  show(captureScreen(load().cube.state, back, (s) => { setCube(s); log({ type: 'reenter', state: s.join('') }); goLearn(); }));
+  show(captureScreen(load().cube.state, back, (s) => { setCube(s); log({ type: 'reenter', state: s.join('') }); show(confirmCubeScreen()); }));
 }
 
 function confirmCubeScreen(): Screen {
@@ -122,7 +122,8 @@ function confirmCubeScreen(): Screen {
     teacher('Rubik của con có giống thế này không?', `Cầm tâm ${COLOR_NAME[st[4]]} ở trên, tâm ${COLOR_NAME[st[22]]} trước mặt con rồi so nhé.`),
     h('div', { class: 'card', style: 'display:flex;justify-content:center;gap:16px;flex-wrap:wrap' },
       isoCube(st, { size: 200, label: 'Nhìn từ phía trước' }),
-      isoCube(applyAlg(st, 'y2'), { size: 200, label: 'Nhìn từ phía sau' })),
+      h('div', { class: 'col', style: 'align-items:center;gap:6px;justify-content:center' }, swatch(st[4], true), h('span', { class: 'muted' }, 'ở trên'), swatch(st[22]), h('span', { class: 'muted' }, 'nhìn vào con')),
+      isoCube(applyAlg(st, 'y2'), { size: 160, label: 'Nhìn từ phía sau' })),
     h('div', { class: 'row wrap' },
       h('button', { class: 'big green grow', on: { click: goLearn } }, icon('check'), 'Giống'),
       h('button', { class: 'big blue grow', on: { click: () => captureThenLearn(() => show(confirmCubeScreen())) } }, icon('camera'), 'Khác, chụp lại'),

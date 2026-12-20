@@ -1,9 +1,15 @@
 # Nhật ký thay đổi
 
 ## 2.0.4 – 20/12/2026
-- Bấm Học không còn vào thẳng chặng 1 khi app chưa biết Rubik thật đang thế nào.
-- Nếu app vừa biết khối (vừa chụp, vừa xáo cùng cô, hoặc đang học dở trong 2 giờ): hiện hình Rubik nhìn từ trước và từ sau, hỏi "Giống không?". Giống thì học tiếp, khác thì chụp lại.
-- Nếu chưa biết: hỏi bằng hình Rubik đang xáo (chụp 6 mặt) hay đã xếp xong (xáo cùng cô). Chụp hoặc xáo xong mới vào chặng.
+Rà lại cả đường đi chụp → khối → hình 3D → mũi tên, sau khi anh thử thật thấy hình 3D không khớp Rubik trên tay.
+- Bấm Học: chưa biết Rubik thật thì hỏi bằng hình (đang xáo → chụp; đã xếp xong → xáo cùng cô). Chụp xong luôn hiện hình Rubik nhìn từ trước và từ sau, kèm màu tâm ở trên và màu tâm nhìn vào con, hỏi "Giống không?" để bé cầm đúng hướng trước khi học.
+- Lý do hình 3D trông "không khớp": vòng animation chỉ dừng ở hình trước khi xoay chưa tới 1 giây, rồi đứng lâu ở hình SAU khi xoay. Nay giữ hình giống Rubik trên tay hơn 2 giây, có nhãn xanh "✋ Như Rubik của con", rồi mới xoay và hiện nhãn cam "➜ Sau khi xoay".
+- Khối 3D luôn nằm gọn trong khung ở điện thoại, iPad mini, iPad (tính khoảng cách camera theo cả chiều ngang). Tắt chụm ngón để phóng to; bé xoay thử thì 2,5 giây sau khối tự về góc nhìn chuẩn.
+- Mũi tên đặt hẳn ra ngoài khối (có kiểm thử cho 12 phép xoay), không còn bị các viên đang xoay đè lên.
+- Viên không liên quan chỉ mờ rất nhẹ, vẫn nhận ra màu. Ngôi sao và ngôi nhà nhỏ lại để thấy màu ô bên dưới.
+- Thanh tiến độ thay cho hàng chấm tròn đè lên khối. Dưới khối chỉ còn 2 nút: dừng/chạy và xem lại (tốc độ chỉnh ở Góc bố mẹ). Trên điện thoại, nút "Con làm xong rồi" hiện ngay không cần cuộn.
+- Kiểm thử đầu cuối mới (tests/pipeline.test.ts): dùng camera Three.js chụp từng mặt theo đúng hướng dẫn, ghép lại ra đúng khối thật với 30 khối ngẫu nhiên; cầm lệch ngẫu nhiên vẫn tự sửa đúng; khối anh chụp ra đúng một đáp án, tâm trắng trên, xanh lá trước như "Cầm như hình".
+- Tự xoay mặt khi chụp nhanh hơn khoảng 30 lần (tìm quay lui theo từng viên).
 
 ## 2.0.3 – 20/12/2026
 Sửa lỗi "cứ nhấp nháy báo sai" dù màu đọc đúng ảnh.

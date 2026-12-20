@@ -112,6 +112,9 @@ export class CubeView {
   private homeTex = iconTexture('home');
   private defaultCam = new THREE.Vector3(4.6, 4.4, 6.6);
   private camTarget?: THREE.Vector3;
+  private backTimer = 0;
+  /** khoảng cách camera để cả khối và mũi tên nằm gọn trong khung */
+  private camDist = 11;
   disposed = false;
 
   constructor(private host: HTMLElement, state: CubeState) {
@@ -125,10 +128,17 @@ export class CubeView {
     this.camera.position.copy(this.defaultCam);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enablePan = false;
-    this.controls.minDistance = 6;
-    this.controls.maxDistance = 16;
+    this.controls.enableZoom = false; // bé hay vô tình chụm ngón tay làm khối to quá khung
     this.controls.enableDamping = true;
-    this.controls.addEventListener('start', () => (this.camTarget = undefined));
+    this.controls.addEventListener('start', () => {
+      this.camTarget = undefined;
+      clearTimeout(this.backTimer);
+    });
+    // bé xoay thử xong thì tự về góc nhìn chuẩn (giống cách cầm), để hình luôn khớp Rubik trên tay
+    this.controls.addEventListener('end', () => {
+      clearTimeout(this.backTimer);
+      this.backTimer = window.setTimeout(() => this.resetView(), 2500);
+    });
 
     this.scene.add(new THREE.AmbientLight(0xffffff, 1.6));
     const dl = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -178,7 +188,8 @@ export class CubeView {
       m.color.setHex(COLOR_HEX[this.state[f.index]]);
       const dim = focus && !focus.has(f.index);
       m.opacity = 1;
-      if (dim) m.color.lerp(new THREE.Color(0xe9edf4), 0.6);
+      // làm mờ nhẹ: vẫn nhận ra màu để so với Rubik thật
+      if (dim) m.color.lerp(new THREE.Color(0xe9edf4), 0.15);
     }
     this.paintMarks();
   }
@@ -198,8 +209,8 @@ export class CubeView {
       m.lookAt(p.clone().add(n));
       this.markGroup.add(m);
     };
-    for (const i of this.marks.home ?? []) place(i, this.homeTex, 0.72);
-    for (const i of this.marks.star ?? []) place(i, this.starTex, 0.66);
+    for (const i of this.marks.home ?? []) place(i, this.homeTex, 0.5);
+    for (const i of this.marks.star ?? []) place(i, this.starTex, 0.5);
     for (const k of this.marks.numbers ?? []) {
       const c = document.createElement('canvas');
       c.width = c.height = 128;
@@ -312,10 +323,14 @@ export class CubeView {
     const h = this.host.clientHeight || 1;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
-    // đảm bảo khối luôn nằm gọn trong khung, kể cả màn hẹp
-    const fit = w / h < 1 ? 1.25 / (w / h) : 1;
-    this.camera.zoom = 1 / Math.max(1, fit * 0.8);
+    this.camera.zoom = 1;
     this.camera.updateProjectionMatrix();
+    // Khối (bán kính 2.6) cộng mũi tên (tới 2.9) phải vừa cả chiều ngang lẫn chiều dọc.
+    const vHalf = THREE.MathUtils.degToRad(this.camera.fov / 2);
+    const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
+    this.camDist = 3.0 / Math.sin(Math.min(vHalf, hHalf));
+    this.controls.minDistance = this.controls.maxDistance = this.camDist;
+    this.camera.position.setLength(this.camDist);
   }
 
   private loop = () => {
@@ -328,8 +343,7 @@ export class CubeView {
       if (t >= 1) this.finishAnim(true);
     }
     if (this.camTarget) {
-      const dist = this.camera.position.length();
-      const want = this.camTarget.clone().setLength(dist);
+      const want = this.camTarget.clone().setLength(this.camDist);
       this.camera.position.lerp(want, 0.08);
       if (this.camera.position.distanceTo(want) < 0.02) this.camTarget = undefined;
     }
@@ -339,6 +353,7 @@ export class CubeView {
 
   dispose() {
     this.disposed = true;
+    clearTimeout(this.backTimer);
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     this.controls.dispose();
