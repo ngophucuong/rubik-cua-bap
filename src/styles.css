@@ -303,3 +303,54 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .padbtn:disabled { opacity: .5; }
 .big.outline { background: #fff; color: var(--ink); box-shadow: 0 6px 0 #C9D0DC; border: 3px solid #C9D0DC; }
 @media (max-width: 640px) { .pad { grid-template-columns: repeat(3, minmax(0, 1fr)); } .padbtn { min-height: 46px; font-size: 13px; } .layer3d .gl { margin-left: 84px; } }
+
+/* Popup "Có bản mới" */
+.updmodal { position: fixed; inset: 0; background: rgba(27, 37, 89, .45); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.updcard { background: #fff; border-radius: 28px; padding: 24px; width: min(420px, 100%); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.updicon { font-size: 64px; line-height: 1; animation: qpulse 1.2s ease-in-out infinite; }
+
+/* "Chọn nhà, tìm bạn": nhà cần = bạn có */
+.card.needs { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.needs .grp { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.needs .cap { font-size: 14px; font-weight: 800; color: var(--muted, #5b6785); text-align: center; max-width: 170px; }
+.needs .eq { font-size: 36px; font-weight: 900; color: var(--ink); }
+.flabel { display: flex; align-items: center; gap: 6px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+.flabel .ic { width: 26px; height: 26px; }
+.swatch.qs { background: #F1F4FA; border-style: dashed; border-color: #8A95B0; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 26px; color: #8A95B0; }
+.card.friends { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.card.goal { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px; }
+.goal .gpart { display: inline-flex; align-items: center; gap: 5px; font-weight: 900; }
+.goal .gpart .ic { width: 28px; height: 28px; }
+.goal .swatch.sm { width: 30px; height: 30px; }
+.goal .gcap { font-size: 14px; color: var(--ink); }
+.goal .eq { font-size: 26px; font-weight: 900; }
+.goal .tier { font-size: 20px; font-weight: 900; color: #2FA34A; background: #E6F6EA; border: 3px solid #2FA34A; border-radius: 12px; padding: 2px 12px; }
+.lsep { width: 12px; }
+@media (max-width: 500px) {
+  .lchips { gap: 4px !important; }
+  .lchips .chip { min-height: 42px; padding: 0 10px; font-size: 15px; }
+  .lsep { width: 2px; }
+}
+@media (max-width: 500px) {
+  .goal .gcap { display: none; }
+  .goal .swatch.sm { width: 26px; height: 26px; }
+  .card.goal { gap: 6px; flex-wrap: nowrap; }
+  .goal .eq { font-size: 22px; }
+}
+
+/* Bài tập: khóa / đã xong / đang làm */
+.tile.locked > svg, .tile.locked > span:not(.num):not(.tbadge) { opacity: .45; }
+.tile.locked { background: #F3F5FA; }
+.tbadge { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.tbadge .ic { width: 22px; height: 22px; }
+.tbadge.ok { background: #22a55b; color: #fff; }
+.tbadge.lock { background: #8A95B0; color: #fff; }
+.tbadge.now { background: #FFF0E0; }
+.card.gpath { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+.gstep { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border-radius: 18px; border: 4px solid transparent; }
+.gstep svg { width: 90px; height: auto; }
+.gstep .num { position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+.gstep.now { border-color: var(--orange); background: #FFF6EC; }
+.gstep.done { border-color: #22a55b; background: #E8F8EE; }
+.gstep.want { border-color: #8A95B0; border-style: dashed; }
+.garrow { font-size: 26px; font-weight: 900; color: var(--orange); }

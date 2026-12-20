@@ -1,5 +1,15 @@
 # Nhật ký thay đổi
 
+## 2.1.1 – 20/12/2026
+- Sửa lỗi Bài tập: trước đây bấm ô 1–6 nào cũng lặng lẽ mở bài đang làm (thường là "Chữ thập trắng") và làm xong thì quay về danh sách, không biết làm gì tiếp. Nay:
+  - Mỗi ô có dấu bằng hình: ✓ đã xong, 👉 đang làm, 🔒 cần làm bài trước (ô mờ).
+  - Bấm ô 🔒: màn "Bài này cần làm bài trước" vẽ đường các bài từ bài đang làm tới bài muốn làm, nút "Làm bài N". Bấm ô ✓: màn "Bài này xong rồi", nút làm bài tiếp hoặc xáo Rubik để luyện lại.
+  - Làm xong một bài: màn "Làm tiếp nhé!" với bài vừa xong ✓ ➜ bài tiếp 👉, nút "Làm bài tiếp" và "Về Bài tập". Xếp xong cả Rubik thì mời xáo lại.
+- Popup "Có bản mới!" khi mở app (kể cả app thêm ra màn hình chính): so bản đang chạy với version.json trên máy chủ lúc mở app, lúc quay lại app và mỗi 30 phút. Nút "Cập nhật" tải bản mới rồi mở lại; "Để sau" thì 30 phút sau hỏi lại. Mất mạng thì không hỏi.
+- Ngôi sao luôn giữ màu thật, kể cả khi các ô khác tô xám (3D và hình 2,5D).
+- "Chọn nhà, tìm bạn": thẻ "🏠 Nhà cần [màu] = ⭐ Bạn có [? ?]" kèm chữ "giữa tâm … và tâm …" (sửa lỗi chữ "Nhà cần" bị ô màu đè trên điện thoại). Thẻ các bạn có tiêu đề "Các bạn trên Rubik", số trên thẻ trùng số trên khối. Khối 3D chỉ tô màu tâm và các bạn được đánh số, còn lại xám.
+- Bài "Lên tầng" có màu thật: ngôi sao là một viên thật (ví dụ trắng–xanh lá–đỏ). Thẻ mục tiêu ⭐ [màu bạn] ➜ 🏠 giữa tâm [màu] (bài 2 lượt) hoặc ➜ Tầng N (bài 1 lượt). Bài 2 lượt phải về nhà đúng hướng màu (màu bạn nằm cạnh tâm cùng màu); về đúng ô nhưng bị lật thì cô báo "bị lật". Nhà luôn nhìn thấy được các tâm của nó (tối đa một tâm khuất). Có kiểm thử: ngôi sao đúng màu, nhà đúng giữa các tâm cùng màu, đi theo gợi ý tới đích đúng số lượt ít nhất.
+
 ## 2.1.0 – 20/12/2026
 - Bài tập nền tảng mới "Đưa ngôi sao lên tầng" (ô đầu tiên trong Bài tập): khối 3D xám, chỉ có ngôi sao và màu các tâm. Tầng 1 trên cùng, tầng 2 giữa, tầng 3 dưới cùng; tầng đích tô xanh và có cột chỉ tầng bên cạnh khối.
   - Chọn Viên cạnh / Viên góc (viên góc chỉ ở tầng 1 hoặc 3).

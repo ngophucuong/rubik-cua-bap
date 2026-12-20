@@ -3,7 +3,8 @@
  * Tầng 1 = trên cùng (y = 1), tầng 2 = giữa (y = 0), tầng 3 = dưới cùng (y = -1), mặt trắng ở trên.
  * Viên góc chỉ ở tầng 1 hoặc 3; viên cạnh ở cả 3 tầng.
  */
-import { CORNERS, EDGES, moveGeometry, inLayer, rotateAboutMoveAxis, type Move, type MoveBase, type Vec3 } from './cube';
+import { CORNERS, EDGES, PIECES, applyAlg, applyMove, findPiece, invertAlg, solvedState, moveGeometry, inLayer, rotateAboutMoveAxis, type Color, type CubeState, type Move, type MoveBase, type Vec3 } from './cube';
+import { pieceHome } from './solver';
 
 export type Layer = 1 | 2 | 3;
 export const layerOf = (p: Vec3): Layer => (p[1] === 1 ? 1 : p[1] === 0 ? 2 : 3);
@@ -81,3 +82,46 @@ export function makeLayerTask(kind: 'edge' | 'corner', moves: 1 | 2, rng: () => 
   const start = (kind === 'edge' ? [0, -1, 1] : [1, -1, 1]) as unknown as Vec3;
   return { kind, start, target: 1, best: shortestToLayer(start, 1)[0].length };
 }
+
+/** Một đề có màu thật: khối được đảo ngược đúng đường ngắn nhất, nên ngôi sao là một viên có màu thật
+ *  và (bài 2 lượt) ngôi nhà chính là nhà thật của viên đó, nằm giữa các tâm cùng màu. */
+export interface ColorTask extends LayerTask { cube: CubeState; colors: Color[] }
+
+export function makeColorTask(kind: 'edge' | 'corner', level: 1 | 2, rng: () => number = Math.random): ColorTask {
+  let t = makeLayerTask(kind, level, rng);
+  // nhà phải nhìn được các tâm của nó: tối đa một tâm bị khuất (mặt dưới / trái / sau)
+  for (let g = 0; g < 200 && t.home && t.home.filter((v) => v < 0).length > 1; g++) t = makeLayerTask(kind, level, rng);
+  const path = t.home ? shortestTo(t.start, (q) => q.join() === t.home!.join())[0] : shortestToLayer(t.start, t.target)[0];
+  const cube = applyAlg(solvedState(), invertAlg(path));
+  const piece = PIECES.find((p) => p.pos.join() === t.start.join())!;
+  // màu theo thứ tự trắng/vàng trước cho dễ đọc
+  const colors = piece.facelets.map((i) => cube[i]).sort((a, b) => 'WYGBRO'.indexOf(a) - 'WYGBRO'.indexOf(b));
+  return { ...t, cube, colors };
+}
+
+export function starPos(t: ColorTask, s: CubeState): Vec3 {
+  return findPiece(s, t.colors)!.piece.pos;
+}
+
+export function colorGoal(t: ColorTask) {
+  return (s: CubeState) => (t.home ? pieceHome(s, t.colors) : layerOf(starPos(t, s)) === t.target);
+}
+
+/** Lượt đầu của một đường ngắn nhất (tính cả hướng màu khi phải về nhà). */
+export function hintMove(t: ColorTask, s: CubeState, maxDepth = 4): Move | undefined {
+  const goal = colorGoal(t);
+  let frontier: { s: CubeState; first?: Move }[] = [{ s }];
+  for (let d = 0; d < maxDepth; d++) {
+    const next: typeof frontier = [];
+    for (const f of frontier)
+      for (const m of PAD_MOVES) {
+        const n = applyMove(f.s, m);
+        const first = f.first ?? m;
+        if (goal(n)) return first;
+        next.push({ s: n, first });
+      }
+    frontier = next;
+  }
+  return undefined;
+}
+

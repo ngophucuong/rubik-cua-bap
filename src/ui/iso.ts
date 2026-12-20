@@ -42,7 +42,9 @@ export function isoCube(s: readonly IsoColor[], o: IsoOpts = {}): SVGSVGElement 
   const centers: Record<number, [number, number]> = {};
   const g = o.layer ? moveGeometry(o.layer) : undefined;
   const inL = (idx: number) => !!g && inLayer(FACELETS[idx].pos, g);
-  const fill = (idx: number) => (o.keep && idx % 9 !== 4 && !o.keep(idx) ? GREY : C(s[idx]));
+  const starSet = new Set(o.star ?? []);
+  // ngôi sao luôn giữ màu thật dù các ô khác xám
+  const fill = (idx: number) => (o.keep && idx % 9 !== 4 && !starSet.has(idx) && !o.keep(idx) ? GREY : C(s[idx]));
   const stroke = (idx: number) => (inL(idx) ? 'stroke="#6D3FD1" stroke-width="2.6"' : 'stroke="#1B1F2A" stroke-width="1.2"');
   // U: chỉ số 0..8 (hàng 0 = phía sau)
   for (let j = 0; j < 3; j++)

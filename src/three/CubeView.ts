@@ -189,6 +189,8 @@ export class CubeView {
 
   private paint() {
     const focus = this.marks.focus ? new Set(this.marks.focus) : undefined;
+    // Ngôi sao luôn giữ màu thật, kể cả khi các ô khác tô xám
+    if (focus) for (const i of this.marks.star ?? []) focus.add(i);
     for (const f of FACELETS) {
       const m = this.stickerByFacelet[f.index].material;
       m.color.setHex(COLOR_HEX[this.state[f.index]]);
