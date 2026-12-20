@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.0.4 – 20/12/2026
+- Bấm Học không còn vào thẳng chặng 1 khi app chưa biết Rubik thật đang thế nào.
+- Nếu app vừa biết khối (vừa chụp, vừa xáo cùng cô, hoặc đang học dở trong 2 giờ): hiện hình Rubik nhìn từ trước và từ sau, hỏi "Giống không?". Giống thì học tiếp, khác thì chụp lại.
+- Nếu chưa biết: hỏi bằng hình Rubik đang xáo (chụp 6 mặt) hay đã xếp xong (xáo cùng cô). Chụp hoặc xáo xong mới vào chặng.
+
 ## 2.0.3 – 20/12/2026
 Sửa lỗi "cứ nhấp nháy báo sai" dù màu đọc đúng ảnh.
 - Nguyên nhân: khi chụp, bé cầm lệch 90/180 độ ở vài mặt (lần thử thật: mặt trắng, xanh lá, vàng). Từng mặt đúng màu nhưng ghép lại thành khối không có thật.

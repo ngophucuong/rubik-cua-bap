@@ -86,11 +86,50 @@ export function homeScreen(): Screen {
   return { el };
 }
 
-/** Bấm Học: vào thẳng chặng đang học. Chỉ khi Rubik đã xếp xong mới hỏi xáo trộn. */
+/** Rubik vừa được app biết trong khoảng này thì chỉ cần hỏi lại "Giống không?". */
+const FRESH_MS = 2 * 60 * 60 * 1000;
+
+/**
+ * Bấm Học: phải biết Rubik thật đang thế nào rồi mới dạy.
+ *  - App vừa biết khối (chụp, xáo cùng cô hoặc đang học dở trong 2 giờ): hiện hình, hỏi "Giống không?".
+ *  - Chưa biết: hỏi bằng hình Rubik đang xáo (→ chụp) hay đã xếp xong (→ xáo cùng cô).
+ */
 function startLearning() {
+  const d = load();
+  const fresh = Date.now() - d.cube.updatedAt < FRESH_MS;
+  if (fresh && currentStage(d.cube.state) !== 8) show(confirmCubeScreen());
+  else show(startChooser());
+}
+
+/** Đã biết Rubik thật: vào thẳng chặng đang học. */
+function goLearn() {
   const cur = currentStage(load().cube.state);
-  if (cur !== 8) return learnStage(cur, () => show(mapScreen()), true);
-  show(startChooser());
+  if (cur !== 8) learnStage(cur, () => show(mapScreen()), true);
+  else show(startChooser());
+}
+
+function captureThenLearn(back: () => void) {
+  show(captureScreen(load().cube.state, back, (s) => { setCube(s); log({ type: 'reenter', state: s.join('') }); goLearn(); }));
+}
+
+function confirmCubeScreen(): Screen {
+  const back = () => show(homeScreen());
+  const st = load().cube.state;
+  const el = h(
+    'div',
+    { class: 'screen' },
+    topBar('Rubik của con', back),
+    teacher('Rubik của con có giống thế này không?', `Cầm tâm ${COLOR_NAME[st[4]]} ở trên, tâm ${COLOR_NAME[st[22]]} trước mặt con rồi so nhé.`),
+    h('div', { class: 'card', style: 'display:flex;justify-content:center;gap:16px;flex-wrap:wrap' },
+      isoCube(st, { size: 200, label: 'Nhìn từ phía trước' }),
+      isoCube(applyAlg(st, 'y2'), { size: 200, label: 'Nhìn từ phía sau' })),
+    h('div', { class: 'row wrap' },
+      h('button', { class: 'big green grow', on: { click: goLearn } }, icon('check'), 'Giống'),
+      h('button', { class: 'big blue grow', on: { click: () => captureThenLearn(() => show(confirmCubeScreen())) } }, icon('camera'), 'Khác, chụp lại'),
+    ),
+  );
+  setTimeout(() => say('Rubik của con có giống thế này không? Giống thì bấm nút xanh lá, khác thì mình chụp lại nhé.'), 200);
+  return { el };
 }
 
 function startChooser(): Screen {
@@ -104,7 +143,7 @@ function startChooser(): Screen {
     h(
       'div',
       { class: 'home-hero' },
-      h('button', { class: 'hero-btn play', 'aria-label': 'Đang xáo trộn: chụp Rubik', on: { click: () => show(captureScreen(load().cube.state, () => show(startChooser()), (s) => { setCube(s); log({ type: 'reenter', state: s.join('') }); startLearning(); })) } }, isoCube(demo, { size: 200 }), h('span', { class: 'row' }, icon('camera'), 'Đang xáo')),
+      h('button', { class: 'hero-btn play', 'aria-label': 'Đang xáo trộn: chụp Rubik', on: { click: () => captureThenLearn(() => show(startChooser())) } }, isoCube(demo, { size: 200 }), h('span', { class: 'row' }, icon('camera'), 'Đang xáo')),
       h('button', { class: 'hero-btn learn', 'aria-label': 'Đã xếp xong: xáo trộn cùng cô', on: { click: () => show(scrambleScreen(back)) } }, isoCube(solvedState(), { size: 200 }), h('span', { class: 'row' }, icon('shuffle'), 'Xếp xong')),
     ),
   );
@@ -332,7 +371,7 @@ export function scrambleScreen(back: () => void): Screen {
         onBack: back,
         onLost: lostFlow(() => back()),
         onFinish: () => {
-          celebrate('Xáo xong rồi! Giờ mình giải nhé!', 3, () => startLearning());
+          celebrate('Xáo xong rồi! Giờ mình giải nhé!', 3, () => goLearn());
         },
       }),
     );
