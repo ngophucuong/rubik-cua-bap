@@ -265,6 +265,24 @@ export class CubeView {
     this.paint();
   }
 
+  private targetBand?: THREE.Mesh;
+  /** Tô xanh nhạt tầng đích (bài tập đưa ngôi sao lên tầng): y = 1 trên, 0 giữa, -1 dưới. */
+  setTargetLayer(y?: number) {
+    if (this.targetBand) {
+      this.scene.remove(this.targetBand);
+      this.targetBand.geometry.dispose();
+      (this.targetBand.material as THREE.Material).dispose();
+      this.targetBand = undefined;
+    }
+    if (y === undefined) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(3.35, 1.1, 3.35), new THREE.MeshBasicMaterial({ color: 0x2fa34a, transparent: true, opacity: 0.18, depthWrite: false }));
+    m.position.set(0, y, 0);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x2fa34a }));
+    m.add(edges);
+    this.targetBand = m;
+    this.scene.add(m);
+  }
+
   /** Hiển thị mũi tên cho phép xoay (không xoay). */
   showArrow(m?: Move) {
     this.arrowGroup.clear();
@@ -309,7 +327,10 @@ export class CubeView {
 
   /** Góc nhìn chuẩn = như bé cầm. Chỉ đổi khi cần thấy: xoay mặt sau, hoặc ngôi sao nằm ở mặt khuất. */
   private homeView = this.defaultCam.clone();
+  /** false: không tự quay camera (bài tập có nút xoay gọi theo góc nhìn trước) */
+  autoTurn = true;
   private autoView(m?: Move) {
+    if (!this.autoTurn) return;
     let v = this.defaultCam.clone();
     const stars = this.marks.star ?? [];
     const visible = stars.some((i) => ['U', 'F', 'R'].includes(FACELETS[i].face));

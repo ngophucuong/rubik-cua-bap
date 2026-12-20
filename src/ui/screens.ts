@@ -34,6 +34,7 @@ import { CubeView } from '../three/CubeView';
 import { exportData, importData, load, log, resetData, save, setCube, stageProgress } from '../store';
 import { say } from '../voice';
 import { captureScreen } from './capture';
+import { layerPracticeScreen } from './layerPractice';
 import { celebrate, holdBadge, swatch, teacher, topBar } from './components';
 import { clear, h } from './dom';
 import { colorEditor } from './editor';
@@ -405,7 +406,8 @@ const dotsRow = (n: number) => h('div', { class: 'dots', style: 'justify-content
 export function practiceScreen(): Screen {
   const s = load().cube.state;
   const cur = currentStage(s);
-  const goals: { id: StageId | 'all' | 'lost'; name: string; img: () => Element }[] = [
+  const goals: { id: StageId | 'all' | 'lost' | 'layer'; name: string; img: () => Element }[] = [
+    { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
     { id: 1, name: 'Tạo chữ thập trắng', img: () => goalImage(1) },
     { id: 2, name: 'Hoàn thành mặt trắng', img: () => goalImage(2) },
     { id: 3, name: 'Hoàn thành tầng giữa', img: () => goalImage(3) },
@@ -431,7 +433,7 @@ export function practiceScreen(): Screen {
             'aria-label': g.name,
             on: { click: () => openGoal(g.id) },
           },
-          h('span', { class: 'num' }, String(i + 1)),
+          g.id === 'layer' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(i)),
           g.img(),
           h('span', {}, g.name),
         ),
@@ -441,7 +443,8 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost') {
+function openGoal(id: StageId | 'all' | 'lost' | 'layer') {
+  if (id === 'layer') return show(layerPracticeScreen(() => show(practiceScreen())));
   const s = load().cube.state;
   const cur = currentStage(s);
   const back = () => show(practiceScreen());

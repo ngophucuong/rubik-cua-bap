@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.1.0 – 20/12/2026
+- Bài tập nền tảng mới "Đưa ngôi sao lên tầng" (ô đầu tiên trong Bài tập): khối 3D xám, chỉ có ngôi sao và màu các tâm. Tầng 1 trên cùng, tầng 2 giữa, tầng 3 dưới cùng; tầng đích tô xanh và có cột chỉ tầng bên cạnh khối.
+  - Chọn Viên cạnh / Viên góc (viên góc chỉ ở tầng 1 hoặc 3).
+  - "1 lượt": đưa ngôi sao lên tầng đích bằng một lượt. "2 lượt 🏠": đưa ngôi sao về đúng ô nhà.
+  - 12 nút xoay có mũi tên (Cột phải ↑, Hàng trên ←, Mặt trước ↻…), bấm là khối xoay để bé thấy ngôi sao đi đâu. Có Hoàn tác, Gợi ý (nút đúng nhấp nháy, khối hiện mũi tên), Bài mới. Làm đúng đường ngắn nhất thì được khen, dài hơn thì cô nói đường ngắn nhất cần mấy lượt.
+  - Đề chỉ đặt ngôi sao và nhà ở chỗ nhìn thấy từ góc nhìn chuẩn; có kiểm thử: đề luôn cần đúng 1 hoặc 2 lượt, gợi ý luôn tới đích.
+
 ## 2.0.9 – 20/12/2026
 Phần Học đi theo khung anh Cường đề ra: mục tiêu → nhà còn trống → tìm ngôi sao hợp nhà và vì sao → đường về nhà.
 - Mở đầu mỗi bạn (chặng 1–3): 3 thẻ ① Mục tiêu (hình chặng), ② 🏠 Nhà trống, ③ ⭐ Bạn hợp nhà, và dòng ⭐ màu của bạn = 🏠 các tâm quanh nhà. Bấm "Đi đường về nhà" mới vào các lượt xoay.

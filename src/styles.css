@@ -291,3 +291,15 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .homewhy-big { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .homewhy-big .hwpiece { font-size: 28px; gap: 6px; }
 .homewhy-big .hweq { font-size: 30px; }
+/* Bài tập đưa ngôi sao lên tầng */
+.layer3d .gl { margin: 12px 0 12px 96px; }
+.legend { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+.lrow { display: flex; align-items: center; gap: 4px; background: #F3F6FC; border-radius: 14px; padding: 8px 10px; font-size: 14px; border: 3px solid transparent; }
+.lrow.target { border-color: #2FA34A; background: #E6F6EA; }
+.lrow.here b { color: var(--orange); }
+.pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.padbtn { min-height: 52px; border-radius: 16px; background: #fff; border: 3px solid #C9D0DC; font-weight: 900; font-size: 15px; color: var(--ink); padding: 4px; }
+.padbtn.hint { border-color: var(--orange); background: #FFF1E6; animation: qpulse 1.2s ease-in-out infinite; }
+.padbtn:disabled { opacity: .5; }
+.big.outline { background: #fff; color: var(--ink); box-shadow: 0 6px 0 #C9D0DC; border: 3px solid #C9D0DC; }
+@media (max-width: 640px) { .pad { grid-template-columns: repeat(3, minmax(0, 1fr)); } .padbtn { min-height: 46px; font-size: 13px; } .layer3d .gl { margin-left: 84px; } }
