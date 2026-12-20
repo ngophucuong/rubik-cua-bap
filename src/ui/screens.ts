@@ -1,0 +1,719 @@
+import {
+  applyAlg,
+  centerColor,
+  findPiece,
+  invertAlg,
+  orientCube,
+  parseAlg,
+  randomScramble,
+  solvedState,
+  statesEqual,
+  type Color,
+  type CubeState,
+  type FaceName,
+  type Move,
+} from '../core/cube';
+import { COLOR_NAME, validateState } from '../core/validate';
+import {
+  STAGES,
+  crossEdgePaths,
+  crossEdges,
+  currentStage,
+  friendName,
+  homeFacelets,
+  pieceHome,
+  planStage,
+  whiteCorners,
+  triggerAt,
+  homePos,
+  chunk,
+  type PlanStep,
+  type StageId,
+} from '../core/solver';
+import { CubeView } from '../three/CubeView';
+import { exportData, importData, load, log, resetData, save, setCube, stageProgress } from '../store';
+import { say } from '../voice';
+import { captureScreen } from './capture';
+import { celebrate, holdBadge, swatch, teacher, topBar } from './components';
+import { clear, h } from './dom';
+import { colorEditor } from './editor';
+import { parentGate } from './gates';
+import { icon } from './icons';
+import { isoCube, masked } from './iso';
+import { playerScreen } from './player';
+import { depth, popTo, push, show, type Screen } from './router';
+
+const SIDE = [1, 2, 4, 5];
+const fk = (i: number) => ({ f: Math.floor(i / 9), k: i % 9, row: Math.floor((i % 9) / 3), col: i % 3 });
+
+/** Hình mục tiêu của từng chặng (trắng trên cho 1–3, vàng trên cho 4–7). */
+export function goalImage(st: StageId | 8, size = 130) {
+  const S = solvedState();
+  const Y = applyAlg(S, 'z2');
+  const keep: Record<number, (i: number) => boolean> = {
+    1: (i) => { const p = fk(i); return (p.f === 0 && p.k % 2 === 1) || (SIDE.includes(p.f) && p.row === 0 && p.col === 1); },
+    2: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && p.row === 0); },
+    3: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && p.row <= 1); },
+    4: (i) => { const p = fk(i); return (p.f === 0 && p.k % 2 === 1) || (SIDE.includes(p.f) && p.row >= 1); },
+    5: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && p.row >= 1); },
+    6: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && (p.row >= 1 || p.col !== 1)); },
+    7: () => true,
+    8: () => true,
+  };
+  const base = st <= 3 ? S : Y;
+  return isoCube(masked(base, keep[st]), { size, label: 'Mục tiêu' });
+}
+
+// ---------------------------------------------------------------------------
+// Trang chủ
+// ---------------------------------------------------------------------------
+
+export function homeScreen(): Screen {
+  const d = load();
+  const voiceBtn = h('button', { class: 'round' + (d.settings.voice ? '' : ' on'), 'aria-label': d.settings.voice ? 'Tắt giọng cô' : 'Bật giọng cô', on: { click: () => { d.settings.voice = !d.settings.voice; save(d); show(homeScreen()); } } }, icon(d.settings.voice ? 'speaker' : 'mute'));
+  const el = h(
+    'div',
+    { class: 'screen' },
+    h('header', { class: 'top' }, h('h1', {}, 'Rubik của Bắp'), voiceBtn, h('button', { class: 'round', 'aria-label': 'Góc bố mẹ', on: { click: () => show(parentGate(() => show(parentScreen()), () => show(homeScreen()))) } }, icon('lock'))),
+    h(
+      'div',
+      { class: 'home-hero' },
+      h('button', { class: 'hero-btn learn', 'aria-label': 'Học', on: { click: () => show(mapScreen()) } }, isoCube(load().cube.state, { size: 220 }), h('span', { class: 'row' }, icon('book'), 'Học')),
+      h('button', { class: 'hero-btn play', 'aria-label': 'Bài tập', on: { click: () => show(practiceScreen()) } }, svgStarHouse(), h('span', { class: 'row' }, icon('star'), 'Bài tập')),
+    ),
+  );
+  setTimeout(() => say('Chào Bắp! Hôm nay mình học hay chơi bài tập?'), 200);
+  return { el };
+}
+
+function svgStarHouse() {
+  const s = icon('home', 'iso');
+  s.setAttribute('style', 'width:min(30vmin,190px);height:auto;color:#fff');
+  return s;
+}
+
+// ---------------------------------------------------------------------------
+// Chuẩn bị: cầm Rubik + trạng thái
+// ---------------------------------------------------------------------------
+
+const OPP: Record<Color, Color> = { W: 'Y', Y: 'W', G: 'B', B: 'G', R: 'O', O: 'R' };
+const RIGHT_OF: Record<Color, Color> = { G: 'R', R: 'B', B: 'O', O: 'G', W: 'R', Y: 'R' };
+
+/** Chọn tâm phía trước (và bên phải nếu Rubik khác bảng màu chuẩn). Trắng luôn ở trên. */
+export function holdScreen(onBack: () => void, onDone: () => void): Screen {
+  const d = load();
+  let front = d.cube.front;
+  let right = d.cube.right;
+  const root = h('div', { class: 'screen' });
+  const render = () => {
+    clear(root);
+    const scheme: Record<FaceName, Color> = { U: 'W', D: 'Y', F: front, B: OPP[front], R: right, L: OPP[right] };
+    root.append(
+      topBar('Cầm Rubik', onBack),
+      teacher('Mặt trắng ở trên. Con chọn màu ở giữa mặt phía trước nhé!', 'Chạm vào màu giống ô giữa của mặt đang nhìn con'),
+      h(
+        'div',
+        { class: 'card row wrap', style: 'justify-content:center' },
+        ...(['G', 'R', 'B', 'O'] as Color[]).map((c) =>
+          h('button', { class: 'choice' + (front === c ? ' on' : ''), 'aria-label': 'Phía trước màu ' + COLOR_NAME[c], 'aria-pressed': String(front === c), on: { click: () => { front = c; right = RIGHT_OF[c]; render(); } } }, swatch(c)),
+        ),
+      ),
+      h('div', { class: 'card row wrap', style: 'justify-content:center' }, isoCube(solvedState(scheme).map((x, i) => (i % 9 === 4 ? x : 'X')) as never, { size: 200, label: 'Hướng cầm' }), h('div', { class: 'col' }, h('span', { class: 'muted' }, 'Bên phải là màu:'), h('div', { class: 'row' }, ...([RIGHT_OF[front], OPP[RIGHT_OF[front]]] as Color[]).map((c) => h('button', { class: 'choice' + (right === c ? ' on' : ''), 'aria-label': 'Bên phải màu ' + COLOR_NAME[c], on: { click: () => { right = c; render(); } } }, swatch(c)))))),
+      h(
+        'button',
+        {
+          class: 'big green',
+          on: {
+            click: () => {
+              const dd = load();
+              // xoay trạng thái đang lưu cho khớp hướng cầm mới (nếu bảng màu giữ nguyên)
+              const cur = dd.cube.state;
+              let next: CubeState;
+              try {
+                next = orientCube(cur, 'W', front).state;
+                if (centerColor(next, 'R') !== right) next = solvedState(scheme);
+              } catch {
+                next = solvedState(scheme);
+              }
+              dd.cube.front = front;
+              dd.cube.right = right;
+              dd.cube.state = [...next];
+              save(dd);
+              onDone();
+            },
+          },
+        },
+        icon('check'),
+        'Đúng rồi',
+      ),
+    );
+  };
+  render();
+  return { el: root };
+}
+
+/** Rubik của con đang thế nào? Đã xếp xong → xáo cùng cô; đang xáo → chụp/nhập. */
+export function prepareScreen(onBack: () => void, onReady: () => void): Screen {
+  const d = load();
+  const el = h(
+    'div',
+    { class: 'screen' },
+    topBar('Rubik của con', onBack, holdBadge('W', d.cube.front, d.cube.right)),
+    teacher('Rubik của con có giống hình này không?'),
+    h('div', { class: 'card', style: 'display:flex;justify-content:center' }, isoCube(d.cube.state, { size: 220 })),
+    h('div', { class: 'row wrap' },
+      h('button', { class: 'big green grow', on: { click: onReady } }, icon('check'), 'Giống'),
+      h('button', { class: 'big blue grow', on: { click: () => show(captureScreen(d.cube.state, () => show(prepareScreen(onBack, onReady)), (s) => { setCube(s); log({ type: 'reenter', state: s.join('') }); onReady(); })) } }, icon('camera'), 'Chụp lại'),
+    ),
+    h('div', { class: 'row wrap' },
+      h('button', { class: 'pill outline grow', on: { click: () => show(holdScreen(() => show(prepareScreen(onBack, onReady)), () => show(prepareScreen(onBack, onReady)))) } }, icon('flip'), 'Đổi cách cầm'),
+      h('button', { class: 'pill outline grow', on: { click: () => { setCube(solvedState({ U: 'W', D: 'Y', F: d.cube.front, B: OPP[d.cube.front], R: d.cube.right, L: OPP[d.cube.right] })); show(prepareScreen(onBack, onReady)); } } }, icon('check'), 'Rubik đã xếp xong'),
+    ),
+  );
+  return { el };
+}
+
+// ---------------------------------------------------------------------------
+// Bản đồ 7 chặng (Học)
+// ---------------------------------------------------------------------------
+
+export function mapScreen(): Screen {
+  const s = load().cube.state;
+  const cur = currentStage(s);
+  const el = h(
+    'div',
+    { class: 'screen' },
+    topBar('Học giải Rubik', () => show(homeScreen()), h('button', { class: 'pill', on: { click: () => show(prepareScreen(() => show(mapScreen()), () => show(mapScreen()))) } }, icon('camera'), h('span', {}, 'Rubik của con'))),
+    teacher(cur === 8 ? 'Rubik đã xếp xong rồi! Xáo trộn để học lại nhé.' : `Mình học chặng ${cur} nhé!`, cur === 8 ? undefined : STAGES[cur - 1].name),
+    h(
+      'div',
+      { class: 'grid-tiles' },
+      ...STAGES.map((st) => {
+        const pr = stageProgress(st.id);
+        const done = cur === 8 || st.id < cur;
+        return h(
+          'button',
+          { class: 'tile' + (st.id === cur ? ' now' : done ? ' done' : ''), 'aria-label': `Chặng ${st.id}: ${st.name}`, on: { click: () => openStage(st.id) } },
+          h('span', { class: 'num' }, String(st.id)),
+          goalImage(st.id),
+          h('span', {}, st.short),
+          h('span', { class: 'stars' }, ...[0, 1, 2].map((i) => icon(i < pr.stars ? 'star' : 'starOutline', ''))),
+        );
+      }),
+      h('button', { class: 'tile', 'aria-label': 'Xáo trộn cùng cô', on: { click: () => show(scrambleScreen(() => show(mapScreen()))) } }, icon('shuffle', 'iso'), h('span', {}, 'Xáo trộn cùng cô')),
+    ),
+  );
+  return { el };
+}
+
+function openStage(st: StageId) {
+  const s = load().cube.state;
+  const cur = currentStage(s);
+  if (cur === 8 || st < cur) {
+    say('Con làm xong chặng này rồi! Muốn học lại thì xáo trộn Rubik nhé.');
+    show(scrambleScreen(() => show(mapScreen())));
+    return;
+  }
+  if (st > cur) say(`Mình làm chặng ${cur} trước nhé!`);
+  learnStage(cur, () => show(mapScreen()));
+}
+
+export function learnStage(st: StageId, back: () => void, chain = false) {
+  const plan = (s: CubeState) => planStage(st, s).steps;
+  show(
+    playerScreen({
+      title: `Chặng ${st} · ${STAGES[st - 1].name}`,
+      stage: st,
+      plan,
+      onBack: back,
+      onLost: lostFlow(() => learnStage(st, back, chain)),
+      onFinish: (r) => {
+        const p = stageProgress(st);
+        p.learned = true;
+        p.practiced++;
+        if (r.lost || r.undos) p.helped++;
+        else p.independent++;
+        p.mistakes += r.lost;
+        p.selfFix += r.undos;
+        p.timeMs += r.ms;
+        const stars = r.lost ? 1 : r.undos ? 2 : 3;
+        p.stars = Math.max(p.stars, stars);
+        save();
+        log({ type: 'stage-done', stage: st, note: `${stars} sao` });
+        const next = currentStage(load().cube.state);
+        celebrate(next === 8 ? 'Hoan hô! Con đã giải xong cả Rubik!' : `Con xong chặng ${st} rồi! Giỏi quá!`, stars, () => {
+          if (chain && next !== 8) learnStage(next as StageId, back, true);
+          else back();
+        });
+      },
+    }),
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Con bị lạc
+// ---------------------------------------------------------------------------
+
+function lostFlow(_reopen?: () => void) {
+  return (expected: CubeState, resume: (actual: CubeState) => void, canUndo: boolean, doUndo: () => void) => {
+    const base = depth(); // màn đang học nằm ở đây
+    const afterRecapture = (actual: CubeState) => {
+      popTo(base);
+      if (statesEqual(expected, actual)) {
+        say('Rubik của con vẫn đúng rồi! Mình làm tiếp nhé.');
+        return;
+      }
+      log({ type: 'reenter', state: actual.join(''), note: 'khác trạng thái dự kiến' });
+      resume(actual);
+      say('Ồ, bạn ấy đang ở đây rồi. Mình cùng tìm đường về nhé! Con nhìn ngôi sao nhé.');
+    };
+    const el = h(
+      'div',
+      { class: 'screen' },
+      topBar('Con bị lạc à?', () => popTo(base)),
+      teacher('Không sao đâu! Mình cùng tìm đường về nhé.', 'Con chọn một cách'),
+      h(
+        'div',
+        { class: 'grid-tiles' },
+        canUndo ? h('button', { class: 'tile', on: { click: () => { popTo(base); doUndo(); } } }, icon('undo', 'iso'), h('span', {}, 'Xoay ngược lại bước vừa rồi')) : null,
+        h('button', { class: 'tile', on: { click: () => push(captureScreen(expected, () => popTo(base + 1), afterRecapture)) } }, icon('camera', 'iso'), h('span', {}, 'Chụp lại Rubik')),
+        h('button', { class: 'tile', on: { click: () => popTo(base) } }, icon('replay', 'iso'), h('span', {}, 'Thử lại bước này')),
+      ),
+    );
+    push({ el });
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Xáo trộn cùng cô
+// ---------------------------------------------------------------------------
+
+export function scrambleScreen(back: () => void): Screen {
+  const pick = (n: number) => {
+    const moves = randomScramble(n);
+    log({ type: 'scramble', moves: moves.map((m) => m.base + (m.turns === -1 ? "'" : m.turns === 2 ? '2' : '')).join(' ') });
+    const steps: PlanStep[] = [{ stage: 1, kind: 'alg', moves, groups: chunk(moves), say: 'Xáo trộn theo cô nhé!' }];
+    let first = true;
+    show(
+      playerScreen({
+        title: 'Xáo trộn cùng cô',
+        plan: () => {
+          if (first) {
+            first = false;
+            return steps;
+          }
+          return [];
+        },
+        onBack: back,
+        onLost: lostFlow(() => back()),
+        onFinish: () => {
+          celebrate('Xáo xong rồi! Giờ mình giải nhé!', 3, () => show(mapScreen()));
+        },
+      }),
+    );
+  };
+  const el = h(
+    'div',
+    { class: 'screen' },
+    topBar('Xáo trộn cùng cô', back),
+    teacher('Con muốn xáo ít hay nhiều?'),
+    h(
+      'div',
+      { class: 'grid-tiles' },
+      h('button', { class: 'tile', on: { click: () => pick(3) } }, dotsRow(3), h('span', {}, 'Ít (3 lượt)')),
+      h('button', { class: 'tile', on: { click: () => pick(6) } }, dotsRow(6), h('span', {}, 'Vừa (6 lượt)')),
+      h('button', { class: 'tile', on: { click: () => pick(20) } }, dotsRow(20), h('span', {}, 'Nhiều (20 lượt)')),
+    ),
+  );
+  return { el };
+}
+const dotsRow = (n: number) => h('div', { class: 'dots', style: 'justify-content:center;max-width:140px' }, ...Array.from({ length: n }, () => h('span', { class: 'dot done' })));
+
+// ---------------------------------------------------------------------------
+// Bài tập
+// ---------------------------------------------------------------------------
+
+export function practiceScreen(): Screen {
+  const s = load().cube.state;
+  const cur = currentStage(s);
+  const goals: { id: StageId | 'all' | 'lost'; name: string; img: () => Element }[] = [
+    { id: 1, name: 'Tạo chữ thập trắng', img: () => goalImage(1) },
+    { id: 2, name: 'Hoàn thành mặt trắng', img: () => goalImage(2) },
+    { id: 3, name: 'Hoàn thành tầng giữa', img: () => goalImage(3) },
+    { id: 4, name: 'Tạo chữ thập vàng', img: () => goalImage(4) },
+    { id: 5, name: 'Hoàn thành mặt vàng', img: () => goalImage(5) },
+    { id: 6, name: 'Giải tầng cuối', img: () => goalImage(7) },
+    { id: 'all', name: 'Giải cả Rubik', img: () => goalImage(8) },
+    { id: 'lost', name: 'Con bị lạc – tìm đường về nhà', img: () => icon('route', 'iso') },
+  ];
+  const el = h(
+    'div',
+    { class: 'screen' },
+    topBar('Bài tập', () => show(homeScreen()), h('button', { class: 'pill', on: { click: () => show(prepareScreen(() => show(practiceScreen()), () => show(practiceScreen()))) } }, icon('camera'), h('span', {}, 'Rubik của con'))),
+    teacher('Hôm nay con muốn làm gì?'),
+    h(
+      'div',
+      { class: 'grid-tiles' },
+      ...goals.map((g, i) =>
+        h(
+          'button',
+          {
+            class: 'tile' + (typeof g.id === 'number' && cur !== 8 && g.id < cur ? ' done' : typeof g.id === 'number' && g.id === cur ? ' now' : ''),
+            'aria-label': g.name,
+            on: { click: () => openGoal(g.id) },
+          },
+          h('span', { class: 'num' }, String(i + 1)),
+          g.img(),
+          h('span', {}, g.name),
+        ),
+      ),
+    ),
+  );
+  return { el };
+}
+
+function openGoal(id: StageId | 'all' | 'lost') {
+  const s = load().cube.state;
+  const cur = currentStage(s);
+  const back = () => show(practiceScreen());
+  if (id === 'lost') {
+    show(captureScreen(s, back, (actual) => {
+      setCube(actual);
+      log({ type: 'reenter', state: actual.join('') });
+      const c = currentStage(actual);
+      if (c === 8) celebrate('Rubik đã về nhà hết rồi!', 3, back);
+      else if (c <= 2) show(homeFindScreen(c === 1 ? 'edge' : 'corner', back));
+      else learnStage(c as StageId, back, true);
+    }));
+    return;
+  }
+  if (id === 'all') {
+    if (cur === 8) return show(scrambleScreen(back));
+    return learnStage(cur as StageId, back, true);
+  }
+  if (cur === 8) {
+    say('Rubik đã xếp xong rồi. Mình xáo trộn trước nhé!');
+    return show(scrambleScreen(back));
+  }
+  if (id < cur) {
+    say('Phần này con làm xong rồi! Mình làm phần tiếp theo nhé.');
+    id = cur as StageId;
+  } else if (id > cur) {
+    say(`Mình cần làm ${STAGES[cur - 1].name} trước nhé!`);
+    id = cur as StageId;
+  }
+  if (id === 1) return show(homeFindScreen('edge', back));
+  if (id === 2) return show(homeFindScreen('corner', back));
+  if (id === 6) return learnStage(6, back, true);
+  learnStage(id, back);
+}
+
+// ---------------------------------------------------------------------------
+// Chọn nhà – tìm bạn (PRD 8, 9 + yêu cầu của bố: chọn NHÀ trước, rồi tìm NGÔI SAO)
+// ---------------------------------------------------------------------------
+
+function cornerPath(s: CubeState, corner: Color[]): Move[] {
+  // dùng đúng thuật toán chặng 2 (đã kiểm chứng) cho một góc
+  const plan = planStage(2, s);
+  const st = plan.steps.find((x) => x.target && x.target.join('') === corner.join(''));
+  if (st && plan.steps[0] === st) return st.moves;
+  // tự tính riêng cho góc được chọn
+  const out: Move[] = [];
+  let t = s;
+  const home = homePos(t, corner);
+  const push = (ms: Move[]) => { out.push(...ms); t = applyAlg(t, ms); };
+  let loc = findPiece(t, corner)!.piece.pos;
+  if (loc[1] === 1 && !(loc[0] === home[0] && loc[2] === home[2])) { push(triggerAt(loc)); loc = findPiece(t, corner)!.piece.pos; }
+  if (loc[1] === -1) {
+    for (const d of ['', 'D', "D'", 'D2']) {
+      const p = findPiece(applyAlg(t, d), corner)!.piece.pos;
+      if (p[0] === home[0] && p[2] === home[2]) { push(parseAlg(d)); break; }
+    }
+  }
+  for (let k = 0; k < 6 && !pieceHome(t, corner); k++) push(triggerAt(home));
+  return out;
+}
+
+export function homeFindScreen(kind: 'edge' | 'corner', back: () => void): Screen {
+  let s: CubeState = load().cube.state;
+  const root = h('div', { class: 'screen' });
+  const gl = h('div', { class: 'gl' });
+  const view = new CubeView(gl, s);
+  const stage3d = h('section', { class: 'stage3d' }, gl);
+  const side = h('div', { class: 'col scroll' });
+  let home: Color[] | undefined;
+  let picked: Color[] | undefined;
+  let routeIdx = 0;
+
+  const pieces = () => (kind === 'edge' ? crossEdges(s) : whiteCorners(s));
+  const sameSet = (a: Color[], b: Color[]) => [...a].sort().join('') === [...b].sort().join('');
+
+  function needFlip() {
+    return centerColor(s, 'U') !== 'W';
+  }
+
+  function render() {
+    clear(root);
+    clear(side);
+    root.append(topBar(kind === 'edge' ? 'Chữ thập trắng: chọn nhà, tìm bạn' : 'Mặt trắng: chọn nhà, tìm bạn', () => back(), h('button', { class: 'pill', on: { click: recapture } }, icon('camera'), h('span', {}, 'Chụp lại'))), h('div', { class: 'split' }, stage3d, side));
+    view.setState(s);
+    view.showArrow(undefined);
+
+    if (needFlip()) {
+      side.append(teacher('Lật Rubik để mặt trắng lên trên nhé!'), h('button', { class: 'big', on: { click: () => { s = applyAlg(s, 'z2'); setCube(s); render(); } } }, icon('flip'), 'Con lật rồi'));
+      view.setMarks({});
+      return;
+    }
+    const left = pieces().filter((p) => !pieceHome(s, p));
+    if (!left.length) {
+      view.setMarks({});
+      celebrate(kind === 'edge' ? 'Chữ thập trắng xong rồi!' : 'Mặt trắng xong rồi!', 3, back);
+      return;
+    }
+
+    // BƯỚC 1: chọn nhà
+    if (!home) {
+      view.setMarks({ home: left.map((p) => [...homeFacelets(s, p).entries()].find(([c]) => c === 'W')![1]) });
+      side.append(
+        teacher('Con chọn một ngôi nhà nhé!', 'Mỗi nhà cần một bạn có đúng các màu này'),
+        h('div', { class: 'card row wrap', role: 'group', 'aria-label': 'Các ngôi nhà còn trống', style: 'justify-content:center' },
+          ...left.map((p) => h('button', { class: 'choice', 'aria-label': 'Nhà ' + p.map((c) => COLOR_NAME[c]).join(' – '), on: { click: () => { home = p; picked = undefined; render(); } } }, icon('home'), h('span', { class: 'row', style: 'gap:4px' }, ...p.map((c) => swatch(c, true))))),
+        ),
+        h('button', { class: 'pill', on: { click: () => { home = easiest(left); render(); } } }, icon('star'), 'Cô chọn giúp con'),
+      );
+      return;
+    }
+
+    // BƯỚC 2: tìm bạn (ngôi sao) cho nhà đã chọn
+    const cands = pieces().filter((p) => !pieceHome(s, p));
+    const numbered = cands.map((p, i) => ({ p, n: i + 1, at: findPiece(s, p)! }));
+    const hf = homeFacelets(s, home);
+    if (!picked) {
+      view.setMarks({ home: [...hf.values()], numbers: numbered.map((x) => ({ facelet: bestFacelet(x.at.faceletOf), n: x.n })) });
+      side.append(
+        teacher('Nhà này cần bạn nào?', 'Tìm bạn có đúng các màu của ngôi nhà'),
+        houseNeeds(home),
+        h('div', { class: 'card row wrap', role: 'group', 'aria-label': 'Chọn bạn để thử', style: 'justify-content:center' },
+          ...numbered.map((x) => h('button', { class: 'choice', 'aria-label': 'Thử bạn số ' + x.n, on: { click: () => { picked = x.p; routeIdx = 0; render(); } } }, h('span', { class: 'badge' }, String(x.n)), h('span', { class: 'row', style: 'gap:4px' }, ...x.p.map((c) => swatch(c, true))))),
+        ),
+        h('button', { class: 'pill outline', on: { click: () => { home = undefined; render(); } } }, icon('home'), 'Chọn nhà khác'),
+      );
+      return;
+    }
+
+    // BƯỚC 3: bạn đúng hay sai?
+    const ok = sameSet(picked, home);
+    const at = findPiece(s, picked)!;
+    view.setMarks({ home: [...hf.values()], star: [...at.faceletOf.values()] });
+    if (!ok) {
+      log({ type: 'wrong-friend', note: `nhà ${home.join('')} chọn ${picked.join('')}` });
+      const missing = home.filter((c) => !picked!.includes(c));
+      side.append(
+        h('div', { class: 'verdict bad' },
+          h('div', { class: 'row' }, icon('cross'), h('span', { class: 'title' }, 'Bạn này không về nhà này được')),
+          compareRow(home, picked),
+          h('p', { style: 'margin:0;font-weight:800' }, `Nhà cần màu ${missing.map((c) => COLOR_NAME[c]).join(' và ')}. Bạn này không có màu đó, nên bạn ấy có nhà khác!`),
+        ),
+        h('button', { class: 'big blue', on: { click: () => { picked = undefined; render(); } } }, icon('star'), 'Tìm bạn khác'),
+      );
+      say(`Bạn này không có màu ${missing.map((c) => COLOR_NAME[c]).join(' và ')}. Bạn ấy có nhà khác. Con tìm bạn khác nhé!`);
+      return;
+    }
+
+    // BƯỚC 4: đúng bạn — các đường về nhà
+    const routes: { moves: Move[]; disturbed: number }[] = kind === 'edge' ? crossEdgePaths(s, home, 3) : [{ moves: cornerPath(s, home), disturbed: 0 }];
+    const r = routes[Math.min(routeIdx, routes.length - 1)];
+    side.append(
+      h('div', { class: 'verdict ok' }, h('div', { class: 'row' }, icon('check'), h('span', { class: 'title' }, 'Đúng bạn rồi! Có các đường về nhà:')), compareRow(home, picked)),
+      h('div', { class: 'list' },
+        ...routes.map((rt, i) =>
+          h('button', { class: 'route' + (i === routeIdx ? ' on' : ''), 'aria-label': `Đường ${i + 1}: ${rt.moves.length} lượt${rt.disturbed ? `, tạm dời ${rt.disturbed} bạn đã về nhà` : ''}`, on: { click: () => { routeIdx = i; render(); preview(rt.moves); } } },
+            h('span', { class: 'badge' }, String(i + 1)),
+            h('span', { class: 'moves grow' }, ...rt.moves.map((m) => h('span', { class: 'mv' + (m.base === 'B' ? ' b' : '') }))),
+            rt.disturbed ? h('span', { class: 'bad' }, icon('home'), `−${rt.disturbed}`) : h('span', { class: 'muted' }, icon('check')),
+          ),
+        ),
+      ),
+      h('p', { class: 'muted', style: 'margin:0' }, r.disturbed ? `Đường này tạm làm ${r.disturbed} bạn đã về nhà phải đi ra, rồi đưa về lại.` : 'Đường này không làm phiền bạn nào đã về nhà.'),
+      h('div', { class: 'row' },
+        h('button', { class: 'pill outline grow', on: { click: () => preview(r.moves) } }, icon('eye'), 'Xem đường đi'),
+        h('button', { class: 'big grow', on: { click: () => go(r.moves) } }, icon('route'), 'Đi thôi!'),
+      ),
+    );
+    preview(r.moves);
+  }
+
+  let previewToken = 0;
+  async function preview(moves: Move[]) {
+    const my = ++previewToken;
+    const start = s;
+    view.setState(start);
+    for (const m of moves) {
+      if (my !== previewToken) return;
+      view.showArrow(m);
+      await wait(500);
+      if (my !== previewToken) return;
+      await view.animateMove(m, 600);
+      const cur = view.getState();
+      view.setMarks({ home: [...homeFacelets(cur, home!).values()], star: [...findPiece(cur, home!)!.faceletOf.values()] });
+    }
+    view.showArrow(undefined);
+    await wait(900);
+    if (my === previewToken) {
+      view.setState(start);
+      view.setMarks({ home: [...homeFacelets(start, home!).values()], star: [...findPiece(start, home!)!.faceletOf.values()] });
+    }
+  }
+
+  function go(moves: Move[]) {
+    previewToken++;
+    log({ type: 'path', stage: kind === 'edge' ? 1 : 2, moves: moves.map((m) => m.base + (m.turns === -1 ? "'" : m.turns === 2 ? '2' : '')).join(' ') });
+    const target = home!;
+    let first = true;
+    const steps: PlanStep[] = [{ stage: kind === 'edge' ? 1 : 2, kind: 'piece', target, moves, groups: chunk(moves), say: `Đưa ${friendName(target)} về nhà` }];
+    const screenBack = () => show(homeFindScreen(kind, back));
+    show(
+      playerScreen({
+        title: `Đưa ${friendName(target)} về nhà`,
+        stage: kind === 'edge' ? 1 : 2,
+        plan: (st) => {
+          if (first) { first = false; return steps; }
+          // bị lạc: tính lại đường cho đúng viên này từ trạng thái mới
+          if (pieceHome(st, target)) return [];
+          const mv: Move[] = kind === 'edge' ? crossEdgePaths(st, target, 1)[0].moves : cornerPath(st, target);
+          return [{ ...steps[0], moves: mv, groups: chunk(mv) }];
+        },
+        onBack: screenBack,
+        onLost: lostFlow(screenBack),
+        onFinish: () => celebrate(`${friendName(target)} về nhà rồi!`, 3, screenBack),
+      }),
+    );
+  }
+
+  function recapture() {
+    show(captureScreen(s, () => show(homeFindScreen(kind, back)), (actual) => { setCube(actual); show(homeFindScreen(kind, back)); }));
+  }
+
+  function easiest(left: Color[][]): Color[] {
+    let best = left[0];
+    let bl = Infinity;
+    for (const p of left) {
+      const n = kind === 'edge' ? crossEdgePaths(s, p, 1)[0].moves.length : cornerPath(s, p).length;
+      if (n < bl) { bl = n; best = p; }
+    }
+    return best;
+  }
+
+  render();
+  return { el: root, dispose: () => { previewToken++; view.dispose(); } };
+}
+
+function bestFacelet(m: Map<Color, number>): number {
+  // ưu tiên ô nhìn thấy được (mặt U, F, R)
+  const vis = [...m.values()].find((i) => i < 27);
+  return vis ?? [...m.values()][0];
+}
+
+function houseNeeds(home: Color[]) {
+  return h('div', { class: 'card row', style: 'justify-content:center' }, icon('home'), h('span', { class: 'muted' }, 'Nhà cần'), ...home.map((c) => swatch(c)));
+}
+function compareRow(home: Color[], friend: Color[]) {
+  return h(
+    'div',
+    { class: 'compare' },
+    h('div', { class: 'grp' }, icon('home'), h('div', { class: 'row', style: 'gap:6px' }, ...home.map((c) => swatch(c)))),
+    h('div', { class: 'grp' }, icon('star'), h('div', { class: 'row', style: 'gap:6px' }, ...friend.map((c) => h('span', { style: `outline:${home.includes(c) ? '4px solid #22A55B' : '4px solid #E05252'};border-radius:12px;display:inline-flex` }, swatch(c))))),
+  );
+}
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// ---------------------------------------------------------------------------
+// Góc bố mẹ
+// ---------------------------------------------------------------------------
+
+export function parentScreen(tab: 'cube' | 'progress' | 'settings' = 'cube'): Screen {
+  const d = load();
+  const root = h('div', { class: 'screen' });
+  const tabBtn = (t: typeof tab, label: string) => h('button', { class: 'pill' + (tab === t ? ' on' : ''), 'aria-pressed': String(tab === t), on: { click: () => show(parentScreen(t)) } }, label);
+  root.append(topBar('Góc bố mẹ', () => show(homeScreen())), h('div', { class: 'row wrap' }, tabBtn('cube', 'Rubik'), tabBtn('progress', 'Tiến độ'), tabBtn('settings', 'Cài đặt')));
+  const body = h('div', { class: 'card scroll col', style: 'flex:1' });
+  root.append(body);
+
+  if (tab === 'cube') {
+    const v = validateState(d.cube.state);
+    body.append(
+      h('div', { class: 'row wrap' }, holdBadge('W', d.cube.front, d.cube.right), h('span', { class: 'muted' }, `Chặng hiện tại: ${currentStage(d.cube.state) === 8 ? 'đã giải xong' : currentStage(d.cube.state)}`), h('span', { class: 'muted' }, v.ok ? 'Trạng thái hợp lệ' : 'Trạng thái chưa hợp lệ')),
+      h('div', { class: 'row wrap' },
+        h('button', { class: 'pill outline', on: { click: () => show(holdScreen(() => show(parentScreen('cube')), () => show(parentScreen('cube')))) } }, icon('flip'), 'Đổi hướng cầm (tâm trước/phải)'),
+        h('button', { class: 'pill outline', on: { click: () => show(captureScreen(d.cube.state, () => show(parentScreen('cube')), (s) => { setCube(s); show(parentScreen('cube')); })) } }, icon('camera'), 'Chụp 6 mặt'),
+      ),
+      h('p', { class: 'muted', style: 'margin:0' }, 'Cầm Rubik mặt trắng ở trên, mặt có tâm đã chọn hướng về phía mình. Chạm màu ở bảng, rồi chạm ô để tô. Mặt "Trên" nhìn từ trên xuống (mặt trước ở dưới); mặt "Dưới" nhìn từ dưới lên (mặt trước ở trên).'),
+      colorEditor(d.cube.state, (s) => { setCube(s); log({ type: 'reenter', state: s.join(''), note: 'bố mẹ nhập' }); show(parentScreen('cube')); }, { doneLabel: 'Lưu trạng thái' }),
+    );
+  } else if (tab === 'progress') {
+    const tbl = h('table', { class: 'prog' }, h('thead', {}, h('tr', {}, ...['Chặng', 'Sao', 'Đã học', 'Có trợ giúp', 'Tự làm', 'Lạc', 'Tự sửa', 'Thời gian'].map((x) => h('th', {}, x)))));
+    const tb = h('tbody');
+    for (const st of STAGES) {
+      const p = d.progress[st.id];
+      tb.append(h('tr', {}, h('td', {}, `${st.id}. ${st.short}`), h('td', {}, String(p?.stars ?? 0)), h('td', {}, p?.learned ? '✓' : '–'), h('td', {}, String(p?.helped ?? 0)), h('td', {}, String(p?.independent ?? 0)), h('td', {}, String(p?.mistakes ?? 0)), h('td', {}, String(p?.selfFix ?? 0)), h('td', {}, p ? Math.round(p.timeMs / 60000) + ' phút' : '–')));
+    }
+    tbl.append(tb);
+    const TYPE: Record<string, string> = { start: 'Bắt đầu', 'done-unit': 'Làm xong', undo: 'Hoàn tác', lost: 'Bị lạc', reenter: 'Nhập lại trạng thái', 'stage-done': 'Xong chặng', path: 'Chọn đường về nhà', 'wrong-friend': 'Chọn nhầm bạn', scramble: 'Xáo trộn' };
+    const j = h('div', { class: 'list' }, ...d.journal.slice(-80).reverse().map((e) => h('div', { class: 'kv' }, h('span', {}, new Date(e.t).toLocaleString('vi-VN')), h('span', {}, `${TYPE[e.type] ?? e.type}${e.stage ? ' · chặng ' + e.stage : ''}${e.moves ? ' · ' + e.moves : ''}${e.note ? ' · ' + e.note : ''}`))));
+    body.append(h('h2', { style: 'margin:0' }, 'Tiến độ theo chặng'), tbl, h('p', { class: 'muted' }, '"Tự làm" = hoàn thành chặng không bị lạc và không hoàn tác. Không chấm điểm theo tốc độ.'), h('h2', { style: 'margin:0' }, 'Hành trình gần đây'), j);
+  } else {
+    const toggle = (label: string, on: boolean, fn: () => void) => h('div', { class: 'kv' }, h('span', {}, label), h('button', { class: 'pill' + (on ? ' on' : ' outline'), 'aria-pressed': String(on), on: { click: fn } }, on ? 'Bật' : 'Tắt'));
+    const file = h('input', { type: 'file', accept: 'application/json', class: 'sr', id: 'imp' }) as HTMLInputElement;
+    file.addEventListener('change', async () => {
+      const f = file.files?.[0];
+      if (!f) return;
+      try {
+        importData(await f.text());
+        show(parentScreen('settings'));
+      } catch (e) {
+        alertBox(body, 'Không nhập được: ' + (e as Error).message);
+      }
+    });
+    body.append(
+      toggle('Giọng cô (tiếng Việt)', d.settings.voice, () => { d.settings.voice = !d.settings.voice; save(d); show(parentScreen('settings')); }),
+      h('div', { class: 'kv' }, h('span', {}, 'Chế độ mặc định'), h('div', { class: 'row wrap' }, ...(['step', 'group', 'stage'] as const).map((m) => h('button', { class: 'pill' + (d.settings.mode === m ? ' on' : ' outline'), on: { click: () => { d.settings.mode = m; save(d); show(parentScreen('settings')); } } }, m === 'step' ? 'Từng bước' : m === 'group' ? 'Theo nhóm' : 'Cả chặng')))),
+      h('div', { class: 'kv' }, h('span', {}, 'Tốc độ animation'), h('div', { class: 'row wrap' }, ...(['slow', 'mid', 'fast'] as const).map((m) => h('button', { class: 'pill' + (d.settings.speed === m ? ' on' : ' outline'), on: { click: () => { d.settings.speed = m; save(d); show(parentScreen('settings')); } } }, m === 'slow' ? 'Chậm' : m === 'mid' ? 'Vừa' : 'Nhanh')))),
+      h('div', { class: 'row wrap' },
+        h('button', { class: 'pill outline', on: { click: () => downloadJson() } }, icon('download'), 'Xuất dữ liệu học'),
+        h('label', { class: 'pill outline', for: 'imp', role: 'button', tabindex: '0' }, icon('upload'), 'Nhập dữ liệu học'),
+        file,
+      ),
+      h('div', { class: 'kv' }, h('span', {}, 'Camera chỉ dùng khi chụp lại Rubik, ảnh xử lý ngay trên máy, không lưu, không gửi đi.')),
+      h('div', { class: 'kv' }, h('span', {}, 'Dữ liệu học chỉ lưu trên máy này (không có tài khoản, không gửi lên mạng).')),
+      h('button', { class: 'pill danger', on: { click: (e) => confirmReset(e.currentTarget as HTMLButtonElement) } }, icon('trash'), 'Xoá toàn bộ dữ liệu trên máy'),
+      h('p', { class: 'muted' }, `Phiên bản ${__APP_VERSION__} · ${__BUILD_TIME__}`),
+    );
+  }
+  return { el: root };
+}
+
+function confirmReset(btn: HTMLButtonElement) {
+  if (btn.dataset.armed) {
+    resetData();
+    show(homeScreen());
+    return;
+  }
+  btn.dataset.armed = '1';
+  btn.lastChild!.textContent = 'Chạm lần nữa để xoá hẳn';
+}
+
+function alertBox(parent: HTMLElement, text: string) {
+  parent.prepend(h('div', { class: 'issue' }, text));
+}
+
+function downloadJson() {
+  const blob = new Blob([exportData()], { type: 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `rubik-cua-bap-${new Date().toISOString().slice(0, 10)}.json` });
+  document.body.append(a);
+  a.click();
+  a.remove();
+}
+
+declare const __APP_VERSION__: string;
+declare const __BUILD_TIME__: string;
+void invertAlg;

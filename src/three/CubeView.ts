@@ -1,0 +1,348 @@
+/**
+ * Rubik 3D bằng Three.js.
+ * - Trạng thái logic (CubeState) là nguồn sự thật: sau mỗi animation, khối được
+ *   tô lại từ trạng thái logic mới (không tích luỹ sai số).
+ * - Animation quay tầng bằng animationQuaternion (cùng trục/góc với logic).
+ * - Mũi tên vẽ từ arrowPath (quỹ đạo thật của chuyển động).
+ */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { FACELETS, applyMove, inLayer, moveGeometry, type Color, type CubeState, type Move, type Vec3 } from '../core/cube';
+import { arrowPath } from '../core/arrow';
+import { animationQuaternion, ease } from './anim';
+
+export const COLOR_HEX: Record<Color, number> = {
+  W: 0xffffff,
+  Y: 0xffd43b,
+  R: 0xe63946,
+  O: 0xff8a1f,
+  G: 0x22a55b,
+  B: 0x1e6fe0,
+};
+export const COLOR_CSS: Record<Color, string> = { W: '#FFFFFF', Y: '#FFD43B', R: '#E63946', O: '#FF8A1F', G: '#22A55B', B: '#1E6FE0' };
+
+interface Cubie {
+  pos: Vec3;
+  group: THREE.Group;
+  stickers: { facelet: number; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> }[];
+}
+
+function roundedRectShape(w: number, r: number) {
+  const s = new THREE.Shape();
+  const h = w / 2;
+  s.moveTo(-h + r, -h);
+  s.lineTo(h - r, -h);
+  s.quadraticCurveTo(h, -h, h, -h + r);
+  s.lineTo(h, h - r);
+  s.quadraticCurveTo(h, h, h - r, h);
+  s.lineTo(-h + r, h);
+  s.quadraticCurveTo(-h, h, -h, h - r);
+  s.lineTo(-h, -h + r);
+  s.quadraticCurveTo(-h, -h, -h + r, -h);
+  return s;
+}
+
+function iconTexture(kind: 'star' | 'home', color = '#FFC21A'): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  g.lineJoin = 'round';
+  if (kind === 'star') {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const r = i % 2 ? 48 : 112;
+      g.lineTo(128 + r * Math.cos(a), 132 + r * Math.sin(a));
+    }
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
+    g.lineWidth = 14;
+    g.strokeStyle = '#1B1F2A';
+    g.stroke();
+  } else {
+    g.fillStyle = 'rgba(255,255,255,0.92)';
+    g.beginPath();
+    g.arc(128, 128, 112, 0, Math.PI * 2);
+    g.fill();
+    g.lineWidth = 14;
+    g.strokeStyle = '#2F6FEB';
+    g.stroke();
+    g.beginPath();
+    g.moveTo(64, 132);
+    g.lineTo(128, 70);
+    g.lineTo(192, 132);
+    g.moveTo(84, 118);
+    g.lineTo(84, 190);
+    g.lineTo(172, 190);
+    g.lineTo(172, 118);
+    g.lineWidth = 18;
+    g.lineCap = 'round';
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+export interface Marks {
+  star?: number[]; // ô của viên mục tiêu
+  home?: number[]; // ô của nhà
+  focus?: number[]; // chỉ các ô này sáng, còn lại làm mờ
+  numbers?: { facelet: number; n: number }[];
+}
+
+export class CubeView {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly scene = new THREE.Scene();
+  readonly camera: THREE.PerspectiveCamera;
+  readonly controls: OrbitControls;
+  private root = new THREE.Group();
+  private cubies: Cubie[] = [];
+  private stickerByFacelet: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>[] = [];
+  private state: CubeState;
+  private marks: Marks = {};
+  private markGroup = new THREE.Group();
+  private arrowGroup = new THREE.Group();
+  private layerBox?: THREE.LineSegments;
+  private raf = 0;
+  private anim?: { move: Move; t0: number; dur: number; pivot: THREE.Group; resolve: () => void; next: CubeState };
+  private ro: ResizeObserver;
+  private starTex = iconTexture('star');
+  private homeTex = iconTexture('home');
+  private defaultCam = new THREE.Vector3(4.6, 4.4, 6.6);
+  private camTarget?: THREE.Vector3;
+  disposed = false;
+
+  constructor(private host: HTMLElement, state: CubeState) {
+    this.state = state;
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    host.appendChild(this.renderer.domElement);
+    this.renderer.domElement.setAttribute('aria-hidden', 'true');
+    this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    this.camera.position.copy(this.defaultCam);
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enablePan = false;
+    this.controls.minDistance = 6;
+    this.controls.maxDistance = 16;
+    this.controls.enableDamping = true;
+    this.controls.addEventListener('start', () => (this.camTarget = undefined));
+
+    this.scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+    const dl = new THREE.DirectionalLight(0xffffff, 1.6);
+    dl.position.set(3, 6, 5);
+    this.scene.add(dl);
+    this.scene.add(this.root, this.markGroup, this.arrowGroup);
+    this.build();
+    this.paint();
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(host);
+    this.resize();
+    this.loop();
+  }
+
+  private build() {
+    const body = new THREE.MeshStandardMaterial({ color: 0x1b1f2a, roughness: 0.6 });
+    const boxGeo = new THREE.BoxGeometry(0.98, 0.98, 0.98);
+    const stickerGeo = new THREE.ShapeGeometry(roundedRectShape(0.84, 0.12));
+    for (let x = -1; x <= 1; x++)
+      for (let y = -1; y <= 1; y++)
+        for (let z = -1; z <= 1; z++) {
+          if (!x && !y && !z) continue;
+          const group = new THREE.Group();
+          group.position.set(x, y, z);
+          group.add(new THREE.Mesh(boxGeo, body));
+          const c: Cubie = { pos: [x, y, z], group, stickers: [] };
+          this.cubies.push(c);
+          this.root.add(group);
+        }
+    for (const f of FACELETS) {
+      const cubie = this.cubies.find((c) => c.pos[0] === f.pos[0] && c.pos[1] === f.pos[1] && c.pos[2] === f.pos[2])!;
+      const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45, transparent: true });
+      const mesh = new THREE.Mesh(stickerGeo, mat);
+      const n = new THREE.Vector3(...f.normal);
+      mesh.position.copy(n.clone().multiplyScalar(0.495));
+      mesh.lookAt(n.clone().multiplyScalar(2));
+      cubie.group.add(mesh);
+      cubie.stickers.push({ facelet: f.index, mesh });
+      this.stickerByFacelet[f.index] = mesh;
+    }
+  }
+
+  private paint() {
+    const focus = this.marks.focus ? new Set(this.marks.focus) : undefined;
+    for (const f of FACELETS) {
+      const m = this.stickerByFacelet[f.index].material;
+      m.color.setHex(COLOR_HEX[this.state[f.index]]);
+      const dim = focus && !focus.has(f.index);
+      m.opacity = 1;
+      if (dim) m.color.lerp(new THREE.Color(0xe9edf4), 0.6);
+    }
+    this.paintMarks();
+  }
+
+  private faceletWorld(i: number, lift = 0.53): { p: THREE.Vector3; n: THREE.Vector3 } {
+    const f = FACELETS[i];
+    const n = new THREE.Vector3(...f.normal);
+    return { p: new THREE.Vector3(...f.pos).add(n.clone().multiplyScalar(lift)), n };
+  }
+
+  private paintMarks() {
+    this.markGroup.clear();
+    const place = (i: number, tex: THREE.Texture, size: number) => {
+      const { p, n } = this.faceletWorld(i, 0.52);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: true }));
+      m.position.copy(p);
+      m.lookAt(p.clone().add(n));
+      this.markGroup.add(m);
+    };
+    for (const i of this.marks.home ?? []) place(i, this.homeTex, 0.72);
+    for (const i of this.marks.star ?? []) place(i, this.starTex, 0.66);
+    for (const k of this.marks.numbers ?? []) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 128;
+      const g = c.getContext('2d')!;
+      g.fillStyle = '#1B2559';
+      g.beginPath();
+      g.arc(64, 64, 56, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#fff';
+      g.font = 'bold 76px Nunito, system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(String(k.n), 64, 68);
+      const t = new THREE.CanvasTexture(c);
+      place(k.facelet, t, 0.5);
+    }
+  }
+
+  setState(s: CubeState) {
+    this.cancelAnimation();
+    this.state = s;
+    this.paint();
+  }
+  getState() {
+    return this.state;
+  }
+
+  setMarks(m: Marks) {
+    this.marks = m;
+    this.paint();
+  }
+
+  /** Hiển thị mũi tên cho phép xoay (không xoay). */
+  showArrow(m?: Move) {
+    this.arrowGroup.clear();
+    if (this.layerBox) {
+      this.scene.remove(this.layerBox);
+      this.layerBox = undefined;
+    }
+    if (!m) return;
+    const g = moveGeometry(m);
+    // viền tím quanh tầng sẽ xoay
+    if (g.layers.length === 1) {
+      const size = [3.12, 3.12, 3.12];
+      size[g.axis] = 1.08;
+      const box = new THREE.BoxGeometry(size[0], size[1], size[2]);
+      const lines = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: 0x6d3fd1, linewidth: 2 }));
+      const c = [0, 0, 0];
+      c[g.axis] = g.axisVec[g.axis];
+      lines.position.set(c[0], c[1], c[2]);
+      this.layerBox = lines;
+      this.scene.add(lines);
+    }
+    const a = arrowPath(m, 40);
+    const curve = new THREE.CatmullRomCurve3(a.points.map((p) => new THREE.Vector3(...p)));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.1, 12, false), new THREE.MeshBasicMaterial({ color: 0xd35400 }));
+    const outline = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.15, 12, false), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide }));
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.55, 20), new THREE.MeshBasicMaterial({ color: 0xd35400 }));
+    const dir = new THREE.Vector3(...a.tipDir);
+    head.position.copy(new THREE.Vector3(...a.tip).add(dir.clone().multiplyScalar(0.18)));
+    head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    this.arrowGroup.add(outline, tube, head);
+    // mặt sau: xoay camera ra sau cho con thấy
+    if (m.base === 'B') this.lookFrom(new THREE.Vector3(-4.6, 4.4, -6.6));
+    else if (this.camTarget && this.camTarget.z < 0) this.resetView();
+  }
+
+  lookFrom(v: THREE.Vector3) {
+    this.camTarget = v.clone();
+  }
+  resetView() {
+    this.camTarget = this.defaultCam.clone();
+  }
+
+  /** Chạy animation một phép xoay; khi xong, trạng thái logic chuyển sang trạng thái mới. */
+  animateMove(m: Move, durationMs: number): Promise<void> {
+    this.cancelAnimation();
+    const g = moveGeometry(m);
+    const pivot = new THREE.Group();
+    this.root.add(pivot);
+    for (const c of this.cubies) if (inLayer(c.pos, g)) pivot.attach(c.group);
+    const next = applyMove(this.state, m);
+    return new Promise((resolve) => {
+      this.anim = { move: m, t0: performance.now(), dur: durationMs * (Math.abs(g.quarter) === 2 ? 1.5 : 1), pivot, resolve, next };
+    });
+  }
+
+  private finishAnim(apply: boolean) {
+    const a = this.anim;
+    if (!a) return;
+    this.anim = undefined;
+    a.pivot.quaternion.identity();
+    for (const c of [...a.pivot.children]) this.root.attach(c);
+    for (const c of this.cubies) {
+      c.group.position.set(...c.pos);
+      c.group.quaternion.identity();
+    }
+    this.root.remove(a.pivot);
+    if (apply) this.state = a.next;
+    this.paint();
+    a.resolve();
+  }
+
+  cancelAnimation() {
+    this.finishAnim(false);
+  }
+
+  private resize() {
+    const w = this.host.clientWidth || 1;
+    const h = this.host.clientHeight || 1;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    // đảm bảo khối luôn nằm gọn trong khung, kể cả màn hẹp
+    const fit = w / h < 1 ? 1.25 / (w / h) : 1;
+    this.camera.zoom = 1 / Math.max(1, fit * 0.8);
+    this.camera.updateProjectionMatrix();
+  }
+
+  private loop = () => {
+    if (this.disposed) return;
+    this.raf = requestAnimationFrame(this.loop);
+    const a = this.anim;
+    if (a) {
+      const t = Math.min(1, (performance.now() - a.t0) / a.dur);
+      a.pivot.quaternion.copy(animationQuaternion(a.move, ease(t)));
+      if (t >= 1) this.finishAnim(true);
+    }
+    if (this.camTarget) {
+      const dist = this.camera.position.length();
+      const want = this.camTarget.clone().setLength(dist);
+      this.camera.position.lerp(want, 0.08);
+      if (this.camera.position.distanceTo(want) < 0.02) this.camTarget = undefined;
+    }
+    this.controls.update();
+    this.renderer.render(this.scene, this.camera);
+  };
+
+  dispose() {
+    this.disposed = true;
+    cancelAnimationFrame(this.raf);
+    this.ro.disconnect();
+    this.controls.dispose();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+  }
+}

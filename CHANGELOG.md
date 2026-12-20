@@ -1,0 +1,35 @@
+# Nhật ký thay đổi
+
+## 2.0.0 – 20/12/2026
+Viết lại trên mã nguồn mới, theo PRD 1.0 (bản cũ trên chatgpt.site không có mã nguồn để tiếp quản).
+
+Nền tảng (P0)
+- Trạng thái 54 ô; mọi phép xoay sinh từ hình học 3D nên logic, mô hình 3D, animation và mũi tên dùng chung một định nghĩa trục và góc.
+- Kiểm thử 12 phép xoay cơ bản (6 mặt × 2 chiều): xoay 4 lần về như cũ, thuận rồi ngược về như cũ, chiều xoay khớp cách cầm thật, animation đưa từng ô tới đúng ô logic, đầu mũi tên chỉ đúng hướng chuyển động.
+- Kiểm tra hợp lệ: đủ 9 ô mỗi màu, viên tồn tại, xoắn góc, lật cạnh, chẵn lẻ; phân biệt lỗi nhập màu với trạng thái không thể xoay ra.
+- Bộ giải LBL 7 chặng; mỗi chuỗi xoay được mô phỏng lại và kiểm tra mục tiêu; không phá phần đã xong. Kiểm thử trên 60 khối xáo ngẫu nhiên.
+
+Học
+- Bản đồ 7 chặng với hình mục tiêu.
+- Ba cách học: Từng bước (1 lượt), Theo nhóm (2–5 lượt), Cả chặng (animation cả chặng).
+- Trước → Sau, ngôi sao = viên cần đưa, ngôi nhà = chỗ cần về, làm mờ viên không liên quan, viền tím tầng đang xoay.
+- "Con làm xong rồi", kiểm tra "Rubik của con giống hình này không?", Hoàn tác (hiện phép xoay ngược), Con bị lạc.
+- Gợi ý chuyển sang Theo nhóm sau 3 lần làm đúng liên tiếp (không bắt buộc).
+
+Bài tập
+- "Hôm nay con muốn làm gì?" 8 mục tiêu có hình minh hoạ.
+- Chọn nhà trước, rồi tìm bạn (ngôi sao): chọn nhầm bạn thì so sánh màu nhà với màu bạn và giải thích vì sao không về được.
+- Nhiều đường về nhà, mỗi đường cho thấy số lượt và có phải tạm dời bạn đã về nhà không.
+- Xáo trộn cùng cô (3 / 6 / 20 lượt).
+
+Con bị lạc
+- Xoay ngược bước vừa rồi, chụp lại Rubik (camera, nhận màu trên máy, sửa từng ô), tính lại đường đi từ trạng thái thật.
+
+Góc bố mẹ
+- Khoá phép tính. Chọn hướng cầm (tâm trước, tâm phải). Nhập màu 6 mặt, chụp 6 mặt, kiểm tra hợp lệ.
+- Tiến độ theo chặng (có trợ giúp / tự làm / lạc / tự sửa / thời gian), nhật ký hành trình.
+- Cài đặt giọng nói, chế độ mặc định, tốc độ; xuất / nhập dữ liệu học; xoá dữ liệu.
+
+PWA và bảo mật
+- Cài lên màn hình chính, chạy offline, font đóng gói sẵn.
+- Mã mở app (chỉ lưu bản băm), chặn công cụ tìm kiếm.

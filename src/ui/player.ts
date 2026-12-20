@@ -1,0 +1,385 @@
+/**
+ * Trình phát bài học — dùng chung cho Học (Starter/Explorer/Cả chặng), Bài tập, Xáo trộn.
+ *
+ * Quy tắc (PRD 2.2, 7):
+ *  - Mỗi đơn vị (1 lượt / 1 nhóm / cả chặng) có: trạng thái trước, mũi tên,
+ *    animation lặp lại, trạng thái sau, hình so sánh Trước → Sau.
+ *  - Bắp tự xoay khối thật rồi bấm "Con làm xong rồi".
+ *  - Cuối mỗi bước có màn kiểm tra "Rubik của con giống hình này không?"
+ *    — không chuyển bước khi chưa xác nhận.
+ *  - Hoàn tác: hiển thị phép xoay ngược để đưa khối thật về như trước.
+ *  - Con bị lạc: chụp lại / nhập lại, tính lại đường đi từ trạng thái thật.
+ */
+import { applyAlg, invertAlg, findPiece, type CubeState, type Move } from '../core/cube';
+import { moveSay } from '../core/moveText';
+import { homeFacelets, pieceHome, type PlanStep, type StageId, crossEdges, whiteCorners, middleEdges } from '../core/solver';
+import { CubeView } from '../three/CubeView';
+import { load, save, setCube, log, SPEED_MS, type Mode, type Speed } from '../store';
+import { say } from '../voice';
+import { h, clear } from './dom';
+import { icon } from './icons';
+import { isoCube } from './iso';
+import { holdBadge, teacher, topBar } from './components';
+import type { Screen } from './router';
+import { centerColor } from '../core/cube';
+
+export interface Unit {
+  moves: Move[];
+  step: number; // chỉ số bước (PlanStep)
+  lastOfStep: boolean;
+  undo?: boolean;
+}
+
+export interface PlayerOpts {
+  title: string;
+  stage?: StageId;
+  /** Tính các bước từ trạng thái hiện tại (gọi lại khi đổi chế độ hoặc khi bị lạc). */
+  plan: (s: CubeState) => PlanStep[];
+  onBack: () => void;
+  onFinish: (result: { lost: number; undos: number; ms: number }) => void;
+  onLost: (expected: CubeState, resume: (actual: CubeState) => void, canUndo: boolean, doUndo: () => void) => void;
+  allowModes?: boolean;
+}
+
+export function buildUnits(steps: PlanStep[], mode: Mode): Unit[] {
+  const out: Unit[] = [];
+  if (mode === 'stage') {
+    const all = steps.flatMap((s) => s.moves);
+    if (all.length) out.push({ moves: all, step: steps.length - 1, lastOfStep: true });
+    return out;
+  }
+  steps.forEach((s, i) => {
+    const parts = mode === 'step' ? s.moves.map((m) => [m]) : s.groups;
+    parts.forEach((p, k) => out.push({ moves: p, step: i, lastOfStep: k === parts.length - 1 }));
+  });
+  return out;
+}
+
+function stepFocus(s: CubeState, step: PlanStep | undefined): number[] | undefined {
+  if (!step?.target || step.stage > 3) return undefined;
+  const sets = step.stage === 1 ? crossEdges(s) : step.stage === 2 ? [...crossEdges(s), ...whiteCorners(s)] : [...crossEdges(s), ...whiteCorners(s), ...middleEdges(s)];
+  const f: number[] = [4, 13, 22, 31, 40, 49];
+  for (const p of sets) {
+    if (pieceHome(s, p)) {
+      const hf = homeFacelets(s, p);
+      f.push(...hf.values());
+    }
+  }
+  const t = findPiece(s, step.target);
+  if (t) f.push(...t.faceletOf.values());
+  f.push(...homeFacelets(s, step.target).values());
+  return f;
+}
+
+export function playerScreen(o: PlayerOpts): Screen {
+  const data = load();
+  let state: CubeState = data.cube.state;
+  let mode: Mode = o.allowModes === false ? 'step' : data.settings.mode;
+  let speed: Speed = data.settings.speed;
+  let steps = o.plan(state);
+  let units = buildUnits(steps, mode);
+  let idx = 0;
+  let history: { state: CubeState; idx: number }[] = [];
+  let undoUnit: Unit | undefined;
+  let paused = false;
+  let loopToken = 0;
+  let verifying = false;
+  const t0 = Date.now();
+  let lostCount = 0;
+  let undoCount = 0;
+
+  const root = h('div', { class: 'screen' });
+  const gl = h('div', { class: 'gl' });
+  const view = new CubeView(gl, state);
+  const overlay = h('div', { class: 'overlay' });
+  const controls = h('div', { class: 'controls' });
+  const stage3d = h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, overlay, controls);
+  const side = h('div', { class: 'col' });
+  const split = h('div', { class: 'split' }, stage3d, side);
+
+  const modeBtn = (m: Mode, ic: 'foot' | 'feet' | 'route', label: string) =>
+    h(
+      'button',
+      {
+        class: 'chip' + (mode === m ? ' on' : ''),
+        'aria-pressed': String(mode === m),
+        'aria-label': label,
+        on: {
+          click: () => {
+            if (mode === m) return;
+            mode = m;
+            const d = load();
+            d.settings.mode = m;
+            save(d);
+            replan();
+          },
+        },
+      },
+      icon(ic),
+      h('span', {}, label),
+    );
+
+  const header = () =>
+    topBar(
+      o.title,
+      () => {
+        o.onBack();
+      },
+      o.allowModes === false ? null : h('div', { class: 'row', role: 'group', 'aria-label': 'Cách học', style: 'gap:6px;flex-wrap:wrap;justify-content:flex-end' }, modeBtn('step', 'foot', 'Từng bước'), modeBtn('group', 'feet', 'Theo nhóm'), modeBtn('stage', 'route', 'Cả chặng')),
+    );
+
+  function replan() {
+    steps = o.plan(state);
+    units = buildUnits(steps, mode);
+    idx = 0;
+    history = [];
+    undoUnit = undefined;
+    render();
+  }
+
+  function currentUnit(): Unit | undefined {
+    return undoUnit ?? units[idx];
+  }
+
+  function marksFor(s: CubeState, step: PlanStep | undefined) {
+    if (!step?.target) return { focus: stepFocus(s, step) };
+    const t = findPiece(s, step.target);
+    return { star: t ? [...t.faceletOf.values()] : [], home: pieceHome(s, step.target) ? [] : [...homeFacelets(s, step.target).values()], focus: stepFocus(s, step) };
+  }
+
+  async function playLoop() {
+    const my = ++loopToken;
+    const u = currentUnit();
+    if (!u) return;
+    const step = steps[u.step];
+    const ms = SPEED_MS[speed];
+    while (my === loopToken) {
+      let s = state;
+      view.setState(s);
+      view.setMarks(marksFor(s, step));
+      for (const m of u.moves) {
+        if (my !== loopToken) return;
+        view.showArrow(m);
+        await wait(ms * 0.7);
+        if (my !== loopToken) return;
+        while (paused && my === loopToken) await wait(100);
+        await view.animateMove(m, ms);
+        s = applyAlg(s, [m]);
+        view.setMarks(marksFor(s, step));
+      }
+      view.showArrow(undefined);
+      await wait(1300);
+      while (paused && my === loopToken) await wait(100);
+    }
+  }
+
+  function stopLoop() {
+    loopToken++;
+    view.cancelAnimation();
+  }
+
+  function render() {
+    clear(root);
+    clear(side);
+    clear(overlay);
+    clear(controls);
+    root.append(header(), split);
+    const u = currentUnit();
+    if (!u) {
+      finish();
+      return;
+    }
+    const step = steps[u.step];
+    const before = state;
+    const after = applyAlg(state, u.moves);
+
+    // lớp phủ trên khối 3D: cách cầm + tiến độ
+    const up = centerColor(state, 'U');
+    overlay.append(
+      holdBadge(up, centerColor(state, 'F'), centerColor(state, 'R')),
+      h(
+        'div',
+        { class: 'dots', 'aria-label': `Bước ${idx + 1} trên ${units.length}` },
+        ...units.slice(0, 24).map((_, i) => h('span', { class: 'dot' + (i < idx ? ' done' : i === idx ? ' now' : '') })),
+      ),
+    );
+    // điều khiển animation
+    const pauseBtn = h('button', { class: 'chip', 'aria-label': paused ? 'Chạy tiếp' : 'Tạm dừng', on: { click: () => { paused = !paused; render(); } } }, icon(paused ? 'play' : 'pause'));
+    const replayBtn = h('button', { class: 'chip', 'aria-label': 'Xem lại', on: { click: () => { paused = false; stopLoop(); playLoop(); } } }, icon('replay'));
+    const sp = (v: Speed, ic: 'turtle' | 'rabbit' | 'feet', label: string) =>
+      h('button', { class: 'chip' + (speed === v ? ' on' : ''), 'aria-label': label, 'aria-pressed': String(speed === v), on: { click: () => { speed = v; const d = load(); d.settings.speed = v; save(d); render(); } } }, icon(ic));
+    const viewBtn = h('button', { class: 'chip', 'aria-label': 'Nhìn lại từ phía trước', on: { click: () => view.resetView() } }, icon('eye'));
+    controls.append(pauseBtn, replayBtn, sp('slow', 'turtle', 'Chậm'), sp('mid', 'feet', 'Vừa'), sp('fast', 'rabbit', 'Nhanh'), viewBtn);
+
+    if (verifying) {
+      renderVerify(step, after);
+      return;
+    }
+
+    // lời cô
+    let main: string;
+    let sub: string | undefined;
+    if (u.undo) {
+      main = 'Mình xoay ngược lại nhé!';
+      sub = u.moves.length === 1 ? moveSay(u.moves[0]) : `Làm theo ${u.moves.length} lượt`;
+    } else if (u.moves.length === 1) {
+      main = moveSay(u.moves[0]) + '!';
+      sub = step.say;
+    } else {
+      main = step.say;
+      sub = mode === 'stage' ? `Xem hết cả chặng (${u.moves.length} lượt), rồi con làm theo nhé` : `Làm ${u.moves.length} lượt liền nhau`;
+    }
+    side.append(teacher(main, sub));
+
+    // Trước → Sau
+    const t = step?.target;
+    const starB = t ? [...(findPiece(before, t)?.faceletOf.values() ?? [])] : [];
+    const starA = t ? [...(findPiece(after, t)?.faceletOf.values() ?? [])] : [];
+    side.append(
+      h(
+        'div',
+        { class: 'card ba' },
+        h('div', { class: 'cap' }, h('span', {}, 'Trước'), isoCube(before, { size: 150, star: starB, label: 'Rubik trước khi xoay' })),
+        h('div', { class: 'arrow' }, svgArrow()),
+        h('div', { class: 'cap' }, h('span', {}, 'Sau'), isoCube(after, { size: 150, star: starA, label: 'Rubik sau khi xoay' })),
+      ),
+    );
+
+    side.append(
+      h('button', { class: 'big', on: { click: done } }, icon('check'), 'Con làm xong rồi'),
+      h(
+        'div',
+        { class: 'row' },
+        h('button', { class: 'pill outline grow', disabled: history.length === 0 && !undoUnit ? true : undefined, style: history.length === 0 && !undoUnit ? 'opacity:.45' : '', on: { click: undo } }, icon('undo'), 'Hoàn tác'),
+        h('button', { class: 'pill danger grow', on: { click: lost } }, icon('lost'), 'Con bị lạc'),
+      ),
+    );
+    // gợi ý Explorer sau 3 nhóm làm đúng liên tiếp (không bắt buộc)
+    if (mode === 'step' && load().cleanStreak >= 3 && o.allowModes !== false) {
+      side.append(
+        h('button', { class: 'pill', on: { click: () => { mode = 'group'; const d = load(); d.settings.mode = 'group'; d.cleanStreak = 0; save(d); replan(); } } }, icon('feet'), 'Con giỏi lắm! Thử làm theo nhóm nhé?'),
+      );
+    }
+    stopLoop();
+    if (!paused) playLoop();
+    else {
+      view.setState(state);
+      view.setMarks(marksFor(state, step));
+      view.showArrow(u.moves[0]);
+    }
+  }
+
+  function renderVerify(step: PlanStep, _after: CubeState) {
+    stopLoop();
+    view.setState(state);
+    view.showArrow(undefined);
+    view.setMarks(marksFor(state, step));
+    side.append(
+      teacher('Rubik của con có giống hình này không?', 'Nhìn mặt trên, mặt trước và mặt bên phải nhé'),
+      h('div', { class: 'card', style: 'display:flex;justify-content:center' }, isoCube(state, { size: 220, star: step?.target ? [...(findPiece(state, step.target)?.faceletOf.values() ?? [])] : [], label: 'Rubik đúng sau bước này' })),
+      h(
+        'div',
+        { class: 'row' },
+        h('button', { class: 'big green grow', on: { click: () => { verifying = false; render(); } } }, icon('check'), 'Giống'),
+        h('button', { class: 'big grow', style: 'background:#fff1f1;color:#9B1C1C;box-shadow:0 6px 0 #f2b8b8', on: { click: () => { verifying = false; lost(); } } }, icon('lost'), 'Khác'),
+      ),
+    );
+  }
+
+  function done() {
+    const u = currentUnit();
+    if (!u) return;
+    if (u.undo) {
+      const prev = history.pop()!;
+      state = prev.state;
+      idx = prev.idx;
+      undoUnit = undefined;
+      setCube(state);
+      log({ type: 'undo', stage: o.stage, moves: u.moves.map((m) => m.base + (m.turns === -1 ? "'" : m.turns === 2 ? '2' : '')).join(' ') });
+      render();
+      return;
+    }
+    history.push({ state, idx });
+    state = applyAlg(state, u.moves);
+    setCube(state);
+    log({ type: 'done-unit', stage: o.stage, moves: u.moves.map((m) => m.base + (m.turns === -1 ? "'" : m.turns === 2 ? '2' : '')).join(' ') });
+    idx++;
+    say('Giỏi quá!');
+    // kiểm tra cuối mỗi bước (Starter) / mỗi nhóm (Explorer) / cả chặng
+    const needCheck = u.lastOfStep || mode !== 'step';
+    if (needCheck) {
+      const d = load();
+      d.cleanStreak++;
+      save(d);
+      verifying = true;
+    }
+    render();
+  }
+
+  function undo() {
+    if (undoUnit) return;
+    const prev = history[history.length - 1];
+    if (!prev) return;
+    undoCount++;
+    const u = units[prev.idx];
+    undoUnit = { moves: invertAlg(u.moves), step: u.step, lastOfStep: false, undo: true };
+    const d = load();
+    d.cleanStreak = 0;
+    save(d);
+    render();
+  }
+
+  function lost() {
+    stopLoop();
+    lostCount++;
+    const d = load();
+    d.cleanStreak = 0;
+    save(d);
+    log({ type: 'lost', stage: o.stage, state: state.join('') });
+    o.onLost(
+      state,
+      (actual) => {
+        state = actual;
+        setCube(state);
+        replan();
+      },
+      history.length > 0,
+      () => {
+        undo();
+      },
+    );
+  }
+
+  function finish() {
+    stopLoop();
+    view.setState(state);
+    view.setMarks({});
+    view.showArrow(undefined);
+    o.onFinish({ lost: lostCount, undos: undoCount, ms: Date.now() - t0 });
+  }
+
+  render();
+  return {
+    el: root,
+    dispose: () => {
+      stopLoop();
+      view.dispose();
+    },
+  };
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+function svgArrow() {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 56 40');
+  s.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', 'M4 20h44M34 6l14 14-14 14');
+  p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', 'currentColor');
+  p.setAttribute('stroke-width', '5');
+  p.setAttribute('stroke-linecap', 'round');
+  p.setAttribute('stroke-linejoin', 'round');
+  s.append(p);
+  return s;
+}
