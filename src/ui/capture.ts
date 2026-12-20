@@ -1,181 +1,222 @@
 /**
- * Chụp lại Rubik bằng camera, từng mặt một, có hình 3D hướng dẫn cầm.
- * Nhận diện màu đơn giản, chạy hoàn toàn trên máy (không gửi ảnh đi đâu):
- *  - Lấy màu trung bình ở 9 ô của khung lưới.
- *  - Sau khi chụp đủ 6 mặt, gán mỗi ô vào màu của TÂM gần nhất (tâm biết trước màu).
- *  - Mở lưới sửa màu để bố mẹ/bé chỉnh, rồi kiểm tra hợp lệ.
+ * Chụp lại Rubik bằng camera, từng mặt một — chạy hoàn toàn trên máy, không gửi ảnh đi đâu.
+ *
+ * Luồng (mỗi mặt):
+ *  1. Camera + lưới + hình 3D hướng dẫn cầm → bấm "Chụp".
+ *  2. Ngay lập tức: ẢNH VỪA CHỤP đặt cạnh 9 Ô CÔ ĐỌC ĐƯỢC. Ô nào sai, chạm vào
+ *     ô đó → đổi sang màu đoán tiếp theo (không cần đọc chữ). "Đúng rồi" → mặt sau.
+ *  3. Đủ 6 mặt: cân lại để mỗi màu đủ 9 ô, ô nào bị đổi thì nhấp nháy để xem lại,
+ *     vẫn có ảnh chụp bên cạnh từng mặt. Hợp lệ → "Đúng rồi, học tiếp".
+ * Mặt trắng chụp đầu tiên để cân bằng trắng theo ánh đèn trong nhà.
  */
 import { FACES, applyAlg, centerIndex, type Color, type CubeState, type FaceName } from '../core/cube';
-import { validateState } from '../core/validate';
+import { validateState, COLOR_NAME } from '../core/validate';
 import { COLOR_CSS } from '../three/CubeView';
 import { say } from '../voice';
-import { COLOR_NAME } from '../core/validate';
 import { h, clear } from './dom';
 import { icon } from './icons';
 import { isoCube } from './iso';
 import { teacher, topBar, swatch } from './components';
-import { classify } from '../core/colors';
+import { balance, classifyAll, classifyFace, medianRGB, type Guess, type RGB } from '../core/colors';
 import { colorEditor } from './editor';
 import type { Screen } from './router';
 
-const ORDER: FaceName[] = ['F', 'R', 'B', 'L', 'U', 'D'];
+const ORDER: FaceName[] = ['U', 'F', 'R', 'B', 'L', 'D'];
 
 /** Cách đưa mặt `f` về phía trước để camera thấy (chỉ để vẽ hình hướng dẫn). */
 const SHOW: Record<FaceName, string> = { F: '', R: 'y', B: 'y2', L: "y'", U: "x'", D: 'x' };
+const UP_OF: Record<FaceName, FaceName> = { U: 'B', D: 'F', F: 'U', R: 'U', B: 'U', L: 'U' };
 
 export function captureScreen(expected: CubeState, onBack: () => void, onDone: (s: CubeState) => void): Screen {
   const root = h('div', { class: 'screen' });
-  const samples: (number[] | undefined)[] = new Array(54);
+  const samples: (RGB | undefined)[] = new Array(54);
+  const photos: (HTMLCanvasElement | undefined)[] = new Array(6);
+  const colors: Color[] = [...expected];
+  const guesses: (Guess | undefined)[] = new Array(54);
+  const tapped = new Set<number>();
   let k = 0;
   let stream: MediaStream | undefined;
   const video = h('video', { class: 'cam', autoplay: true, playsinline: true, muted: true });
   const flash = h('div', { class: 'camflash' });
   const camBox = h('div', { class: 'camwrap' }, video, h('div', { class: 'camgrid', 'aria-hidden': 'true' }, ...Array.from({ length: 9 }, () => h('div'))), flash);
-
+  const centerOf = (f: FaceName) => expected[centerIndex(f)];
   const stop = () => stream?.getTracks().forEach((t) => t.stop());
 
   async function start() {
+    if (stream) return;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
       video.srcObject = stream;
       await video.play().catch(() => {});
     } catch {
-      renderEditor('Không mở được camera. Con nhờ bố mẹ chạm vào từng ô để tô màu nhé.');
+      renderEditor('Không mở được camera. Nhờ bố mẹ chạm vào từng ô để đổi màu nhé.');
     }
   }
 
-  /** 6 ô nhỏ cho thấy đã chụp mặt nào (màu thật vừa chụp). */
-  function facesStrip() {
-    return h(
-      'div',
-      { class: 'faces6', 'aria-label': `Đã chụp ${k} trên 6 mặt` },
-      ...ORDER.map((f, i) => {
-        const fi = FACES.indexOf(f);
-        const done = i < k;
-        return h(
-          'div',
-          { class: 'mini' + (i === k ? ' now' : '') + (done ? '' : ' empty') },
-          ...Array.from({ length: 9 }, (_, j) => {
-            const smp = samples[fi * 9 + j];
-            const bg = done && smp ? `rgb(${smp.map((v) => Math.round(v)).join(',')})` : j === 4 ? COLOR_CSS[expected[centerIndex(f)]] : '#D5DAE3';
-            return h('span', { style: `background:${bg}` });
-          }),
-        );
-      }),
-    );
+  function strip() {
+    return h('div', { class: 'faces6', 'aria-label': `Đã chụp ${k} trên 6 mặt` }, ...ORDER.map((f, i) => {
+      const fi = FACES.indexOf(f);
+      return h('div', { class: 'mini' + (i === k ? ' now' : '') + (i < k ? '' : ' empty') }, ...Array.from({ length: 9 }, (_, j) => h('span', { style: `background:${i < k || j === 4 ? COLOR_CSS[colors[fi * 9 + j]] : '#D5DAE3'}` })));
+    }));
   }
 
   function snap() {
     const vw = video.videoWidth, vh = video.videoHeight;
-    if (!vw) {
-      say('Camera chưa sẵn sàng, con chờ một chút nhé', true);
-      return;
-    }
+    if (!vw) { say('Camera chưa sẵn sàng, con chờ một chút nhé', true); return; }
     const c = document.createElement('canvas');
     c.width = vw; c.height = vh;
     const g = c.getContext('2d', { willReadFrequently: true })!;
     g.drawImage(video, 0, 0);
-    // Khung camera là hình vuông, video phủ kín (object-fit: cover), lưới chiếm 76% ở giữa (inset 12%).
+    // Khung camera vuông, video phủ kín (object-fit: cover), lưới chiếm 76% ở giữa.
     const box = camBox.getBoundingClientRect();
     const scale = Math.max(box.width / vw, box.height / vh);
     const side = (box.width * 0.76) / scale;
     const x0 = vw / 2 - side / 2, y0 = vh / 2 - side / 2;
-    const fi = FACES.indexOf(ORDER[k]);
+    const f = ORDER[k];
+    const fi = FACES.indexOf(f);
+    const face: RGB[] = [];
     for (let r = 0; r < 3; r++)
       for (let col = 0; col < 3; col++) {
         const cx = x0 + (col + 0.5) * (side / 3), cy = y0 + (r + 0.5) * (side / 3);
-        const w = Math.max(2, Math.round(side / 10));
-        const d = g.getImageData(Math.round(cx - w / 2), Math.round(cy - w / 2), w, w).data;
-        let R = 0, G = 0, B = 0, n = 0;
-        for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; n++; }
-        samples[fi * 9 + r * 3 + col] = [R / n, G / n, B / n];
+        const w = Math.max(3, Math.round(side / 9));
+        face.push(medianRGB(g.getImageData(Math.round(cx - w / 2), Math.round(cy - w / 2), w, w).data));
       }
+    // ảnh cắt đúng vùng lưới để so với kết quả
+    const ph = document.createElement('canvas');
+    ph.width = ph.height = 240;
+    ph.getContext('2d')!.drawImage(c, x0, y0, side, side, 0, 0, 240, 240);
+    photos[fi] = ph;
+    face.forEach((v, j) => (samples[fi * 9 + j] = v));
+    // đoán ngay mặt này với các tâm đã biết
+    const known: Partial<Record<Color, RGB>> = {};
+    for (const F of FACES) { const s = samples[FACES.indexOf(F) * 9 + 4]; if (s) known[centerOf(F)] = s; }
+    classifyFace(face, centerOf(f), known).forEach((gs, j) => { guesses[fi * 9 + j] = gs; colors[fi * 9 + j] = j === 4 ? centerOf(f) : gs.ranked[0]; tapped.delete(fi * 9 + j); });
     flash.classList.add('on');
     requestAnimationFrame(() => requestAnimationFrame(() => flash.classList.remove('on')));
-    k++;
-    if (k >= 6) {
-      stop();
-      const centers = FACES.map((F) => expected[centerIndex(F)]);
-      showResult(classify(samples as number[][], centers));
-    } else {
-      say(`Chụp xong mặt ${k}. Giờ tới mặt ${k + 1} nhé!`);
-      render();
-    }
+    renderCheck();
   }
 
-  function render() {
+  /** Lưới 3x3 chạm để đổi màu; bên cạnh là ảnh thật. */
+  function faceGrid(fi: number, cell: number, blink: Set<number> = new Set()) {
+    const grid = h('div', { class: 'tapgrid', style: `--c:${cell}px`, role: 'group', 'aria-label': 'Chạm vào ô sai để đổi màu' });
+    for (let j = 0; j < 9; j++) {
+      const i = fi * 9 + j;
+      const btn = h('button', {
+        class: 'tapcell' + (blink.has(i) ? ' bad' : '') + (j === 4 ? ' center' : ''),
+        style: `background:${COLOR_CSS[colors[i]]}`,
+        'aria-label': `Ô ${j + 1}: ${COLOR_NAME[colors[i]]}. Chạm để đổi màu`,
+        disabled: j === 4 ? true : undefined,
+        on: { click: () => {
+          const order = guesses[i]?.ranked ?? (['W', 'Y', 'O', 'R', 'G', 'B'] as Color[]);
+          const cur = order.indexOf(colors[i]);
+          colors[i] = order[(cur + 1) % order.length];
+          tapped.add(i);
+          blink.delete(i);
+          btn.style.background = COLOR_CSS[colors[i]];
+          btn.classList.remove('bad');
+          btn.setAttribute('aria-label', `Ô ${j + 1}: ${COLOR_NAME[colors[i]]}. Chạm để đổi màu`);
+        } },
+      });
+      grid.append(btn);
+    }
+    return grid;
+  }
+
+  function compare(fi: number, cell: number, blink?: Set<number>) {
+    const ph = photos[fi];
+    const img = ph ? (() => { const c = document.createElement('canvas'); c.width = c.height = 240; c.getContext('2d')!.drawImage(ph, 0, 0); c.className = 'photo'; c.style.width = c.style.height = `${cell * 3 + 12}px`; return c; })() : h('div');
+    return h('div', { class: 'compare-face' },
+      h('div', { class: 'col', style: 'align-items:center;gap:4px' }, icon('camera'), img),
+      h('div', { class: 'arrowsm', 'aria-hidden': 'true' }, '→'),
+      h('div', { class: 'col', style: 'align-items:center;gap:4px' }, h('span', { class: 'muted', style: 'font-size:14px' }, 'Cô đọc'), faceGrid(fi, cell, blink)),
+    );
+  }
+
+  function renderLive() {
     clear(root);
     const f = ORDER[k];
-    const centerC = expected[centerIndex(f)];
-    const upFace: FaceName = f === 'U' ? 'B' : f === 'D' ? 'F' : 'U';
-    const upC = expected[centerIndex(upFace)];
-    const guide = applyAlg(expected, SHOW[f]); // khối đã xoay để mặt cần chụp ở phía trước
+    const centerC = centerOf(f);
+    const upC = centerOf(UP_OF[f]);
     root.append(
       topBar(`Chụp mặt ${k + 1}/6`, () => { stop(); onBack(); }),
-      h(
-        'div',
-        { class: 'split' },
-        h('section', { class: 'card col', style: 'align-items:stretch' }, camBox, facesStrip(), h('button', { class: 'big blue', on: { click: snap } }, icon('camera'), `Chụp mặt ${k + 1}`)),
-        h(
-          'div',
-          { class: 'col' },
-          teacher(`Quay mặt có tâm ${COLOR_NAME[centerC]} vào camera`, `Tâm ${COLOR_NAME[upC]} ở phía trên. Cho Rubik nằm vừa trong khung lưới.`),
-          h('div', { class: 'card row', style: 'justify-content:center' }, isoCube(guide, { size: 150, label: 'Cầm Rubik như hình' }), h('div', { class: 'col', style: 'align-items:center;gap:6px' }, swatch(centerC), h('span', { class: 'muted' }, 'nhìn vào camera'), swatch(upC, true), h('span', { class: 'muted' }, 'ở trên'))),
-          h('div', { class: 'row' },
-            k > 0 ? h('button', { class: 'pill outline grow', on: { click: () => { k--; render(); } } }, icon('undo'), 'Chụp lại mặt vừa rồi') : null,
-            h('button', { class: 'pill outline grow', on: { click: () => { stop(); renderEditor('Chạm vào từng ô để tô màu nhé.'); } } }, icon('palette'), 'Tô màu bằng tay'),
-          ),
+      h('div', { class: 'split' },
+        h('section', { class: 'card col', style: 'align-items:stretch' }, camBox, strip(), h('button', { class: 'big blue', on: { click: snap } }, icon('camera'), `Chụp mặt ${k + 1}`)),
+        h('div', { class: 'col' },
+          teacher(`Quay mặt có tâm ${COLOR_NAME[centerC]} vào camera`, `Tâm ${COLOR_NAME[upC]} ở phía trên. Cho Rubik nằm vừa khung lưới, chỗ sáng, không chói.`),
+          h('div', { class: 'card row', style: 'justify-content:center' }, isoCube(applyAlg(expected, SHOW[f]), { size: 150, label: 'Cầm Rubik như hình' }), h('div', { class: 'col', style: 'align-items:center;gap:6px' }, swatch(centerC), h('span', { class: 'muted' }, 'nhìn vào camera'), swatch(upC, true), h('span', { class: 'muted' }, 'ở trên'))),
+          h('button', { class: 'pill outline', on: { click: () => { stop(); renderEditor('Chạm vào từng ô để đổi màu nhé.'); } } }, icon('palette'), 'Tô màu bằng tay'),
         ),
       ),
     );
     video.play().catch(() => {});
   }
 
-  /** Sau mặt thứ 6: cho xem kết quả, một nút chính "Đúng rồi" để đi tiếp. */
-  function showResult(guess: Color[]) {
+  function renderCheck() {
     clear(root);
-    const v = validateState(guess);
-    const back = applyAlg(guess, "x2 y'"); // 3 mặt còn lại: dưới (trên hình), trái (trước), sau (phải)
-    const views = h('div', { class: 'card row wrap', style: 'justify-content:center' },
-      h('div', { class: 'cap col', style: 'align-items:center;gap:4px' }, isoCube(guess, { size: 170, label: 'Mặt trên, trước, phải' }), h('span', { class: 'muted' }, 'Trên · trước · phải')),
-      h('div', { class: 'cap col', style: 'align-items:center;gap:4px' }, isoCube(back, { size: 170, label: 'Mặt dưới, trái, sau' }), h('span', { class: 'muted' }, 'Dưới · trái · sau')),
+    const fi = FACES.indexOf(ORDER[k]);
+    say('Con so ảnh với các ô cô đọc nhé. Ô nào sai, con chạm vào ô đó để đổi màu.');
+    root.append(
+      topBar(`Kiểm tra mặt ${k + 1}/6`, () => { stop(); onBack(); }),
+      teacher('Ô nào khác ảnh, con chạm vào để đổi màu', 'Chạm nhiều lần cho tới khi đúng màu', false),
+      h('div', { class: 'card', style: 'display:flex;justify-content:center' }, compare(fi, Math.max(30, Math.min(64, Math.floor((Math.min(window.innerWidth, 900) - 110) / 7))))),
+      h('div', { class: 'row' },
+        h('button', { class: 'pill outline grow', on: { click: () => renderLive() } }, icon('camera'), 'Chụp lại'),
+        h('button', { class: 'big green grow', on: { click: () => { k++; if (k >= 6) { stop(); finish(); } else renderLive(); } } }, icon('check'), 'Đúng rồi'),
+      ),
     );
-    if (v.ok) {
-      root.append(
-        topBar('Cô đọc được Rubik rồi!', () => { stop(); onBack(); }),
-        teacher('Rubik của con giống hình này không?', 'Đúng thì bấm nút xanh để học tiếp'),
-        views,
-        h('button', { class: 'big green', on: { click: () => onDone(guess) } }, icon('check'), 'Đúng rồi, học tiếp'),
-        h('div', { class: 'row' },
-          h('button', { class: 'pill outline grow', on: { click: () => renderEditor('Chạm màu ở bảng, rồi chạm ô sai để sửa nhé.', guess) } }, icon('palette'), 'Sửa màu'),
-          h('button', { class: 'pill outline grow', on: { click: restart } }, icon('camera'), 'Chụp lại từ đầu'),
-        ),
-      );
-    } else {
-      root.append(
-        topBar('Có vài ô cô đọc chưa đúng', () => { stop(); onBack(); }),
-        teacher('Có vài ô cô đọc chưa đúng. Nhờ bố mẹ sửa giúp nhé!', 'Ô nhấp nháy là ô cô nghi bị sai'),
-        h('div', { class: 'row' }, h('button', { class: 'pill outline grow', on: { click: restart } }, icon('camera'), 'Chụp lại từ đầu')),
-        h('div', { class: 'card scroll' }, colorEditor(guess, (s) => onDone(s), { doneLabel: 'Đúng rồi, học tiếp', showIssues: true })),
-      );
-    }
+  }
+
+  /** Đủ 6 mặt: cân lại các ô chưa chạm để mỗi màu đủ 9 ô; ô bị đổi thì nhấp nháy. */
+  function finish() {
+    const centers = FACES.map((F) => centerOf(F));
+    const all = classifyAll(samples as RGB[], centers);
+    const before = [...colors];
+    balance(colors, all.guesses, (i) => i % 9 === 4 || tapped.has(i));
+    for (let i = 0; i < 54; i++) if (i % 9 !== 4 && !tapped.has(i)) guesses[i] = { ...all.guesses[i], ranked: [colors[i], ...all.guesses[i].ranked.filter((c) => c !== colors[i])] };
+    const changed = new Set<number>();
+    for (let i = 0; i < 54; i++) if (before[i] !== colors[i]) changed.add(i);
+    renderResult(changed);
+  }
+
+  function renderResult(blink: Set<number>) {
+    clear(root);
+    const v = validateState(colors);
+    const bad = new Set<number>([...blink, ...(v.ok ? [] : v.issues.flatMap((x) => x.facelets).filter((i) => i % 9 !== 4))]);
+    const ok = v.ok && blink.size === 0;
+    root.append(
+      topBar(ok ? 'Cô đọc xong rồi!' : 'Xem lại các ô nhấp nháy', () => { stop(); onBack(); }),
+      teacher(ok ? 'Rubik của con đúng như hình này rồi!' : 'Ô nhấp nháy có thể sai. So với ảnh, chạm vào ô để đổi màu.', undefined),
+      h('div', { class: 'card scroll' }, h('div', { class: 'faces-review' }, ...ORDER.map((f) => compare(FACES.indexOf(f), Math.max(26, Math.min(34, Math.floor((window.innerWidth - 120) / 7))), bad)))),
+      h('div', { class: 'row' },
+        h('button', { class: 'pill outline grow', on: { click: restart } }, icon('camera'), 'Chụp lại từ đầu'),
+        h('button', { class: 'big green grow', on: { click: () => {
+          const r = validateState(colors);
+          if (r.ok) onDone([...colors]);
+          else { say('Vẫn còn ô chưa đúng. Con xem các ô nhấp nháy nhé.', true); renderResult(new Set(r.issues.flatMap((x) => x.facelets))); }
+        } } }, icon('check'), 'Đúng rồi, học tiếp'),
+      ),
+    );
+    if (!ok) say('Có vài ô cô chưa chắc. Con so với ảnh và chạm vào ô nhấp nháy để đổi màu nhé.');
   }
 
   function restart() {
     k = 0;
     samples.fill(undefined);
-    render();
+    photos.fill(undefined);
+    tapped.clear();
+    colors.splice(0, 54, ...expected);
+    renderLive();
     start();
   }
 
-  function renderEditor(msg: string, guess?: Color[]) {
+  function renderEditor(msg: string) {
     clear(root);
-    root.append(topBar('Sửa màu', () => { stop(); onBack(); }), teacher(msg), h('div', { class: 'card scroll' }, colorEditor(guess ?? expected, (s) => onDone(s), { doneLabel: 'Đúng rồi, học tiếp', showIssues: true })));
+    root.append(topBar('Sửa màu', () => { stop(); onBack(); }), teacher(msg), h('div', { class: 'card scroll' }, colorEditor(colors, (s) => onDone(s), { doneLabel: 'Đúng rồi, học tiếp', showIssues: true })));
   }
 
   if (typeof navigator.mediaDevices?.getUserMedia === 'function') {
-    render();
+    renderLive();
     start();
-  } else renderEditor('Máy này không có camera. Chạm vào từng ô để tô màu nhé.');
+  } else renderEditor('Máy này không có camera. Chạm vào từng ô để đổi màu nhé.');
   return { el: root, dispose: stop };
 }

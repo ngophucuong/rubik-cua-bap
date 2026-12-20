@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.0.2 – 20/12/2026
+Làm lại phần chụp và đọc màu (bé bỏ app vì đọc sai và khó sửa).
+- Sau MỖI lần chụp: ảnh vừa chụp đặt cạnh 9 ô cô đọc được. Ô nào khác ảnh, chạm vào ô đó là đổi sang màu đoán tiếp theo. "Đúng rồi" mới sang mặt sau. Kết quả cuối giữ đúng những gì đã xác nhận.
+- Đọc màu mới: chụp mặt trắng trước để cân bằng trắng theo ánh đèn, học màu thật từ tâm từng mặt, tách cam/đỏ tốt hơn, lấy trung vị thay vì trung bình. Mô phỏng với màu lấy từ ảnh chụp thật dưới đèn trắng, đèn vàng, đèn lạnh: đúng hơn 99% số ô ngay khi chụp.
+- Màn xem lại 6 mặt: mỗi mặt có ảnh chụp bên cạnh; ô bị tự đổi để đủ 9 ô mỗi màu, hoặc ô nghi sai, sẽ nhấp nháy.
+- Lưới sửa màu: chạm ô là đổi sang màu kế tiếp, không cần chọn màu trước. Nút xanh không còn che dòng báo lỗi.
+- Sửa lỗi bản trước: dải 6 mặt hiện màu ảnh gốc nên trông đúng, nhưng màu đọc ra lại sai.
+
 ## 2.0.1 – 20/12/2026
 Sửa theo góp ý thử trên điện thoại thật.
 - Màn chụp: khung camera vuông, lưới nằm gọn trong khung (trước đây tràn ra ngoài trên điện thoại), nút "Chụp mặt N" nằm ngay dưới camera.

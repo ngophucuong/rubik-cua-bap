@@ -21,7 +21,7 @@ const FACE_LABEL: Record<FaceName, string> = { U: 'Trên', D: 'Dưới', F: 'Tr�
 export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, opts: { highlightFace?: FaceName; doneLabel?: string; showIssues?: boolean } = {}) {
   let s: Color[] = [...initial];
   const undo: Color[][] = [];
-  let paint: Color = 'W';
+  let paint: Color | null = null; // chưa chọn màu: chạm ô là đổi sang màu kế tiếp
   let bad = new Set<number>(opts.showIssues ? validateState(initial).issues.flatMap((x) => x.facelets) : []);
   const wrap = h('div', { class: 'col' });
 
@@ -36,7 +36,7 @@ export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, 
           style: `background:${COLOR_CSS[c]}`,
           'aria-label': 'Màu ' + COLOR_NAME[c],
           'aria-pressed': String(paint === c),
-          on: { click: () => { paint = c; render(); } },
+          on: { click: () => { paint = paint === c ? null : c; render(); } },
         }),
       ),
     );
@@ -59,9 +59,9 @@ export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, 
               disabled: k === 4 ? true : undefined,
               on: {
                 click: () => {
-                  if (k === 4 || s[i] === paint) return;
+                  if (k === 4) return;
                   undo.push([...s]);
-                  s[i] = paint;
+                  s[i] = paint ?? COLORS[(COLORS.indexOf(s[i]) + 1) % COLORS.length];
                   bad.delete(i);
                   render();
                 },
@@ -101,7 +101,6 @@ export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, 
         'button',
         {
           class: 'big green',
-          style: 'position:sticky;bottom:0',
           on: {
             click: () => {
               const r = validateState(s);
