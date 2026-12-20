@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.0.1 – 20/12/2026
+Sửa theo góp ý thử trên điện thoại thật.
+- Màn chụp: khung camera vuông, lưới nằm gọn trong khung (trước đây tràn ra ngoài trên điện thoại), nút "Chụp mặt N" nằm ngay dưới camera.
+- Màn chụp: dải 6 mặt cho thấy đã chụp mặt nào (màu vừa chụp), nút "Chụp lại mặt vừa rồi", có tiếng báo sau mỗi lần chụp.
+- Chụp xong mặt 6: màn kết quả cho xem cả 6 mặt, một nút chính "Đúng rồi, học tiếp"; nếu có ô đọc sai thì mở ngay lưới sửa màu với ô nghi vấn nhấp nháy.
+- Bấm Học: vào thẳng chặng đang học. Chỉ khi Rubik đã xếp xong mới hỏi "Đang xáo / Xếp xong". Xáo xong thì vào học luôn.
+- Lưới sửa màu vừa màn hình điện thoại.
+
 ## 2.0.0 – 20/12/2026
 Viết lại trên mã nguồn mới, theo PRD 1.0 (bản cũ trên chatgpt.site không có mã nguồn để tiếp quản).
 

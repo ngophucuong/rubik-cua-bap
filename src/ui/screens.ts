@@ -78,11 +78,36 @@ export function homeScreen(): Screen {
     h(
       'div',
       { class: 'home-hero' },
-      h('button', { class: 'hero-btn learn', 'aria-label': 'Học', on: { click: () => show(mapScreen()) } }, isoCube(load().cube.state, { size: 220 }), h('span', { class: 'row' }, icon('book'), 'Học')),
+      h('button', { class: 'hero-btn learn', 'aria-label': 'Học', on: { click: startLearning } }, isoCube(load().cube.state, { size: 220 }), h('span', { class: 'row' }, icon('book'), 'Học')),
       h('button', { class: 'hero-btn play', 'aria-label': 'Bài tập', on: { click: () => show(practiceScreen()) } }, svgStarHouse(), h('span', { class: 'row' }, icon('star'), 'Bài tập')),
     ),
   );
   setTimeout(() => say('Chào Bắp! Hôm nay mình học hay chơi bài tập?'), 200);
+  return { el };
+}
+
+/** Bấm Học: vào thẳng chặng đang học. Chỉ khi Rubik đã xếp xong mới hỏi xáo trộn. */
+function startLearning() {
+  const cur = currentStage(load().cube.state);
+  if (cur !== 8) return learnStage(cur, () => show(mapScreen()), true);
+  show(startChooser());
+}
+
+function startChooser(): Screen {
+  const back = () => show(homeScreen());
+  const demo = applyAlg(solvedState(), randomScramble(12));
+  const el = h(
+    'div',
+    { class: 'screen' },
+    topBar('Rubik của con thế nào?', back),
+    teacher('Rubik của con đang xáo trộn hay đã xếp xong?'),
+    h(
+      'div',
+      { class: 'home-hero' },
+      h('button', { class: 'hero-btn play', 'aria-label': 'Đang xáo trộn: chụp Rubik', on: { click: () => show(captureScreen(load().cube.state, () => show(startChooser()), (s) => { setCube(s); log({ type: 'reenter', state: s.join('') }); startLearning(); })) } }, isoCube(demo, { size: 200 }), h('span', { class: 'row' }, icon('camera'), 'Đang xáo')),
+      h('button', { class: 'hero-btn learn', 'aria-label': 'Đã xếp xong: xáo trộn cùng cô', on: { click: () => show(scrambleScreen(back)) } }, isoCube(solvedState(), { size: 200 }), h('span', { class: 'row' }, icon('shuffle'), 'Xếp xong')),
+    ),
+  );
   return { el };
 }
 
@@ -307,7 +332,7 @@ export function scrambleScreen(back: () => void): Screen {
         onBack: back,
         onLost: lostFlow(() => back()),
         onFinish: () => {
-          celebrate('Xáo xong rồi! Giờ mình giải nhé!', 3, () => show(mapScreen()));
+          celebrate('Xáo xong rồi! Giờ mình giải nhé!', 3, () => startLearning());
         },
       }),
     );

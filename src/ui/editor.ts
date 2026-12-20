@@ -18,11 +18,11 @@ const LAYOUT: (FaceName | null)[][] = [
 ];
 const FACE_LABEL: Record<FaceName, string> = { U: 'Trên', D: 'Dưới', F: 'Trước', B: 'Sau', L: 'Trái', R: 'Phải' };
 
-export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, opts: { highlightFace?: FaceName; doneLabel?: string } = {}) {
+export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, opts: { highlightFace?: FaceName; doneLabel?: string; showIssues?: boolean } = {}) {
   let s: Color[] = [...initial];
   const undo: Color[][] = [];
   let paint: Color = 'W';
-  let bad = new Set<number>();
+  let bad = new Set<number>(opts.showIssues ? validateState(initial).issues.flatMap((x) => x.facelets) : []);
   const wrap = h('div', { class: 'col' });
 
   const render = () => {
@@ -40,7 +40,7 @@ export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, 
         }),
       ),
     );
-    const net = h('div', { class: 'net', style: '--cell: clamp(26px, 5.2vmin, 44px)' });
+    const net = h('div', { class: 'net', style: '--cell: max(18px, min(44px, calc((100vw - 110px) / 12), 5.2vmin))' });
     for (const row of LAYOUT)
       for (const f of row) {
         if (!f) {
@@ -101,6 +101,7 @@ export function colorEditor(initial: CubeState, onDone: (s: CubeState) => void, 
         'button',
         {
           class: 'big green',
+          style: 'position:sticky;bottom:0',
           on: {
             click: () => {
               const r = validateState(s);
