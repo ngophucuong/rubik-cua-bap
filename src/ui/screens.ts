@@ -40,7 +40,7 @@ import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
 import { TIPS, tipsListScreen } from './tips';
 import { memoBagScreen, memoCard } from './memos';
-import { celebrate, explainOnTap, holdBadge, pieceIcon, swatch, teacher, topBar } from './components';
+import { celebrate, colorToggle, explainOnTap, holdBadge, pieceIcon, swatch, teacher, topBar } from './components';
 import { clear, h } from './dom';
 import { colorEditor } from './editor';
 import { parentGate } from './gates';
@@ -573,6 +573,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
   const mark = (m: { home?: number[]; star?: number[]; numbers?: { facelet: number; n: number }[]; extra?: number[] }) =>
     view.setMarks({ home: m.home, star: m.star, numbers: m.numbers, focus: [...CENTERS, ...(m.extra ?? [])] });
   const stage3d = h('section', { class: 'stage3d' }, gl);
+  stage3d.append(colorToggle(view, () => render()));
   const side = h('div', { class: 'col scroll' });
   let home: Color[] | undefined;
   let picked: Color[] | undefined;

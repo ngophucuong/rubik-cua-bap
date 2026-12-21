@@ -2,6 +2,7 @@ import type { Color } from '../core/cube';
 import { pieceFaces } from '../core/pieceFaces';
 import { COLOR_CSS } from '../three/CubeView';
 import { say } from '../voice';
+import { load, save } from '../store';
 import { h, svg } from './dom';
 import { icon } from './icons';
 
@@ -122,4 +123,33 @@ export function explainOnTap<T extends HTMLElement>(el: T, text: () => string): 
   el.addEventListener('click', show);
   el.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') show(e); });
   return el;
+}
+
+
+/**
+ * Nút 👁 trên khung 3D: chuyển giữa Rubik đủ màu và Rubik xám (chỉ tô các viên cần xem).
+ * Lựa chọn được nhớ cho cả app (giống công tắc trong Góc bố mẹ).
+ */
+export function colorToggle(view: { setGreyOut(v: boolean): void }, after?: (full: boolean) => void): HTMLElement {
+  const isFull = () => load().settings.fullColor === true;
+  const btn = h('button', { class: 'chip colortog' }) as HTMLButtonElement;
+  const paint = () => {
+    const full = isFull();
+    btn.className = 'chip colortog' + (full ? ' full' : '');
+    btn.setAttribute('aria-pressed', String(full));
+    btn.setAttribute('aria-label', full ? 'Đang đủ màu. Chạm để chỉ tô màu cần xem' : 'Đang chỉ tô màu cần xem. Chạm để xem đủ màu');
+    btn.replaceChildren(h('span', { 'aria-hidden': 'true' }, full ? '🌈' : '🔍'), h('span', { class: 'padlbl' }, full ? 'Đủ màu' : 'Màu cần xem'));
+  };
+  btn.addEventListener('click', () => {
+    const d = load();
+    d.settings.fullColor = !isFull();
+    save(d);
+    const full = d.settings.fullColor === true;
+    view.setGreyOut(!full);
+    paint();
+    say(full ? 'Rubik đủ màu.' : 'Chỉ tô màu các bạn cần xem.', true);
+    after?.(full);
+  });
+  paint();
+  return btn;
 }

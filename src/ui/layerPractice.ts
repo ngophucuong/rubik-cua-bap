@@ -5,11 +5,12 @@
 import { FACELETS, applyMove, findPiece, type Color, type CubeState, type Move, type Vec3 } from '../core/cube';
 import { layerOf, makeColorTask, starPos, colorGoal, hintMove, type Layer } from '../core/layers';
 import { COLOR_NAME } from '../core/validate';
+import { load } from '../store';
 import { CubeView } from '../three/CubeView';
 import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
-import { explainOnTap, pieceIcon, teacher, topBar } from './components';
+import { colorToggle, explainOnTap, pieceIcon, teacher, topBar } from './components';
 import { movePad } from './pad';
 import { learnMemo, memoChip } from './memos';
 import type { Screen } from './router';
@@ -33,7 +34,7 @@ export function layerPracticeScreen(onBack: () => void): Screen {
   let task = makeColorTask(kind, level);
   let cube: CubeState = task.cube;
   const view = new CubeView(gl, cube);
-  view.greyOut = true;
+  view.greyOut = load().settings.fullColor !== true;
   view.autoTurn = false;
   view.setFit(2.7);
   let history: CubeState[] = [];
@@ -114,7 +115,7 @@ export function layerPracticeScreen(onBack: () => void): Screen {
         h('button', { class: 'chip' + (level === 2 ? ' on' : ''), on: { click: () => { level = 2; newTask(); } } }, '2 lượt 🏠'),
       ),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d layer3d', 'aria-label': 'Rubik 3D' }, gl, legend, goalCard(), memoChip('lentang')),
+        h('section', { class: 'stage3d layer3d', 'aria-label': 'Rubik 3D' }, gl, legend, goalCard(), memoChip('lentang'), colorToggle(view)),
         h('div', { class: 'col' },
           won
             ? teacher(history.length <= task.best ? '🎉 Giỏi quá! Đúng đường ngắn nhất!' : `🎉 Xong rồi! Con làm ${history.length} lượt.`, history.length <= task.best ? 'Làm bài mới nhé!' : `Đường ngắn nhất chỉ cần ${task.best} lượt. Thử lại nhé!`, false)

@@ -6,11 +6,12 @@ import { applyMove, findPiece, type Color, type CubeState, type Move } from '../
 import { homeFacelets, pieceHome } from '../core/solver';
 import { COLOR_NAME } from '../core/validate';
 import { makeHinter, reviewMoves, type PathFor, type Review } from '../core/virtual';
+import { load } from '../store';
 import { CubeView } from '../three/CubeView';
 import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
-import { explainOnTap, pieceIcon, teacher, topBar } from './components';
+import { colorToggle, explainOnTap, pieceIcon, teacher, topBar } from './components';
 import { moveIcon, movePad, moveSpoken } from './pad';
 import { learnMemo, memoChip } from './memos';
 import type { Screen } from './router';
@@ -46,7 +47,7 @@ export function virtualHomeScreen(o: VirtualOpts): Screen {
   const root = h('div', { class: 'screen play' });
   const gl = h('div', { class: 'gl' });
   const view = new CubeView(gl, o.start);
-  view.greyOut = true;
+  view.greyOut = load().settings.fullColor !== true;
   view.autoTurn = false;
   view.setFit(2.7);
   const doneAtStart = o.group.filter((p) => p.join() !== o.target.join() && pieceHome(o.start, p));
@@ -115,7 +116,7 @@ export function virtualHomeScreen(o: VirtualOpts): Screen {
     root.append(
       topBar(o.title, () => o.onBack()),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl, goal, kickedRow, memoChip(o.memo ?? 'xong')),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl, goal, kickedRow, memoChip(o.memo ?? 'xong'), colorToggle(view)),
         h('div', { class: 'col' },
           review
             ? teacher(verdictTitle(review, n), verdictSub(review, n), false)

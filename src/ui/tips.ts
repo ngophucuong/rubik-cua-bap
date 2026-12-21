@@ -10,7 +10,7 @@ import { COLOR_NAME } from '../core/validate';
 import { CubeView } from '../three/CubeView';
 import { load, save } from '../store';
 import { say } from '../voice';
-import { celebrate, pieceIcon, teacher, topBar } from './components';
+import { celebrate, colorToggle, pieceIcon, teacher, topBar } from './components';
 import { h, clear } from './dom';
 import { icon } from './icons';
 import { movePad, moveSpoken } from './pad';
@@ -260,7 +260,7 @@ export function tipScreen(idx: number, listBack: () => void): Screen {
   const caption = h('div', { class: 'tipcap', 'aria-live': 'polite' });
 
   const marks = (st: CubeState, sc: { star?: Color[]; homeOf?: Color[]; keep?: Color[][]; full?: boolean }) => {
-    view.greyOut = !sc.full;
+    view.greyOut = !sc.full && load().settings.fullColor !== true;
     const keepF = (sc.keep ?? []).flatMap((p) => [...findPiece(st, p)!.faceletOf.values()]);
     view.setMarks({
       star: sc.star ? [...findPiece(st, sc.star)!.faceletOf.values()] : undefined,
@@ -308,7 +308,7 @@ export function tipScreen(idx: number, listBack: () => void): Screen {
         h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl,
           h('div', { class: 'tipdots', 'aria-hidden': 'true' }, ...[...scenes, null].map((_, i) => h('span', { class: 'dot' + (i === k ? ' on' : i < k ? ' done' : '') + (i === scenes.length ? ' memo' : '') }))),
           sc.star ? h('div', { class: 'card goal ov-goal tipgoal' }, h('span', { class: 'gpart' }, icon('star'), pieceIcon(sc.star, 40)), sc.homeOf ? h('span', { class: 'gpart' }, '➜', pieceIcon(sc.homeOf, 40, 'home')) : null) : null,
-          caption),
+          caption, sc.full ? null : colorToggle(view)),
         h('div', { class: 'col' },
           isMemo ? memoCard(tip.id) : teacher(sc.text, undefined, true),
           h('div', { class: 'row' },
@@ -362,7 +362,7 @@ function ruleScreen(t: Extract<Try, { kind: 'rule' }>, tip: Tip, onBack: () => v
   const view = new CubeView(gl, t.start);
   view.autoTurn = false;
   view.setFit(2.7);
-  view.greyOut = !t.full;
+  view.greyOut = !t.full && load().settings.fullColor !== true;
   let cube = t.start;
   let history: CubeState[] = [];
   let count = 0;
@@ -401,7 +401,7 @@ function ruleScreen(t: Extract<Try, { kind: 'rule' }>, tip: Tip, onBack: () => v
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl,
           h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Đã đúng ${count} trên ${t.need}` }, ...Array.from({ length: t.need }, (_, i) => h('span', { class: 'tstar' + (i < count ? ' on' : '') }, '★'))),
-          memoChip(tip.id),
+          memoChip(tip.id), t.full ? null : colorToggle(view),
           toast),
         h('div', { class: 'col' },
           teacher(t.text, undefined, history.length === 0),

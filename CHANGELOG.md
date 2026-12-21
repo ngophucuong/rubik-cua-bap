@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.6.2 – 21/12/2026
+- Nút 🌈 Đủ màu / 🔍 Màu cần xem ở góc dưới bên trái khung 3D của mọi màn bài tập (Chọn nhà tìm bạn, Rubik ảo, Lên tầng, Bài nền tảng). Lựa chọn được nhớ cho cả app.
+
 ## 2.6.1 – 21/12/2026
 - Bài tập "Chọn nhà, tìm bạn" (chữ thập trắng và góc trắng) trên Rubik ảo: đưa xong một bạn thì bấm "Nhà tiếp theo", làm tiếp trên chính khối ảo đó cho tới đủ 4 bạn. Có thanh tiến độ 4 nhà (chạm để nghe).
 
