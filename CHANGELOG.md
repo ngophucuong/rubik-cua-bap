@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.3.1 – 21/12/2026
+- Giọng cô đổi sang giọng nữ miền Bắc (Google Dịch, anh Cường chọn sau khi nghe mẫu). Câu nào Google lỗi thì thu bù bằng giọng Hoài My.
+
 ## 2.3.0 – 21/12/2026
 - **Giọng cô tự nhiên**: các câu cố định trong app (khoảng 560 đoạn: lời dẫn, mẹo, tên lượt xoay) được thu sẵn thành file mp3 giọng nữ miền Bắc (vi-VN-HoaiMyNeural, edge-tts) lúc GitHub xuất bản. App phát file thu sẵn; câu có phần thay đổi (số lượt, tên màu…) hoặc chưa có file thì đọc bằng giọng máy như cũ.
   - Câu dài được tách từng đoạn (src/voiceSegments.ts) nên một câu có thể ghép đoạn thu sẵn với đoạn giọng máy.

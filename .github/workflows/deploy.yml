@@ -35,13 +35,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: public/voice
-          key: voice-v1-${{ hashFiles('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/gen-voice.py') }}
-          restore-keys: voice-v1-
+          key: voice-v2-${{ hashFiles('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/gen-voice.py') }}
+          restore-keys: voice-v2-
       - name: Thu giọng cô (edge-tts, lỗi thì app dùng giọng máy)
         continue-on-error: true
         timeout-minutes: 15
         run: |
-          pip install edge-tts
+          pip install edge-tts gTTS
           python scripts/gen-voice.py
       - name: File nghe thử các giọng khác
         continue-on-error: true

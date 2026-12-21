@@ -1,8 +1,10 @@
-"""Thu sẵn giọng cô cho các câu cố định bằng edge-tts (giọng vi-VN-HoaiMyNeural).
+"""Thu sẵn giọng cô cho các câu cố định: giọng nữ miền Bắc của Google Dịch (gTTS), anh Cường chọn 21/12.
+Câu nào Google lỗi thì thu bằng edge-tts (vi-VN-HoaiMyNeural) để không thiếu.
 Chạy trong GitHub Actions trước khi build. Thiếu mạng hoặc lỗi thì bỏ qua: app tự dùng giọng máy.
 File đặt tên theo khoá câu nên câu cũ không phải thu lại (có cache)."""
 import asyncio, hashlib, json, os, re, shutil, sys
 
+ENGINE = 'gtts-vi'
 VOICE = 'vi-VN-HoaiMyNeural'
 RATE = '-8%'
 PITCH = '+4Hz'
@@ -21,7 +23,7 @@ def speakable(seg: str) -> str:
     return re.sub(r'\s+', ' ', s).strip()
 
 def fname(k: str) -> str:
-    return hashlib.sha1(f'{VOICE}|{RATE}|{PITCH}|{k}'.encode()).hexdigest()[:14] + '.mp3'
+    return hashlib.sha1(f'{ENGINE}|{k}'.encode()).hexdigest()[:14] + '.mp3'
 
 async def main():
     import edge_tts
@@ -43,7 +45,21 @@ async def main():
     print(f'{len(index)} câu, cần thu mới {len(todo)}')
     sem = asyncio.Semaphore(6)
     fails = 0
-    async def one(t, fn):
+    gfail = 0
+    from gtts import gTTS
+    import time
+    def google(t, path):
+        nonlocal gfail
+        for attempt in range(4):
+            try:
+                gTTS(t, lang='vi').save(path)
+                if os.path.getsize(path) > 500:
+                    return True
+            except Exception as e:  # noqa
+                time.sleep(2 * (attempt + 1))
+        gfail += 1
+        return False
+    async def edge(t, fn):
         nonlocal fails
         async with sem:
             for attempt in range(3):
@@ -56,18 +72,25 @@ async def main():
             fails += 1
             try: os.remove(os.path.join(OUT, fn))
             except OSError: pass
-    await asyncio.gather(*(one(t, fn) for t, fn in todo))
+    left = []
+    for i, (t, fn) in enumerate(todo):
+        if not google(t, os.path.join(OUT, fn)):
+            left.append((t, fn))
+        time.sleep(0.25)
+    print(f'Google lỗi {gfail} câu, thu bù bằng Hoài My')
+    await asyncio.gather(*(edge(t, fn) for t, fn in left))
     index = {k: v for k, v in index.items() if os.path.exists(os.path.join(OUT, v))}
     # xoá file cũ không còn dùng
     keep = set(index.values()) | {'index.json'}
     for f in os.listdir(OUT):
         if f not in keep and not f.startswith('mau-'):
             os.remove(os.path.join(OUT, f))
-    json.dump({'voice': VOICE, 'files': index}, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump({'voice': ENGINE, 'files': index}, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     # 3 file mẫu có tên dễ nhớ để bố mẹ nghe thử
     samples = ['Hai màu ở cạnh, ba màu ở góc.', 'Trắng nhìn trắng, xanh nhìn xanh. Lật thì ra, vào lại từ phía kia.', 'Con tự xoay Rubik ảo nhé!']
     for i, t in enumerate(samples, 1):
-        await one(speakable(t), f'mau-{i}.mp3')
+        if not google(speakable(t), os.path.join(OUT, f'mau-{i}.mp3')):
+            await edge(speakable(t), f'mau-{i}.mp3')
     print(f'xong: {len(index)} file, lỗi {fails}')
 
 try:
