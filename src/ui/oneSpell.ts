@@ -3,7 +3,8 @@
  * cả khối chỉ dùng thần chú tay phải (R U R' U') và tay trái soi gương (F' U' F U), cùng các lượt gạt/quay/lật.
  * Bé chọn bắt đầu từ bước nào (3–8), tự bấm trên Rubik ảo; gợi ý lấy từ src/core/oneSpell.ts.
  */
-import { FACELETS, applyMove, isSolved, parseAlg, type CubeState, type Move } from '../core/cube';
+import { FACELETS, applyMove, findPiece, isSolved, parseAlg, type Color, type CubeState, type Move } from '../core/cube';
+import { homeFacelets } from '../core/solver';
 import { FLIP, ONE_ALGS, ONE_NAME, ONE_STEPS, makeOneHinter, makeOneTask, oneStepOf, type OneAction, type OneKey, type OneStep } from '../core/oneSpell';
 import { makeStageStart } from '../core/spellPractice';
 import { moveShort, moveSpoken } from '../core/moveText';
@@ -12,7 +13,7 @@ import { CubeView } from '../three/CubeView';
 import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
-import { colorToggle, teacher, topBar } from './components';
+import { colorToggle, explainOnTap, pieceIcon, teacher, topBar } from './components';
 import { moveIcon } from './pad';
 import { cubeTurnIcon } from './spellPractice';
 import type { Screen } from './router';
@@ -229,13 +230,39 @@ export function oneSpellScreen(onBack: () => void): Screen {
     );
   };
 
+  /** Thẻ kết quả cần đạt: ⭐ viên ➜ 🏠 nhà (như các bài khác trong app). */
+  const GOAL_TEXT: Record<OneStep, string> = {
+    3: 'Góc trắng về nhà: trắng nằm dưới đáy, hai màu bên khớp tâm.',
+    4: 'Cạnh về nhà ở tầng giữa: hai màu khớp hai tâm bên.',
+    5: 'Bốn ô vàng của các cánh quay lên, thành dấu cộng vàng.',
+    6: 'Bốn cánh vàng khớp màu với tâm bên dưới.',
+    7: 'Bốn góc vàng về đúng chỗ, chưa cần quay vàng lên.',
+    8: 'Góc này quay cho màu vàng nằm đúng mặt vàng.',
+  };
+  const goalCard = (st: OneStep, tg: Color[][]) => {
+    if (won || !tg.length) return null;
+    const one = tg.length === 1;
+    const text = `Ngôi sao là viên đang đưa đi, ngôi nhà là chỗ nó phải về. ${GOAL_TEXT[st]}`;
+    return explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': text },
+      h('span', { class: 'gpart' }, icon('star'), one ? pieceIcon(tg[0], 40) : h('b', {}, `×${tg.length}`)),
+      h('span', { class: 'eq' }, '➜'),
+      h('span', { class: 'gpart' }, one ? pieceIcon(tg[0], 40, 'home') : h('b', {}, '🏠'))), () => text);
+  };
+
   function render() {
     clear(root);
     const st = stepNow();
     view.setState(cube);
     // tô màu: bước 3 xem tầng dưới + trên; bước 4 hai tầng; sau đó tầng vàng
     const yUp = cube[4] !== 'W';
-    view.setMarks({ focus: FACELETS.filter((f) => (st <= 4 ? true : yUp ? f.pos[1] === 1 : f.pos[1] === -1)).map((f) => f.index) });
+    // ⭐ viên đang đưa đi, 🏠 chỗ nó phải về (bước 5: ô vàng của các cánh ➜ chữ thập trên mặt vàng)
+    const hiNow = won ? undefined : hinter(cube);
+    const tg = hiNow?.target ?? [];
+    const Y = yUp ? cube[4] : cube[31];
+    const star = tg.flatMap((cs) => { const f = findPiece(cube, cs); if (!f) return []; return st === 5 ? [f.faceletOf.get(Y)!] : [...f.faceletOf.values()]; });
+    const yFace = yUp ? 0 : 27;
+    const home = st === 5 ? [1, 3, 5, 7].map((k) => yFace + k) : tg.flatMap((cs) => [...homeFacelets(cube, cs).values()]);
+    view.setMarks({ star, home, focus: FACELETS.filter((f) => (st <= 4 ? true : yUp ? f.pos[1] === 1 : f.pos[1] === -1)).map((f) => f.index) });
     view.showArrow(busy ? undefined : hintMove());
     const msg = won
       ? teacher('🎉 Xong cả khối!', `Con dùng ${spells} lần thần chú. Làm bài mới nhé!`, false)
@@ -247,7 +274,7 @@ export function oneSpellScreen(onBack: () => void): Screen {
     root.append(
       topBar('🔁 Chỉ một thần chú', () => onBack()),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d sp3d', 'aria-label': 'Rubik 3D' }, gl, colorToggle(view, () => render())),
+        h('section', { class: 'stage3d sp3d', 'aria-label': 'Rubik 3D' }, gl, goalCard(st, tg), colorToggle(view, () => render())),
         h('div', { class: 'col' },
           h('div', { class: 'onesteps', role: 'group', 'aria-label': 'Bắt đầu từ bước' },
             ...ONE_STEPS.map((x) => h('button', {

@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.12.1 – 21/12/2026
+- "Chỉ một thần chú" có ⭐ ngôi sao và 🏠 ngôi nhà như các bài khác: ngôi sao trên viên đang đưa đi, ngôi nhà ở chỗ nó phải về, kèm thẻ ⭐ viên ➜ 🏠 nhà ở góc khối 3D (chạm vào để cô giải thích kết quả cần đạt). Bước 5–7 đánh dấu cả 4 cánh/góc vàng.
+
 ## 2.12.0 – 21/12/2026
 - Bài tập mới "🔁 Chỉ một thần chú" (theo video solv3D anh Cường gửi): sau chữ thập trắng, cả khối chỉ dùng thần chú tay phải (Phải lên – Trên sang trái – Phải xuống – Trên sang phải) và bản tay trái soi gương (Mặt trước quay trái – Trên sang phải – Mặt trước quay phải – Trên sang trái), qua 6 bước 3–8. Bước 6 dùng cách mới chỉ tay phải: tay phải, Trên ×2, tay phải, Trên sang trái, tay phải (cạnh khớp để phía trước).
 - Bé chọn bắt đầu từ bước nào; có 💡 Gợi ý, ▶ Làm mẫu (cô xoay CHẬM 1 lượt, mũi tên hiện trước rồi mới xoay, cô đọc tên lượt) và 🎬 Cả bước (cô làm chậm hết bước để Bắp làm theo trên khối thật, bấm Dừng lúc nào cũng được).

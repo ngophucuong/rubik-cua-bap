@@ -12,7 +12,7 @@
  *  7. Góc vàng về chỗ: tay phải × 3 rồi tay trái × 3.
  *  8. Lật khối, góc dưới-trước-phải: lặp tay phải đến khi vàng quay xuống; chỉ xoay tầng dưới để đổi góc.
  */
-import { applyAlg, findPiece, isSolved, parseAlg, type Color, type CubeState, type Move } from './cube';
+import { applyAlg, findPiece, pieceAt, isSolved, parseAlg, type Color, type CubeState, type Move } from './cube';
 import { yellowEdges, yellowCorners, cornerAtHome, cornersPlaced, homePos, middleDone, middleEdges, pieceHome, whiteCorners, whiteFaceDone, yellowCrossDone, yellowEdgesHome, crossDone } from './solver';
 
 export type OneKey = 'rh' | 'lh';
@@ -29,7 +29,8 @@ export const ONE_STEPS: { id: OneStep; name: string; short: string }[] = [
   { id: 8, name: 'Xoay góc vàng', short: 'Lật khối, lặp tay phải đến khi vàng quay xuống' },
 ];
 
-export type OneAction = ({ kind: 'move'; move: Move } | { kind: 'spell'; key: OneKey }) & { step: OneStep; say: string };
+/** target: các viên đang làm ở bước này (⭐ viên, 🏠 nhà của nó). */
+export type OneAction = ({ kind: 'move'; move: Move } | { kind: 'spell'; key: OneKey }) & { step: OneStep; say: string; target?: Color[][] };
 
 /** Mỗi bước xong khi nào (bước 8: cả khối). */
 export const ONE_GOAL: Record<OneStep, (s: CubeState) => boolean> = {
@@ -48,7 +49,8 @@ const uq = (k: number): Move[] => (k === 0 ? [] : k === 1 ? [M('U')] : k === 2 ?
 const dq = (k: number): Move[] => (k === 0 ? [] : k === 1 ? [M('D')] : k === 2 ? [M('D'), M('D')] : [M("D'")]);
 const same = (a: readonly number[], b: readonly number[]) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 
-type Act = { kind: 'move'; move: Move } | { kind: 'spell'; key: OneKey };
+type Act = ({ kind: 'move'; move: Move } | { kind: 'spell'; key: OneKey }) & { target?: Color[][] };
+let lastTarget: Color[][] | undefined;
 const mv = (ms: Move[]): Act[] => ms.map((move) => ({ kind: 'move', move }));
 const sp = (key: OneKey, n = 1): Act[] => Array.from({ length: n }, () => ({ kind: 'spell', key }));
 const KEP: Act[] = [...mv([M('F')]), ...sp('rh'), ...mv([M("F'")])];
@@ -74,7 +76,7 @@ function cornerRoutine(s: CubeState): Act[] | undefined {
         u = run(u, sp('rh'));
         if (pieceHome(u, c) && keep(u)) {
           const acts = [...pre, ...sp('rh', n)];
-          if (!best || cost(acts) < cost(best)) best = acts;
+          if (!best || cost(acts) < cost(best)) { best = acts; lastTarget = [c]; }
           break;
         }
       }
@@ -85,7 +87,7 @@ function cornerRoutine(s: CubeState): Act[] | undefined {
   for (const c of whiteCorners(s).filter((c) => !pieceHome(s, c))) {
     for (let j = 0; j < 4; j++) {
       const t = run(s, mv(yq(j)));
-      if (same(findPiece(t, c)!.piece.pos, [1, -1, 1])) return [...mv(yq(j)), ...sp('rh')];
+      if (same(findPiece(t, c)!.piece.pos, [1, -1, 1])) { lastTarget = [c]; return [...mv(yq(j)), ...sp('rh')]; }
     }
   }
   return undefined;
@@ -109,7 +111,7 @@ function middleRoutine(s: CubeState): Act[] | undefined {
       const u = run(t, ins);
       if (pieceHome(u, e) && keep(u)) {
         const acts = [...pre, ...ins];
-        if (!best || cost(acts) < cost(best)) best = acts;
+        if (!best || cost(acts) < cost(best)) { best = acts; lastTarget = [e]; }
       }
     }
   }
@@ -118,7 +120,7 @@ function middleRoutine(s: CubeState): Act[] | undefined {
   for (const e of middleEdges(s).filter((e) => !pieceHome(s, e))) {
     for (let j = 0; j < 4; j++) {
       const t = run(s, mv(yq(j)));
-      if (same(findPiece(t, e)!.piece.pos, [1, 0, 1])) return [...mv(yq(j)), ...RIGHT_IN];
+      if (same(findPiece(t, e)!.piece.pos, [1, 0, 1])) { lastTarget = [e]; return [...mv(yq(j)), ...RIGHT_IN]; }
     }
   }
   return undefined;
@@ -142,10 +144,12 @@ function twistAll(s0: CubeState): Act[] {
     let k = 0;
     for (; k < 4; k++) if (run(s, mv(dq(k)))[DFR] !== Y) break;
     if (k === 4) break;
-    acts.push(...mv(dq(k)));
-    s = run(s, mv(dq(k)));
+    const t0 = run(s, mv(dq(k)));
+    const tg = [pieceAt([1, -1, 1]).facelets.map((i) => t0[i])];
+    acts.push(...mv(dq(k)).map((a) => ({ ...a, target: tg })));
+    s = t0;
     let r = 0;
-    while (s[DFR] !== Y && r < 6) { acts.push(...sp('rh')); s = run(s, sp('rh')); r++; }
+    while (s[DFR] !== Y && r < 6) { acts.push(...sp('rh').map((a) => ({ ...a, target: tg }))); s = run(s, sp('rh')); r++; }
   }
   for (let k = 0; k < 4; k++) if (isSolved(run(s, mv(dq(k))))) { acts.push(...mv(dq(k))); return acts; }
   throw new Error('bước 8 không giải xong');
@@ -164,10 +168,10 @@ const SAY: Record<OneStep, string> = {
 export function planOneSpell(s0: CubeState): OneAction[] {
   const out: OneAction[] = [];
   let s = s0;
-  const add = (st: OneStep, acts: Act[]) => { for (const a of acts) out.push({ ...a, step: st, say: SAY[st] }); s = run(s, acts); };
+  const add = (st: OneStep, acts: Act[], target?: Color[][]) => { for (const a of acts) out.push({ ...a, step: st, say: SAY[st], target: a.target ?? target }); s = run(s, acts); };
   if (flipped(s)) { if (!isSolved(s)) add(8, twistAll(s)); return out; }
-  for (let guard = 0; guard < 8 && !whiteFaceDone(s); guard++) { const a = cornerRoutine(s); if (!a) throw new Error('bước 3'); add(3, a); }
-  for (let guard = 0; guard < 10 && !middleDone(s); guard++) { const a = middleRoutine(s); if (!a) throw new Error('bước 4'); add(4, a); }
+  for (let guard = 0; guard < 8 && !whiteFaceDone(s); guard++) { const a = cornerRoutine(s); if (!a) throw new Error('bước 3'); add(3, a, lastTarget); }
+  for (let guard = 0; guard < 10 && !middleDone(s); guard++) { const a = middleRoutine(s); if (!a) throw new Error('bước 4'); add(4, a, lastTarget); }
   if (!yellowCrossDone(s)) {
     // chấm: làm luôn; chữ L: hai cánh ở sau và trái; đường thẳng: nằm ngang
     for (let guard = 0; guard < 4 && !yellowCrossDone(s); guard++) {
@@ -179,7 +183,7 @@ export function planOneSpell(s0: CubeState): OneAction[] {
         const n = [b, l, r, f].filter(Boolean).length;
         if (n === 2 && ((b && l) || (l && r))) { pre = mv(uq(k)); break; }
       }
-      add(5, [...pre, ...KEP]);
+      add(5, [...pre, ...KEP], yellowEdges(s));
     }
     if (!yellowCrossDone(s)) throw new Error('bước 5');
   }
@@ -187,7 +191,7 @@ export function planOneSpell(s0: CubeState): OneAction[] {
     // đúng cách dạy: gạt mặt trên cho đúng 1 cạnh khớp, quay khối cho cạnh đó ra trước, làm; chưa xong thì lặp
     for (let guard = 0; guard < 4 && !yellowEdgesHome(s); guard++) {
       const k = [0, 1, 2, 3].find((k) => yellowEdgesHome(run(s, mv(uq(k)))));
-      if (k !== undefined) { add(6, mv(uq(k))); break; }
+      if (k !== undefined) { add(6, mv(uq(k)), yellowEdges(s)); break; }
       let pre: Act[] = [];
       for (let k = 0; k < 4 && !pre.length; k++) {
         const t = run(s, mv(uq(k)));
@@ -195,9 +199,9 @@ export function planOneSpell(s0: CubeState): OneAction[] {
         if (ok.length !== 1) continue;
         for (let j = 0; j < 4; j++) if (same(findPiece(run(t, mv(yq(j))), ok[0])!.piece.pos, [0, 1, 1])) { pre = [...mv(uq(k)), ...mv(yq(j))]; break; }
       }
-      add(6, [...pre, ...STEP6]);
+      add(6, [...pre, ...STEP6], yellowEdges(s));
     }
-    if (!yellowEdgesHome(s)) { const k = [0, 1, 2, 3].find((k) => yellowEdgesHome(run(s, mv(uq(k))))); if (k === undefined) throw new Error('bước 6'); add(6, mv(uq(k))); }
+    if (!yellowEdgesHome(s)) { const k = [0, 1, 2, 3].find((k) => yellowEdgesHome(run(s, mv(uq(k))))); if (k === undefined) throw new Error('bước 6'); add(6, mv(uq(k)), yellowEdges(s)); }
   }
   if (!cornersPlaced(s)) {
     // góc đã đúng chỗ (chưa cần đúng hướng) để ở trên-trước-phải; không có góc nào đúng thì làm ở đâu cũng được
@@ -205,7 +209,7 @@ export function planOneSpell(s0: CubeState): OneAction[] {
       let pre: Act[] = [];
       const ok = yellowCorners(s).find((c) => cornerAtHome(s, c));
       if (ok) for (let j = 0; j < 4; j++) if (same(findPiece(run(s, mv(yq(j))), ok)!.piece.pos, [1, 1, 1])) { pre = mv(yq(j)); break; }
-      add(7, [...pre, ...STEP7]);
+      add(7, [...pre, ...STEP7], yellowCorners(s));
     }
     if (!cornersPlaced(s)) throw new Error('bước 7');
   }
