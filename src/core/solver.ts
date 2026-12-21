@@ -1101,14 +1101,21 @@ function planStage3(s0: CubeState): StagePlan {
   const run = (st: PlanStep | undefined) => { if (st) { steps.push(st); s = applyAlg(s, st.moves); } };
   for (let guard = 0; guard < 10 && !middleDone(s); guard++) {
     const todo = middleEdges(s).filter((e) => !pieceHome(s, e));
-    const top = todo.find((e) => findPiece(s, e)!.piece.pos[1] === 1);
+    // chọn viên ở hàng trên cần ít việc chuẩn bị nhất (đã thành chữ T trước mặt thì làm luôn)
+    const fitOf = (t: CubeState, e: Color[]) => {
+      const f = findPiece(t, e)!;
+      const sideF = [...f.faceletOf.entries()].find(([, i]) => FACELETS[i].face !== 'U')!;
+      return centerColor(t, FACELETS[sideF[1]].face) === sideF[0] ? FACELETS[sideF[1]].face : undefined;
+    };
+    const prep = (e: Color[]) => {
+      const q = [0, 1, 2, 3].find((k) => fitOf(applyAlg(s, uTurns(k)), e))!;
+      const face = fitOf(applyAlg(s, uTurns(q)), e)!;
+      return (q ? 1 : 0) + (face === 'F' ? 0 : 1);
+    };
+    const tops = todo.filter((e) => findPiece(s, e)!.piece.pos[1] === 1).sort((a, b) => prep(a) - prep(b));
+    const top = tops[0];
     if (top) {
-      // gạt hàng trên cho màu mặt bên của viên trùng tâm ngay dưới nó (chữ T)
-      const fit = (t: CubeState) => {
-        const f = findPiece(t, top)!;
-        const sideF = [...f.faceletOf.entries()].find(([, i]) => FACELETS[i].face !== 'U')!;
-        return centerColor(t, FACELETS[sideF[1]].face) === sideF[0] ? FACELETS[sideF[1]].face : undefined;
-      };
+      const fit = (t: CubeState) => fitOf(t, top);
       const q = [0, 1, 2, 3].find((k) => fit(applyAlg(s, uTurns(k))))!;
       const pre = uTurns(q);
       if (pre.length) run({ stage: 3, kind: 'turn-top', target: top, moves: pre, groups: [pre], say: 'Gạt hàng trên cho màu mặt bên của viên trùng với ô giữa ngay dưới nó: thành chữ T nhé!' });

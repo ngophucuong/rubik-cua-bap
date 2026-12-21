@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 2.7.0 – 21/12/2026
+- **Bài 3–6 có Rubik ảo**: bấm ô bài 3, 4, 5 hoặc 6 thì chọn 🎮 Rubik ảo (luôn mở, không cần Rubik thật) hay 🧊 Rubik thật (làm cùng cô như cũ).
+- Màn Rubik ảo theo tài liệu: chỉ có nút gạt hàng trên (Trên ←, Trên →), nút mới **Quay cả khối ← / →** (cả 9 ô tím, hai mũi tên dài), và nút thần chú của bài (bài 3: sang trái, sang phải; bài 4: số 4; bài 5: số 5; bài 6: số 6 và số 7). Mỗi nút thần chú có tên và chuỗi lượt bằng hình nhỏ; bấm là cả chuỗi tự xoay, mũi tên hiện từng lượt.
+- Hình nhận dạng: bài 4 có Chấm → Chữ L → Đường thẳng → Chữ thập (tô hình đang có); bài 5–6 có hình của tài liệu. Gợi ý 💡 lấy từ bộ giải nên luôn khớp phần Học; làm khác gợi ý thì cô tính lại, lạc hẳn thì nhắc Hoàn tác.
+- Bộ giải bước 3 chọn bạn ở hàng trên cần ít lượt chuẩn bị nhất.
+
 ## 2.6.2 – 21/12/2026
 - Nút 🌈 Đủ màu / 🔍 Màu cần xem ở góc dưới bên trái khung 3D của mọi màn bài tập (Chọn nhà tìm bạn, Rubik ảo, Lên tầng, Bài nền tảng). Lựa chọn được nhớ cho cả app.
 

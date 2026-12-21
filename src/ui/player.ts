@@ -583,7 +583,7 @@ function svgArrow() {
 }
 
 /** Các hình trên mặt vàng ở chặng 4, tô đậm hình Rubik đang có. */
-function yellowShapes(s: CubeState) {
+export function yellowShapes(s: CubeState) {
   const Y = s[4];
   const up = [1, 3, 5, 7].map((i) => s[i] === Y);
   const n = up.filter(Boolean).length;
@@ -613,7 +613,7 @@ function yellowShapes(s: CubeState) {
 
 
 /** Hình nhận dạng trường hợp ở bước 5–7 (theo tài liệu của anh Cường): nhìn từ trên xuống, mặt trước ở dưới hình. */
-function llCasePics(step: PlanStep) {
+export function llCasePics(step: Pick<PlanStep, "stage" | "say">) {
   const sz = 16;
   const grid = (fill: (i: number) => string, extra = '') => {
     const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { applyAlg, applyMove, seededRng } from '../src/core/cube';
+import { ALGS } from '../src/core/solver';
+import { goalDone, makeSpellHinter, makeSpellTask } from '../src/core/spellPractice';
+
+describe('Bài tập thần chú trên Rubik ảo (bước 3–7)', () => {
+  for (const goal of [3, 4, 5, 6]) {
+    it(`bài ${goal}: đi theo gợi ý luôn xong bài; gợi ý chỉ là gạt hàng trên, quay khối hoặc thần chú`, () => {
+      const r = seededRng(100 + goal);
+      for (let k = 0; k < 15; k++) {
+        const t = makeSpellTask(goal, r);
+        let s = t.start;
+        expect(goalDone(goal, s)).toBe(false);
+        const hint = makeSpellHinter(goal);
+        let n = 0;
+        for (; n < 60 && !goalDone(goal, s); n++) {
+          const h = hint(s)!;
+          expect(h).toBeDefined();
+          if (h.kind === 'move') { expect(['U', 'y']).toContain(h.move.base); expect(Math.abs(h.move.turns)).toBe(1); s = applyMove(s, h.move); }
+          else s = applyAlg(s, ALGS[h.key]);
+        }
+        expect(goalDone(goal, s)).toBe(true);
+      }
+    }, 60000);
+  }
+});

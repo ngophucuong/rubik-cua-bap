@@ -36,6 +36,7 @@ import { CubeView } from '../three/CubeView';
 import { exportData, importData, load, log, resetData, save, setCube, stageProgress } from '../store';
 import { say } from '../voice';
 import { captureScreen } from './capture';
+import { spellPracticeScreen } from './spellPractice';
 import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
 import { TIPS, tipsListScreen } from './tips';
@@ -458,7 +459,7 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag') {
+function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag', realOnly = false) {
   if (id === 'bag') return show(memoBagScreen(() => show(practiceScreen())));
   if (id === 'tips') return show(tipsListScreen(() => show(practiceScreen())));
   if (id === 'layer') return show(layerPracticeScreen(() => show(practiceScreen())));
@@ -480,6 +481,7 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag') {
     if (cur === 8) return show(scrambleScreen(back));
     return learnStage(cur as StageId, back, true);
   }
+  if (typeof id === 'number' && id >= 3 && !realOnly) return show(goalModeScreen(id));
   if (cur === 8) {
     say('Rubik đã xếp xong rồi. Mình xáo trộn trước nhé!');
     return show(scrambleScreen(back));
@@ -487,6 +489,25 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag') {
   const curGoal = goalOf(cur);
   if (id !== curGoal) return show(goalGateScreen(id, curGoal));
   runGoal(curGoal, cur as StageId);
+}
+
+/** Bài 3–6: chọn chơi trên Rubik ảo (luôn mở) hay làm cùng cô trên Rubik thật. */
+function goalModeScreen(g: number): Screen {
+  const back = () => show(practiceScreen());
+  say(`Bài ${g}: ${GOAL_NAME[g].toLowerCase()}. Con chơi Rubik ảo, hay làm cùng cô trên Rubik thật?`);
+  const el = h('div', { class: 'screen' },
+    topBar(`Bài ${g}: ${GOAL_NAME[g]}`, back),
+    h('div', { class: 'col scroll', style: 'align-items:center' },
+      explainOnTap(h('div', { class: 'card', style: 'display:flex;justify-content:center' }, goalImg(g, 120)), () => `Mục tiêu: ${GOAL_NAME[g].toLowerCase()}`),
+      h('div', { class: 'modes' },
+        h('button', { class: 'modebtn', on: { click: () => show(spellPracticeScreen(g, () => show(goalModeScreen(g)), goalImg)) } },
+          h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🎮'), h('b', {}, 'Rubik ảo'), h('small', {}, 'Con tự gạt, quay khối, bấm thần chú')),
+        h('button', { class: 'modebtn', on: { click: () => openGoal(g as StageId, true) } },
+          h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🧊'), h('b', {}, 'Rubik thật'), h('small', {}, 'Làm cùng cô trên Rubik của con')),
+      ),
+    ),
+  );
+  return { el };
 }
 
 /** Mở đúng bài của mục tiêu; xong thì sang màn "Bài tiếp theo". */
