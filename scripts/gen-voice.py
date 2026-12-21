@@ -22,6 +22,16 @@ def speakable(seg: str) -> str:
     s = s.replace('–', ',')
     return re.sub(r'\s+', ' ', s).strip()
 
+def tok(text: str) -> str:
+    # PHẢI giống voiceTokens() trong src/voiceSegments.ts
+    import unicodedata
+    s = unicodedata.normalize('NFC', text).lower().replace('⭐', ' ngôi sao ').replace('🏠', ' nhà ').replace('×2', ' hai lần ')
+    s = ''.join(ch if (ch.isspace() or unicodedata.category(ch)[0] in 'LNM') else ' ' for ch in s)
+    return ' '.join(s.split())
+
+# Từ ghép thêm cho câu có chỗ thay đổi: số, màu, tên viên
+VOCAB = [str(n) for n in range(0, 101)] + ['trắng', 'vàng', 'đỏ', 'cam', 'xanh lá', 'xanh dương', 'và', 'tâm', 'bạn', 'các bạn', 'lượt', 'lần', 'chặng', 'bài', 'nhà', 'góc', 'cạnh', 'tầng']
+
 def fname(k: str) -> str:
     return hashlib.sha1(f'{ENGINE}|{k}'.encode()).hexdigest()[:14] + '.mp3'
 
@@ -72,26 +82,62 @@ async def main():
             fails += 1
             try: os.remove(os.path.join(OUT, fn))
             except OSError: pass
-    left = []
-    for i, (t, fn) in enumerate(todo):
-        if not google(t, os.path.join(OUT, fn)):
-            left.append((t, fn))
-        time.sleep(0.25)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        oks = list(ex.map(lambda x: google(x[0], os.path.join(OUT, x[1])), todo))
+    left = [x for x, ok in zip(todo, oks) if not ok]
     print(f'Google lỗi {gfail} câu, thu bù bằng Hoài My')
     await asyncio.gather(*(edge(t, fn) for t, fn in left))
     index = {k: v for k, v in index.items() if os.path.exists(os.path.join(OUT, v))}
-    # xoá file cũ không còn dùng
-    keep = set(index.values()) | {'index.json'}
+    # Mảnh ghép: mỗi dãy từ → file. Câu trọn đã thu cũng là một mảnh.
+    frags = {}
+    for l in lines:
+        k = key(l)
+        if k in index:
+            frags.setdefault(tok(l), index[k])
+    ftexts = VOCAB[:]
+    if os.path.exists('scripts/voice-frag.txt'):
+        ftexts += [l.strip() for l in open('scripts/voice-frag.txt', encoding='utf-8') if l.strip()]
+    ftodo = []
+    for f in ftexts:
+        t = tok(f)
+        if not t or t in frags:
+            continue
+        fn = hashlib.sha1(f'{ENGINE}|frag|{t}'.encode()).hexdigest()[:14] + '.mp3'
+        frags[t] = fn
+        if not os.path.exists(os.path.join(OUT, fn)):
+            ftodo.append((t, fn))
+    print(f'{len(frags)} mảnh ghép, cần thu mới {len(ftodo)}')
+    trim = shutil.which('ffmpeg')
+    def one_frag(x):
+        t, fn = x
+        path = os.path.join(OUT, fn)
+        if google(t, path):
+            if trim:
+                # bỏ khoảng lặng đầu/cuối để ghép mảnh liền mạch hơn
+                tmp = path + '.tmp.mp3'
+                r = os.system(f'ffmpeg -loglevel error -y -i "{path}" -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.06" "{tmp}"')
+                if r == 0 and os.path.getsize(tmp) > 300:
+                    os.replace(tmp, path)
+            return None
+        return x
+    with ThreadPoolExecutor(4) as ex:
+        fleft = [x for x in ex.map(one_frag, ftodo) if x]
+    await asyncio.gather(*(edge(t, fn) for t, fn in fleft))
+    frags = {t: v for t, v in frags.items() if os.path.exists(os.path.join(OUT, v))}
+    # xoá file cũ không còn dùng (chỉ file, không đụng thư mục so-sanh)
+    keep = set(index.values()) | set(frags.values()) | {'index.json'}
     for f in os.listdir(OUT):
-        if f not in keep and not f.startswith('mau-'):
-            os.remove(os.path.join(OUT, f))
-    json.dump({'voice': ENGINE, 'files': index}, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        p = os.path.join(OUT, f)
+        if os.path.isfile(p) and f not in keep and not f.startswith('mau-'):
+            os.remove(p)
+    json.dump({'voice': ENGINE, 'files': index, 'frags': frags}, open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     # 3 file mẫu có tên dễ nhớ để bố mẹ nghe thử
     samples = ['Hai màu ở cạnh, ba màu ở góc.', 'Trắng nhìn trắng, xanh nhìn xanh. Lật thì ra, vào lại từ phía kia.', 'Con tự xoay Rubik ảo nhé!']
     for i, t in enumerate(samples, 1):
         if not google(speakable(t), os.path.join(OUT, f'mau-{i}.mp3')):
             await edge(speakable(t), f'mau-{i}.mp3')
-    print(f'xong: {len(index)} file, lỗi {fails}')
+    print(f'xong: {len(index)} câu, {len(frags)} mảnh, lỗi {fails}')
 
 try:
     asyncio.run(main())

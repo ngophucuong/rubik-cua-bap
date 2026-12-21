@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.6.0 – 21/12/2026
+- **Ghép giọng thu sẵn cho mọi câu có chỗ thay đổi** (số lượt, tên màu, tên bạn, tên bài): câu không có file trọn thì ghép từ các mảnh thu sẵn (phần tĩnh của mọi chuỗi trong mã, số 0–100, tên màu), chọn ít mảnh nhất. Chỉ khi có từ không mảnh nào phủ được mới dùng giọng máy. Mảnh được cắt bớt khoảng lặng đầu/cuối cho liền mạch.
+- Sửa lỗi: từ 2.4.0 bước thu giọng trên GitHub dừng giữa chừng (vướng thư mục file nghe thử) nên danh sách giọng không được cập nhật; các câu mới của 2.4.0–2.5.1 vẫn đọc bằng giọng máy. Đã bỏ thư mục nghe thử và sửa bước dọn file.
+- Gom chuỗi từ mã nguồn đúng cả template lồng nhau.
+
 ## 2.5.1 – 21/12/2026
 - Thu sẵn giọng cô cho cả các câu trong bài học được ghép từ màu, số lượt, tên thần chú (192 đoạn, tests/voiceLesson.test.ts tự gom vào scripts/voice-lesson.txt). Trước đó khoảng 34% đoạn cô nói trong bài học còn dùng giọng máy; giờ là 0% (đo trên 30 khối xáo ngẫu nhiên).
 

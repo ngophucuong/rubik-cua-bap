@@ -516,6 +516,7 @@ bước 1 tâm vàng ở trên; từ bước 2 đến hết, mặt trắng ở d
 bạn nào rời tạm thì phải đưa về trước khi xong!
 bạn rời tạm 🚶, ⭐ vào nhà 🏠, rồi bạn về lại ↩️.
 bạn đã về nhà quay về đúng chỗ, không bị lạc.
+bạn ấy
 bạn ⭐ chưa về nhà
 bạn ⭐ vào nhà nhưng bị lật
 bị lật!
@@ -530,6 +531,7 @@ chặng 6
 chặng 7
 chọn nhà, tìm bạn
 chụp Rubik
+các bạn ấy
 cánh trắng chui xuống đáy, về đúng nhà dưới đáy.
 cánh trắng chui xuống đáy, về đúng nhà.
 có bạn rời nhà chưa về
@@ -538,15 +540,22 @@ cô làm mẫu, rồi con thử.
 công thức
 cạnh
 cạnh chữ thập
+cạnh có 2
+cạnh có 2 màu
+cạnh, cần viên 2 màu
 giữ phần đã xong ở chặng 2
 giữa chừng hai hàng dưới trông như hỏng, đó là bình thường.
+góc có 3
+góc có 3 màu
 góc trắng
 góc trắng quay sai
+góc, cần viên 3 màu
 gạt hàng dưới cùng sang phải
 gạt hàng dưới cùng sang trái
 gạt hàng trên cho khớp
 gạt hàng trên cùng sang phải
 gạt hàng trên cùng sang trái
+hai lần
 hàng trên cùng của mặt sau đi về bên PHẢI
 hàng trên cùng của mặt sau đi về bên TRÁI
 khi đủ 4 góc, mọi thứ tự về chỗ.
@@ -563,6 +572,7 @@ làm thần chú số 1 sáu lần, Rubik về như cũ.
 màu trên và màu trước không kề nhau
 mặt trắng lên trên nhé!
 mặt vàng lên trên, mặt trắng xuống dưới.
+ngôi sao
 nhà trắng–đỏ luôn ở giữa tâm trắng và tâm đỏ.
 nhìn vào camera
 nhìn vào con
@@ -580,6 +590,7 @@ trên Rubik là các bạn chưa về nhà.
 trên thành dưới
 trắng
 tìm cạnh tầng giữa
+và tâm
 vàng
 về như cũ!
 về như cũ.
@@ -592,6 +603,7 @@ xoay mặt nào, tâm cũng đứng yên!
 xuống
 xuống dưới rồi lên nhà
 xáo trộn cùng cô
+· chặng
 Ô nhấp nháy có thể sai.
 Ô nào khác ảnh, con chạm vào để đổi màu
 Ô nào sai, con chạm vào ô đó để đổi màu.
@@ -638,6 +650,7 @@ xáo trộn cùng cô
 Đừng dừng lại và đừng xoay cả khối.
 đi – lên – về" đưa góc lên nhà mà chữ thập trắng vẫn y nguyên.
 đã có bạn
+đã giải xong
 đúng các màu đó
 đẩy cột bên phải lên trên
 đẩy cột bên trái lên trên

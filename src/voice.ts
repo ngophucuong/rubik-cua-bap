@@ -5,7 +5,7 @@
  * Câu dài được tách thành từng đoạn (src/voiceSegments.ts) để ghép file thu sẵn với giọng máy.
  */
 import { load } from './store';
-import { segments, voiceKey } from './voiceSegments';
+import { coverWithClips, segments, voiceKey, voiceTokens } from './voiceSegments';
 
 let viVoice: SpeechSynthesisVoice | undefined;
 function pickVoice() {
@@ -20,9 +20,10 @@ if ('speechSynthesis' in window) {
 
 const BASE = './voice/';
 let clips: Record<string, string> = {};
+let frags: Record<string, string> = {};
 const ready: Promise<void> = fetch(BASE + 'index.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : null))
-  .then((j) => { if (j && j.files) clips = j.files; })
+  .then((j) => { if (j && j.files) clips = j.files; if (j && j.frags) frags = j.frags; })
   .catch(() => {});
 
 let audio: HTMLAudioElement | null = null;
@@ -91,12 +92,25 @@ export function say(text: string, force = false) {
   if (!force && !load().settings.voice) return;
   const my = ++token;
   halt();
+  const w = window as unknown as { __voiceLog?: string[] };
+  if (w.__voiceLog) w.__voiceLog.push(text);
   void (async () => {
     await ready;
     for (const seg of segments(text)) {
       if (my !== token) return;
       const file = clips[voiceKey(seg)];
       if (file && (await playClip(file, my))) continue;
+      if (my !== token) return;
+      // câu có số, màu…: ghép từ các mảnh thu sẵn
+      const parts = coverWithClips(voiceTokens(seg), frags);
+      if (parts && parts.length) {
+        let ok = true;
+        for (const f of parts) {
+          if (my !== token) return;
+          if (!(await playClip(f, my))) { ok = false; break; }
+        }
+        if (ok) continue;
+      }
       if (my !== token) return;
       await speakTts(seg, my);
     }
@@ -109,6 +123,10 @@ export function stopVoice() {
 }
 
 /** Cho trang kiểm tra: đoạn nào có giọng thu sẵn. */
-export function voiceCoverage(text: string): { seg: string; clip: boolean }[] {
-  return segments(text).map((seg) => ({ seg, clip: !!clips[voiceKey(seg)] }));
+export function voiceCoverage(text: string): { seg: string; clip: boolean; pieces?: number }[] {
+  return segments(text).map((seg) => {
+    if (clips[voiceKey(seg)]) return { seg, clip: true, pieces: 1 };
+    const p = coverWithClips(voiceTokens(seg), frags);
+    return { seg, clip: !!p, pieces: p?.length };
+  });
 }
