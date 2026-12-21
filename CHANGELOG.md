@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 2.2.1 – 21/12/2026
+- **Mẹo cần nhớ**: mỗi bài nền tảng kết bằng thẻ vàng "💡 Mẹo cần nhớ": một câu ngắn có vần, kèm hình, cô đọc và bảo "Con nói theo cô nhé!", rồi mới tới "Con thử". Trong lúc thử luôn có nút 💡 ở góc khung 3D, chạm để nghe lại mẹo.
+  - Tâm: "Tâm thì đứng yên, nhìn tâm biết nhà liền." · Cạnh/góc: "Hai màu ở cạnh, ba màu ở góc." · Tầng: "Tầng có sao thì sao đi, tầng không có sao thì sao nghỉ." · Lượt ngược: "Xoay sai đừng lo, xoay ngược là về." · Bị lật: "Trắng nhìn trắng, xanh nhìn xanh. Lật thì ra, vào lại từ phía kia." · Tầng chờ: "Xuống tầng chờ, đi tới dưới nhà, rồi lên nhà." · Rời tạm: "Bạn nào rời nhà, nhớ đón về nhà."
+  - Các bài khác cũng có mẹo: Chọn nhà, tìm bạn ("Nhà cần màu nào, bạn có màu ấy."), Lên tầng ("Muốn sao lên tầng, xoay tầng có sao."), Rubik ảo ("Sao về nhà, bạn cũ ở nhà, mới là xong.").
+- **🎒 Túi mẹo** (ô trong Bài tập và nút trong Bài nền tảng): gom các mẹo đã học, chạm để nghe cô đọc; mẹo chưa học hiện "❔ Học bài để nhận mẹo này".
+
 ## 2.2.0 – 21/12/2026
 - **Cô xem lại** (Rubik ảo): bé xoay xong thì bấm "✋ Con xong rồi!". Cô xem lại từng lượt rồi nói bằng hình + giọng: xong chưa, vì sao (⭐ chưa về nhà / vào nhà nhưng bị lật / có bạn rời nhà chưa về), bạn nào rời nhà ở lượt số mấy, còn khoảng mấy lượt. Dải các lượt của bé có dấu 🏠 (⭐ về nhà), 🚶 (bạn rời tạm), ↩️ (bạn về lại), ⚠️ (lượt làm bạn rời mà chưa đưa về). "▶ Xem lại" cho khối xoay lại đúng các lượt của bé, ô lượt đang xem sáng lên.
 - **Chạm là cô giải thích**: chạm thẻ mục tiêu, thẻ bạn rời nhà, từng dòng/lượt trong bảng xem lại thì hiện bong bóng chữ và cô đọc to. Chạm thẻ bạn rời nhà thì trên khối chỉ còn các bạn đó nhấp nháy cùng ngôi nhà trống của họ.

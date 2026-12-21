@@ -16,6 +16,7 @@ import { icon } from './icons';
 import { movePad, moveSpoken } from './pad';
 import { show, type Screen } from './router';
 import { virtualHomeScreen } from './virtualHome';
+import { memoBagScreen, memoCard, memoChip } from './memos';
 
 const CENTERS = [4, 13, 22, 31, 40, 49];
 const names = (cs: Color[]) => cs.map((c) => COLOR_NAME[c]).join(' – ');
@@ -182,7 +183,7 @@ function markDone(id: string) {
 export function tipsListScreen(onBack: () => void): Screen {
   const done = new Set(load().tipsDone ?? []);
   const el = h('div', { class: 'screen' },
-    topBar('Bài nền tảng', onBack),
+    topBar('Bài nền tảng', onBack, h('button', { class: 'pill', on: { click: () => show(memoBagScreen(() => show(tipsListScreen(onBack)))) } }, h('span', { 'aria-hidden': 'true' }, '🎒'), h('span', {}, 'Túi mẹo'))),
     teacher('Học điều cơ bản trước nhé! Mỗi bài: cô làm mẫu, rồi con thử.'),
     h('div', { class: 'grid-tiles tips' },
       ...TIPS.map((t, i) => h('button', { class: 'tile' + (done.has(t.id) ? ' done' : ''), 'aria-label': `Mẹo ${i + 1}: ${t.title}${done.has(t.id) ? ' (đã xong)' : ''}`, on: { click: () => show(tipScreen(i, onBack)) } },
@@ -247,20 +248,22 @@ export function tipScreen(idx: number, listBack: () => void): Screen {
 
   function render() {
     clear(root);
-    const sc = scenes[k];
-    const last = k === scenes.length - 1;
+    // cảnh cuối: thẻ "Mẹo cần nhớ" (trên khối là trạng thái của cảnh trước)
+    const isMemo = k === scenes.length;
+    const sc = scenes[Math.min(k, scenes.length - 1)];
+    const last = isMemo;
     root.append(
       topBar(`${tip.emoji} ${tip.title}`, () => { token++; back(); }),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl,
-          h('div', { class: 'tipdots', 'aria-hidden': 'true' }, ...scenes.map((_, i) => h('span', { class: 'dot' + (i === k ? ' on' : i < k ? ' done' : '') }))),
+          h('div', { class: 'tipdots', 'aria-hidden': 'true' }, ...[...scenes, null].map((_, i) => h('span', { class: 'dot' + (i === k ? ' on' : i < k ? ' done' : '') + (i === scenes.length ? ' memo' : '') }))),
           sc.star ? h('div', { class: 'card goal ov-goal tipgoal' }, h('span', { class: 'gpart' }, icon('star'), pieceIcon(sc.star, 40)), sc.homeOf ? h('span', { class: 'gpart' }, '➜', pieceIcon(sc.homeOf, 40, 'home')) : null) : null,
           caption),
         h('div', { class: 'col' },
-          teacher(sc.text, undefined, true),
+          isMemo ? memoCard(tip.id) : teacher(sc.text, undefined, true),
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: k === 0 ? true : undefined, on: { click: () => { k--; render(); } } }, icon('back'), h('span', { class: 'padlbl' }, 'Trước')),
-            h('button', { class: 'tool grow', disabled: sc.demo ? undefined : true, on: { click: () => play(sc) } }, icon('replay'), h('span', { class: 'padlbl' }, 'Xem lại')),
+            h('button', { class: 'tool grow', disabled: sc.demo && !isMemo ? undefined : true, on: { click: () => play(sc) } }, icon('replay'), h('span', { class: 'padlbl' }, 'Xem lại')),
             last
               ? h('button', { class: 'tool grow hot', on: { click: () => { token++; startTry(); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '✋'), h('span', { class: 'padlbl' }, 'Con thử'))
               : h('button', { class: 'tool grow hot', on: { click: () => { k++; render(); } } }, icon('play'), h('span', { class: 'padlbl' }, 'Tiếp')),
@@ -268,7 +271,8 @@ export function tipScreen(idx: number, listBack: () => void): Screen {
         ),
       ),
     );
-    play(sc);
+    if (isMemo) { token++; view.setState(sc.demo ? applyAlg(sc.state, sc.demo) : sc.state); marks(sc.demo ? applyAlg(sc.state, sc.demo) : sc.state, sc); view.showArrow(undefined); caption.textContent = ''; }
+    else play(sc);
   }
 
   function finish() {
@@ -287,7 +291,8 @@ export function tipScreen(idx: number, listBack: () => void): Screen {
         pathFor: (st, p) => crossEdgePaths(st, p, 1)[0]?.moves ?? [],
         onBack: () => show(tipScreen(idx, listBack)),
         onWin: () => markDone(tip.id),
-        realLabel: idx + 1 < TIPS.length ? 'Mẹo tiếp' : 'Xong',
+        realLabel: idx + 1 < TIPS.length ? 'Bài tiếp' : 'Xong',
+        memo: tip.id,
         onReal: () => (idx + 1 < TIPS.length ? show(tipScreen(idx + 1, listBack)) : back()),
       }));
       return;
@@ -346,6 +351,7 @@ function ruleScreen(t: Extract<Try, { kind: 'rule' }>, tip: Tip, onBack: () => v
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl,
           h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Đã đúng ${count} trên ${t.need}` }, ...Array.from({ length: t.need }, (_, i) => h('span', { class: 'tstar' + (i < count ? ' on' : '') }, '★'))),
+          memoChip(tip.id),
           toast),
         h('div', { class: 'col' },
           teacher(t.text, undefined, history.length === 0),
@@ -392,7 +398,7 @@ function tapScreen(t: Extract<Try, { kind: 'tap' }>, tip: Tip, onBack: () => voi
   root.append(
     topBar(`${tip.emoji} Con thử`, onBack),
     h('div', { class: 'split' },
-      h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo, chạm vào để chọn' }, gl, stars, toast),
+      h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo, chạm vào để chọn' }, gl, stars, memoChip(tip.id), toast),
       h('div', { class: 'col' },
         teacher(t.text, 'Kéo để xoay khối nhìn các mặt, chạm nhẹ để chọn.', true),
         h('div', { class: 'card hunthint' }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '👆'), h('span', {}, 'Chạm vào khối 3D')),

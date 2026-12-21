@@ -11,6 +11,7 @@ import { h, clear } from './dom';
 import { icon } from './icons';
 import { explainOnTap, pieceIcon, teacher, topBar } from './components';
 import { movePad } from './pad';
+import { learnMemo, memoChip } from './memos';
 import type { Screen } from './router';
 
 const LAYER_NAME: Record<Layer, string> = { 1: 'tầng 1 (trên cùng)', 2: 'tầng 2 (giữa)', 3: 'tầng 3 (dưới cùng)' };
@@ -84,6 +85,7 @@ export function layerPracticeScreen(onBack: () => void): Screen {
     busy = false;
     if (colorGoal(task)(cube)) {
       won = true;
+      learnMemo('lentang');
       const n = history.length;
       say(n <= task.best ? 'Giỏi quá! Đúng đường ngắn nhất!' : `Giỏi quá! Con làm ${n} lượt. Thử lại xem có cách ít lượt hơn không nhé.`, true);
     }
@@ -112,7 +114,7 @@ export function layerPracticeScreen(onBack: () => void): Screen {
         h('button', { class: 'chip' + (level === 2 ? ' on' : ''), on: { click: () => { level = 2; newTask(); } } }, '2 lượt 🏠'),
       ),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d layer3d', 'aria-label': 'Rubik 3D' }, gl, legend, goalCard()),
+        h('section', { class: 'stage3d layer3d', 'aria-label': 'Rubik 3D' }, gl, legend, goalCard(), memoChip('lentang')),
         h('div', { class: 'col' },
           won
             ? teacher(history.length <= task.best ? '🎉 Giỏi quá! Đúng đường ngắn nhất!' : `🎉 Xong rồi! Con làm ${history.length} lượt.`, history.length <= task.best ? 'Làm bài mới nhé!' : `Đường ngắn nhất chỉ cần ${task.best} lượt. Thử lại nhé!`, false)

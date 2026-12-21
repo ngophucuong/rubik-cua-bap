@@ -12,6 +12,7 @@ import { h, clear } from './dom';
 import { icon } from './icons';
 import { explainOnTap, pieceIcon, teacher, topBar } from './components';
 import { moveIcon, movePad, moveSpoken } from './pad';
+import { learnMemo, memoChip } from './memos';
 import type { Screen } from './router';
 
 const CENTERS = [4, 13, 22, 31, 40, 49];
@@ -32,6 +33,8 @@ export interface VirtualOpts {
   realLabel?: string;
   /** gọi một lần khi cô xác nhận xong */
   onWin?: () => void;
+  /** mẹo cần nhớ của bài (nút 💡) */
+  memo?: string;
 }
 
 export function virtualHomeScreen(o: VirtualOpts): Screen {
@@ -107,7 +110,7 @@ export function virtualHomeScreen(o: VirtualOpts): Screen {
     root.append(
       topBar(o.title, () => o.onBack()),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl, goal, kickedRow),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl, goal, kickedRow, memoChip(o.memo ?? 'xong')),
         h('div', { class: 'col' },
           review
             ? teacher(verdictTitle(review, n), verdictSub(review, n), false)
@@ -154,7 +157,7 @@ export function virtualHomeScreen(o: VirtualOpts): Screen {
     if (busy) return;
     hint = undefined;
     review = reviewMoves(o.start, moves, o.target, o.group, o.pathFor);
-    if (review.won) o.onWin?.();
+    if (review.won) { o.onWin?.(); learnMemo('xong'); }
     render();
     say(verdictSay(review, moves.length), true);
   }

@@ -34,6 +34,8 @@ export interface AppData {
   cleanStreak: number; // số nhóm liên tiếp làm đúng không cần trợ giúp (gợi ý Explorer)
   /** các mẹo đã làm xong (Bài tập → Mẹo Rubik) */
   tipsDone?: string[];
+  /** các mẹo cần nhớ bé đã học (Túi mẹo) */
+  memos?: string[];
 }
 
 const KEY = 'rubik-cua-bap:v1';

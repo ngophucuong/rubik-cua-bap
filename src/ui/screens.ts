@@ -39,6 +39,7 @@ import { captureScreen } from './capture';
 import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
 import { TIPS, tipsListScreen } from './tips';
+import { memoBagScreen, memoCard } from './memos';
 import { celebrate, holdBadge, pieceIcon, swatch, teacher, topBar } from './components';
 import { clear, h } from './dom';
 import { colorEditor } from './editor';
@@ -418,8 +419,9 @@ export function practiceScreen(): Screen {
   const cur = currentStage(s);
   const curGoal = cur === 8 ? 7 : goalOf(cur);
   const tipsDone = (load().tipsDone ?? []).length;
-  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips'; name: string; img: () => Element }[] = [
+  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag'; name: string; img: () => Element }[] = [
     { id: 'tips', name: `Bài nền tảng (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
+    { id: 'bag', name: `Túi mẹo (${(load().memos ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎒') },
     { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
     ...[1, 2, 3, 4, 5, 6].map((g) => ({ id: g as StageId, name: GOAL_NAME[g], img: () => goalImg(g) })),
     { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
@@ -441,7 +443,7 @@ export function practiceScreen(): Screen {
             'aria-label': g.name + (typeof g.id === 'number' ? (g.id < curGoal ? ' (đã xong)' : g.id > curGoal ? ' (cần làm bài trước)' : ' (làm bài này)') : ''),
             on: { click: () => openGoal(g.id) },
           },
-          g.id === 'layer' || g.id === 'tips' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(i - 1)),
+          typeof g.id !== 'number' && g.id !== 'all' && g.id !== 'lost' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(i - 2)),
           typeof g.id === 'number' && g.id < curGoal ? h('span', { class: 'tbadge ok' }, icon('check')) : null,
           typeof g.id === 'number' && g.id > curGoal ? h('span', { class: 'tbadge lock' }, icon('lock')) : null,
           typeof g.id === 'number' && g.id === curGoal ? h('span', { class: 'tbadge now' }, '👉') : null,
@@ -454,7 +456,8 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips') {
+function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag') {
+  if (id === 'bag') return show(memoBagScreen(() => show(practiceScreen())));
   if (id === 'tips') return show(tipsListScreen(() => show(practiceScreen())));
   if (id === 'layer') return show(layerPracticeScreen(() => show(practiceScreen())));
   const s = load().cube.state;
@@ -722,6 +725,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
     if (!showRoutes) {
       side.append(
         h('div', { class: 'verdict ok' }, h('div', { class: 'row' }, icon('check'), h('span', { class: 'title' }, 'Đúng bạn rồi! Đường nào về nhà?')), compareRow(home, picked)),
+        memoCard('chonnha', false),
         h('button', { class: 'big', on: { click: () => openVirtual(routes[0].moves) } }, h('span', { 'aria-hidden': 'true' }, '🎮'), 'Con tự xoay Rubik ảo'),
         h('button', { class: 'pill outline', on: { click: () => { showRoutes = true; render(); } } }, icon('eye'), 'Xem đường cô chỉ'),
       );
