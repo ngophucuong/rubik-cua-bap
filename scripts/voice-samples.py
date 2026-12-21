@@ -20,11 +20,10 @@ def gtts():
 def piper():
     base = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx'
     for suf in ('', '.json'):
-        if not os.path.exists('/tmp/vais' + suf):
+        if not os.path.exists('/tmp/vais.onnx' + suf):
             urllib.request.urlretrieve(base + suf, '/tmp/vais.onnx' + suf)
     for i, t in enumerate(SAMPLES, 1):
-        subprocess.run(['piper', '--model', '/tmp/vais.onnx', '--output_file', '/tmp/p.wav'], input=t.encode(), check=True)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/p.wav', '-b:a', '64k', f'{OUT}/piper-{i}.mp3'], check=True)
+        subprocess.run(['piper', '--model', '/tmp/vais.onnx', '--output_file', f'{OUT}/piper-{i}.wav'], input=t.encode(), check=True)
 
 try_('google', gtts)
 try_('piper', piper)
