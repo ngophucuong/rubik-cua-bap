@@ -40,7 +40,7 @@ const U_LEFT: Move = { base: 'U', turns: 1 };
 const U_RIGHT: Move = { base: 'U', turns: -1 };
 
 /** Nút "Quay cả khối": cả 9 ô tím, mũi tên dài ngang giữa (khác "Trên ←" chỉ tô hàng trên). */
-function cubeTurnIcon(m: Move, size = 58): SVGSVGElement {
+export function cubeTurnIcon(m: Move, size = 58): SVGSVGElement {
   const left = m.turns === 1;
   const cell = 16, gap = 3, o = 6;
   const rects = Array.from({ length: 9 }, (_, i) => `<rect x="${o + (i % 3) * (cell + gap)}" y="${o + Math.floor(i / 3) * (cell + gap)}" width="${cell}" height="${cell}" rx="3.5" fill="#6D3FD1"/>`).join('');

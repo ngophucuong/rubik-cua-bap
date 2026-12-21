@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.10.3 – 21/12/2026
+- Bài tập tuỳ biến có bước 5 "Nhà nào đã có bạn rồi? Cô sẽ giữ nguyên": chạm các nhà đã xong (bài góc mặc định đánh dấu 4 cánh chữ thập). Cô chọn cách không phá các bạn đó. Cạnh: tìm đường ngắn nhất giữ các cánh đã xong. Góc: đưa góc xuống tầng dưới, gạt cho nằm dưới nhà, quay cả khối cho nhà ở trên-phải-trước, rồi lặp Phải xuống – Dưới sang trái – Phải lên – Dưới sang phải.
+- Bàn xoay của bài có thêm nút Quay cả khối ←/→; đường đi chỉ hiện 7 lượt tới (+ số còn lại). Giữa chừng thần chú, cô giữ kế hoạch cũ chứ không tính lại.
+
 ## 2.10.2 – 21/12/2026
 - Bài tập tuỳ biến: hình chọn nhà vẽ lại nhìn từ TRÊN xuống (mặt trắng, tâm hướng vào con ở phía dưới hình). Nhà cạnh là ô giữa cạnh có 1 thanh màu, nhà góc là ô góc có 2 thanh màu, có chữ tên màu, nên không còn nhìn nhầm thành viên góc.
 

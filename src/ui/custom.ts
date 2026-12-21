@@ -4,7 +4,9 @@
  * hoặc tự bấm trên Rubik ảo. Chỉ biết viên này nên các viên khác vẽ xám và có thể bị xê dịch.
  */
 import { FACELETS, applyMove, findPiece, type Color, type CubeState, type FaceName, type Move } from '../core/cube';
-import { allPieces, atHome, baseState, homeFacelets, kindAt, piecePath, placePiece } from '../core/custom';
+import { allPieces, atHome, baseState, homeFacelets, kindAt, placePiece, solvePiece, synthPlace } from '../core/custom';
+import { centerColor } from '../core/cube';
+import { cubeTurnIcon } from './spellPractice';
 import { moveShort, moveSpoken } from '../core/moveText';
 import { PAD_MOVES } from '../core/layers';
 import { COLOR_NAME } from '../core/validate';
@@ -22,7 +24,7 @@ const names = (cs: Color[]) => cs.map((c) => COLOR_NAME[c]).join(' – ');
 const FACE_NAME: Record<FaceName, string> = { U: 'Trên', F: 'Trước', R: 'Phải', B: 'Sau', L: 'Trái', D: 'Dưới' };
 const CENTERS = [4, 13, 22, 31, 40, 49];
 
-export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number; kind?: 'edge' | 'corner' }
+export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number; kind?: 'edge' | 'corner'; keep?: Color[][] }
 
 /** Màn đặt bài: 4 bước, mỗi bước chạm một lần. */
 export function customSetupScreen(onBack: () => void, open: (s: CustomSetup) => void, init: CustomSetup = { up: 'W', front: 'R' }): Screen {
@@ -100,7 +102,8 @@ export function customSetupScreen(onBack: () => void, open: (s: CustomSetup) => 
 /** Màn chơi: đường ngắn nhất cho viên đó, xem mẫu từng lượt hoặc bé tự bấm. */
 export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen {
   const colors = setup.colors!;
-  const start = placePiece(baseState(setup.up, setup.front), colors, setup.facelet!)!;
+  const keep = setup.keep ?? [];
+  const start = (setup.kind ? synthPlace : placePiece)(baseState(setup.up, setup.front), colors, setup.facelet!)!;
   let cube: CubeState = start;
   let history: CubeState[] = [];
   let busy = false;
@@ -112,8 +115,23 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
   view.dimHex = 0x9aa3b5;
   view.autoTurn = false;
   view.setFit(2.7);
-  const plan0 = piecePath(start, colors);
+  const plan0 = solvePiece(start, colors, keep);
+  const keepText = keep.length ? ` Cô giữ nguyên ${keep.length} bạn đã về nhà.` : ' Cô chỉ lo viên này, các viên khác có thể xê dịch.';
   const homeText = `nhà giữa tâm ${colors.map((c) => COLOR_NAME[c]).join(' và tâm ')}`;
+
+  // Giữ kế hoạch đã tính: giữa chừng thần chú, các bạn đã về nhà tạm rời nhà nên không tính lại từ đầu được.
+  let plan: { keys: string[]; moves: Move[] } = { keys: [], moves: [] };
+  const pathNow = (): Move[] => {
+    const k = cube.join('');
+    const i = plan.keys.lastIndexOf(k);
+    if (i >= 0) return plan.moves.slice(i);
+    const moves = solvePiece(cube, colors, keep);
+    const keys: string[] = [];
+    let t = cube;
+    for (const m of moves) { keys.push(t.join('')); t = applyMove(t, m); }
+    plan = { keys, moves };
+    return moves;
+  };
 
   async function turn(m: Move) {
     if (busy) return;
@@ -132,9 +150,9 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
   function render() {
     clear(root);
     const done = atHome(cube, colors);
-    const path = done ? [] : piecePath(cube, colors);
+    const path = done ? [] : pathNow();
     view.setState(cube);
-    view.setMarks({ star: [...findPiece(cube, colors)!.faceletOf.values()], home: [...homeFacelets(cube, colors).values()], focus: CENTERS });
+    view.setMarks({ star: [...findPiece(cube, colors)!.faceletOf.values()], home: [...homeFacelets(cube, colors).values()], focus: [...CENTERS, ...keep.filter((cs) => atHome(cube, cs)).flatMap((cs) => [...findPiece(cube, cs)!.faceletOf.values()])] });
     view.showArrow(busy ? undefined : hint);
     const goal = explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Đưa viên ${names(colors)} về ${homeText}` },
       h('span', { class: 'gpart' }, icon('star'), pieceIcon(colors, 40)), h('span', { class: 'eq' }, '➜'), h('span', { class: 'gpart' }, pieceIcon(colors, 40, 'home'))),
@@ -146,14 +164,14 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Về nhà rồi!', `Viên ${names(colors)} đã nằm đúng ${homeText}. (${history.length} lượt)`, false)
-            : teacher(`Còn ${path.length} lượt`, `Cầm Rubik: tâm ${COLOR_NAME[setup.up]} ở trên, tâm ${COLOR_NAME[setup.front]} hướng vào con. Cô chỉ lo viên này, các viên khác có thể xê dịch.`, false),
-          h('div', { class: 'cpath', 'aria-label': 'Đường đi' }, ...(done ? [] : path).map((m, k) =>
-            h('span', { class: 'cstep' + (k === 0 ? ' now' : '') }, moveIcon(m, 34), h('small', {}, moveShort(m))))),
+            : teacher(`Còn ${path.length} lượt`, `Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.${keepText}`, false),
+          h('div', { class: 'cpath', 'aria-label': `Đường đi: ${path.length} lượt` }, ...(done ? [] : path.slice(0, 7)).map((m, k) =>
+            h('span', { class: 'cstep' + (k === 0 ? ' now' : '') }, m.base === 'y' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('small', {}, moveShort(m)))), path.length > 7 ? h('span', { class: 'cmore' }, `+${path.length - 7}`) : null),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
-            ...PAD_MOVES.filter((m) => m.base !== 'B').map((m) => h('button', {
+            ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
               'aria-label': moveShort(m), disabled: done || busy ? true : undefined, on: { click: () => turn(m) },
-            }, moveIcon(m), h('span', { class: 'padlbl' }, moveShort(m))))),
+            }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m))))),
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
             h('button', { class: 'tool grow', disabled: done || busy ? true : undefined, on: { click: () => { hint = path[0]; render(); say(`Thử nút có viền cam: ${moveSpoken(path[0])}`, true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
@@ -164,7 +182,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
     );
   }
   render();
-  say(`Đưa viên ${names(colors)} về ${homeText}. Đường ngắn nhất có ${plan0.length} lượt.`, true);
+  say(`Đưa viên ${names(colors)} về ${homeText}. Có ${plan0.length} lượt.${keepText}`, true);
   return { el: root, dispose: () => view.dispose() };
 }
 
@@ -241,7 +259,14 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
     // các tâm bên theo thứ tự trước, phải, sau, trái của khối này
     const ring = [base[22], base[13], base[49], base[40]] as Color[];
     const homes: Color[][] = st.kind === 'edge' ? ring.map((c) => ['W', c]) : ring.map((c, k) => ['W', c, ring[(k + 1) % 4]]);
-    const placed = st.colors && st.facelet !== undefined ? placePiece(base, st.colors, st.facelet) : undefined;
+    const placed = st.colors && st.facelet !== undefined ? synthPlace(base, st.colors, st.facelet) : undefined;
+    // nhà khác có thể đánh dấu "đã có bạn": bài cạnh → 3 cánh còn lại; bài góc → 4 cánh chữ thập + 3 góc còn lại
+    const others: { cs: Color[]; kind: 'edge' | 'corner'; k: number }[] = st.colors
+      ? [...ring.map((c, k) => ({ cs: ['W', c] as Color[], kind: 'edge' as const, k })), ...(st.kind === 'corner' ? ring.map((c, k) => ({ cs: ['W', c, ring[(k + 1) % 4]] as Color[], kind: 'corner' as const, k })) : [])]
+          .filter((o) => o.cs.join() !== st.colors!.join())
+      : [];
+    if (st.keep === undefined && st.colors) st.keep = st.kind === 'corner' ? others.filter((o) => o.kind === 'edge').map((o) => o.cs) : [];
+    const kept = (cs: Color[]) => !!st.keep?.some((x) => x.join() === cs.join());
     const big = (on: boolean, click: () => void, label: string, ...kids: (Node | string)[]) =>
       h('button', { class: 'qbtn' + (on ? ' on' : ''), 'aria-label': label, 'aria-pressed': String(on), on: { click } }, ...kids);
     root.append(
@@ -264,7 +289,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
           h('b', {}, '3. Chọn nhà 🏠'),
           h('div', { class: 'hint' }, 'Hình nhìn từ trên xuống: tâm hướng vào con ở phía dưới hình.'),
           h('div', { class: 'qrow' }, ...homes.map((cs, k) => big(!!st.colors && st.colors.join() === cs.join(), () => {
-            st.colors = cs; st.facelet = undefined; render();
+            st.colors = cs; st.facelet = undefined; st.keep = undefined; render();
             say(`Nhà của bạn ${names(cs)}. Giờ con tìm bạn ${names(cs)} trên Rubik, rồi chạm vào ô màu trắng của bạn ấy.`, true);
           }, `Nhà của bạn ${names(cs)}`, homePic(st.kind!, k, ring), h('small', {}, names(cs.slice(1)))))),
         ),
@@ -272,6 +297,16 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
           ? h('div', { class: 'card' },
               h('b', {}, `4. Bạn ${names(st.colors)} ⭐ đang ở đâu? Chạm ô màu trắng của bạn ấy`),
               netOf(base, st.colors, placed, (i) => { st.facelet = i; render(); say('Đúng chỗ đó chưa? Đúng thì bấm Bắt đầu.', true); }),
+            )
+          : null,
+        st.colors && st.facelet !== undefined
+          ? h('div', { class: 'card' },
+              h('b', {}, '5. Nhà nào đã có bạn rồi? Cô sẽ giữ nguyên'),
+              h('div', { class: 'qrow' }, ...others.map((o) => big(kept(o.cs), () => {
+                st.keep = kept(o.cs) ? st.keep!.filter((x) => x.join() !== o.cs.join()) : [...(st.keep ?? []), o.cs];
+                render();
+                say(kept(o.cs) ? `Nhà ${names(o.cs.slice(1))} đã có bạn, cô giữ nguyên.` : `Nhà ${names(o.cs.slice(1))} còn trống.`, true);
+              }, `Nhà ${names(o.cs)} ${kept(o.cs) ? 'đã có bạn' : 'còn trống'}`, homePic(o.kind, o.k, ring, 44), h('small', {}, kept(o.cs) ? '✓ có bạn' : 'trống')))),
             )
           : null,
         h('button', { class: 'big', disabled: placed ? undefined : true, on: { click: () => open(st) } },
