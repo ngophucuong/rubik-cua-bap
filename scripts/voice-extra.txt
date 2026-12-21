@@ -1,0 +1,12 @@
+Cột phải lên
+Cột phải xuống
+Cột trái xuống
+Cột trái lên
+Hàng trên sang trái
+Hàng trên sang phải
+Hàng dưới sang phải
+Hàng dưới sang trái
+Mặt trước xoay xuôi kim đồng hồ
+Mặt trước xoay ngược kim đồng hồ
+Mặt sau xoay ngược kim đồng hồ
+Mặt sau xoay xuôi kim đồng hồ

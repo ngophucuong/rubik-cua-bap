@@ -4,7 +4,7 @@
  * nên hình, chữ, giọng và hoạt hình 3D luôn cùng một chiều.
  */
 import type { Move } from '../core/cube';
-import { moveSay, moveShort } from '../core/moveText';
+import { moveSay, moveShort, moveSpoken } from '../core/moveText';
 import { PAD_MOVES } from '../core/layers';
 import { say } from '../voice';
 import { h, svg } from './dom';
@@ -66,8 +66,7 @@ export function moveIcon(m: Move, size = 64): SVGSVGElement {
   return svg(`<svg viewBox="0 0 66 66" width="${size}" height="${size}" aria-hidden="true">${parts.join('')}<path d="${path}" ${outline}/><path d="${path}" ${stroke}/></svg>`, 'mvicon');
 }
 
-const WORD: Record<string, string> = { '↑': 'lên', '↓': 'xuống', '←': 'sang trái', '→': 'sang phải', '↻': 'xoay xuôi kim đồng hồ', '↺': 'xoay ngược kim đồng hồ' };
-export const moveSpoken = (m: Move) => { const t = moveShort(m); return t.slice(0, -1).trim() + ' ' + (WORD[t.slice(-1)] ?? ''); };
+export { moveSpoken };
 
 /** 12 nút xoay bằng hình. Bấm: nói tên lượt rồi gọi onTurn. */
 export function movePad(o: { hint?: Move; disabled?: boolean; onTurn: (m: Move) => void }) {

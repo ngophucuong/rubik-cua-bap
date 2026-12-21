@@ -43,3 +43,8 @@ export function moveShort(m: Move): string {
   const t = SHORT[k] ?? k;
   return m.turns === 2 ? t + ' ×2' : t;
 }
+
+
+/** Tên lượt để cô đọc (giống nhãn trên nút). Danh sách này có trong scripts/voice-extra.txt để thu giọng sẵn. */
+const WORD: Record<string, string> = { '↑': 'lên', '↓': 'xuống', '←': 'sang trái', '→': 'sang phải', '↻': 'xoay xuôi kim đồng hồ', '↺': 'xoay ngược kim đồng hồ' };
+export const moveSpoken = (m: Move) => { const t = moveShort(m); return t.slice(0, -1).trim() + ' ' + (WORD[t.slice(-1)] ?? ''); };

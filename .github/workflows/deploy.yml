@@ -26,6 +26,23 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Danh sách câu cố định cần thu giọng
+        run: node --experimental-strip-types scripts/voice-lines.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Giữ lại giọng đã thu lần trước
+        uses: actions/cache@v4
+        with:
+          path: public/voice
+          key: voice-v1-${{ hashFiles('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/gen-voice.py') }}
+          restore-keys: voice-v1-
+      - name: Thu giọng cô (edge-tts, lỗi thì app dùng giọng máy)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          pip install edge-tts
+          python scripts/gen-voice.py
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

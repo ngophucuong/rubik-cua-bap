@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 2.3.0 – 21/12/2026
+- **Giọng cô tự nhiên**: các câu cố định trong app (khoảng 560 đoạn: lời dẫn, mẹo, tên lượt xoay) được thu sẵn thành file mp3 giọng nữ miền Bắc (vi-VN-HoaiMyNeural, edge-tts) lúc GitHub xuất bản. App phát file thu sẵn; câu có phần thay đổi (số lượt, tên màu…) hoặc chưa có file thì đọc bằng giọng máy như cũ.
+  - Câu dài được tách từng đoạn (src/voiceSegments.ts) nên một câu có thể ghép đoạn thu sẵn với đoạn giọng máy.
+  - File giọng lưu vào máy khi nghe lần đầu (dùng được khi mất mạng). Thu giọng lỗi thì app vẫn chạy với giọng máy.
+  - File nghe thử: voice/mau-1.mp3, mau-2.mp3, mau-3.mp3.
+
 ## 2.2.1 – 21/12/2026
 - **Mẹo cần nhớ**: mỗi bài nền tảng kết bằng thẻ vàng "💡 Mẹo cần nhớ": một câu ngắn có vần, kèm hình, cô đọc và bảo "Con nói theo cô nhé!", rồi mới tới "Con thử". Trong lúc thử luôn có nút 💡 ở góc khung 3D, chạm để nghe lại mẹo.
   - Tâm: "Tâm thì đứng yên, nhìn tâm biết nhà liền." · Cạnh/góc: "Hai màu ở cạnh, ba màu ở góc." · Tầng: "Tầng có sao thì sao đi, tầng không có sao thì sao nghỉ." · Lượt ngược: "Xoay sai đừng lo, xoay ngược là về." · Bị lật: "Trắng nhìn trắng, xanh nhìn xanh. Lật thì ra, vào lại từ phía kia." · Tầng chờ: "Xuống tầng chờ, đi tới dưới nhà, rồi lên nhà." · Rời tạm: "Bạn nào rời nhà, nhớ đón về nhà."
