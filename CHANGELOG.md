@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.8.0 – 21/12/2026
+- **Bài 1 có Bông hoa cúc trên Rubik ảo** (cách Cơ bản của tài liệu): bấm ô bài 1 thì chọn 🌼 Bông hoa cúc hoặc 🏠 Chọn nhà, tìm bạn (Nâng cao, trắng ở trên, như cũ). Khối ảo cầm vàng ở trên; bé dùng 10 nút lượt (không có mặt sau) và Quay cả khối. Hình Hoa cúc n/4 ➜ Đáy n/4 cho bé biết đang ở phần nào; gợi ý 💡 theo đúng bộ giải.
+- Ở bài này, "Màu cần xem" tô xám đậm hơn để viên trắng nổi rõ.
+- Gợi ý trên Rubik ảo bỏ cặp lượt ngược nhau liền kề (trước đây có thể gợi ý Mặt trước ↺ rồi ↻ quay vòng).
+
 ## 2.7.0 – 21/12/2026
 - **Bài 3–6 có Rubik ảo**: bấm ô bài 3, 4, 5 hoặc 6 thì chọn 🎮 Rubik ảo (luôn mở, không cần Rubik thật) hay 🧊 Rubik thật (làm cùng cô như cũ).
 - Màn Rubik ảo theo tài liệu: chỉ có nút gạt hàng trên (Trên ←, Trên →), nút mới **Quay cả khối ← / →** (cả 9 ô tím, hai mũi tên dài), và nút thần chú của bài (bài 3: sang trái, sang phải; bài 4: số 4; bài 5: số 5; bài 6: số 6 và số 7). Mỗi nút thần chú có tên và chuỗi lượt bằng hình nhỏ; bấm là cả chuỗi tự xoay, mũi tên hiện từng lượt.

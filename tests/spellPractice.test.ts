@@ -24,3 +24,28 @@ describe('Bài tập thần chú trên Rubik ảo (bước 3–7)', () => {
     }, 60000);
   }
 });
+
+describe('Bông hoa cúc trên Rubik ảo (bài 1, cấp Cơ bản)', () => {
+  it('bắt đầu vàng trên; đi theo gợi ý (từng 1/4 lượt, không dùng mặt sau) luôn ra chữ thập trắng dưới đáy', () => {
+    const r = seededRng(7);
+    for (let k = 0; k < 25; k++) {
+      const t = makeSpellTask(1, r);
+      let s = t.start;
+      expect(s[4]).toBe('Y');
+      const hint = makeSpellHinter(1);
+      let n = 0;
+      for (; n < 60 && !goalDone(1, s); n++) {
+        const h = hint(s)!;
+        expect(h.kind).toBe('move');
+        if (h.kind !== 'move') break;
+        expect(h.move.base).not.toBe('B');
+        expect(['x', 'z']).not.toContain(h.move.base);
+        expect(Math.abs(h.move.turns)).toBe(1);
+        expect(['petal', 'drop']).toContain(h.step);
+        s = applyMove(s, h.move);
+      }
+      expect(goalDone(1, s)).toBe(true);
+      expect(s[4]).toBe('Y');
+    }
+  }, 60000);
+});

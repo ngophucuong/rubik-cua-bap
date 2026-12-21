@@ -118,6 +118,8 @@ export class CubeView {
   disposed = false;
   /** true: ô không liên quan tô xám hẳn */
   greyOut = true;
+  /** màu xám cho ô không liên quan; bài có viên trắng là chính thì dùng xám đậm hơn để trắng nổi rõ */
+  dimHex = 0xc9d0dc;
   /** chạm nhẹ vào một ô dán màu */
   onPick?: (facelet: number) => void;
   setGreyOut(v: boolean) {
@@ -217,7 +219,7 @@ export class CubeView {
       m.opacity = 1;
       // "Màu cần xem": ô không liên quan tô xám hẳn để bé không bị phân tâm; "Đủ màu": chỉ mờ nhẹ để so với Rubik thật
       if (dim) {
-        if (this.greyOut) m.color.setHex(0xc9d0dc);
+        if (this.greyOut) m.color.setHex(this.dimHex);
         else m.color.lerp(new THREE.Color(0xe9edf4), 0.15);
       }
     }
