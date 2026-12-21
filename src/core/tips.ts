@@ -3,7 +3,7 @@
  * File này chỉ tạo trạng thái khối và các lượt mẫu (có kiểm thử); phần hình + giọng ở src/ui/tips.ts.
  */
 import { applyAlg, findPiece, parseAlg, solvedState, type Color, type CubeState, type Move } from './cube';
-import { basicCrossEdge, crossEdgePaths, crossEdges, homePos, pieceHome, planStage } from './solver';
+import { basicCrossEdge, crossEdgePaths, crossEdges, homePos, pieceHome, planCrossWhiteUp } from './solver';
 
 export const WG: Color[] = ['W', 'G'];
 export const WGR: Color[] = ['W', 'G', 'R'];
@@ -43,7 +43,7 @@ export function waitingLayerCase(seed = 1): { state: CubeState; target: Color[];
   for (let k = 0; k < 400; k++) {
     let s = scramble(r);
     // làm sẵn 2 bạn chữ thập, chừa các bạn còn lại
-    const plan = planStage(1, s, 'basic').steps.filter((x) => x.kind === 'piece');
+    const plan = planCrossWhiteUp(s).steps.filter((x) => x.kind === 'piece');
     for (const st of plan.slice(0, 2)) s = applyAlg(s, st.moves);
     if (s.slice(0, 9)[4] !== 'W') continue;
     const left = crossEdges(s).filter((e) => !pieceHome(s, e));
@@ -62,7 +62,7 @@ export function leaveBackCase(seed = 1): { state: CubeState; target: Color[]; mo
   const r = rng(seed);
   for (let k = 0; k < 400; k++) {
     let s = scramble(r);
-    const plan = planStage(1, s, 'basic').steps.filter((x) => x.kind === 'piece');
+    const plan = planCrossWhiteUp(s).steps.filter((x) => x.kind === 'piece');
     for (const st of plan.slice(0, 2)) s = applyAlg(s, st.moves);
     if (s[4] !== 'W') continue;
     for (const e of crossEdges(s).filter((x) => !pieceHome(s, x))) {

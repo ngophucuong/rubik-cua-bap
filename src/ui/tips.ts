@@ -109,7 +109,7 @@ export const TIPS: Tip[] = [
     scenes: () => {
       const s = solvedState();
       return [
-        { text: 'Xoay một lượt rồi xoay ngược lại: về như cũ.', state: s, full: true, demo: parseAlg("R R'"), note: (i) => (i === 0 ? 'Cột phải lên' : 'Cột phải xuống: về như cũ!') },
+        { text: 'Xoay một lượt rồi xoay ngược lại: về như cũ.', state: s, full: true, demo: parseAlg("R R'"), note: (i) => (i === 0 ? 'Phải lên' : 'Phải xuống: về như cũ!') },
         { text: 'Xoay cùng một mặt 4 lần cũng về như cũ.', state: s, full: true, demo: parseAlg('U U U U'), note: (i) => `Lần ${i + 1}${i === 3 ? ': về như cũ!' : ''}` },
       ];
     },

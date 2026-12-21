@@ -46,16 +46,19 @@ export function homeWhy(s: CubeState, target: Color[]): { colors: Color[]; faces
 const STAGE_FORMULA: Partial<Record<StageId, string>> = {
   2: 'Bốn lượt "xuống – đi – lên – về" đưa góc lên nhà mà chữ thập trắng vẫn y nguyên. Góc chưa quay đúng màu thì lặp lại.',
   3: 'Công thức đưa bạn xuống tầng giữa. Nó làm lạc vài bạn một lúc rồi đưa về lại, nên các tầng dưới vẫn y nguyên.',
-  4: 'Công thức lật các bạn cạnh vàng lên trên mà không đụng hai tầng dưới.',
-  5: 'Công thức xoay các góc cho màu vàng quay lên trên. Hai tầng dưới vẫn y nguyên.',
-  6: 'Công thức đổi chỗ ba góc vòng quanh cho đúng nhà: màu của góc khớp với ba tâm quanh nó.',
-  7: 'Công thức đổi chỗ ba bạn cạnh vòng quanh cho đúng nhà. Xong là giải xong Rubik!',
+  4: 'Thần chú số 4 lật các cánh vàng lên trên mà không đụng hai tầng dưới. Ở giữa chính là Thần chú số 1, bọc hai đầu bằng Mặt trước quay phải và Mặt trước quay trái.',
+  5: 'Thần chú số 5 đổi chỗ các cánh vàng cho màu bên trùng với tâm. Hai tầng dưới vẫn y nguyên.',
+  6: 'Thần chú số 6 đổi chỗ ba góc vòng quanh, góc ở trên bên phải phía trước đứng yên. Góc về đúng nhà khi nằm giữa ba tâm cùng màu với nó.',
+  7: 'Thần chú số 7 xoay góc tại chỗ. Giữa chừng hai tầng dưới trông như hỏng, đừng dừng lại: khi đủ 4 góc, mọi thứ tự về chỗ.',
 };
 
 /** Vì sao cả bước này (đọc trước khi làm). */
 export function stepWhy(s: CubeState, step: PlanStep): string {
-  if (step.kind === 'flip') return step.stage >= 3 ? 'Từ chặng này mình làm ở mặt vàng, nên lật cho vàng lên trên.' : 'Chữ thập trắng làm ở mặt trên, nên lật cho trắng lên trên.';
-  if (step.kind === 'turn-top') return 'Xoay tầng trên cho màu các bạn khớp với tâm ở mặt bên.';
+  if (step.kind === 'flip') return step.stage === 1 && /vàng lên/.test(step.say) ? 'Bông hoa cúc có nhụy vàng, nên cầm cho tâm vàng ở trên đỉnh.' : step.stage >= 2 ? 'Từ chặng này mặt trắng nằm dưới đáy, vàng ở trên đỉnh.' : 'Chữ thập trắng làm ở mặt trên, nên lật cho trắng lên trên.';
+  if (step.kind === 'turn-cube') return step.say;
+  if (step.kind === 'petal') return 'Bông hoa cúc: nhụy vàng ở giữa, 4 cánh trắng xung quanh. Đưa từng bạn trắng lên mặt trên, màu trắng nhìn lên trời. Cánh đã có thì để yên trên mặt vàng.';
+  if (step.kind === 'drop') return 'Cánh hoa đứng ngay trên tâm cùng màu thì xoay mặt đó 2 lần: cánh trắng chui xuống đáy, về đúng nhà dưới đáy.';
+  if (step.kind === 'turn-top') return 'Gạt hàng trên cho màu các bạn khớp với tâm ở mặt bên.';
   if (step.target) return homeWhy(s, step.target).text + (STAGE_FORMULA[step.stage] && step.stage !== 1 ? ' ' + STAGE_FORMULA[step.stage] : '');
   return STAGE_FORMULA[step.stage] ?? step.say;
 }
@@ -63,10 +66,25 @@ export function stepWhy(s: CubeState, step: PlanStep): string {
 /** Vì sao lượt xoay này. */
 export function moveWhy(s: CubeState, step: PlanStep, m: Move): MoveWhy {
   const nx = applyAlg(s, [m]);
-  if (step.kind === 'flip' || 'xyz'.includes(m.base)) return { kind: 'flip-cube', text: 'Lật cả khối, không viên nào đổi chỗ với nhau.', movesStar: false };
-  if (step.kind === 'turn-top') return { kind: 'turn-top', text: 'Xoay tầng trên tới khi màu các bạn khớp với tâm bên dưới.', movesStar: false };
+  if (step.kind === 'flip' || step.kind === 'turn-cube' || 'xyz'.includes(m.base)) return { kind: 'flip-cube', text: m.base === 'y' ? 'Quay cả khối trong tay, không viên nào đổi chỗ với nhau.' : 'Lật cả khối, không viên nào đổi chỗ với nhau.', movesStar: false };
+  if (step.kind === 'turn-top') return { kind: 'turn-top', text: 'Gạt hàng trên tới khi màu các bạn khớp với tâm bên dưới.', movesStar: false };
+  if (step.kind === 'drop') return m.turns === 2
+    ? { kind: 'home', text: 'Xoay mặt này 2 lần: cánh trắng chui xuống đáy, về đúng nhà.', movesStar: true }
+    : { kind: 'turn-top', text: 'Gạt hàng trên cho cánh hoa đứng ngay trên tâm cùng màu với nó.', movesStar: true };
+  if (step.kind === 'petal') {
+    const t0 = step.target!;
+    const up = (st: CubeState) => FACELETS[findPiece(st, t0)!.faceletOf.get(t0[0])!].face === 'U';
+    if (up(nx)) return { kind: 'home', text: 'Bạn trắng lên mặt trên rồi, màu trắng nhìn lên trời: thêm một cánh hoa!', movesStar: true };
+    const a0 = findPiece(s, t0)!.piece.pos.join(), a1 = findPiece(nx, t0)!.piece.pos.join();
+    return a0 === a1
+      ? { kind: 'open', text: 'Xoay mặt trên cho chỗ trống của bông hoa nằm đúng chỗ bạn sẽ lên, để không đẩy cánh khác ra.', movesStar: false }
+      : { kind: 'up', text: 'Đưa bạn trắng đi dần lên mặt trên.', movesStar: true };
+  }
   const t = step.target;
-  if (!t) return { kind: 'formula', text: 'Một phần của công thức. Làm đủ cả chuỗi thì các tầng dưới lại y nguyên.', movesStar: false };
+  if (!t) {
+    const spell = step.say.match(/Thần chú (số \d|sang (trái|phải))/)?.[0] ?? 'công thức';
+    return { kind: 'formula', text: `Một phần của ${spell}. Làm đủ cả chuỗi thì các tầng dưới lại y nguyên.`, movesStar: false };
+  }
 
   const a = findPiece(s, t)!, b = findPiece(nx, t)!;
   const p0 = a.piece.pos, p1 = b.piece.pos;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyAlg, applyMove, parseAlg, solvedState, type Color, type CubeState, type Move } from '../src/core/cube';
-import { cornerPath, crossEdgePaths, crossEdges, pieceHome, planStage, whiteCorners } from '../src/core/solver';
+import { cornerPath, crossEdgePaths, crossEdges, pieceHome, planCrossWhiteUp, whiteCorners } from '../src/core/solver';
 import { makeHinter, type PathFor } from '../src/core/virtual';
 
 function rng(seed: number) {
@@ -43,7 +43,7 @@ describe('Rubik ảo: đi theo gợi ý luôn đưa bạn về nhà và giữ c�
     const r = rng(5);
     for (let k = 0; k < 40; k++) {
       let s = applyAlg(solvedState(), Array.from({ length: 12 }, () => ALL[Math.floor(r() * ALL.length)]));
-      for (const st of planStage(1, s).steps) s = applyAlg(s, st.moves);
+      for (const st of planCrossWhiteUp(s).steps) s = applyAlg(s, st.moves);
       const cs = whiteCorners(s);
       for (const c of cs.filter((p) => !pieceHome(s, p))) {
         const g = [...cs, ...crossEdges(s)];

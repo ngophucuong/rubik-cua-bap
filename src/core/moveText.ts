@@ -4,22 +4,24 @@
  */
 import type { Move } from './cube';
 
+// Tên lượt theo tài liệu "Hướng dẫn giải Rubik 3x3 cho bé" của anh Cường (21/12/2026).
 const TEXT: Record<string, string> = {
-  R: 'Cột bên phải: đẩy LÊN trên',
-  "R'": 'Cột bên phải: kéo XUỐNG dưới',
-  L: 'Cột bên trái: kéo XUỐNG dưới',
-  "L'": 'Cột bên trái: đẩy LÊN trên',
-  U: 'Tầng trên: quay sang TRÁI',
-  "U'": 'Tầng trên: quay sang PHẢI',
-  D: 'Tầng dưới: quay sang PHẢI',
-  "D'": 'Tầng dưới: quay sang TRÁI',
-  F: 'Mặt trước: quay THEO chiều kim đồng hồ',
-  "F'": 'Mặt trước: quay NGƯỢC chiều kim đồng hồ',
-  B: 'Mặt sau: quay về phía bên TRÁI ở trên cùng',
-  "B'": 'Mặt sau: quay về phía bên PHẢI ở trên cùng',
+  R: 'Phải lên: đẩy cột bên phải lên trên',
+  "R'": 'Phải xuống: kéo cột bên phải xuống dưới',
+  L: 'Trái xuống: kéo cột bên trái xuống dưới',
+  "L'": 'Trái lên: đẩy cột bên trái lên trên',
+  U: 'Trên sang trái: gạt hàng trên cùng sang trái',
+  "U'": 'Trên sang phải: gạt hàng trên cùng sang phải',
+  D: 'Dưới sang phải: gạt hàng dưới cùng sang phải',
+  "D'": 'Dưới sang trái: gạt hàng dưới cùng sang trái',
+  F: 'Mặt trước quay phải: xoay cả mặt trước như kim đồng hồ',
+  "F'": 'Mặt trước quay trái: xoay cả mặt trước ngược kim đồng hồ',
+  B: 'Mặt sau: hàng trên cùng của mặt sau đi về bên TRÁI',
+  "B'": 'Mặt sau: hàng trên cùng của mặt sau đi về bên PHẢI',
   z2: 'Lật cả khối Rubik: trên thành dưới',
   x: 'Lật cả khối ra sau',
   y: 'Quay cả khối sang trái',
+  "y'": 'Quay cả khối sang phải',
 };
 
 export function moveSay(m: Move): string {
@@ -30,8 +32,8 @@ export function moveSay(m: Move): string {
 }
 
 const SHORT: Record<string, string> = {
-  R: 'Cột phải ↑', "R'": 'Cột phải ↓', L: 'Cột trái ↓', "L'": 'Cột trái ↑',
-  U: 'Hàng trên ←', "U'": 'Hàng trên →', D: 'Hàng dưới →', "D'": 'Hàng dưới ←',
+  R: 'Phải ↑', "R'": 'Phải ↓', L: 'Trái ↓', "L'": 'Trái ↑',
+  U: 'Trên ←', "U'": 'Trên →', D: 'Dưới →', "D'": 'Dưới ←',
   F: 'Mặt trước ↻', "F'": 'Mặt trước ↺', B: 'Mặt sau ↺', "B'": 'Mặt sau ↻',
   y: 'Quay cả khối ←', "y'": 'Quay cả khối →', x: 'Lật cả khối ra sau', "x'": 'Lật cả khối ra trước', z: 'Nghiêng cả khối ↻', "z'": 'Nghiêng cả khối ↺',
 };
@@ -46,5 +48,5 @@ export function moveShort(m: Move): string {
 
 
 /** Tên lượt để cô đọc (giống nhãn trên nút). Danh sách này có trong scripts/voice-extra.txt để thu giọng sẵn. */
-const WORD: Record<string, string> = { '↑': 'lên', '↓': 'xuống', '←': 'sang trái', '→': 'sang phải', '↻': 'xoay xuôi kim đồng hồ', '↺': 'xoay ngược kim đồng hồ' };
+const WORD: Record<string, string> = { '↑': 'lên', '↓': 'xuống', '←': 'sang trái', '→': 'sang phải', '↻': 'quay phải', '↺': 'quay trái' };
 export const moveSpoken = (m: Move) => { const t = moveShort(m); return t.slice(0, -1).trim() + ' ' + (WORD[t.slice(-1)] ?? ''); };

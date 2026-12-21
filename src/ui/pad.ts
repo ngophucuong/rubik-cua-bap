@@ -19,8 +19,8 @@ export function moveIcon(m: Move, size = 64): SVGSVGElement {
   const dir = label.slice(-1); // ↑ ↓ ← → ↻ ↺
   const back = label.startsWith('Mặt sau');
   const face = label.startsWith('Mặt trước') || back;
-  const col = label.startsWith('Cột phải') ? 2 : label.startsWith('Cột trái') ? 0 : -1;
-  const row = label.startsWith('Hàng trên') ? 0 : label.startsWith('Hàng dưới') ? 2 : -1;
+  const col = label.startsWith('Phải') ? 2 : label.startsWith('Trái') ? 0 : -1;
+  const row = label.startsWith('Trên') ? 0 : label.startsWith('Dưới') ? 2 : -1;
   const cell = 16, gap = 3, o = 6; // lưới 3×3 bắt đầu ở (6,6), cạnh 54
   const on = (r: number, c: number) => face || r === row || c === col;
   const parts: string[] = [];

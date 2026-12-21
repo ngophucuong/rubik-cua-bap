@@ -1,5 +1,15 @@
 # Nhật ký thay đổi
 
+## 2.4.0 – 21/12/2026
+Theo tài liệu "Hướng dẫn giải Rubik 3x3 cho bé" của anh Cường (cấp Cơ bản):
+- **Tên lượt** như lời bố hô: Phải lên/xuống, Trái lên/xuống, Trên sang trái/phải, Dưới sang trái/phải, Mặt trước quay phải/trái.
+- **Bước 1 – Bông hoa cúc**: vàng trên, đưa 4 cánh trắng lên quanh nhụy vàng, rồi gạt hàng trên cho cánh đứng trên tâm cùng màu và xoay mặt đó 2 lần. Không dùng mặt sau (cánh ở phía sau thì quay cả khối cho ra trước).
+- **Từ bước 2 trắng dưới đáy, vàng trên** đến hết. Bước 2: gạt góc tới trên nhà, quay cả khối cho góc ở trên-phải-trước, đọc Thần chú số 1 (Lên – Trái – Xuống – Phải) đến khi xong.
+- **Bước 3**: gạt hàng trên thành chữ T, quay khối cho chữ T ra trước, đọc Thần chú sang trái/sang phải.
+- **Bước 4–7** đổi theo tài liệu: chữ thập vàng (Thần chú số 4, theo hình chấm / chữ L / đường thẳng) → ghép màu cánh vàng (số 5) → góc vàng về đúng nhà (số 6) → quay màu vàng của góc lên (số 7: Phải xuống – Dưới sang trái – Phải lên – Dưới sang phải). Không còn lượt mặt sau.
+- Mỗi bước nói rõ tên thần chú; lượt lẻ giải thích "Một phần của Thần chú số …".
+- Cấp Nâng cao chặng 1 vẫn là đường ngắn nhất với trắng trên. Bài tập "Chọn nhà, tìm bạn" vẫn làm với trắng trên.
+
 ## 2.3.1 – 21/12/2026
 - Giọng cô đổi sang giọng nữ miền Bắc (Google Dịch, anh Cường chọn sau khi nghe mẫu). Câu nào Google lỗi thì thu bù bằng giọng Hoài My.
 

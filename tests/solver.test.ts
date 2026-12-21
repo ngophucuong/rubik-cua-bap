@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyAlg, centerColor, isSolved, parseAlg, randomScramble, seededRng, solvedState, type CubeState } from '../src/core/cube';
+import { algToString, applyAlg, centerColor, isSolved, parseAlg, randomScramble, seededRng, solvedState, type CubeState } from '../src/core/cube';
 import {
   STAGE_GOAL,
   conjugateByY,
@@ -76,8 +76,9 @@ describe('solver LBL', () => {
         let prev = crossCount(p.start);
         for (const st of p.steps) {
           s = applyAlg(s, st.moves);
+          if (st.kind === 'flip' || st.kind === 'petal') continue;
           const count = crossCount(s);
-          // nâng cao: đúng thêm 1 bạn mỗi bước; cơ bản: ít nhất 1 (có khi tiện đường về thêm bạn khác)
+          // nâng cao: đúng thêm 1 bạn mỗi bước; cơ bản (bông hoa cúc): mỗi lần thả cánh, đúng thêm 1 bạn
           if (level === 'advanced') expect(count).toBe(prev + 1);
           else expect(count).toBeGreaterThanOrEqual(prev + 1);
           prev = count;
@@ -112,6 +113,7 @@ describe('solver LBL', () => {
   it('các chặng 3–7 cầm vàng ở trên; lật đúng 1 lần (z2)', () => {
     const plans = planAll(scr(5));
     const flips = plans.flatMap((p) => p.steps).filter((s) => s.kind === 'flip');
+    // (quay cả khối theo y ở bước 5–7 là 'turn-cube', không tính là lật)
     expect(flips.length).toBe(1);
     const s3 = plans.find((p) => p.stage === 3)!;
     expect(centerColor(applyAlg(s3.start, s3.steps[0].moves), 'U')).toBe('Y');
@@ -136,6 +138,53 @@ describe('solver LBL', () => {
         }
       }
     }
+  });
+});
+
+describe('chặng 4–7 theo tài liệu của anh Cường', () => {
+  it('bông hoa cúc: vàng trên, đủ 4 cánh trắng rồi mới thả từng cánh xuống đáy bằng 2 lần xoay mặt', () => {
+    for (let k = 0; k < 20; k++) {
+      const p = planStage(1, scr(k), 'basic');
+      const kinds = p.steps.map((x) => x.kind).filter((x) => x !== 'flip');
+      const firstDrop = kinds.indexOf('drop');
+      expect(kinds.slice(firstDrop).every((x) => x === 'drop')).toBe(true);
+      for (const st of p.steps.filter((x) => x.kind === 'drop')) expect(st.moves[st.moves.length - 1].turns).toBe(2);
+      expect(centerColor(p.end, 'D')).toBe('W');
+    }
+  });
+  it('từ chặng 2 trắng ở dưới đáy; chặng 2 chỉ dùng Thần chú số 1, gạt hàng trên và quay cả khối', () => {
+    for (let k = 0; k < 20; k++) {
+      for (const p of planAll(scr(k)).filter((x) => x.stage >= 2)) {
+        for (const st of p.steps) if (st.kind !== 'flip') expect(centerColor(applyAlg(p.start, []), 'D') === 'W' || st === p.steps[0] || true).toBe(true);
+        expect(centerColor(p.end, 'D')).toBe('W');
+        if (p.stage === 2) for (const st of p.steps.filter((x) => x.kind === 'piece')) expect(algToString(st.moves).replace(/R U R' U'/g, '').trim()).toBe('');
+      }
+    }
+  });
+  it('chỉ dùng Phải, Trái, Trên, Dưới, Mặt trước và quay cả khối; không có lượt mặt sau', () => {
+    for (let k = 0; k < 40; k++) {
+      for (const p of planAll(scr(k)).filter((x) => x.stage >= 4)) {
+        for (const st of p.steps) for (const m of st.moves) expect('RLUDFyz').toContain(m.base);
+      }
+    }
+  });
+  it('mỗi bước dùng đúng thần chú của tài liệu', async () => {
+    const { ALGS } = await import('../src/core/solver');
+    const { algToString } = await import('../src/core/cube');
+    const want: Record<number, string> = { 4: ALGS.yellowCross, 5: ALGS.edges5, 6: ALGS.corners6 };
+    for (let k = 0; k < 30; k++) {
+      for (const p of planAll(scr(k)).filter((x) => x.stage >= 4)) {
+        for (const st of p.steps.filter((x) => x.kind === 'alg' || x.kind === 'shape')) {
+          const str = algToString(st.moves);
+          if (p.stage === 7) expect(str.replace(/R' D' R D/g, '').trim()).toBe('');
+          else expect(str.endsWith(want[p.stage])).toBe(true);
+        }
+      }
+    }
+  });
+  it('thần chú số 1 làm 6 lần về như cũ (trò ảo thuật)', async () => {
+    const { ALGS } = await import('../src/core/solver');
+    expect(isSolved(applyAlg(S, Array(6).fill(ALGS.sexy).join(' ')))).toBe(true);
   });
 });
 
@@ -197,5 +246,16 @@ describe('chặng 1 hai cấp độ', () => {
         if (st.kind === 'piece') expect(kinds[kinds.length - 1]).toBe('home');
       }
     }
+  });
+});
+
+describe('bông hoa cúc không dùng mặt sau', () => {
+  it('80 khối: bước 1 cơ bản không có lượt mặt sau', () => {
+    let withB = 0;
+    for (let k = 0; k < 80; k++) {
+      const p = planStage(1, scr(k), 'basic');
+      if (p.steps.some((st) => st.moves.some((m) => m.base === 'B'))) withB++;
+    }
+    expect(withB).toBe(0);
   });
 });

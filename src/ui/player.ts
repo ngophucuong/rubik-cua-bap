@@ -76,6 +76,13 @@ function stepFocus(s: CubeState, step: PlanStep | undefined): number[] | undefin
       f.push(...hf.values());
     }
   }
+  // bông hoa cúc: tô màu mọi cánh trắng đang nằm trên mặt vàng
+  if (step.kind === 'petal' || step.kind === 'drop') {
+    for (const e of crossEdges(s)) {
+      const fp = findPiece(s, e)!;
+      if (fp.piece.pos[1] === 1) f.push(...fp.faceletOf.values());
+    }
+  }
   const t = findPiece(s, step.target);
   if (t) f.push(...t.faceletOf.values());
   // nhà còn trống: để xám (chỉ có hình ngôi nhà), để bé thấy "chỗ trống" chứ không phải màu viên đang tạm ở đó
@@ -360,7 +367,8 @@ export function playerScreen(o: PlayerOpts): Screen {
 
     // Nhà của bạn ở đâu, vì sao: màu của viên khớp màu tâm (dòng đầu của thẻ Trước → Sau)
     let homeRow: HTMLElement | null = null;
-    if (t && !u.undo) {
+    // bông hoa cúc: bước đưa lên cánh hoa thì đích là mặt vàng, chưa phải nhà
+    if (t && !u.undo && step?.kind !== 'petal') {
       const hw = homeWhy(state, t);
       homeRow = h('button', { class: 'homewhy', 'aria-label': hw.text, on: { click: () => say(hw.text, true) } },
         h('span', { class: 'hwpiece' }, '⭐', ...t.map((c) => swatch(c, true))),

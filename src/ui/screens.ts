@@ -52,21 +52,23 @@ import { depth, popTo, push, show, type Screen } from './router';
 const SIDE = [1, 2, 4, 5];
 const fk = (i: number) => ({ f: Math.floor(i / 9), k: i % 9, row: Math.floor((i % 9) / 3), col: i % 3 });
 
-/** Hình mục tiêu của từng chặng (trắng trên cho 1–3, vàng trên cho 4–7). */
+/** Hình mục tiêu của từng chặng (trắng trên cho chặng 1, vàng trên trắng dưới từ chặng 2 theo tài liệu). */
 export function goalImage(st: StageId | 8, size = 130) {
   const S = solvedState();
   const Y = applyAlg(S, 'z2');
   const keep: Record<number, (i: number) => boolean> = {
     1: (i) => { const p = fk(i); return (p.f === 0 && p.k % 2 === 1) || (SIDE.includes(p.f) && p.row === 0 && p.col === 1); },
-    2: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && p.row === 0); },
-    3: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && p.row <= 1); },
+    // từ chặng 2 (theo tài liệu): trắng dưới đáy, vàng trên — mỗi mặt bên có hàng dưới cùng một màu (chữ T lộn ngược)
+    2: (i) => { const p = fk(i); return p.k === 4 || (SIDE.includes(p.f) && p.row === 2); },
+    3: (i) => { const p = fk(i); return p.k === 4 || (SIDE.includes(p.f) && p.row >= 1); },
     4: (i) => { const p = fk(i); return (p.f === 0 && p.k % 2 === 1) || (SIDE.includes(p.f) && p.row >= 1); },
-    5: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && p.row >= 1); },
-    6: (i) => { const p = fk(i); return p.f === 0 || (SIDE.includes(p.f) && (p.row >= 1 || p.col !== 1)); },
+    // 5: cánh vàng có màu bên trùng tâm; 6: góc về đúng nhà (màu vàng của góc chưa cần lên trên)
+    5: (i) => { const p = fk(i); return (p.f === 0 && p.k % 2 === 1) || p.k === 4 || (SIDE.includes(p.f) && (p.row >= 1 || p.col === 1)); },
+    6: (i) => { const p = fk(i); return (p.f === 0 && (p.k % 2 === 1 || p.k === 4)) || SIDE.includes(p.f); },
     7: () => true,
     8: () => true,
   };
-  const base = st <= 3 ? S : Y;
+  const base = st <= 1 ? S : Y;
   return isoCube(masked(base, keep[st]), { size, label: 'Mục tiêu' });
 }
 
@@ -408,8 +410,8 @@ const dotsRow = (n: number) => h('div', { class: 'dots', style: 'justify-content
 // Bài tập
 // ---------------------------------------------------------------------------
 
-/** Các bài theo mục tiêu (bài 6 gộp chặng 6–7 "Giải tầng cuối"). */
-const GOAL_NAME: Record<number, string> = { 1: 'Tạo chữ thập trắng', 2: 'Hoàn thành mặt trắng', 3: 'Hoàn thành tầng giữa', 4: 'Tạo chữ thập vàng', 5: 'Hoàn thành mặt vàng', 6: 'Giải tầng cuối' };
+/** Các bài theo mục tiêu (bài 6 gộp chặng 6–7: góc vàng về đúng nhà rồi quay màu vàng lên). */
+const GOAL_NAME: Record<number, string> = { 1: 'Tạo chữ thập trắng', 2: 'Hoàn thành mặt trắng', 3: 'Hoàn thành tầng giữa', 4: 'Tạo chữ thập vàng', 5: 'Ghép màu các cánh vàng', 6: 'Góc vàng về nhà và quay lên' };
 /** chặng hiện tại → số bài (chặng 7 thuộc bài 6) */
 const goalOf = (st: number) => (st >= 6 ? 6 : st);
 const goalImg = (g: number, size = 130) => goalImage((g === 6 ? 7 : g) as StageId, size);

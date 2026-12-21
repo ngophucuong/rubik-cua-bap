@@ -5,12 +5,11 @@
  *  - Mọi chuỗi xoay đều được MÔ PHỎNG lại trên trạng thái và kiểm tra mục tiêu
  *    trước khi trả về (assertGoal). Không có chuỗi "đoán".
  *  - Không bao giờ phá phần đã hoàn thành ở cuối mỗi bước (giữ nguyên các viên đã đúng).
- *  - Giữ hướng cầm cố định: chỉ dùng xoay mặt; xoay cả khối duy nhất là "lật" (z2)
- *    trước chặng 3 để mặt vàng lên trên, mặt trước giữ nguyên màu.
- *
- * Quy ước cầm:
- *  - Chặng 1–2: trắng ở TRÊN.
- *  - Chặng 3–7: lật lại, vàng ở TRÊN (trắng ở dưới).
+ *  - Cấp Cơ bản theo tài liệu "Hướng dẫn giải Rubik 3x3 cho bé" (anh Cường, 21/12/2026):
+ *    bông hoa cúc (vàng trên) → chữ thập trắng ở đáy; từ chặng 2 trắng DƯỚI, vàng TRÊN.
+ *    Chỉ dùng Phải, Trái, Trên, Dưới, Mặt trước; quay cả khối (y) để đưa chỗ cần làm
+ *    ra trên-phải-trước rồi đọc thần chú (ALGS).
+ *  - Cấp Nâng cao chặng 1: đường ngắn nhất, trắng TRÊN (rồi lật z2 trước chặng 2).
  */
 import {
   CORNERS,
@@ -47,9 +46,9 @@ export const STAGES: { id: StageId; name: string; short: string }[] = [
   { id: 2, name: 'Hoàn thành mặt trắng', short: 'Mặt trắng' },
   { id: 3, name: 'Tầng giữa', short: 'Tầng giữa' },
   { id: 4, name: 'Chữ thập vàng', short: 'Chữ thập vàng' },
-  { id: 5, name: 'Hoàn thành mặt vàng', short: 'Mặt vàng' },
-  { id: 6, name: 'Đưa góc về đúng chỗ', short: 'Góc đúng chỗ' },
-  { id: 7, name: 'Đưa cạnh về đúng chỗ', short: 'Hoàn thành' },
+  { id: 5, name: 'Ghép màu các cánh vàng', short: 'Cánh vàng' },
+  { id: 6, name: 'Góc vàng về đúng nhà', short: 'Góc về nhà' },
+  { id: 7, name: 'Quay màu vàng của góc lên trên', short: 'Hoàn thành' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -166,8 +165,18 @@ export function yellowFaceDone(s: CubeState) {
   const Y = opposite(whiteOf(s), s);
   return middleDone(s) && yellowFaceFacelets(s).every((i) => s[i] === Y);
 }
+/** Bước 5 (tài liệu): chữ thập vàng và mỗi cánh có màu bên trùng tâm mặt bên. */
+export function yellowEdgesHome(s: CubeState) {
+  return yellowCrossDone(s) && yellowEdges(s).every((e) => pieceHome(s, e));
+}
+const samePos = (a: readonly number[], b: readonly number[]) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+/** Góc ở đúng nhà (chưa cần đúng hướng). */
+export function cornerAtHome(s: CubeState, c: Color[]) {
+  return samePos(findPiece(s, c)!.piece.pos, homePos(s, c));
+}
+/** Bước 6 (tài liệu): cánh vàng đã ghép màu và 4 góc vàng về đúng nhà (màu vàng chưa cần quay lên). */
 export function cornersPlaced(s: CubeState) {
-  return yellowFaceDone(s) && yellowCorners(s).every((c) => pieceHome(s, c));
+  return yellowEdgesHome(s) && yellowCorners(s).every((c) => cornerAtHome(s, c));
 }
 export function allDone(s: CubeState) {
   return FACES.every((f) => {
@@ -182,7 +191,7 @@ export const STAGE_GOAL: Record<StageId, (s: CubeState) => boolean> = {
   2: whiteFaceDone,
   3: middleDone,
   4: yellowCrossDone,
-  5: yellowFaceDone,
+  5: yellowEdgesHome,
   6: cornersPlaced,
   7: allDone,
 };
@@ -238,7 +247,7 @@ export function simplify(alg: Move[]): Move[] {
 // Kế hoạch
 // ---------------------------------------------------------------------------
 
-export type StepKind = 'flip' | 'piece' | 'shape' | 'turn-top' | 'alg';
+export type StepKind = 'flip' | 'turn-cube' | 'petal' | 'drop' | 'piece' | 'shape' | 'turn-top' | 'alg';
 
 export interface PlanStep {
   stage: StageId;
@@ -600,7 +609,7 @@ function cornerSequence(s0: CubeState, corner: Color[]): Move[] {
   return moves;
 }
 
-function planStage2(s0: CubeState): StagePlan {
+function planStage2WhiteUp(s0: CubeState): StagePlan {
   const steps: PlanStep[] = [];
   let s = ensureWhiteUp(s0, steps, 2);
   for (let guard = 0; guard < 4 && !whiteFaceDone(s); guard++) {
@@ -669,14 +678,29 @@ interface Macro {
 
 const U_TURNS: Macro[] = ['U', "U'", 'U2'].map((a) => ({ name: a, moves: parseAlg(a), kind: 'turn-top' as const }));
 
+/** Các "thần chú" theo tài liệu "Hướng dẫn giải Rubik 3x3 cho bé" (anh Cường, 21/12/2026). */
 export const ALGS = {
+  /** Thần chú số 1: Lên – Trái – Xuống – Phải */
+  sexy: "R U R' U'",
   middleRight: "U R U' R' U' F' U F",
   middleLeft: "U' L' U L U F U' F'",
   yellowCross: "F R U R' U' F'",
-  sune: "R U R' U R U2 R'",
-  cornerCycle: "R' F R' B2 R F' R' B2 R2",
-  edgeCycleA: "R U' R U R U R U' R' U' R2",
-  edgeCycleB: "R2 U R U R' U' R' U' R' U R'",
+  /** Thần chú số 5: ghép màu cánh vàng */
+  edges5: "R U R' U R U2 R' U",
+  /** Thần chú số 6: góc vàng về đúng nhà (góc ở trên-phải-trước đứng yên) */
+  corners6: "U R U' L' U R' U' L",
+  /** Thần chú số 7: Phải xuống – Dưới sang trái – Phải lên – Dưới sang phải */
+  twist7: "R' D' R D",
+};
+
+export const SPELL_NAME: Record<string, string> = {
+  sexy: 'Thần chú số 1',
+  middleRight: 'Thần chú sang phải',
+  middleLeft: 'Thần chú sang trái',
+  yellowCross: 'Thần chú số 4',
+  edges5: 'Thần chú số 5',
+  corners6: 'Thần chú số 6',
+  twist7: 'Thần chú số 7',
 };
 
 function macroSearch(s: CubeState, macros: Macro[], goal: (t: CubeState) => boolean, maxDepth: number): Macro[] | undefined {
@@ -738,7 +762,7 @@ function splitAlg(n: number): number[] {
   return [];
 }
 
-function planStage3(s0: CubeState): StagePlan {
+function planStage3Conj(s0: CubeState): StagePlan {
   const steps: PlanStep[] = [];
   let s = ensureYellowUp(s0, steps, 3);
   const algMacros: Macro[] = [];
@@ -781,6 +805,341 @@ function planLL(stage: StageId, s0: CubeState, algs: { name: string; alg: string
   return { stage, steps, start: s0, end: s };
 }
 
+// ---------------------------------------------------------------------------
+// Chặng 4–7 theo tài liệu: vàng trên, trắng dưới; chỉ dùng Phải, Trái, Trên, Dưới, Mặt trước
+// và quay cả khối (y) để đưa chỗ cần làm ra trước mặt bé.
+// ---------------------------------------------------------------------------
+
+const Y1: Move = { base: 'y', turns: 1 };
+const yTurns = (q: number): Move[] => (q === 0 ? [] : q === 2 ? [{ base: 'y', turns: 2 }] : q === 1 ? [Y1] : [{ base: 'y', turns: -1 }]);
+const uTurns = (q: number): Move[] => (q === 0 ? [] : q === 2 ? [{ base: 'U', turns: 2 }] : q === 1 ? [{ base: 'U', turns: 1 }] : [{ base: 'U', turns: -1 }]);
+
+/** Hình dấu cộng vàng trên mặt trên: các cánh U-B(1), U-L(3), U-R(5), U-F(7) có màu vàng ở trên. */
+function crossBits(s: CubeState): { b: boolean; l: boolean; r: boolean; f: boolean } {
+  const Y = opposite(whiteOf(s), s);
+  return { b: s[1] === Y, l: s[3] === Y, r: s[5] === Y, f: s[7] === Y };
+}
+export type CrossShape = 'dot' | 'L' | 'line' | 'cross';
+export function yellowCrossShape(s: CubeState): CrossShape {
+  const c = crossBits(s);
+  const n = [c.b, c.l, c.r, c.f].filter(Boolean).length;
+  if (n === 4) return 'cross';
+  if (n === 0) return 'dot';
+  if ((c.l && c.r) || (c.b && c.f)) return 'line';
+  return 'L';
+}
+
+function stepAlg(stage: StageId, key: keyof typeof ALGS, say: string, kind: StepKind = 'alg', pre: Move[] = []): PlanStep {
+  const alg = parseAlg(ALGS[key]);
+  return { stage, kind, moves: [...pre, ...alg], groups: pre.length ? [pre, ...chunk(alg, splitAlg(alg.length))] : chunk(alg, splitAlg(alg.length)), say };
+}
+function turnCube(stage: StageId, q: number, say: string): PlanStep | undefined {
+  const mv = yTurns(q);
+  return mv.length ? { stage, kind: 'turn-cube', moves: mv, groups: [mv], say } : undefined;
+}
+
+function planStage4(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureYellowUp(s0, steps, 4);
+  const run = (st: PlanStep) => { steps.push(st); s = applyAlg(s, st.moves); };
+  for (let guard = 0; guard < 4 && !yellowCrossDone(s); guard++) {
+    const shape = yellowCrossShape(s);
+    let pre: Move[] = [];
+    if (shape === 'L') {
+      // gạt hàng trên cho góc vuông nằm phía sau, bên trái
+      pre = uTurns([0, 1, 2, 3].find((q) => { const c = crossBits(applyAlg(s, uTurns(q))); return c.b && c.l; })!);
+    } else if (shape === 'line') {
+      pre = uTurns([0, 1].find((q) => { const c = crossBits(applyAlg(s, uTurns(q))); return c.l && c.r; })!);
+    }
+    const say = shape === 'dot' ? 'Chỉ có chấm vàng ở giữa: đọc Thần chú số 4 một lần nhé!'
+      : shape === 'L' ? 'Hình góc vuông: để góc vuông ở phía sau bên trái, đọc Thần chú số 4 nhé!'
+      : 'Một đường thẳng: để đường thẳng nằm ngang, đọc Thần chú số 4 nhé!';
+    run(stepAlg(4, 'yellowCross', say, 'shape', pre));
+  }
+  assertGoal(yellowCrossDone(s), 'chặng 4');
+  return { stage: 4, steps, start: s0, end: s };
+}
+
+/** Cánh vàng nào có màu bên trùng tâm (theo hướng hiện tại, không xoay). Thứ tự: sau, trái, phải, trước. */
+function edgeMatches(s: CubeState): { b: boolean; l: boolean; r: boolean; f: boolean } {
+  // cánh U-B: ô mặt B hàng trên giữa; U-L: L hàng trên giữa; ...
+  const side = (face: FaceName) => { const fi = FACES.indexOf(face); return s[fi * 9 + 1] === s[fi * 9 + 4]; };
+  return { b: side('B'), l: side('L'), r: side('R'), f: side('F') };
+}
+const countTrue = (o: Record<string, boolean>) => Object.values(o).filter(Boolean).length;
+
+function planStage5(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureYellowUp(s0, steps, 5);
+  const run = (st: PlanStep | undefined) => { if (st) { steps.push(st); s = applyAlg(s, st.moves); } };
+  for (let guard = 0; guard < 6 && !yellowEdgesHome(s); guard++) {
+    // 1. gạt hàng trên cho có ít nhất 2 cánh trùng màu (chọn cách nhiều cánh trùng nhất)
+    const q = [0, 1, 2, 3].reduce((best, k) => (countTrue(edgeMatches(applyAlg(s, uTurns(k)))) > countTrue(edgeMatches(applyAlg(s, uTurns(best)))) ? k : best), 0);
+    const pre = uTurns(q);
+    const t = applyAlg(s, pre);
+    if (yellowEdgesHome(t)) { run({ stage: 5, kind: 'turn-top', moves: pre, groups: [pre], say: 'Gạt hàng trên cho các cánh trùng màu nhé!' }); break; }
+    const m = edgeMatches(t);
+    const adjacent = (m.b && m.r) || (m.r && m.f) || (m.f && m.l) || (m.l && m.b);
+    if (pre.length) run({ stage: 5, kind: 'turn-top', moves: pre, groups: [pre], say: 'Gạt hàng trên cho có 2 cánh trùng màu với tâm nhé!' });
+    if (adjacent) {
+      // quay cả khối cho 2 cánh trùng màu nằm phía sau và bên phải
+      const k = [0, 1, 2, 3].find((y) => { const e = edgeMatches(applyAlg(s, yTurns(y))); return e.b && e.r; })!;
+      run(turnCube(5, k, 'Quay cả khối cho 2 cánh trùng màu nằm ở phía sau và bên phải nhé!'));
+      run(stepAlg(5, 'edges5', 'Hai cánh trùng màu ở sau và phải: đọc Thần chú số 5 nhé!', 'alg'));
+    } else {
+      run(stepAlg(5, 'edges5', 'Hai cánh trùng màu nằm đối nhau: đọc Thần chú số 5 một lần, rồi nhìn lại nhé!', 'alg'));
+    }
+  }
+  assertGoal(yellowEdgesHome(s), 'chặng 5');
+  return { stage: 5, steps, start: s0, end: s };
+}
+
+/** Góc ở trên-phải-trước (1,1,1) đã đúng nhà chưa. */
+function cornerUFRHome(s: CubeState): boolean {
+  const p = pieceAt([1, 1, 1] as unknown as Vec3);
+  const cs = p.facelets.map((i) => s[i]);
+  return samePos(homePos(s, cs), [1, 1, 1]);
+}
+
+function planStage6(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureYellowUp(s0, steps, 6);
+  const run = (st: PlanStep | undefined) => { if (st) { steps.push(st); s = applyAlg(s, st.moves); } };
+  for (let guard = 0; guard < 6 && !cornersPlaced(s); guard++) {
+    const k = [0, 1, 2, 3].find((y) => cornerUFRHome(applyAlg(s, yTurns(y))));
+    if (k === undefined) {
+      run(stepAlg(6, 'corners6', 'Chưa có góc nào đúng nhà: đọc Thần chú số 6 một lần, sẽ có một góc về đúng nhà.'));
+      continue;
+    }
+    run(turnCube(6, k, 'Quay cả khối cho góc đã đúng nhà nằm ở trên, bên phải, phía trước nhé!'));
+    run(stepAlg(6, 'corners6', 'Giữ góc đúng nhà ở trên, bên phải, phía trước: đọc Thần chú số 6 nhé!'));
+  }
+  assertGoal(cornersPlaced(s), 'chặng 6');
+  return { stage: 6, steps, start: s0, end: s };
+}
+
+function planStage7(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureYellowUp(s0, steps, 7);
+  const Y = opposite(whiteOf(s), s);
+  const run = (st: PlanStep | undefined) => { if (st) { steps.push(st); s = applyAlg(s, st.moves); } };
+  const ufrYellowUp = (t: CubeState) => t[8] === Y; // ô U trên-phải-trước
+  // Bước đầu: quay cả khối (một lần) cho một góc chưa xong nằm ở trên-phải-trước
+  const first = [0, 1, 2, 3].find((y) => !ufrYellowUp(applyAlg(s, yTurns(y))));
+  if (first !== undefined) run(turnCube(7, first, 'Quay cả khối cho một góc chưa có màu vàng ở trên nằm ở trên, bên phải, phía trước nhé!'));
+  for (let corner = 0; corner < 4; corner++) {
+    if (!ufrYellowUp(s)) {
+      // đọc Thần chú số 7 (2 hoặc 4 lần) đến khi màu vàng của góc này quay lên trên
+      let n = 0;
+      const all: Move[] = [];
+      let t = s;
+      while (!ufrYellowUp(t) && n < 6) { t = applyAlg(t, ALGS.twist7); all.push(...parseAlg(ALGS.twist7)); n++; }
+      assertGoal(ufrYellowUp(t), 'xoay góc vàng');
+      steps.push({ stage: 7, kind: 'alg', moves: all, groups: chunk(all, Array(n).fill(4)), say: `Đọc Thần chú số 7 ${n === 2 ? 'hai' : 'bốn'} lần, đến khi màu vàng của góc quay lên trên. Hai tầng dưới trông như hỏng là bình thường nhé!` });
+      s = t;
+    }
+    // giữ nguyên tay cầm, chỉ gạt hàng trên đưa góc chưa xong tiếp theo vào chỗ trên-phải-trước
+    if (yellowFaceFacelets(s).every((i) => s[i] === Y)) break;
+    const q = [1, 2, 3].find((k) => !ufrYellowUp(applyAlg(s, uTurns(k))))!;
+    const mv = uTurns(q);
+    run({ stage: 7, kind: 'turn-top', moves: mv, groups: [mv], say: 'Giữ nguyên tay cầm, chỉ gạt hàng trên để đưa góc chưa xong tiếp theo vào chỗ trên, bên phải, phía trước.' });
+  }
+  // gạt hàng trên cho các màu khớp nhau
+  const q = [0, 1, 2, 3].find((k) => allDone(applyAlg(s, uTurns(k))));
+  assertGoal(q !== undefined, 'chặng 7: gạt hàng trên cho khớp');
+  const mv = uTurns(q!);
+  if (mv.length) run({ stage: 7, kind: 'turn-top', moves: mv, groups: [mv], say: 'Gạt hàng trên cho các màu khớp nhau. Xong rồi!' });
+  assertGoal(allDone(s), 'chặng 7');
+  return { stage: 7, steps, start: s0, end: s };
+}
+
+// ---------------------------------------------------------------------------
+// Chặng 1–3 theo tài liệu: bông hoa cúc (vàng trên) → chữ thập trắng ở đáy;
+// trắng dưới đáy, cầm chỗ cần làm ra trước mặt rồi đọc thần chú.
+// ---------------------------------------------------------------------------
+
+const EDGE_SLOTS_U: Vec3[] = [[0, 1, -1], [-1, 1, 0], [1, 1, 0], [0, 1, 1]] as unknown as Vec3[];
+/** Cánh trắng đã nằm trên mặt trên, màu trắng nhìn lên (cánh hoa cúc). */
+function isPetal(s: CubeState, e: Color[]): boolean {
+  const f = findPiece(s, e)!;
+  return FACELETS[f.faceletOf.get(e[0])!].face === 'U';
+}
+// tài liệu chỉ dạy Phải, Trái, Trên, Dưới, Mặt trước: tránh mặt sau (khó với tay bé), chỉ dùng khi không còn cách
+const DAISY_MOVES: Move[] = ALL_FACE_MOVES.filter((m) => m.base !== 'B');
+
+/** Đường ngắn nhất đưa cánh trắng e lên làm cánh hoa, các cánh đã có vẫn ở trên (được phép đổi chỗ quanh nhụy). */
+export function petalPath(s0: CubeState, e: Color[]): Move[] {
+  const keep = crossEdges(s0).filter((x) => x.join('') !== e.join('') && isPetal(s0, x));
+  // cánh trắng tình cờ đã về đúng nhà dưới đáy thì để yên
+  const home = crossEdges(s0).filter((x) => x.join('') !== e.join('') && pieceHome(s0, x));
+  if (isPetal(s0, e)) return [];
+  let found: Move[] | undefined;
+  const path: Move[] = [];
+  const dfs = (t: CubeState, depth: number): boolean => {
+    if (depth === 0) return isPetal(t, e) && keep.every((x) => isPetal(t, x)) && home.every((x) => pieceHome(t, x));
+    for (const m of DAISY_MOVES) {
+      const last = path[path.length - 1];
+      if (last && last.base === m.base) continue;
+      path.push(m);
+      if (dfs(applyAlg(t, [m]), depth - 1)) { found = [...path]; return true; }
+      path.pop();
+    }
+    return false;
+  };
+  for (let d = 1; d <= 6 && !found; d++) dfs(s0, d);
+  if (!found) {
+    const saved = DAISY_MOVES.splice(0, DAISY_MOVES.length, ...ALL_FACE_MOVES);
+    for (let d = 1; d <= 6 && !found; d++) dfs(s0, d);
+    DAISY_MOVES.splice(0, DAISY_MOVES.length, ...saved);
+  }
+  if (!found) throw new Error('không tìm được đường lên cánh hoa');
+  return found;
+}
+
+function planStage1Daisy(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureYellowUp(s0, steps, 1);
+  // 1. bông hoa cúc: nhụy vàng, 4 cánh trắng
+  for (let guard = 0; guard < 4; guard++) {
+    const todo = crossEdges(s).filter((e) => !isPetal(s, e) && !pieceHome(s, e));
+    if (!todo.length) break;
+    let best: { e: Color[]; mv: Move[] } | undefined;
+    for (const e of todo) {
+      const mv = petalPath(s, e);
+      if (!best || mv.length < best.mv.length) best = { e, mv };
+    }
+    steps.push({ stage: 1, kind: 'petal', target: best!.e, moves: best!.mv, groups: chunk(best!.mv), say: `Đưa ${friendName(best!.e)} lên làm cánh hoa: màu trắng nhìn lên trời nhé!` });
+    s = applyAlg(s, best!.mv);
+  }
+  // 2. mỗi cánh: gạt hàng trên cho cánh đứng ngay trên tâm cùng màu, xoay mặt đó 2 lần
+  for (let guard = 0; guard < 4 && !crossDone(s); guard++) {
+    let best: { e: Color[]; mv: Move[] } | undefined;
+    for (const e of crossEdges(s)) {
+      if (pieceHome(s, e) || !isPetal(s, e)) continue;
+      for (let q = 0; q < 4; q++) {
+        const t = applyAlg(s, uTurns(q));
+        const p = findPiece(t, e)!.piece.pos;
+        const face = SIDE_OF[[p[0], 0, p[2]].join()]!;
+        if (centerColor(t, face) !== e[1]) continue;
+        const mv = [...uTurns(q), { base: face, turns: 2 } as Move];
+        if (!best || mv.length < best.mv.length) best = { e, mv };
+      }
+    }
+    assertGoal(!!best, 'bông hoa cúc → chữ thập');
+    const say = `Gạt hàng trên cho cánh ${COLOR_NAME_S[best!.e[1]]} đứng trên tâm ${COLOR_NAME_S[best!.e[1]]}, rồi xoay mặt đó 2 lần: cánh trắng chui xuống đáy!`;
+    let mv = best!.mv;
+    const last = mv[mv.length - 1];
+    if (last.base === 'B') {
+      // mặt sau khó xoay: gạt hàng trên, quay cả khối cho mặt đó ra trước, rồi Mặt trước 2 lần
+      mv = [...mv.slice(0, -1), { base: 'y', turns: 2 }, { base: 'F', turns: 2 }];
+    }
+    steps.push({ stage: 1, kind: 'drop', target: best!.e, moves: mv, groups: [mv], say: last.base === 'B' ? say.replace('rồi xoay mặt đó 2 lần', `quay cả khối cho tâm ${COLOR_NAME_S[best!.e[1]]} ra trước, rồi Mặt trước quay 2 lần`) : say });
+    s = applyAlg(s, mv);
+  }
+  assertGoal(crossDone(s), 'chặng 1 (bông hoa cúc)');
+  return { stage: 1, steps, start: s0, end: s };
+}
+
+const SEXY = parseAlg(ALGS.sexy);
+/** Góc ở (x,y,z) theo hướng hiện tại: các màu của viên. */
+const piecesColorsAt = (s: CubeState, pos: number[]) => pieceAt(pos as unknown as Vec3).facelets.map((i) => s[i]);
+/** Số lần y để chỗ (x,_,z) nằm ở phía trước bên phải (1,_,1). */
+function yToFrontRight(pos: readonly number[]): number {
+  return [0, 1, 2, 3].find((q) => {
+    // y quay cả khối như U: điểm (x,z) → sau q lần
+    let x = pos[0], z = pos[2];
+    for (let i = 0; i < q; i++) [x, z] = [-z, x];
+    return x === 1 && z === 1;
+  })!;
+}
+
+function planStage2(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureYellowUp(s0, steps, 2);
+  const run = (st: PlanStep | undefined) => { if (st) { steps.push(st); s = applyAlg(s, st.moves); } };
+  for (let guard = 0; guard < 8 && !whiteFaceDone(s); guard++) {
+    const todo = whiteCorners(s).filter((c) => !pieceHome(s, c));
+    // ưu tiên góc trắng đang ở hàng trên cùng
+    const top = todo.find((c) => findPiece(s, c)!.piece.pos[1] === 1);
+    if (top) {
+      // gạt hàng trên cho góc đứng ngay trên chỗ giữa hai mặt cùng màu
+      const home = homePos(s, top);
+      const q = [0, 1, 2, 3].find((k) => { const p = findPiece(applyAlg(s, uTurns(k)), top)!.piece.pos; return p[0] === home[0] && p[2] === home[2]; })!;
+      const pre = uTurns(q);
+      if (pre.length) run({ stage: 2, kind: 'turn-top', target: top, moves: pre, groups: [pre], say: `Gạt hàng trên cho ${friendName(top)} đứng ngay trên nhà của bạn ấy nhé!` });
+      run(turnCube(2, yToFrontRight(home), 'Quay cả khối cho góc nằm ở trên, bên phải, phía trước mặt con nhé!'));
+      const all: Move[] = []; let t = s; let n = 0;
+      while (!pieceHome(t, top) && n < 6) { t = applyAlg(t, SEXY); all.push(...SEXY); n++; }
+      assertGoal(pieceHome(t, top), 'góc trắng (thần chú số 1)');
+      steps.push({ stage: 2, kind: 'piece', target: top, moves: all, groups: chunk(all, Array(n).fill(4)), say: `Đọc Thần chú số 1: Lên – Trái – Xuống – Phải, ${n} lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.` });
+      s = t;
+    } else {
+      // góc trắng ở dưới đáy nhưng sai chỗ hoặc quay sai: cầm cho góc ở dưới, bên phải, phía trước
+      const c = todo[0];
+      const p = findPiece(s, c)!.piece.pos;
+      run(turnCube(2, yToFrontRight(p), 'Quay cả khối cho góc đó nằm ở dưới, bên phải, phía trước nhé!'));
+      if (samePos(findPiece(s, c)!.piece.pos, homePos(s, c))) {
+        const all: Move[] = []; let t = s; let n = 0;
+        while (!pieceHome(t, c) && n < 6) { t = applyAlg(t, SEXY); all.push(...SEXY); n++; }
+        assertGoal(pieceHome(t, c), 'góc trắng quay sai');
+        steps.push({ stage: 2, kind: 'piece', target: c, moves: all, groups: chunk(all, Array(n).fill(4)), say: `Góc trắng quay sai hướng: đọc Thần chú số 1, ${n} lần, đến khi đúng.` });
+        s = t;
+      } else {
+        steps.push({ stage: 2, kind: 'piece', target: c, moves: [...SEXY], groups: [SEXY], say: 'Góc này nằm sai nhà: đọc Thần chú số 1 một lần để đưa góc lên hàng trên.' });
+        s = applyAlg(s, SEXY);
+      }
+    }
+  }
+  assertGoal(whiteFaceDone(s), 'chặng 2');
+  return { stage: 2, steps, start: s0, end: s };
+}
+
+function planStage3(s0: CubeState): StagePlan {
+  const steps: PlanStep[] = [];
+  let s = ensureYellowUp(s0, steps, 3);
+  const Y = opposite(whiteOf(s), s);
+  const run = (st: PlanStep | undefined) => { if (st) { steps.push(st); s = applyAlg(s, st.moves); } };
+  for (let guard = 0; guard < 10 && !middleDone(s); guard++) {
+    const todo = middleEdges(s).filter((e) => !pieceHome(s, e));
+    const top = todo.find((e) => findPiece(s, e)!.piece.pos[1] === 1);
+    if (top) {
+      // gạt hàng trên cho màu mặt bên của viên trùng tâm ngay dưới nó (chữ T)
+      const fit = (t: CubeState) => {
+        const f = findPiece(t, top)!;
+        const sideF = [...f.faceletOf.entries()].find(([, i]) => FACELETS[i].face !== 'U')!;
+        return centerColor(t, FACELETS[sideF[1]].face) === sideF[0] ? FACELETS[sideF[1]].face : undefined;
+      };
+      const q = [0, 1, 2, 3].find((k) => fit(applyAlg(s, uTurns(k))))!;
+      const pre = uTurns(q);
+      if (pre.length) run({ stage: 3, kind: 'turn-top', target: top, moves: pre, groups: [pre], say: 'Gạt hàng trên cho màu mặt bên của viên trùng với ô giữa ngay dưới nó: thành chữ T nhé!' });
+      const face = fit(s)!;
+      const yq = [0, 1, 2, 3].find((k) => { let x = 0, z = 0; const n = FACE_FRAMES[face].n; x = n[0]; z = n[2]; for (let i = 0; i < k; i++) [x, z] = [-z, x]; return x === 0 && z === 1; })!;
+      run(turnCube(3, yq, 'Quay cả khối cho chữ T nằm trước mặt con nhé!'));
+      // màu mặt trên của viên giống tâm bên trái → sang trái; giống bên phải → sang phải
+      const f = findPiece(s, top)!;
+      const upColor = [...f.faceletOf.entries()].find(([, i]) => FACELETS[i].face === 'U')![0];
+      const right = centerColor(s, 'R') === upColor;
+      run(stepAlg(3, right ? 'middleRight' : 'middleLeft', right ? 'Màu trên giống tâm bên phải: đọc Thần chú sang phải nhé!' : 'Màu trên giống tâm bên trái: đọc Thần chú sang trái nhé!', 'piece'));
+      steps[steps.length - 1].target = top;
+    } else {
+      // viên nằm ở hàng giữa nhưng sai chỗ hoặc bị lật: cầm cho viên ở bên phải phía trước, đẩy lên
+      const e = todo[0];
+      const p = findPiece(s, e)!.piece.pos;
+      run(turnCube(3, yToFrontRight(p), 'Quay cả khối cho viên nằm sai ở bên phải, phía trước nhé!'));
+      run(stepAlg(3, 'middleRight', 'Viên nằm sai chỗ: đọc Thần chú sang phải một lần để đẩy viên lên hàng trên.', 'piece'));
+      steps[steps.length - 1].target = e;
+    }
+    void Y;
+  }
+  assertGoal(middleDone(s), 'chặng 3');
+  return { stage: 3, steps, start: s0, end: s };
+}
+
+/** Cách cũ: chữ thập trắng ở mặt trên, đi thẳng từng bạn về nhà (dùng cho bài tập "Chọn nhà, tìm bạn"). */
+export function planCrossWhiteUp(s: CubeState): StagePlan {
+  return tidy(planStage1Basic(s));
+}
+
 /**
  * Gộp các lượt liền nhau cùng mặt: U U → U2, U U U' → U, U U' → (bỏ). Giúp bé không phải làm
  * "U rồi lại U" như hai bước riêng. Trạng thái cuối không đổi.
@@ -818,7 +1177,7 @@ const COLOR_NAME_S: Record<Color, string> = { W: 'trắng', Y: 'vàng', R: 'đ�
 export type Level = 'basic' | 'advanced';
 
 export function planStage(stage: StageId, s: CubeState, level: Level = 'basic'): StagePlan {
-  if (stage === 1 && level === 'basic') return tidy(planStage1Basic(s));
+  if (stage === 1 && level === 'basic') return tidy(planStage1Daisy(s));
   return tidy(planStageRaw(stage, s));
 }
 
@@ -831,25 +1190,13 @@ function planStageRaw(stage: StageId, s: CubeState): StagePlan {
     case 3:
       return planStage3(s);
     case 4:
-      return planLL(4, s, [{ name: 'cross', alg: ALGS.yellowCross }], yellowCrossDone, middleDone, 'Làm phép "chữ thập vàng" nhé!', 'shape');
+      return planStage4(s);
     case 5:
-      return planLL(5, s, [{ name: 'sune', alg: ALGS.sune }], yellowFaceDone, yellowCrossDone, 'Làm phép "cá vàng" để lật góc vàng lên nhé!', 'shape');
+      return planStage5(s);
     case 6:
-      return planLL(6, s, [{ name: 'corner', alg: ALGS.cornerCycle }], cornersPlaced, yellowFaceDone, 'Làm phép "đổi góc" nhé!', 'alg', 6);
+      return planStage6(s);
     case 7:
-      return planLL(
-        7,
-        s,
-        [
-          { name: 'edgeA', alg: ALGS.edgeCycleA },
-          { name: 'edgeB', alg: ALGS.edgeCycleB },
-        ],
-        allDone,
-        cornersPlaced,
-        'Làm phép "đổi cạnh" nhé!',
-        'alg',
-        5,
-      );
+      return planStage7(s);
   }
 }
 
@@ -872,9 +1219,11 @@ export const planMoves = (p: StagePlan[]) => p.flatMap((x) => x.steps.flatMap((s
 /** Đường đưa một góc trắng về nhà (dùng thuật toán chặng 2 đã kiểm chứng). */
 export function cornerPath(s: CubeState, corner: Color[]): Move[] {
   // dùng đúng thuật toán chặng 2 (đã kiểm chứng) cho một góc
-  const plan = planStage(2, s);
-  const st = plan.steps.find((x) => x.target && x.target.join('') === corner.join(''));
-  if (st && plan.steps[0] === st) return st.moves;
+  if (centerColor(s, 'U') === 'W') {
+    const plan = planStage2WhiteUp(s);
+    const st = plan.steps.find((x) => x.target && x.target.join('') === corner.join(''));
+    if (st && plan.steps[0] === st) return st.moves;
+  }
   // tự tính riêng cho góc được chọn
   const out: Move[] = [];
   let t = s;
