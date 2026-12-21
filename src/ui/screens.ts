@@ -37,7 +37,7 @@ import { say } from '../voice';
 import { captureScreen } from './capture';
 import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
-import { celebrate, holdBadge, swatch, teacher, topBar } from './components';
+import { celebrate, holdBadge, pieceIcon, swatch, teacher, topBar } from './components';
 import { clear, h } from './dom';
 import { colorEditor } from './editor';
 import { parentGate } from './gates';
@@ -600,11 +600,11 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
         h('div', { class: 'card homes', role: 'group', 'aria-label': 'Các ngôi nhà' },
           h('div', { class: 'flabel' }, icon('home'), h('span', {}, `Nhà trống (${left.length})`)),
           h('div', { class: 'row wrap', style: 'justify-content:center;gap:10px' },
-            ...left.map((p) => h('button', { class: 'choice', 'aria-label': 'Nhà trống ' + p.map((c) => COLOR_NAME[c]).join(' – '), on: { click: () => { home = p; picked = undefined; render(); } } }, icon('home'), h('span', { class: 'row', style: 'gap:4px' }, ...p.map((c) => swatch(c, true))))),
+            ...left.map((p) => h('button', { class: 'choice', 'aria-label': 'Nhà trống ' + p.map((c) => COLOR_NAME[c]).join(' – '), on: { click: () => { home = p; picked = undefined; render(); } } }, pieceIcon(p, 60, 'home'))),
           ),
           doneP.length ? h('div', { class: 'flabel', style: 'margin-top:6px' }, icon('check'), h('span', {}, `Đã có bạn về nhà (${doneP.length})`)) : null,
           doneP.length ? h('div', { class: 'row wrap', style: 'justify-content:center;gap:10px' },
-            ...doneP.map((p) => h('div', { class: 'choice done', role: 'img', 'aria-label': 'Nhà ' + p.map((c) => COLOR_NAME[c]).join(' – ') + ' đã có bạn' }, h('span', { class: 'okmark' }, icon('check')), h('span', { class: 'row', style: 'gap:4px' }, ...p.map((c) => swatch(c, true)))))) : null,
+            ...doneP.map((p) => h('div', { class: 'choice done', role: 'img', 'aria-label': 'Nhà ' + p.map((c) => COLOR_NAME[c]).join(' – ') + ' đã có bạn' }, h('span', { class: 'okmark' }, icon('check')), pieceIcon(p, 52)))) : null,
         ),
         h('button', { class: 'pill', on: { click: () => { home = easiest(left); render(); } } }, icon('star'), 'Cô chọn giúp con'),
       );
@@ -623,7 +623,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
         h('div', { class: 'card friends', role: 'group', 'aria-label': 'Chọn bạn để thử' },
           h('div', { class: 'flabel' }, icon('star'), h('span', {}, 'Các bạn trên Rubik')),
           h('div', { class: 'row wrap', style: 'justify-content:center;gap:10px' },
-            ...numbered.map((x) => h('button', { class: 'choice friend', 'aria-label': `Thử bạn số ${x.n}: ${x.p.map((c) => COLOR_NAME[c]).join(' – ')}`, on: { click: () => { picked = x.p; routeIdx = 0; showRoutes = false; render(); } } }, h('span', { class: 'badge' }, String(x.n)), h('span', { class: 'row', style: 'gap:4px' }, ...x.p.map((c) => swatch(c, true))))),
+            ...numbered.map((x) => h('button', { class: 'choice friend', 'aria-label': `Thử bạn số ${x.n}: ${x.p.map((c) => COLOR_NAME[c]).join(' – ')}`, on: { click: () => { picked = x.p; routeIdx = 0; showRoutes = false; render(); } } }, h('span', { class: 'badge' }, String(x.n)), pieceIcon(x.p, 60))),
           ),
         ),
         h('button', { class: 'pill outline', on: { click: () => { home = undefined; render(); } } }, icon('home'), 'Chọn nhà khác'),
@@ -774,13 +774,13 @@ function houseNeeds(home: Color[]) {
   return h('div', { class: 'card needs', role: 'img', 'aria-label': `Nhà nằm giữa tâm ${home.map((c) => COLOR_NAME[c]).join(' và tâm ')}, cần bạn có màu ${home.map((c) => COLOR_NAME[c]).join(' và ')}` },
     h('div', { class: 'grp' },
       h('div', { class: 'flabel' }, icon('home'), h('span', {}, 'Nhà cần')),
-      h('div', { class: 'row', style: 'gap:6px' }, ...home.map((c) => swatch(c))),
+      pieceIcon(home, 68, 'home'),
       h('span', { class: 'cap' }, `giữa tâm ${home.map((c) => COLOR_NAME[c]).join(' và tâm ')}`),
     ),
     h('span', { class: 'eq', 'aria-hidden': 'true' }, '='),
     h('div', { class: 'grp' },
       h('div', { class: 'flabel' }, icon('star'), h('span', {}, 'Bạn có')),
-      h('div', { class: 'row', style: 'gap:6px' }, ...home.map(() => h('span', { class: 'swatch qs' }, '?'))),
+      pieceIcon(home, 68, 'unknown'),
       h('span', { class: 'cap' }, 'đúng các màu đó'),
     ),
   );

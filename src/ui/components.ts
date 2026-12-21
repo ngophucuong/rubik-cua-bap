@@ -1,4 +1,5 @@
 import type { Color } from '../core/cube';
+import { pieceFaces } from '../core/pieceFaces';
 import { COLOR_CSS } from '../three/CubeView';
 import { say } from '../voice';
 import { h, svg } from './dom';
@@ -65,4 +66,31 @@ export function celebrate(text: string, stars: number, onClose: () => void) {
     ),
   );
   document.body.append(ov);
+}
+
+// ---------------------------------------------------------------------------
+// Viên Rubik 3D nhỏ (hình iso): để bé hình dung "bạn" là một viên, không phải hai ô màu rời
+// ---------------------------------------------------------------------------
+/** Viên 3D nhỏ. kind 'home': khung nét đứt có ngôi nhà (chỗ trống); 'unknown': viên có dấu ? */
+export function pieceIcon(colors: Color[], size = 52, kind: 'piece' | 'home' | 'unknown' = 'piece'): SVGSVGElement {
+  const [t, l, r] = pieceFaces(colors);
+  const P = { top: [[30, 5], [55, 17.5], [30, 30], [5, 17.5]], left: [[5, 17.5], [30, 30], [30, 56], [5, 43.5]], right: [[30, 30], [55, 17.5], [55, 43.5], [30, 56]] } as const;
+  const inset = (q: readonly (readonly number[])[], k = 0.78) => {
+    const cx = q.reduce((s, p) => s + p[0], 0) / 4, cy = q.reduce((s, p) => s + p[1], 0) / 4;
+    return q.map((p) => `${(cx + (p[0] - cx) * k).toFixed(1)},${(cy + (p[1] - cy) * k).toFixed(1)}`).join(' ');
+  };
+  const pts = (q: readonly (readonly number[])[]) => q.map((p) => p.join(',')).join(' ');
+  const fill = (c?: Color) => (kind === 'unknown' ? '#F1F4FA' : c ? COLOR_CSS[c] : '#3A4050');
+  let body: string;
+  if (kind === 'home') {
+    // chỗ trống: khung nét đứt, mỗi mặt nhạt theo màu tâm bên cạnh (trắng thì xám nhạt), ngôi nhà ở mặt trên
+    const tint = (c?: Color) => (!c ? '#fff' : c === 'W' ? '#E3E7EF' : COLOR_CSS[c]);
+    body = [[t, 'top'], [l, 'left'], [r, 'right']].map(([c, f]) => `<polygon points="${pts(P[f as 'top'])}" fill="${tint(c as Color | undefined)}" fill-opacity="${c && c !== 'W' ? 0.45 : 1}" stroke="#2F6FEB" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>`).join('') +
+      `<g transform="translate(30 17.5)"><circle r="9" fill="#fff" stroke="#2F6FEB" stroke-width="2"/><path d="M-4.5 0.5 L0 -4 L4.5 0.5 M-3.2 -0.5 V4.5 H3.2 V-0.5" fill="none" stroke="#2F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  } else {
+    body = `<polygon points="5,17.5 30,5 55,17.5 55,43.5 30,56 5,43.5" fill="#1B1F2A" stroke="#1B1F2A" stroke-width="3" stroke-linejoin="round"/>` +
+      [[t, 'top'], [l, 'left'], [r, 'right']].map(([c, f]) => `<polygon points="${inset(P[f as 'top'])}" fill="${fill(c as Color | undefined)}" stroke="${kind === 'unknown' ? '#8A95B0' : 'none'}" stroke-width="1.5" stroke-linejoin="round"/>`).join('') +
+      (kind === 'unknown' ? `<text x="30" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="#8A95B0" font-family="Nunito, sans-serif">?</text>` : '');
+  }
+  return svg(`<svg viewBox="0 0 60 61" width="${size}" height="${size}" aria-hidden="true">${body}</svg>`, 'piece3d');
 }

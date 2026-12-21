@@ -3,14 +3,14 @@
  * xem một lượt đưa viên ngôi sao đi đâu. 1 lượt: lên tầng đích. 2 lượt: về đúng ô nhà 🏠.
  */
 import { FACELETS, applyMove, findPiece, type Color, type CubeState, type Move, type Vec3 } from '../core/cube';
-import { PAD_MOVES, layerOf, makeColorTask, starPos, colorGoal, hintMove, type Layer } from '../core/layers';
+import { layerOf, makeColorTask, starPos, colorGoal, hintMove, type Layer } from '../core/layers';
 import { COLOR_NAME } from '../core/validate';
-import { moveShort } from '../core/moveText';
 import { CubeView } from '../three/CubeView';
 import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
-import { swatch, teacher, topBar } from './components';
+import { pieceIcon, teacher, topBar } from './components';
+import { movePad } from './pad';
 import type { Screen } from './router';
 
 const LAYER_NAME: Record<Layer, string> = { 1: 'tầng 1 (trên cùng)', 2: 'tầng 2 (giữa)', 3: 'tầng 3 (dưới cùng)' };
@@ -65,10 +65,10 @@ export function layerPracticeScreen(onBack: () => void): Screen {
   /** Thẻ mục tiêu bằng hình: ⭐ [màu bạn] ➜ 🏠 [màu các tâm] (hoặc ➜ Tầng N) */
   const goalCard = () =>
     h('div', { class: 'card goal', role: 'img', 'aria-label': task.home ? `Đưa bạn ${names(task.colors)} về nhà giữa tâm ${task.colors.map((c) => COLOR_NAME[c]).join(' và tâm ')}` : `Đưa bạn ${names(task.colors)} lên tầng ${task.target}` },
-      h('span', { class: 'gpart' }, icon('star'), ...task.colors.map((c) => swatch(c, true))),
+      h('span', { class: 'gpart' }, icon('star'), pieceIcon(task.colors, 48)),
       h('span', { class: 'eq', 'aria-hidden': 'true' }, '➜'),
       task.home
-        ? h('span', { class: 'gpart' }, icon('home'), h('span', { class: 'gcap' }, 'giữa tâm'), ...task.colors.map((c) => swatch(c, true)))
+        ? h('span', { class: 'gpart' }, pieceIcon(task.colors, 48, 'home'))
         : h('b', { class: 'tier' }, `Tầng ${task.target}`),
     );
 
@@ -100,9 +100,7 @@ export function layerPracticeScreen(onBack: () => void): Screen {
     const legend = h('div', { class: 'legend', 'aria-label': 'Các tầng' },
       ...([1, 2, 3] as Layer[]).map((L) => h('div', { class: 'lrow' + (!task.home && L === task.target ? ' target' : '') + (L === cur ? ' here' : '') }, h('b', {}, `Tầng ${L}`), L === cur ? h('span', {}, '⭐') : null, !task.home && L === task.target ? h('span', {}, '🎯') : null)),
     );
-    const pad = h('div', { class: 'pad', role: 'group', 'aria-label': 'Các lượt xoay' },
-      ...PAD_MOVES.map((m) => h('button', { class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''), disabled: won ? true : undefined, on: { click: () => turn(m) } }, moveShort(m))),
-    );
+    const pad = movePad({ hint, disabled: won, onTurn: turn });
     root.append(
       topBar('Lên tầng', () => onBack()),
       h('div', { class: 'row wrap lchips', style: 'gap:6px;justify-content:center' },
@@ -123,8 +121,8 @@ export function layerPracticeScreen(onBack: () => void): Screen {
           goalCard(),
           pad,
           h('div', { class: 'row' },
-            h('button', { class: 'pill outline grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; won = false; hint = undefined; render(); } } }, icon('undo'), 'Hoàn tác'),
-            h('button', { class: 'pill outline grow', disabled: won ? true : undefined, on: { click: () => { hint = hintMove(task, cube); render(); say('Thử lượt có mũi tên nhé!', true); } } }, '💡 Gợi ý'),
+            h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; won = false; hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
+            h('button', { class: 'tool grow', disabled: won ? true : undefined, on: { click: () => { hint = hintMove(task, cube); render(); say('Thử lượt có mũi tên nhé!', true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
           ),
           h('button', { class: 'big' + (won ? '' : ' outline'), on: { click: newTask } }, icon('shuffle'), 'Bài mới'),
         ),

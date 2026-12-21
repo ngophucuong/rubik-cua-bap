@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 2.1.4 – 21/12/2026
+Cho bé chưa đọc thạo chữ:
+- Bàn xoay bằng hình (Rubik ảo và bài Lên tầng): mỗi nút là mặt trước Rubik 3×3 nhìn từ phía trước, cột/hàng/mặt sẽ xoay tô tím, mũi tên cam to chỉ chiều. Mặt sau: lưới tím phía sau khung nét đứt. Chữ chỉ còn nhỏ bên dưới cho bố mẹ. Chiều mũi tên lấy từ cùng nhãn đã kiểm chứng nên khớp với hoạt hình 3D. Bấm nút thì cô đọc tên lượt (nếu bật tiếng).
+- Hoàn tác / Gợi ý / Làm lại: biểu tượng to, chữ nhỏ bên dưới (không còn xuống dòng).
+- "Bạn" là viên Rubik 3D nhỏ thay cho hai ô màu rời: viên cạnh có 2 mặt màu, viên góc 3 mặt, đúng chiều như khi nằm ở nhà (có kiểm thử). Nhà trống là viên nét đứt, mỗi mặt nhạt theo màu tâm bên cạnh, có ngôi nhà ở trên. Viên chưa biết là viên có dấu ?. Thẻ "Bị đẩy ra" thành ⚠️ 🏠↗ + các viên bị đẩy.
+
 ## 2.1.3 – 21/12/2026
 - Rubik ảo trong "Chọn nhà, tìm bạn" (chữ thập trắng và mặt trắng): tìm đúng bạn xong, bé tự nghĩ trước bằng nút "🎮 Con tự xoay Rubik ảo" (nút chính), hoặc "Xem đường cô chỉ".
   - Bé bấm 12 nút xoay trên khối 3D ảo, không cần cầm Rubik thật. Ngôi sao, nhà và các bạn đã về nhà giữ màu thật, còn lại xám.
