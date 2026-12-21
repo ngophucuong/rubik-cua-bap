@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.8.2 – 21/12/2026
+- Học giải Rubik: bấm chặng khác chặng Rubik của con đang ở (ví dụ chặng 7 khi Rubik mới ở chặng 2) không còn bị đẩy về chặng hiện tại. Có 2 lựa chọn: 🎮 học chặng đó ngay trên Rubik ảo (cô làm sẵn các chặng trước), hoặc 🧊 học chặng hiện tại trên Rubik thật. Rubik ảo không đổi Rubik của con đã lưu và không ghi sao.
+
 ## 2.8.1 – 21/12/2026
 - **Giọng cô đọc liền mạch**: thu sẵn NGUYÊN CÂU cho mọi câu có chỗ thay đổi mà giá trị đếm được (tên bạn 2–3 màu, tên màu, số lượt, số bài), khoảng 3.300 câu mới (scripts/voice-variants.txt). Chỉ câu không đếm được mới còn ghép mảnh.
 - Phát bằng Web Audio: tải trước mọi file của câu cùng lúc, cắt khoảng lặng đầu/cuối, xếp lịch các mảnh nối sát nhau (không chờ tải giữa các mảnh); giữa hai câu nghỉ 0,22 giây. Máy không có Web Audio thì dùng cách cũ.

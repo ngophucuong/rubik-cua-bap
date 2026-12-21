@@ -37,6 +37,7 @@ import { exportData, importData, load, log, resetData, save, setCube, stageProgr
 import { say } from '../voice';
 import { captureScreen } from './capture';
 import { spellPracticeScreen } from './spellPractice';
+import { makeStageStart } from '../core/spellPractice';
 import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
 import { TIPS, tipsListScreen } from './tips';
@@ -283,13 +284,49 @@ export function mapScreen(): Screen {
 function openStage(st: StageId) {
   const s = load().cube.state;
   const cur = currentStage(s);
-  if (cur === 8 || st < cur) {
-    say('Con làm xong chặng này rồi! Muốn học lại thì xáo trộn Rubik nhé.');
-    show(scrambleScreen(() => show(mapScreen())));
-    return;
-  }
-  if (st > cur) say(`Mình làm chặng ${cur} trước nhé!`);
-  learnStage(cur, () => show(mapScreen()));
+  if (st === cur) return learnStage(cur, () => show(mapScreen()));
+  show(stageChoiceScreen(st, cur));
+}
+
+/**
+ * Bấm chặng khác chặng Rubik của con đang ở: vẫn cho học ngay chặng đó trên Rubik ảo
+ * (bố mẹ thử trước, hoặc bé học lại), không đụng tới Rubik của con đã lưu.
+ */
+function stageChoiceScreen(st: StageId, cur: StageId | 8): Screen {
+  const back = () => show(mapScreen());
+  const curText = cur === 8 ? 'Rubik của con đã xếp xong.' : `Rubik của con đang ở chặng ${cur}.`;
+  say(`${curText} Con muốn xem chặng ${st} trên Rubik ảo không?`);
+  const el = h('div', { class: 'screen' },
+    topBar(`Chặng ${st}: ${STAGES[st - 1].name}`, back),
+    h('div', { class: 'col scroll', style: 'align-items:center' },
+      explainOnTap(h('div', { class: 'card', style: 'display:flex;justify-content:center' }, goalImage(st, 120)), () => `Mục tiêu chặng ${st}: ${STAGES[st - 1].name}`),
+      h('div', { class: 'modes' },
+        h('button', { class: 'modebtn', on: { click: () => demoStage(st) } },
+          h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🎮'), h('b', {}, `Chặng ${st} trên Rubik ảo`), h('small', {}, 'Cô làm sẵn các chặng trước, học ngay chặng này')),
+        cur === 8
+          ? h('button', { class: 'modebtn', on: { click: () => show(scrambleScreen(back)) } },
+              h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🔀'), h('b', {}, 'Xáo Rubik thật'), h('small', {}, 'Học lại từ đầu trên Rubik của con'))
+          : h('button', { class: 'modebtn', on: { click: () => learnStage(cur, back) } },
+              h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🧊'), h('b', {}, `Chặng ${cur} trên Rubik thật`), h('small', {}, 'Rubik của con đang ở chặng này')),
+      ),
+    ),
+  );
+  return { el };
+}
+
+/** Học một chặng trên Rubik ảo: khối mới đúng đầu chặng; xong thì không ghi sao, không đổi Rubik của con. */
+function demoStage(st: StageId) {
+  const back = () => show(mapScreen());
+  const start = makeStageStart(st);
+  show(playerScreen({
+    title: `🎮 Chặng ${st} · ${STAGES[st - 1].name}`,
+    stage: st,
+    demo: start,
+    plan: (c: CubeState) => planStage(st, c, load().settings.level ?? 'basic').steps,
+    onBack: back,
+    onLost: (_e, _r, canUndo, doUndo) => { if (canUndo) doUndo(); else demoStage(st); },
+    onFinish: () => celebrate(`Xong chặng ${st} trên Rubik ảo!`, 3, () => show(stageChoiceScreen(st, currentStage(load().cube.state)))),
+  }));
 }
 
 export function learnStage(st: StageId, back: () => void, chain = false, onDone?: () => void) {

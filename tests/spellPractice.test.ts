@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { applyAlg, applyMove, seededRng } from '../src/core/cube';
 import { ALGS } from '../src/core/solver';
-import { goalDone, makeSpellHinter, makeSpellTask } from '../src/core/spellPractice';
+import { goalDone, makeSpellHinter, makeSpellTask, makeStageStart } from '../src/core/spellPractice';
+import { currentStage } from '../src/core/solver';
 
 describe('Bài tập thần chú trên Rubik ảo (bước 3–7)', () => {
   for (const goal of [3, 4, 5, 6]) {
@@ -48,4 +49,11 @@ describe('Bông hoa cúc trên Rubik ảo (bài 1, cấp Cơ bản)', () => {
       expect(s[4]).toBe('Y');
     }
   }, 60000);
+});
+
+describe('Xem thử chặng bất kỳ trên Rubik ảo', () => {
+  it('khối bắt đầu đúng chặng 1–7', () => {
+    const r = seededRng(3);
+    for (const st of [1, 2, 3, 4, 5, 6, 7] as const) for (let k = 0; k < 5; k++) expect(currentStage(makeStageStart(st, r))).toBe(st);
+  });
 });

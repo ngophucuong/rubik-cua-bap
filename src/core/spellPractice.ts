@@ -35,6 +35,20 @@ export function makeSpellTask(goal: number, rng: () => number = Math.random): Sp
   throw new Error('không tạo được bài');
 }
 
+/** Khối đang ở đúng đầu chặng `stage` (để bố mẹ xem thử chặng bất kỳ trên Rubik ảo). */
+export function makeStageStart(stage: StageId, rng: () => number = Math.random): CubeState {
+  for (let k = 0; k < 50; k++) {
+    let s = applyAlg(solvedState(), randomScramble(25, rng));
+    for (let guard = 0; guard < 8; guard++) {
+      const cur = currentStage(s);
+      if (cur === 8 || cur >= stage) break;
+      s = planStage(cur as StageId, s).end;
+    }
+    if (currentStage(s) === stage) return s;
+  }
+  throw new Error('không tạo được khối cho chặng ' + stage);
+}
+
 export function goalDone(goal: number, s: CubeState): boolean {
   const st = GOAL_STAGES[goal];
   return STAGE_GOAL[st[st.length - 1]](s);

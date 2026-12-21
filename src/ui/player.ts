@@ -45,6 +45,8 @@ export interface PlayerOpts {
   noWhy?: boolean;
   onLost: (expected: CubeState, resume: (actual: CubeState) => void, canUndo: boolean, doUndo: () => void, retry: () => void) => void;
   allowModes?: boolean;
+  /** Xem thử trên Rubik ảo (bố mẹ thử chặng bất kỳ): bắt đầu từ khối này, không đụng tới Rubik của con đã lưu. */
+  demo?: CubeState;
 }
 
 export function buildUnits(steps: PlanStep[], mode: Mode): Unit[] {
@@ -92,7 +94,9 @@ function stepFocus(s: CubeState, step: PlanStep | undefined): number[] | undefin
 
 export function playerScreen(o: PlayerOpts): Screen {
   const data = load();
-  let state: CubeState = data.cube.state;
+  let state: CubeState = o.demo ?? data.cube.state;
+  /** Rubik ảo xem thử thì không lưu vào Rubik của con */
+  const keepCube = (c: CubeState) => { if (!o.demo) setCube(c); };
   let mode: Mode = o.allowModes === false ? 'step' : data.settings.mode;
   let speed: Speed = data.settings.speed;
   let steps = o.plan(state);
@@ -182,7 +186,7 @@ export function playerScreen(o: PlayerOpts): Screen {
   stage3d.append(phase);
   function setPhase(p: 'now' | 'after') {
     phase.className = 'phase ' + p;
-    phase.textContent = p === 'now' ? '✋ Như Rubik của con' : '➜ Sau khi xoay';
+    phase.textContent = p === 'now' ? (o.demo ? '🎮 Rubik ảo bây giờ' : '✋ Như Rubik của con') : '➜ Sau khi xoay';
   }
 
   async function playLoop(only?: { moves: Move[]; from: CubeState }) {
@@ -482,7 +486,7 @@ export function playerScreen(o: PlayerOpts): Screen {
       state = prev.state;
       idx = prev.idx;
       undoUnit = undefined;
-      setCube(state);
+      keepCube(state);
       log({ type: 'undo', stage: o.stage, moves: u.moves.map((m) => m.base + (m.turns === -1 ? "'" : m.turns === 2 ? '2' : '')).join(' ') });
       render();
       return;
@@ -490,12 +494,13 @@ export function playerScreen(o: PlayerOpts): Screen {
     jFocus = undefined;
     history.push({ state, idx });
     state = applyAlg(state, u.moves);
-    setCube(state);
+    keepCube(state);
     log({ type: 'done-unit', stage: o.stage, moves: u.moves.map((m) => m.base + (m.turns === -1 ? "'" : m.turns === 2 ? '2' : '')).join(' ') });
     idx++;
     say('Giỏi quá!');
     // kiểm tra cuối mỗi bước (Starter) / mỗi nhóm (Explorer) / cả chặng
-    const needCheck = u.lastOfStep || mode !== 'step';
+    // Rubik ảo không cần hỏi "Giống không?" (không có Rubik thật để so)
+    const needCheck = !o.demo && (u.lastOfStep || mode !== 'step');
     if (needCheck) {
       const d = load();
       d.cleanStreak++;
@@ -530,7 +535,7 @@ export function playerScreen(o: PlayerOpts): Screen {
       state,
       (actual) => {
         state = actual;
-        setCube(state);
+        keepCube(state);
         replan();
       },
       history.length > 0,
