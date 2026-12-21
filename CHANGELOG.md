@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.8.3 – 21/12/2026
+- Bấm chặng sau chặng Rubik của con đang ở (ví dụ chặng 7 khi Rubik ở chặng 2): lựa chọn đầu là 🧊 Rubik thật, cô dẫn lần lượt từ chặng hiện tại tới hết chặng đã chọn (chặng 7 là tới khi xếp xong 6 mặt). Có nút 📷 Chụp lại Rubik của con ngay trên màn này; chụp xong app tính lại chặng.
+
 ## 2.8.2 – 21/12/2026
 - Học giải Rubik: bấm chặng khác chặng Rubik của con đang ở (ví dụ chặng 7 khi Rubik mới ở chặng 2) không còn bị đẩy về chặng hiện tại. Có 2 lựa chọn: 🎮 học chặng đó ngay trên Rubik ảo (cô làm sẵn các chặng trước), hoặc 🧊 học chặng hiện tại trên Rubik thật. Rubik ảo không đổi Rubik của con đã lưu và không ghi sao.
 

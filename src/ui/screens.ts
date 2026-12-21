@@ -295,20 +295,24 @@ function openStage(st: StageId) {
 function stageChoiceScreen(st: StageId, cur: StageId | 8): Screen {
   const back = () => show(mapScreen());
   const curText = cur === 8 ? 'Rubik của con đã xếp xong.' : `Rubik của con đang ở chặng ${cur}.`;
-  say(`${curText} Con muốn xem chặng ${st} trên Rubik ảo không?`);
+  say(cur !== 8 && st > cur ? `${curText} Cô dẫn con giải tiếp từ chặng ${cur} tới chặng ${st} nhé. Hoặc học ngay chặng ${st} trên Rubik ảo.` : `${curText} Con muốn học chặng ${st} trên Rubik ảo không?`);
   const el = h('div', { class: 'screen' },
     topBar(`Chặng ${st}: ${STAGES[st - 1].name}`, back),
     h('div', { class: 'col scroll', style: 'align-items:center' },
       explainOnTap(h('div', { class: 'card', style: 'display:flex;justify-content:center' }, goalImage(st, 120)), () => `Mục tiêu chặng ${st}: ${STAGES[st - 1].name}`),
       h('div', { class: 'modes' },
-        h('button', { class: 'modebtn', on: { click: () => demoStage(st) } },
-          h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🎮'), h('b', {}, `Chặng ${st} trên Rubik ảo`), h('small', {}, 'Cô làm sẵn các chặng trước, học ngay chặng này')),
         cur === 8
           ? h('button', { class: 'modebtn', on: { click: () => show(scrambleScreen(back)) } },
               h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🔀'), h('b', {}, 'Xáo Rubik thật'), h('small', {}, 'Học lại từ đầu trên Rubik của con'))
-          : h('button', { class: 'modebtn', on: { click: () => learnStage(cur, back) } },
-              h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🧊'), h('b', {}, `Chặng ${cur} trên Rubik thật`), h('small', {}, 'Rubik của con đang ở chặng này')),
+          : st > cur
+            ? h('button', { class: 'modebtn', on: { click: () => learnStage(cur, back, true, undefined, st) } },
+                h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🧊'), h('b', {}, `Rubik thật: chặng ${cur} → ${st}`), h('small', {}, `Rubik của con đang ở chặng ${cur}. Cô dẫn lần lượt từng chặng tới hết chặng ${st}`))
+            : h('button', { class: 'modebtn', on: { click: () => learnStage(cur, back) } },
+                h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🧊'), h('b', {}, `Chặng ${cur} trên Rubik thật`), h('small', {}, 'Rubik của con đang ở chặng này')),
+        h('button', { class: 'modebtn', on: { click: () => demoStage(st) } },
+          h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🎮'), h('b', {}, `Chặng ${st} trên Rubik ảo`), h('small', {}, 'Cô làm sẵn các chặng trước, học ngay chặng này'))
       ),
+      h('button', { class: 'pill outline', on: { click: () => show(prepareScreen(() => show(stageChoiceScreen(st, currentStage(load().cube.state))), () => openStage(st))) } }, icon('camera'), 'Chụp lại Rubik của con'),
     ),
   );
   return { el };
@@ -329,7 +333,8 @@ function demoStage(st: StageId) {
   }));
 }
 
-export function learnStage(st: StageId, back: () => void, chain = false, onDone?: () => void) {
+/** chain: xong chặng thì học tiếp chặng sau; until: dừng sau chặng này (mặc định tới khi xếp xong). */
+export function learnStage(st: StageId, back: () => void, chain = false, onDone?: () => void, until?: StageId) {
   const plan = (s: CubeState) => planStage(st, s, load().settings.level ?? 'basic').steps;
   show(
     playerScreen({
@@ -337,7 +342,7 @@ export function learnStage(st: StageId, back: () => void, chain = false, onDone?
       stage: st,
       plan,
       onBack: back,
-      onLost: lostFlow(() => learnStage(st, back, chain, onDone)),
+      onLost: lostFlow(() => learnStage(st, back, chain, onDone, until)),
       onFinish: (r) => {
         const p = stageProgress(st);
         p.learned = true;
@@ -353,7 +358,7 @@ export function learnStage(st: StageId, back: () => void, chain = false, onDone?
         log({ type: 'stage-done', stage: st, note: `${stars} sao` });
         const next = currentStage(load().cube.state);
         celebrate(next === 8 ? 'Hoan hô! Con đã giải xong cả Rubik!' : `Con xong chặng ${st} rồi! Giỏi quá!`, stars, () => {
-          if (chain && next !== 8) learnStage(next as StageId, back, true, onDone);
+          if (chain && next !== 8 && (!until || next <= until)) learnStage(next as StageId, back, true, onDone, until);
           else (onDone ?? back)();
         });
       },
