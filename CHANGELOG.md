@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.10.2 – 21/12/2026
+- Bài tập tuỳ biến: hình chọn nhà vẽ lại nhìn từ TRÊN xuống (mặt trắng, tâm hướng vào con ở phía dưới hình). Nhà cạnh là ô giữa cạnh có 1 thanh màu, nhà góc là ô góc có 2 thanh màu, có chữ tên màu, nên không còn nhìn nhầm thành viên góc.
+
 ## 2.10.1 – 21/12/2026
 - Bài tập tuỳ biến dễ cho bé hơn, theo quy ước mặt trên là TRẮNG: 1) chọn bài Chữ thập trắng (viên cạnh) hay Kín mặt trắng (viên góc); 2) chọn tâm hướng vào con; 3) chọn nhà 🏠 trước (4 nhà); 4) chạm ô màu trắng của bạn đó trên mặt trải phẳng. Cách chọn viên bất kỳ vẫn còn ở nút "Bố mẹ: chọn viên bất kỳ".
 

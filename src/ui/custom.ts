@@ -195,6 +195,39 @@ function netOf(base: CubeState, colors: Color[] | undefined, placed: CubeState |
 }
 
 /**
+ * Hình nhà nhìn từ TRÊN xuống (mặt trắng), tâm hướng vào con ở phía dưới hình:
+ * ô nhà có viền cam và ngôi nhà; thanh màu bên cạnh là màu tâm bên (nhà cạnh: 1 thanh, nhà góc: 2 thanh).
+ */
+function homePic(kind: 'edge' | 'corner', k: number, ring: Color[], size = 64): SVGSVGElement {
+  const cell = 15, g = 2, o = 12;
+  const EDGE_CELL = [[2, 1], [1, 2], [0, 1], [1, 0]]; // trước, phải, sau, trái
+  const CORNER_CELL = [[2, 2], [0, 2], [0, 0], [2, 0]]; // trước-phải, phải-sau, sau-trái, trái-trước
+  const [hr, hc] = (kind === 'edge' ? EDGE_CELL : CORNER_CELL)[k];
+  let out = '';
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const x = o + c * (cell + g), y = o + r * (cell + g);
+    const home = r === hr && c === hc;
+    const fill = r === 1 && c === 1 ? '#FFFFFF' : home ? '#FFF1E6' : '#D5DAE3';
+    out += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" stroke="${home ? '#D35400' : '#1B1F2A'}" stroke-width="${home ? 3 : 1.5}"${home ? ' stroke-dasharray="3 2"' : ''}/>`;
+    if (home) out += `<path d="M${x + 7.5} ${y + 3} L${x + 13} ${y + 8} L${x + 11} ${y + 8} L${x + 11} ${y + 12.5} L${x + 4} ${y + 12.5} L${x + 4} ${y + 8} L${x + 2} ${y + 8} Z" fill="#D35400"/>`;
+  }
+  const W = 3 * cell + 2 * g; // 49
+  const bar = (side: number) => {
+    const col = COLOR_CSS[ring[side]];
+    const [x, y, w, hh] = [[o + 6, o + W + 3, W - 12, 7], [o + W + 3, o + 6, 7, W - 12], [o + 6, o - 10, W - 12, 7], [o - 10, o + 6, 7, W - 12]][side];
+    return `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${col}" stroke="#1B1F2A" stroke-width="1.2"/>`;
+  };
+  out += kind === 'edge' ? bar(k) : bar(k) + bar((k + 1) % 4);
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  el.setAttribute('viewBox', '0 0 73 73');
+  el.setAttribute('width', String(size));
+  el.setAttribute('height', String(size));
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = out;
+  return el;
+}
+
+/**
  * Cách đặt bài cho bé (anh Cường 21/12): quy ước mặt trên là TRẮNG. Bé chọn bài (chữ thập: viên cạnh; kín mặt: viên góc),
  * chọn tâm hướng vào mình, chọn NHÀ trước (bạn trắng nào), rồi chạm chỗ màu trắng của bạn ấy đang nằm.
  */
@@ -218,8 +251,8 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
         h('div', { class: 'card' },
           h('b', {}, '1. Bài nào?'),
           h('div', { class: 'qrow' },
-            big(st.kind === 'edge', () => { st.kind = 'edge'; st.colors = undefined; st.facelet = undefined; render(); say('Chữ thập trắng: đưa bạn cạnh trắng về nhà.', true); }, 'Chữ thập trắng', pieceIcon(['W', 'R'], 52), h('span', {}, 'Chữ thập trắng')),
-            big(st.kind === 'corner', () => { st.kind = 'corner'; st.colors = undefined; st.facelet = undefined; render(); say('Kín mặt trắng: đưa bạn góc trắng về nhà.', true); }, 'Kín mặt trắng', pieceIcon(['W', 'R', 'B'], 52), h('span', {}, 'Kín mặt trắng')),
+            big(st.kind === 'edge', () => { st.kind = 'edge'; st.colors = undefined; st.facelet = undefined; render(); say('Chữ thập trắng: đưa bạn cạnh trắng về nhà.', true); }, 'Chữ thập trắng', homePic('edge', 0, ['R', 'B', 'O', 'G'], 56), h('span', {}, 'Chữ thập trắng')),
+            big(st.kind === 'corner', () => { st.kind = 'corner'; st.colors = undefined; st.facelet = undefined; render(); say('Kín mặt trắng: đưa bạn góc trắng về nhà.', true); }, 'Kín mặt trắng', homePic('corner', 0, ['R', 'B', 'O', 'G'], 56), h('span', {}, 'Kín mặt trắng')),
           ),
           h('b', {}, '2. Tâm nào hướng vào con?'),
           h('div', { class: 'qrow' }, ...SIDES.map((c) => h('button', {
@@ -229,10 +262,11 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
         ),
         h('div', { class: 'card' },
           h('b', {}, '3. Chọn nhà 🏠'),
-          h('div', { class: 'qrow' }, ...homes.map((cs) => big(!!st.colors && st.colors.join() === cs.join(), () => {
+          h('div', { class: 'hint' }, 'Hình nhìn từ trên xuống: tâm hướng vào con ở phía dưới hình.'),
+          h('div', { class: 'qrow' }, ...homes.map((cs, k) => big(!!st.colors && st.colors.join() === cs.join(), () => {
             st.colors = cs; st.facelet = undefined; render();
             say(`Nhà của bạn ${names(cs)}. Giờ con tìm bạn ${names(cs)} trên Rubik, rồi chạm vào ô màu trắng của bạn ấy.`, true);
-          }, `Nhà của bạn ${names(cs)}`, pieceIcon(cs, 52, 'home')))),
+          }, `Nhà của bạn ${names(cs)}`, homePic(st.kind!, k, ring), h('small', {}, names(cs.slice(1)))))),
         ),
         st.colors
           ? h('div', { class: 'card' },
