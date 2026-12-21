@@ -47,6 +47,69 @@ if (typeof window !== 'undefined') window.addEventListener('pointerdown', unlock
 
 let token = 0;
 
+// ---------------------------------------------------------------------------
+// Phát liền mạch bằng Web Audio: tải trước mọi file của câu, cắt khoảng lặng đầu/cuối,
+// rồi xếp lịch nối tiếp nhau trên cùng một đồng hồ (không chờ tải giữa các mảnh).
+// ---------------------------------------------------------------------------
+type AC = AudioContext;
+let ctx: AC | null = null;
+function audioCtx(): AC | null {
+  if (ctx) return ctx;
+  const C = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext
+    ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!C) return null;
+  try { ctx = new C(); } catch { ctx = null; }
+  return ctx;
+}
+function unlockCtx() {
+  const c = audioCtx();
+  if (!c) return;
+  if (c.state === 'suspended') void c.resume().catch(() => {});
+  // iOS: phát một bộ đệm câm trong lần chạm để mở tiếng
+  try { const b = c.createBuffer(1, 1, 22050); const src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(0); } catch { /* bỏ qua */ }
+}
+if (typeof window !== 'undefined') window.addEventListener('pointerdown', unlockCtx, { capture: true });
+
+/** Cắt khoảng lặng đầu/cuối, chừa lại một chút cho tự nhiên. */
+function trimSilence(c: AC, b: AudioBuffer, pad = 0.03): AudioBuffer {
+  const d = b.getChannelData(0);
+  const th = 0.012;
+  let a = 0, z = d.length - 1;
+  while (a < d.length && Math.abs(d[a]) < th) a++;
+  while (z > a && Math.abs(d[z]) < th) z--;
+  if (a >= z) return b;
+  const p = Math.floor(pad * b.sampleRate);
+  a = Math.max(0, a - p); z = Math.min(d.length - 1, z + p);
+  const out = c.createBuffer(b.numberOfChannels, z - a + 1, b.sampleRate);
+  for (let ch = 0; ch < b.numberOfChannels; ch++) out.copyToChannel(b.getChannelData(ch).subarray(a, z + 1), ch);
+  return out;
+}
+
+const bufCache = new Map<string, Promise<AudioBuffer | null>>();
+function loadBuf(file: string): Promise<AudioBuffer | null> {
+  const c = audioCtx();
+  if (!c) return Promise.resolve(null);
+  let p = bufCache.get(file);
+  if (p) { bufCache.delete(file); bufCache.set(file, p); return p; }
+  p = fetch(BASE + file)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('tải lỗi'))))
+    .then((ab) => new Promise<AudioBuffer>((res, rej) => c.decodeAudioData(ab, res, rej)))
+    .then((b) => trimSilence(c, b))
+    .catch(() => { bufCache.delete(file); return null; });
+  bufCache.set(file, p);
+  while (bufCache.size > 80) bufCache.delete(bufCache.keys().next().value!);
+  return p;
+}
+
+let sources: AudioBufferSourceNode[] = [];
+function stopSources() {
+  for (const s of sources) { try { s.stop(); } catch { /* đã dừng */ } }
+  sources = [];
+}
+
+/** Khoảng nghỉ giữa hai câu (giữa các mảnh trong một câu thì không nghỉ). */
+const SENTENCE_GAP = 0.22;
+
 function playClip(file: string, my: number): Promise<boolean> {
   const a = player();
   if (!a) return Promise.resolve(false);
@@ -86,7 +149,20 @@ function speakTts(text: string, my: number): Promise<void> {
 function halt() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (audio && !audio.paused) audio.pause();
+  stopSources();
 }
+
+/** Mỗi đoạn câu: danh sách file (1 file nguyên câu, hoặc vài mảnh), hoặc không có thì giọng máy. */
+function planOf(text: string): { seg: string; files?: string[] }[] {
+  return segments(text).map((seg) => {
+    const file = clips[voiceKey(seg)];
+    if (file) return { seg, files: [file] };
+    const parts = coverWithClips(voiceTokens(seg), frags);
+    return parts && parts.length ? { seg, files: parts } : { seg };
+  });
+}
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export function say(text: string, force = false) {
   if (!force && !load().settings.voice) return;
@@ -96,23 +172,43 @@ export function say(text: string, force = false) {
   if (w.__voiceLog) w.__voiceLog.push(text);
   void (async () => {
     await ready;
-    for (const seg of segments(text)) {
+    if (my !== token) return;
+    const plan = planOf(text);
+    const c = audioCtx();
+    // tải trước tất cả file của câu cùng lúc
+    const bufs = c ? plan.map((p) => (p.files ? Promise.all(p.files.map(loadBuf)) : Promise.resolve(null))) : [];
+    let at = 0; // thời điểm (đồng hồ Web Audio) phần đã xếp lịch phát xong
+    for (let k = 0; k < plan.length; k++) {
       if (my !== token) return;
-      const file = clips[voiceKey(seg)];
-      if (file && (await playClip(file, my))) continue;
-      if (my !== token) return;
-      // câu có số, màu…: ghép từ các mảnh thu sẵn
-      const parts = coverWithClips(voiceTokens(seg), frags);
-      if (parts && parts.length) {
-        let ok = true;
-        for (const f of parts) {
-          if (my !== token) return;
-          if (!(await playClip(f, my))) { ok = false; break; }
+      const p = plan[k];
+      if (c && p.files) {
+        const bs = await bufs[k];
+        if (my !== token) return;
+        if (bs && bs.every(Boolean)) {
+          if (c.state === 'suspended') await c.resume().catch(() => {});
+          let t = Math.max(c.currentTime + 0.02, at ? at + SENTENCE_GAP : 0);
+          for (const b of bs as AudioBuffer[]) {
+            const src = c.createBufferSource();
+            src.buffer = b;
+            src.connect(c.destination);
+            src.start(t);
+            sources.push(src);
+            t += b.duration;
+          }
+          at = t;
+          continue;
         }
-        if (ok) continue;
       }
+      // không có Web Audio hoặc tải lỗi: chờ phần đang phát xong rồi dùng cách cũ
+      if (c && at > c.currentTime) await wait((at - c.currentTime) * 1000);
+      at = 0;
       if (my !== token) return;
-      await speakTts(seg, my);
+      let ok = false;
+      if (p.files) {
+        ok = true;
+        for (const f of p.files) { if (my !== token) return; if (!(await playClip(f, my))) { ok = false; break; } }
+      }
+      if (!ok && my === token) await speakTts(p.seg, my);
     }
   })();
 }

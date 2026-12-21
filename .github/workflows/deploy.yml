@@ -35,11 +35,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: public/voice
-          key: voice-v2-${{ hashFiles('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/voice-lesson.txt', 'scripts/voice-frag.txt', 'scripts/gen-voice.py') }}
+          key: voice-v2-${{ hashFiles('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/voice-lesson.txt', 'scripts/voice-frag.txt', 'scripts/voice-variants.txt', 'scripts/gen-voice.py') }}
           restore-keys: voice-v2-
       - name: Thu giọng cô (edge-tts, lỗi thì app dùng giọng máy)
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 75
         run: |
           (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1 || true
           pip install edge-tts gTTS

@@ -1,0 +1,3294 @@
+Bài 1 con làm xong rồi ✓
+Bài 2 con làm xong rồi ✓
+Bài 3 con làm xong rồi ✓
+Bài 4 con làm xong rồi ✓
+Bài 5 con làm xong rồi ✓
+Bài 6 con làm xong rồi ✓
+Bài 7 con làm xong rồi ✓
+Bài tiếp theo là bài 1.
+Bài tiếp theo là bài 2.
+Bài tiếp theo là bài 3.
+Bài tiếp theo là bài 4.
+Bài tiếp theo là bài 5.
+Bài tiếp theo là bài 6.
+Bài tiếp theo là bài 7.
+Bước 1
+Bước 10
+Bước 2
+Bước 3
+Bước 4
+Bước 5
+Bước 6
+Bước 8
+Bước 9
+Bạn cam – trắng chưa về nhà
+Bạn cam – trắng chưa về tới nhà.
+Bạn cam – trắng vào đúng nhà nhưng bị lật
+Bạn cam – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – trắng về nhà rồi
+Bạn cam – trắng về nhà rồi, màu khớp với tâm.
+Bạn cam – trắng đang ở nhà.
+Bạn cam – trắng – xanh dương chưa về nhà
+Bạn cam – trắng – xanh dương chưa về tới nhà.
+Bạn cam – trắng – xanh dương vào đúng nhà nhưng bị lật
+Bạn cam – trắng – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – trắng – xanh dương về nhà rồi
+Bạn cam – trắng – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn cam – trắng – xanh dương đang ở nhà.
+Bạn cam – trắng – xanh lá chưa về nhà
+Bạn cam – trắng – xanh lá chưa về tới nhà.
+Bạn cam – trắng – xanh lá vào đúng nhà nhưng bị lật
+Bạn cam – trắng – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – trắng – xanh lá về nhà rồi
+Bạn cam – trắng – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn cam – trắng – xanh lá đang ở nhà.
+Bạn cam – vàng chưa về nhà
+Bạn cam – vàng chưa về tới nhà.
+Bạn cam – vàng vào đúng nhà nhưng bị lật
+Bạn cam – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – vàng về nhà rồi
+Bạn cam – vàng về nhà rồi, màu khớp với tâm.
+Bạn cam – vàng đang ở nhà.
+Bạn cam – vàng – xanh dương chưa về nhà
+Bạn cam – vàng – xanh dương chưa về tới nhà.
+Bạn cam – vàng – xanh dương vào đúng nhà nhưng bị lật
+Bạn cam – vàng – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – vàng – xanh dương về nhà rồi
+Bạn cam – vàng – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn cam – vàng – xanh dương đang ở nhà.
+Bạn cam – vàng – xanh lá chưa về nhà
+Bạn cam – vàng – xanh lá chưa về tới nhà.
+Bạn cam – vàng – xanh lá vào đúng nhà nhưng bị lật
+Bạn cam – vàng – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – vàng – xanh lá về nhà rồi
+Bạn cam – vàng – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn cam – vàng – xanh lá đang ở nhà.
+Bạn cam – xanh dương chưa về nhà
+Bạn cam – xanh dương chưa về tới nhà.
+Bạn cam – xanh dương vào đúng nhà nhưng bị lật
+Bạn cam – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – xanh dương về nhà rồi
+Bạn cam – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn cam – xanh dương đang ở nhà.
+Bạn cam – xanh dương – trắng chưa về nhà
+Bạn cam – xanh dương – trắng chưa về tới nhà.
+Bạn cam – xanh dương – trắng vào đúng nhà nhưng bị lật
+Bạn cam – xanh dương – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – xanh dương – trắng về nhà rồi
+Bạn cam – xanh dương – trắng về nhà rồi, màu khớp với tâm.
+Bạn cam – xanh dương – trắng đang ở nhà.
+Bạn cam – xanh dương – vàng chưa về nhà
+Bạn cam – xanh dương – vàng chưa về tới nhà.
+Bạn cam – xanh dương – vàng vào đúng nhà nhưng bị lật
+Bạn cam – xanh dương – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – xanh dương – vàng về nhà rồi
+Bạn cam – xanh dương – vàng về nhà rồi, màu khớp với tâm.
+Bạn cam – xanh dương – vàng đang ở nhà.
+Bạn cam – xanh lá chưa về nhà
+Bạn cam – xanh lá chưa về tới nhà.
+Bạn cam – xanh lá vào đúng nhà nhưng bị lật
+Bạn cam – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – xanh lá về nhà rồi
+Bạn cam – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn cam – xanh lá đang ở nhà.
+Bạn cam – xanh lá – trắng chưa về nhà
+Bạn cam – xanh lá – trắng chưa về tới nhà.
+Bạn cam – xanh lá – trắng vào đúng nhà nhưng bị lật
+Bạn cam – xanh lá – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – xanh lá – trắng về nhà rồi
+Bạn cam – xanh lá – trắng về nhà rồi, màu khớp với tâm.
+Bạn cam – xanh lá – trắng đang ở nhà.
+Bạn cam – xanh lá – vàng chưa về nhà
+Bạn cam – xanh lá – vàng chưa về tới nhà.
+Bạn cam – xanh lá – vàng vào đúng nhà nhưng bị lật
+Bạn cam – xanh lá – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn cam – xanh lá – vàng về nhà rồi
+Bạn cam – xanh lá – vàng về nhà rồi, màu khớp với tâm.
+Bạn cam – xanh lá – vàng đang ở nhà.
+Bạn này không có màu cam – trắng – xanh dương.
+Bạn này không có màu cam – trắng – xanh lá.
+Bạn này không có màu cam – trắng.
+Bạn này không có màu cam – vàng – xanh dương.
+Bạn này không có màu cam – vàng – xanh lá.
+Bạn này không có màu cam – vàng.
+Bạn này không có màu cam – xanh dương – trắng.
+Bạn này không có màu cam – xanh dương – vàng.
+Bạn này không có màu cam – xanh dương.
+Bạn này không có màu cam – xanh lá – trắng.
+Bạn này không có màu cam – xanh lá – vàng.
+Bạn này không có màu cam – xanh lá.
+Bạn này không có màu trắng
+Bạn này không có màu trắng – cam – xanh dương.
+Bạn này không có màu trắng – cam – xanh lá.
+Bạn này không có màu trắng – cam.
+Bạn này không có màu trắng – xanh dương
+Bạn này không có màu trắng – xanh dương – cam.
+Bạn này không có màu trắng – xanh dương.
+Bạn này không có màu trắng – xanh lá
+Bạn này không có màu trắng – xanh lá – cam.
+Bạn này không có màu trắng – xanh lá.
+Bạn này không có màu vàng
+Bạn này không có màu vàng – cam – xanh dương.
+Bạn này không có màu vàng – cam – xanh lá.
+Bạn này không có màu vàng – cam.
+Bạn này không có màu vàng – xanh dương
+Bạn này không có màu vàng – xanh dương – cam.
+Bạn này không có màu vàng – xanh dương.
+Bạn này không có màu vàng – xanh lá
+Bạn này không có màu vàng – xanh lá – cam.
+Bạn này không có màu vàng – xanh lá.
+Bạn này không có màu xanh dương
+Bạn này không có màu xanh dương – cam – trắng.
+Bạn này không có màu xanh dương – cam – vàng.
+Bạn này không có màu xanh dương – cam.
+Bạn này không có màu xanh dương – trắng
+Bạn này không có màu xanh dương – trắng – cam.
+Bạn này không có màu xanh dương – trắng.
+Bạn này không có màu xanh dương – vàng
+Bạn này không có màu xanh dương – vàng – cam.
+Bạn này không có màu xanh dương – vàng.
+Bạn này không có màu xanh lá
+Bạn này không có màu xanh lá – cam – trắng.
+Bạn này không có màu xanh lá – cam – vàng.
+Bạn này không có màu xanh lá – cam.
+Bạn này không có màu xanh lá – trắng
+Bạn này không có màu xanh lá – trắng – cam.
+Bạn này không có màu xanh lá – trắng.
+Bạn này không có màu xanh lá – vàng
+Bạn này không có màu xanh lá – vàng – cam.
+Bạn này không có màu xanh lá – vàng.
+Bạn này không có màu đỏ – trắng – xanh dương.
+Bạn này không có màu đỏ – trắng – xanh lá.
+Bạn này không có màu đỏ – trắng.
+Bạn này không có màu đỏ – vàng – xanh dương.
+Bạn này không có màu đỏ – vàng – xanh lá.
+Bạn này không có màu đỏ – vàng.
+Bạn này không có màu đỏ – xanh dương – trắng.
+Bạn này không có màu đỏ – xanh dương – vàng.
+Bạn này không có màu đỏ – xanh dương.
+Bạn này không có màu đỏ – xanh lá – trắng.
+Bạn này không có màu đỏ – xanh lá – vàng.
+Bạn này không có màu đỏ – xanh lá.
+Bạn trắng
+Bạn trắng – cam chưa về nhà
+Bạn trắng – cam chưa về tới nhà.
+Bạn trắng – cam vào đúng nhà nhưng bị lật
+Bạn trắng – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn trắng – cam về nhà rồi
+Bạn trắng – cam về nhà rồi, màu khớp với tâm.
+Bạn trắng – cam đang ở nhà.
+Bạn trắng – cam – xanh dương chưa về nhà
+Bạn trắng – cam – xanh dương chưa về tới nhà.
+Bạn trắng – cam – xanh dương vào đúng nhà nhưng bị lật
+Bạn trắng – cam – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn trắng – cam – xanh dương về nhà rồi
+Bạn trắng – cam – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn trắng – cam – xanh dương đang ở nhà.
+Bạn trắng – cam – xanh lá chưa về nhà
+Bạn trắng – cam – xanh lá chưa về tới nhà.
+Bạn trắng – cam – xanh lá vào đúng nhà nhưng bị lật
+Bạn trắng – cam – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn trắng – cam – xanh lá về nhà rồi
+Bạn trắng – cam – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn trắng – cam – xanh lá đang ở nhà.
+Bạn trắng – xanh dương
+Bạn trắng – xanh dương chưa về nhà
+Bạn trắng – xanh dương chưa về tới nhà.
+Bạn trắng – xanh dương vào đúng nhà nhưng bị lật
+Bạn trắng – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn trắng – xanh dương về nhà rồi
+Bạn trắng – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn trắng – xanh dương đang ở nhà.
+Bạn trắng – xanh dương – cam chưa về nhà
+Bạn trắng – xanh dương – cam chưa về tới nhà.
+Bạn trắng – xanh dương – cam vào đúng nhà nhưng bị lật
+Bạn trắng – xanh dương – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn trắng – xanh dương – cam về nhà rồi
+Bạn trắng – xanh dương – cam về nhà rồi, màu khớp với tâm.
+Bạn trắng – xanh dương – cam đang ở nhà.
+Bạn trắng – xanh lá
+Bạn trắng – xanh lá chưa về nhà
+Bạn trắng – xanh lá chưa về tới nhà.
+Bạn trắng – xanh lá vào đúng nhà nhưng bị lật
+Bạn trắng – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn trắng – xanh lá về nhà rồi
+Bạn trắng – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn trắng – xanh lá đang ở nhà.
+Bạn trắng – xanh lá – cam chưa về nhà
+Bạn trắng – xanh lá – cam chưa về tới nhà.
+Bạn trắng – xanh lá – cam vào đúng nhà nhưng bị lật
+Bạn trắng – xanh lá – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn trắng – xanh lá – cam về nhà rồi
+Bạn trắng – xanh lá – cam về nhà rồi, màu khớp với tâm.
+Bạn trắng – xanh lá – cam đang ở nhà.
+Bạn vàng
+Bạn vàng – cam chưa về nhà
+Bạn vàng – cam chưa về tới nhà.
+Bạn vàng – cam vào đúng nhà nhưng bị lật
+Bạn vàng – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn vàng – cam về nhà rồi
+Bạn vàng – cam về nhà rồi, màu khớp với tâm.
+Bạn vàng – cam đang ở nhà.
+Bạn vàng – cam – xanh dương chưa về nhà
+Bạn vàng – cam – xanh dương chưa về tới nhà.
+Bạn vàng – cam – xanh dương vào đúng nhà nhưng bị lật
+Bạn vàng – cam – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn vàng – cam – xanh dương về nhà rồi
+Bạn vàng – cam – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn vàng – cam – xanh dương đang ở nhà.
+Bạn vàng – cam – xanh lá chưa về nhà
+Bạn vàng – cam – xanh lá chưa về tới nhà.
+Bạn vàng – cam – xanh lá vào đúng nhà nhưng bị lật
+Bạn vàng – cam – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn vàng – cam – xanh lá về nhà rồi
+Bạn vàng – cam – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn vàng – cam – xanh lá đang ở nhà.
+Bạn vàng – xanh dương
+Bạn vàng – xanh dương chưa về nhà
+Bạn vàng – xanh dương chưa về tới nhà.
+Bạn vàng – xanh dương vào đúng nhà nhưng bị lật
+Bạn vàng – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn vàng – xanh dương về nhà rồi
+Bạn vàng – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn vàng – xanh dương đang ở nhà.
+Bạn vàng – xanh dương – cam chưa về nhà
+Bạn vàng – xanh dương – cam chưa về tới nhà.
+Bạn vàng – xanh dương – cam vào đúng nhà nhưng bị lật
+Bạn vàng – xanh dương – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn vàng – xanh dương – cam về nhà rồi
+Bạn vàng – xanh dương – cam về nhà rồi, màu khớp với tâm.
+Bạn vàng – xanh dương – cam đang ở nhà.
+Bạn vàng – xanh lá
+Bạn vàng – xanh lá chưa về nhà
+Bạn vàng – xanh lá chưa về tới nhà.
+Bạn vàng – xanh lá vào đúng nhà nhưng bị lật
+Bạn vàng – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn vàng – xanh lá về nhà rồi
+Bạn vàng – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn vàng – xanh lá đang ở nhà.
+Bạn vàng – xanh lá – cam chưa về nhà
+Bạn vàng – xanh lá – cam chưa về tới nhà.
+Bạn vàng – xanh lá – cam vào đúng nhà nhưng bị lật
+Bạn vàng – xanh lá – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn vàng – xanh lá – cam về nhà rồi
+Bạn vàng – xanh lá – cam về nhà rồi, màu khớp với tâm.
+Bạn vàng – xanh lá – cam đang ở nhà.
+Bạn xanh dương
+Bạn xanh dương – cam chưa về nhà
+Bạn xanh dương – cam chưa về tới nhà.
+Bạn xanh dương – cam vào đúng nhà nhưng bị lật
+Bạn xanh dương – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh dương – cam về nhà rồi
+Bạn xanh dương – cam về nhà rồi, màu khớp với tâm.
+Bạn xanh dương – cam đang ở nhà.
+Bạn xanh dương – cam – trắng chưa về nhà
+Bạn xanh dương – cam – trắng chưa về tới nhà.
+Bạn xanh dương – cam – trắng vào đúng nhà nhưng bị lật
+Bạn xanh dương – cam – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh dương – cam – trắng về nhà rồi
+Bạn xanh dương – cam – trắng về nhà rồi, màu khớp với tâm.
+Bạn xanh dương – cam – trắng đang ở nhà.
+Bạn xanh dương – cam – vàng chưa về nhà
+Bạn xanh dương – cam – vàng chưa về tới nhà.
+Bạn xanh dương – cam – vàng vào đúng nhà nhưng bị lật
+Bạn xanh dương – cam – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh dương – cam – vàng về nhà rồi
+Bạn xanh dương – cam – vàng về nhà rồi, màu khớp với tâm.
+Bạn xanh dương – cam – vàng đang ở nhà.
+Bạn xanh dương – trắng
+Bạn xanh dương – trắng chưa về nhà
+Bạn xanh dương – trắng chưa về tới nhà.
+Bạn xanh dương – trắng vào đúng nhà nhưng bị lật
+Bạn xanh dương – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh dương – trắng về nhà rồi
+Bạn xanh dương – trắng về nhà rồi, màu khớp với tâm.
+Bạn xanh dương – trắng đang ở nhà.
+Bạn xanh dương – trắng – cam chưa về nhà
+Bạn xanh dương – trắng – cam chưa về tới nhà.
+Bạn xanh dương – trắng – cam vào đúng nhà nhưng bị lật
+Bạn xanh dương – trắng – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh dương – trắng – cam về nhà rồi
+Bạn xanh dương – trắng – cam về nhà rồi, màu khớp với tâm.
+Bạn xanh dương – trắng – cam đang ở nhà.
+Bạn xanh dương – vàng
+Bạn xanh dương – vàng chưa về nhà
+Bạn xanh dương – vàng chưa về tới nhà.
+Bạn xanh dương – vàng vào đúng nhà nhưng bị lật
+Bạn xanh dương – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh dương – vàng về nhà rồi
+Bạn xanh dương – vàng về nhà rồi, màu khớp với tâm.
+Bạn xanh dương – vàng đang ở nhà.
+Bạn xanh dương – vàng – cam chưa về nhà
+Bạn xanh dương – vàng – cam chưa về tới nhà.
+Bạn xanh dương – vàng – cam vào đúng nhà nhưng bị lật
+Bạn xanh dương – vàng – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh dương – vàng – cam về nhà rồi
+Bạn xanh dương – vàng – cam về nhà rồi, màu khớp với tâm.
+Bạn xanh dương – vàng – cam đang ở nhà.
+Bạn xanh lá
+Bạn xanh lá – cam chưa về nhà
+Bạn xanh lá – cam chưa về tới nhà.
+Bạn xanh lá – cam vào đúng nhà nhưng bị lật
+Bạn xanh lá – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh lá – cam về nhà rồi
+Bạn xanh lá – cam về nhà rồi, màu khớp với tâm.
+Bạn xanh lá – cam đang ở nhà.
+Bạn xanh lá – cam – trắng chưa về nhà
+Bạn xanh lá – cam – trắng chưa về tới nhà.
+Bạn xanh lá – cam – trắng vào đúng nhà nhưng bị lật
+Bạn xanh lá – cam – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh lá – cam – trắng về nhà rồi
+Bạn xanh lá – cam – trắng về nhà rồi, màu khớp với tâm.
+Bạn xanh lá – cam – trắng đang ở nhà.
+Bạn xanh lá – cam – vàng chưa về nhà
+Bạn xanh lá – cam – vàng chưa về tới nhà.
+Bạn xanh lá – cam – vàng vào đúng nhà nhưng bị lật
+Bạn xanh lá – cam – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh lá – cam – vàng về nhà rồi
+Bạn xanh lá – cam – vàng về nhà rồi, màu khớp với tâm.
+Bạn xanh lá – cam – vàng đang ở nhà.
+Bạn xanh lá – trắng
+Bạn xanh lá – trắng chưa về nhà
+Bạn xanh lá – trắng chưa về tới nhà.
+Bạn xanh lá – trắng vào đúng nhà nhưng bị lật
+Bạn xanh lá – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh lá – trắng về nhà rồi
+Bạn xanh lá – trắng về nhà rồi, màu khớp với tâm.
+Bạn xanh lá – trắng đang ở nhà.
+Bạn xanh lá – trắng – cam chưa về nhà
+Bạn xanh lá – trắng – cam chưa về tới nhà.
+Bạn xanh lá – trắng – cam vào đúng nhà nhưng bị lật
+Bạn xanh lá – trắng – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh lá – trắng – cam về nhà rồi
+Bạn xanh lá – trắng – cam về nhà rồi, màu khớp với tâm.
+Bạn xanh lá – trắng – cam đang ở nhà.
+Bạn xanh lá – vàng
+Bạn xanh lá – vàng chưa về nhà
+Bạn xanh lá – vàng chưa về tới nhà.
+Bạn xanh lá – vàng vào đúng nhà nhưng bị lật
+Bạn xanh lá – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh lá – vàng về nhà rồi
+Bạn xanh lá – vàng về nhà rồi, màu khớp với tâm.
+Bạn xanh lá – vàng đang ở nhà.
+Bạn xanh lá – vàng – cam chưa về nhà
+Bạn xanh lá – vàng – cam chưa về tới nhà.
+Bạn xanh lá – vàng – cam vào đúng nhà nhưng bị lật
+Bạn xanh lá – vàng – cam vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn xanh lá – vàng – cam về nhà rồi
+Bạn xanh lá – vàng – cam về nhà rồi, màu khớp với tâm.
+Bạn xanh lá – vàng – cam đang ở nhà.
+Bạn đỏ – trắng chưa về nhà
+Bạn đỏ – trắng chưa về tới nhà.
+Bạn đỏ – trắng vào đúng nhà nhưng bị lật
+Bạn đỏ – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – trắng về nhà rồi
+Bạn đỏ – trắng về nhà rồi, màu khớp với tâm.
+Bạn đỏ – trắng đang ở nhà.
+Bạn đỏ – trắng – xanh dương chưa về nhà
+Bạn đỏ – trắng – xanh dương chưa về tới nhà.
+Bạn đỏ – trắng – xanh dương vào đúng nhà nhưng bị lật
+Bạn đỏ – trắng – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – trắng – xanh dương về nhà rồi
+Bạn đỏ – trắng – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn đỏ – trắng – xanh dương đang ở nhà.
+Bạn đỏ – trắng – xanh lá chưa về nhà
+Bạn đỏ – trắng – xanh lá chưa về tới nhà.
+Bạn đỏ – trắng – xanh lá vào đúng nhà nhưng bị lật
+Bạn đỏ – trắng – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – trắng – xanh lá về nhà rồi
+Bạn đỏ – trắng – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn đỏ – trắng – xanh lá đang ở nhà.
+Bạn đỏ – vàng chưa về nhà
+Bạn đỏ – vàng chưa về tới nhà.
+Bạn đỏ – vàng vào đúng nhà nhưng bị lật
+Bạn đỏ – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – vàng về nhà rồi
+Bạn đỏ – vàng về nhà rồi, màu khớp với tâm.
+Bạn đỏ – vàng đang ở nhà.
+Bạn đỏ – vàng – xanh dương chưa về nhà
+Bạn đỏ – vàng – xanh dương chưa về tới nhà.
+Bạn đỏ – vàng – xanh dương vào đúng nhà nhưng bị lật
+Bạn đỏ – vàng – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – vàng – xanh dương về nhà rồi
+Bạn đỏ – vàng – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn đỏ – vàng – xanh dương đang ở nhà.
+Bạn đỏ – vàng – xanh lá chưa về nhà
+Bạn đỏ – vàng – xanh lá chưa về tới nhà.
+Bạn đỏ – vàng – xanh lá vào đúng nhà nhưng bị lật
+Bạn đỏ – vàng – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – vàng – xanh lá về nhà rồi
+Bạn đỏ – vàng – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn đỏ – vàng – xanh lá đang ở nhà.
+Bạn đỏ – xanh dương chưa về nhà
+Bạn đỏ – xanh dương chưa về tới nhà.
+Bạn đỏ – xanh dương vào đúng nhà nhưng bị lật
+Bạn đỏ – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – xanh dương về nhà rồi
+Bạn đỏ – xanh dương về nhà rồi, màu khớp với tâm.
+Bạn đỏ – xanh dương đang ở nhà.
+Bạn đỏ – xanh dương – trắng chưa về nhà
+Bạn đỏ – xanh dương – trắng chưa về tới nhà.
+Bạn đỏ – xanh dương – trắng vào đúng nhà nhưng bị lật
+Bạn đỏ – xanh dương – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – xanh dương – trắng về nhà rồi
+Bạn đỏ – xanh dương – trắng về nhà rồi, màu khớp với tâm.
+Bạn đỏ – xanh dương – trắng đang ở nhà.
+Bạn đỏ – xanh dương – vàng chưa về nhà
+Bạn đỏ – xanh dương – vàng chưa về tới nhà.
+Bạn đỏ – xanh dương – vàng vào đúng nhà nhưng bị lật
+Bạn đỏ – xanh dương – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – xanh dương – vàng về nhà rồi
+Bạn đỏ – xanh dương – vàng về nhà rồi, màu khớp với tâm.
+Bạn đỏ – xanh dương – vàng đang ở nhà.
+Bạn đỏ – xanh lá chưa về nhà
+Bạn đỏ – xanh lá chưa về tới nhà.
+Bạn đỏ – xanh lá vào đúng nhà nhưng bị lật
+Bạn đỏ – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – xanh lá về nhà rồi
+Bạn đỏ – xanh lá về nhà rồi, màu khớp với tâm.
+Bạn đỏ – xanh lá đang ở nhà.
+Bạn đỏ – xanh lá – trắng chưa về nhà
+Bạn đỏ – xanh lá – trắng chưa về tới nhà.
+Bạn đỏ – xanh lá – trắng vào đúng nhà nhưng bị lật
+Bạn đỏ – xanh lá – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – xanh lá – trắng về nhà rồi
+Bạn đỏ – xanh lá – trắng về nhà rồi, màu khớp với tâm.
+Bạn đỏ – xanh lá – trắng đang ở nhà.
+Bạn đỏ – xanh lá – vàng chưa về nhà
+Bạn đỏ – xanh lá – vàng chưa về tới nhà.
+Bạn đỏ – xanh lá – vàng vào đúng nhà nhưng bị lật
+Bạn đỏ – xanh lá – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+Bạn đỏ – xanh lá – vàng về nhà rồi
+Bạn đỏ – xanh lá – vàng về nhà rồi, màu khớp với tâm.
+Bạn đỏ – xanh lá – vàng đang ở nhà.
+Chụp mặt 1
+Chụp mặt 1/6
+Chụp mặt 10
+Chụp mặt 10/6
+Chụp mặt 2
+Chụp mặt 2/6
+Chụp mặt 3
+Chụp mặt 3/6
+Chụp mặt 4
+Chụp mặt 4/6
+Chụp mặt 5
+Chụp mặt 5/6
+Chụp mặt 6
+Chụp mặt 6/6
+Chụp mặt 7
+Chụp mặt 7/6
+Chụp mặt 8
+Chụp mặt 8/6
+Chụp mặt 9
+Chụp mặt 9/6
+Con cầm hơi lệch 0 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 1 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 10 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 2 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 3 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 4 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 5 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 6 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 7 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 8 mặt, cô đã tự xoay lại cho khớp rồi.
+Con cầm hơi lệch 9 mặt, cô đã tự xoay lại cho khớp rồi.
+Con dùng 0 lần thần chú.
+Con dùng 1 lần thần chú.
+Con dùng 10 lần thần chú.
+Con dùng 11 lần thần chú.
+Con dùng 12 lần thần chú.
+Con dùng 13 lần thần chú.
+Con dùng 14 lần thần chú.
+Con dùng 15 lần thần chú.
+Con dùng 16 lần thần chú.
+Con dùng 17 lần thần chú.
+Con dùng 18 lần thần chú.
+Con dùng 19 lần thần chú.
+Con dùng 2 lần thần chú.
+Con dùng 20 lần thần chú.
+Con dùng 21 lần thần chú.
+Con dùng 22 lần thần chú.
+Con dùng 23 lần thần chú.
+Con dùng 24 lần thần chú.
+Con dùng 25 lần thần chú.
+Con dùng 26 lần thần chú.
+Con dùng 27 lần thần chú.
+Con dùng 28 lần thần chú.
+Con dùng 29 lần thần chú.
+Con dùng 3 lần thần chú.
+Con dùng 30 lần thần chú.
+Con dùng 4 lần thần chú.
+Con dùng 5 lần thần chú.
+Con dùng 6 lần thần chú.
+Con dùng 7 lần thần chú.
+Con dùng 8 lần thần chú.
+Con dùng 9 lần thần chú.
+Con làm 0 lượt, đường của cô 0 lượt.
+Con làm 0 lượt, đường của cô 1 lượt.
+Con làm 0 lượt, đường của cô 10 lượt.
+Con làm 0 lượt, đường của cô 11 lượt.
+Con làm 0 lượt, đường của cô 12 lượt.
+Con làm 0 lượt, đường của cô 13 lượt.
+Con làm 0 lượt, đường của cô 14 lượt.
+Con làm 0 lượt, đường của cô 15 lượt.
+Con làm 0 lượt, đường của cô 16 lượt.
+Con làm 0 lượt, đường của cô 17 lượt.
+Con làm 0 lượt, đường của cô 18 lượt.
+Con làm 0 lượt, đường của cô 19 lượt.
+Con làm 0 lượt, đường của cô 2 lượt.
+Con làm 0 lượt, đường của cô 20 lượt.
+Con làm 0 lượt, đường của cô 21 lượt.
+Con làm 0 lượt, đường của cô 22 lượt.
+Con làm 0 lượt, đường của cô 23 lượt.
+Con làm 0 lượt, đường của cô 24 lượt.
+Con làm 0 lượt, đường của cô 25 lượt.
+Con làm 0 lượt, đường của cô 26 lượt.
+Con làm 0 lượt, đường của cô 27 lượt.
+Con làm 0 lượt, đường của cô 28 lượt.
+Con làm 0 lượt, đường của cô 29 lượt.
+Con làm 0 lượt, đường của cô 3 lượt.
+Con làm 0 lượt, đường của cô 30 lượt.
+Con làm 0 lượt, đường của cô 4 lượt.
+Con làm 0 lượt, đường của cô 5 lượt.
+Con làm 0 lượt, đường của cô 6 lượt.
+Con làm 0 lượt, đường của cô 7 lượt.
+Con làm 0 lượt, đường của cô 8 lượt.
+Con làm 0 lượt, đường của cô 9 lượt.
+Con làm 0 lượt.
+Con làm 1 lượt, đường của cô 0 lượt.
+Con làm 1 lượt, đường của cô 1 lượt.
+Con làm 1 lượt, đường của cô 10 lượt.
+Con làm 1 lượt, đường của cô 11 lượt.
+Con làm 1 lượt, đường của cô 12 lượt.
+Con làm 1 lượt, đường của cô 13 lượt.
+Con làm 1 lượt, đường của cô 14 lượt.
+Con làm 1 lượt, đường của cô 15 lượt.
+Con làm 1 lượt, đường của cô 16 lượt.
+Con làm 1 lượt, đường của cô 17 lượt.
+Con làm 1 lượt, đường của cô 18 lượt.
+Con làm 1 lượt, đường của cô 19 lượt.
+Con làm 1 lượt, đường của cô 2 lượt.
+Con làm 1 lượt, đường của cô 20 lượt.
+Con làm 1 lượt, đường của cô 21 lượt.
+Con làm 1 lượt, đường của cô 22 lượt.
+Con làm 1 lượt, đường của cô 23 lượt.
+Con làm 1 lượt, đường của cô 24 lượt.
+Con làm 1 lượt, đường của cô 25 lượt.
+Con làm 1 lượt, đường của cô 26 lượt.
+Con làm 1 lượt, đường của cô 27 lượt.
+Con làm 1 lượt, đường của cô 28 lượt.
+Con làm 1 lượt, đường của cô 29 lượt.
+Con làm 1 lượt, đường của cô 3 lượt.
+Con làm 1 lượt, đường của cô 30 lượt.
+Con làm 1 lượt, đường của cô 4 lượt.
+Con làm 1 lượt, đường của cô 5 lượt.
+Con làm 1 lượt, đường của cô 6 lượt.
+Con làm 1 lượt, đường của cô 7 lượt.
+Con làm 1 lượt, đường của cô 8 lượt.
+Con làm 1 lượt, đường của cô 9 lượt.
+Con làm 1 lượt.
+Con làm 10 lượt, đường của cô 0 lượt.
+Con làm 10 lượt, đường của cô 1 lượt.
+Con làm 10 lượt, đường của cô 10 lượt.
+Con làm 10 lượt, đường của cô 11 lượt.
+Con làm 10 lượt, đường của cô 12 lượt.
+Con làm 10 lượt, đường của cô 13 lượt.
+Con làm 10 lượt, đường của cô 14 lượt.
+Con làm 10 lượt, đường của cô 15 lượt.
+Con làm 10 lượt, đường của cô 16 lượt.
+Con làm 10 lượt, đường của cô 17 lượt.
+Con làm 10 lượt, đường của cô 18 lượt.
+Con làm 10 lượt, đường của cô 19 lượt.
+Con làm 10 lượt, đường của cô 2 lượt.
+Con làm 10 lượt, đường của cô 20 lượt.
+Con làm 10 lượt, đường của cô 21 lượt.
+Con làm 10 lượt, đường của cô 22 lượt.
+Con làm 10 lượt, đường của cô 23 lượt.
+Con làm 10 lượt, đường của cô 24 lượt.
+Con làm 10 lượt, đường của cô 25 lượt.
+Con làm 10 lượt, đường của cô 26 lượt.
+Con làm 10 lượt, đường của cô 27 lượt.
+Con làm 10 lượt, đường của cô 28 lượt.
+Con làm 10 lượt, đường của cô 29 lượt.
+Con làm 10 lượt, đường của cô 3 lượt.
+Con làm 10 lượt, đường của cô 30 lượt.
+Con làm 10 lượt, đường của cô 4 lượt.
+Con làm 10 lượt, đường của cô 5 lượt.
+Con làm 10 lượt, đường của cô 6 lượt.
+Con làm 10 lượt, đường của cô 7 lượt.
+Con làm 10 lượt, đường của cô 8 lượt.
+Con làm 10 lượt, đường của cô 9 lượt.
+Con làm 10 lượt.
+Con làm 11 lượt, đường của cô 0 lượt.
+Con làm 11 lượt, đường của cô 1 lượt.
+Con làm 11 lượt, đường của cô 10 lượt.
+Con làm 11 lượt, đường của cô 11 lượt.
+Con làm 11 lượt, đường của cô 12 lượt.
+Con làm 11 lượt, đường của cô 13 lượt.
+Con làm 11 lượt, đường của cô 14 lượt.
+Con làm 11 lượt, đường của cô 15 lượt.
+Con làm 11 lượt, đường của cô 16 lượt.
+Con làm 11 lượt, đường của cô 17 lượt.
+Con làm 11 lượt, đường của cô 18 lượt.
+Con làm 11 lượt, đường của cô 19 lượt.
+Con làm 11 lượt, đường của cô 2 lượt.
+Con làm 11 lượt, đường của cô 20 lượt.
+Con làm 11 lượt, đường của cô 21 lượt.
+Con làm 11 lượt, đường của cô 22 lượt.
+Con làm 11 lượt, đường của cô 23 lượt.
+Con làm 11 lượt, đường của cô 24 lượt.
+Con làm 11 lượt, đường của cô 25 lượt.
+Con làm 11 lượt, đường của cô 26 lượt.
+Con làm 11 lượt, đường của cô 27 lượt.
+Con làm 11 lượt, đường của cô 28 lượt.
+Con làm 11 lượt, đường của cô 29 lượt.
+Con làm 11 lượt, đường của cô 3 lượt.
+Con làm 11 lượt, đường của cô 30 lượt.
+Con làm 11 lượt, đường của cô 4 lượt.
+Con làm 11 lượt, đường của cô 5 lượt.
+Con làm 11 lượt, đường của cô 6 lượt.
+Con làm 11 lượt, đường của cô 7 lượt.
+Con làm 11 lượt, đường của cô 8 lượt.
+Con làm 11 lượt, đường của cô 9 lượt.
+Con làm 11 lượt.
+Con làm 12 lượt, đường của cô 0 lượt.
+Con làm 12 lượt, đường của cô 1 lượt.
+Con làm 12 lượt, đường của cô 10 lượt.
+Con làm 12 lượt, đường của cô 11 lượt.
+Con làm 12 lượt, đường của cô 12 lượt.
+Con làm 12 lượt, đường của cô 13 lượt.
+Con làm 12 lượt, đường của cô 14 lượt.
+Con làm 12 lượt, đường của cô 15 lượt.
+Con làm 12 lượt, đường của cô 16 lượt.
+Con làm 12 lượt, đường của cô 17 lượt.
+Con làm 12 lượt, đường của cô 18 lượt.
+Con làm 12 lượt, đường của cô 19 lượt.
+Con làm 12 lượt, đường của cô 2 lượt.
+Con làm 12 lượt, đường của cô 20 lượt.
+Con làm 12 lượt, đường của cô 21 lượt.
+Con làm 12 lượt, đường của cô 22 lượt.
+Con làm 12 lượt, đường của cô 23 lượt.
+Con làm 12 lượt, đường của cô 24 lượt.
+Con làm 12 lượt, đường của cô 25 lượt.
+Con làm 12 lượt, đường của cô 26 lượt.
+Con làm 12 lượt, đường của cô 27 lượt.
+Con làm 12 lượt, đường của cô 28 lượt.
+Con làm 12 lượt, đường của cô 29 lượt.
+Con làm 12 lượt, đường của cô 3 lượt.
+Con làm 12 lượt, đường của cô 30 lượt.
+Con làm 12 lượt, đường của cô 4 lượt.
+Con làm 12 lượt, đường của cô 5 lượt.
+Con làm 12 lượt, đường của cô 6 lượt.
+Con làm 12 lượt, đường của cô 7 lượt.
+Con làm 12 lượt, đường của cô 8 lượt.
+Con làm 12 lượt, đường của cô 9 lượt.
+Con làm 12 lượt.
+Con làm 13 lượt, đường của cô 0 lượt.
+Con làm 13 lượt, đường của cô 1 lượt.
+Con làm 13 lượt, đường của cô 10 lượt.
+Con làm 13 lượt, đường của cô 11 lượt.
+Con làm 13 lượt, đường của cô 12 lượt.
+Con làm 13 lượt, đường của cô 13 lượt.
+Con làm 13 lượt, đường của cô 14 lượt.
+Con làm 13 lượt, đường của cô 15 lượt.
+Con làm 13 lượt, đường của cô 16 lượt.
+Con làm 13 lượt, đường của cô 17 lượt.
+Con làm 13 lượt, đường của cô 18 lượt.
+Con làm 13 lượt, đường của cô 19 lượt.
+Con làm 13 lượt, đường của cô 2 lượt.
+Con làm 13 lượt, đường của cô 20 lượt.
+Con làm 13 lượt, đường của cô 21 lượt.
+Con làm 13 lượt, đường của cô 22 lượt.
+Con làm 13 lượt, đường của cô 23 lượt.
+Con làm 13 lượt, đường của cô 24 lượt.
+Con làm 13 lượt, đường của cô 25 lượt.
+Con làm 13 lượt, đường của cô 26 lượt.
+Con làm 13 lượt, đường của cô 27 lượt.
+Con làm 13 lượt, đường của cô 28 lượt.
+Con làm 13 lượt, đường của cô 29 lượt.
+Con làm 13 lượt, đường của cô 3 lượt.
+Con làm 13 lượt, đường của cô 30 lượt.
+Con làm 13 lượt, đường của cô 4 lượt.
+Con làm 13 lượt, đường của cô 5 lượt.
+Con làm 13 lượt, đường của cô 6 lượt.
+Con làm 13 lượt, đường của cô 7 lượt.
+Con làm 13 lượt, đường của cô 8 lượt.
+Con làm 13 lượt, đường của cô 9 lượt.
+Con làm 13 lượt.
+Con làm 14 lượt, đường của cô 0 lượt.
+Con làm 14 lượt, đường của cô 1 lượt.
+Con làm 14 lượt, đường của cô 10 lượt.
+Con làm 14 lượt, đường của cô 11 lượt.
+Con làm 14 lượt, đường của cô 12 lượt.
+Con làm 14 lượt, đường của cô 13 lượt.
+Con làm 14 lượt, đường của cô 14 lượt.
+Con làm 14 lượt, đường của cô 15 lượt.
+Con làm 14 lượt, đường của cô 16 lượt.
+Con làm 14 lượt, đường của cô 17 lượt.
+Con làm 14 lượt, đường của cô 18 lượt.
+Con làm 14 lượt, đường của cô 19 lượt.
+Con làm 14 lượt, đường của cô 2 lượt.
+Con làm 14 lượt, đường của cô 20 lượt.
+Con làm 14 lượt, đường của cô 21 lượt.
+Con làm 14 lượt, đường của cô 22 lượt.
+Con làm 14 lượt, đường của cô 23 lượt.
+Con làm 14 lượt, đường của cô 24 lượt.
+Con làm 14 lượt, đường của cô 25 lượt.
+Con làm 14 lượt, đường của cô 26 lượt.
+Con làm 14 lượt, đường của cô 27 lượt.
+Con làm 14 lượt, đường của cô 28 lượt.
+Con làm 14 lượt, đường của cô 29 lượt.
+Con làm 14 lượt, đường của cô 3 lượt.
+Con làm 14 lượt, đường của cô 30 lượt.
+Con làm 14 lượt, đường của cô 4 lượt.
+Con làm 14 lượt, đường của cô 5 lượt.
+Con làm 14 lượt, đường của cô 6 lượt.
+Con làm 14 lượt, đường của cô 7 lượt.
+Con làm 14 lượt, đường của cô 8 lượt.
+Con làm 14 lượt, đường của cô 9 lượt.
+Con làm 14 lượt.
+Con làm 15 lượt, đường của cô 0 lượt.
+Con làm 15 lượt, đường của cô 1 lượt.
+Con làm 15 lượt, đường của cô 10 lượt.
+Con làm 15 lượt, đường của cô 11 lượt.
+Con làm 15 lượt, đường của cô 12 lượt.
+Con làm 15 lượt, đường của cô 13 lượt.
+Con làm 15 lượt, đường của cô 14 lượt.
+Con làm 15 lượt, đường của cô 15 lượt.
+Con làm 15 lượt, đường của cô 16 lượt.
+Con làm 15 lượt, đường của cô 17 lượt.
+Con làm 15 lượt, đường của cô 18 lượt.
+Con làm 15 lượt, đường của cô 19 lượt.
+Con làm 15 lượt, đường của cô 2 lượt.
+Con làm 15 lượt, đường của cô 20 lượt.
+Con làm 15 lượt, đường của cô 21 lượt.
+Con làm 15 lượt, đường của cô 22 lượt.
+Con làm 15 lượt, đường của cô 23 lượt.
+Con làm 15 lượt, đường của cô 24 lượt.
+Con làm 15 lượt, đường của cô 25 lượt.
+Con làm 15 lượt, đường của cô 26 lượt.
+Con làm 15 lượt, đường của cô 27 lượt.
+Con làm 15 lượt, đường của cô 28 lượt.
+Con làm 15 lượt, đường của cô 29 lượt.
+Con làm 15 lượt, đường của cô 3 lượt.
+Con làm 15 lượt, đường của cô 30 lượt.
+Con làm 15 lượt, đường của cô 4 lượt.
+Con làm 15 lượt, đường của cô 5 lượt.
+Con làm 15 lượt, đường của cô 6 lượt.
+Con làm 15 lượt, đường của cô 7 lượt.
+Con làm 15 lượt, đường của cô 8 lượt.
+Con làm 15 lượt, đường của cô 9 lượt.
+Con làm 15 lượt.
+Con làm 16 lượt, đường của cô 0 lượt.
+Con làm 16 lượt, đường của cô 1 lượt.
+Con làm 16 lượt, đường của cô 10 lượt.
+Con làm 16 lượt, đường của cô 11 lượt.
+Con làm 16 lượt, đường của cô 12 lượt.
+Con làm 16 lượt, đường của cô 13 lượt.
+Con làm 16 lượt, đường của cô 14 lượt.
+Con làm 16 lượt, đường của cô 15 lượt.
+Con làm 16 lượt, đường của cô 16 lượt.
+Con làm 16 lượt, đường của cô 17 lượt.
+Con làm 16 lượt, đường của cô 18 lượt.
+Con làm 16 lượt, đường của cô 19 lượt.
+Con làm 16 lượt, đường của cô 2 lượt.
+Con làm 16 lượt, đường của cô 20 lượt.
+Con làm 16 lượt, đường của cô 21 lượt.
+Con làm 16 lượt, đường của cô 22 lượt.
+Con làm 16 lượt, đường của cô 23 lượt.
+Con làm 16 lượt, đường của cô 24 lượt.
+Con làm 16 lượt, đường của cô 25 lượt.
+Con làm 16 lượt, đường của cô 26 lượt.
+Con làm 16 lượt, đường của cô 27 lượt.
+Con làm 16 lượt, đường của cô 28 lượt.
+Con làm 16 lượt, đường của cô 29 lượt.
+Con làm 16 lượt, đường của cô 3 lượt.
+Con làm 16 lượt, đường của cô 30 lượt.
+Con làm 16 lượt, đường của cô 4 lượt.
+Con làm 16 lượt, đường của cô 5 lượt.
+Con làm 16 lượt, đường của cô 6 lượt.
+Con làm 16 lượt, đường của cô 7 lượt.
+Con làm 16 lượt, đường của cô 8 lượt.
+Con làm 16 lượt, đường của cô 9 lượt.
+Con làm 16 lượt.
+Con làm 17 lượt, đường của cô 0 lượt.
+Con làm 17 lượt, đường của cô 1 lượt.
+Con làm 17 lượt, đường của cô 10 lượt.
+Con làm 17 lượt, đường của cô 11 lượt.
+Con làm 17 lượt, đường của cô 12 lượt.
+Con làm 17 lượt, đường của cô 13 lượt.
+Con làm 17 lượt, đường của cô 14 lượt.
+Con làm 17 lượt, đường của cô 15 lượt.
+Con làm 17 lượt, đường của cô 16 lượt.
+Con làm 17 lượt, đường của cô 17 lượt.
+Con làm 17 lượt, đường của cô 18 lượt.
+Con làm 17 lượt, đường của cô 19 lượt.
+Con làm 17 lượt, đường của cô 2 lượt.
+Con làm 17 lượt, đường của cô 20 lượt.
+Con làm 17 lượt, đường của cô 21 lượt.
+Con làm 17 lượt, đường của cô 22 lượt.
+Con làm 17 lượt, đường của cô 23 lượt.
+Con làm 17 lượt, đường của cô 24 lượt.
+Con làm 17 lượt, đường của cô 25 lượt.
+Con làm 17 lượt, đường của cô 26 lượt.
+Con làm 17 lượt, đường của cô 27 lượt.
+Con làm 17 lượt, đường của cô 28 lượt.
+Con làm 17 lượt, đường của cô 29 lượt.
+Con làm 17 lượt, đường của cô 3 lượt.
+Con làm 17 lượt, đường của cô 30 lượt.
+Con làm 17 lượt, đường của cô 4 lượt.
+Con làm 17 lượt, đường của cô 5 lượt.
+Con làm 17 lượt, đường của cô 6 lượt.
+Con làm 17 lượt, đường của cô 7 lượt.
+Con làm 17 lượt, đường của cô 8 lượt.
+Con làm 17 lượt, đường của cô 9 lượt.
+Con làm 17 lượt.
+Con làm 18 lượt, đường của cô 0 lượt.
+Con làm 18 lượt, đường của cô 1 lượt.
+Con làm 18 lượt, đường của cô 10 lượt.
+Con làm 18 lượt, đường của cô 11 lượt.
+Con làm 18 lượt, đường của cô 12 lượt.
+Con làm 18 lượt, đường của cô 13 lượt.
+Con làm 18 lượt, đường của cô 14 lượt.
+Con làm 18 lượt, đường của cô 15 lượt.
+Con làm 18 lượt, đường của cô 16 lượt.
+Con làm 18 lượt, đường của cô 17 lượt.
+Con làm 18 lượt, đường của cô 18 lượt.
+Con làm 18 lượt, đường của cô 19 lượt.
+Con làm 18 lượt, đường của cô 2 lượt.
+Con làm 18 lượt, đường của cô 20 lượt.
+Con làm 18 lượt, đường của cô 21 lượt.
+Con làm 18 lượt, đường của cô 22 lượt.
+Con làm 18 lượt, đường của cô 23 lượt.
+Con làm 18 lượt, đường của cô 24 lượt.
+Con làm 18 lượt, đường của cô 25 lượt.
+Con làm 18 lượt, đường của cô 26 lượt.
+Con làm 18 lượt, đường của cô 27 lượt.
+Con làm 18 lượt, đường của cô 28 lượt.
+Con làm 18 lượt, đường của cô 29 lượt.
+Con làm 18 lượt, đường của cô 3 lượt.
+Con làm 18 lượt, đường của cô 30 lượt.
+Con làm 18 lượt, đường của cô 4 lượt.
+Con làm 18 lượt, đường của cô 5 lượt.
+Con làm 18 lượt, đường của cô 6 lượt.
+Con làm 18 lượt, đường của cô 7 lượt.
+Con làm 18 lượt, đường của cô 8 lượt.
+Con làm 18 lượt, đường của cô 9 lượt.
+Con làm 18 lượt.
+Con làm 19 lượt, đường của cô 0 lượt.
+Con làm 19 lượt, đường của cô 1 lượt.
+Con làm 19 lượt, đường của cô 10 lượt.
+Con làm 19 lượt, đường của cô 11 lượt.
+Con làm 19 lượt, đường của cô 12 lượt.
+Con làm 19 lượt, đường của cô 13 lượt.
+Con làm 19 lượt, đường của cô 14 lượt.
+Con làm 19 lượt, đường của cô 15 lượt.
+Con làm 19 lượt, đường của cô 16 lượt.
+Con làm 19 lượt, đường của cô 17 lượt.
+Con làm 19 lượt, đường của cô 18 lượt.
+Con làm 19 lượt, đường của cô 19 lượt.
+Con làm 19 lượt, đường của cô 2 lượt.
+Con làm 19 lượt, đường của cô 20 lượt.
+Con làm 19 lượt, đường của cô 21 lượt.
+Con làm 19 lượt, đường của cô 22 lượt.
+Con làm 19 lượt, đường của cô 23 lượt.
+Con làm 19 lượt, đường của cô 24 lượt.
+Con làm 19 lượt, đường của cô 25 lượt.
+Con làm 19 lượt, đường của cô 26 lượt.
+Con làm 19 lượt, đường của cô 27 lượt.
+Con làm 19 lượt, đường của cô 28 lượt.
+Con làm 19 lượt, đường của cô 29 lượt.
+Con làm 19 lượt, đường của cô 3 lượt.
+Con làm 19 lượt, đường của cô 30 lượt.
+Con làm 19 lượt, đường của cô 4 lượt.
+Con làm 19 lượt, đường của cô 5 lượt.
+Con làm 19 lượt, đường của cô 6 lượt.
+Con làm 19 lượt, đường của cô 7 lượt.
+Con làm 19 lượt, đường của cô 8 lượt.
+Con làm 19 lượt, đường của cô 9 lượt.
+Con làm 19 lượt.
+Con làm 2 lượt, đường của cô 0 lượt.
+Con làm 2 lượt, đường của cô 1 lượt.
+Con làm 2 lượt, đường của cô 10 lượt.
+Con làm 2 lượt, đường của cô 11 lượt.
+Con làm 2 lượt, đường của cô 12 lượt.
+Con làm 2 lượt, đường của cô 13 lượt.
+Con làm 2 lượt, đường của cô 14 lượt.
+Con làm 2 lượt, đường của cô 15 lượt.
+Con làm 2 lượt, đường của cô 16 lượt.
+Con làm 2 lượt, đường của cô 17 lượt.
+Con làm 2 lượt, đường của cô 18 lượt.
+Con làm 2 lượt, đường của cô 19 lượt.
+Con làm 2 lượt, đường của cô 2 lượt.
+Con làm 2 lượt, đường của cô 20 lượt.
+Con làm 2 lượt, đường của cô 21 lượt.
+Con làm 2 lượt, đường của cô 22 lượt.
+Con làm 2 lượt, đường của cô 23 lượt.
+Con làm 2 lượt, đường của cô 24 lượt.
+Con làm 2 lượt, đường của cô 25 lượt.
+Con làm 2 lượt, đường của cô 26 lượt.
+Con làm 2 lượt, đường của cô 27 lượt.
+Con làm 2 lượt, đường của cô 28 lượt.
+Con làm 2 lượt, đường của cô 29 lượt.
+Con làm 2 lượt, đường của cô 3 lượt.
+Con làm 2 lượt, đường của cô 30 lượt.
+Con làm 2 lượt, đường của cô 4 lượt.
+Con làm 2 lượt, đường của cô 5 lượt.
+Con làm 2 lượt, đường của cô 6 lượt.
+Con làm 2 lượt, đường của cô 7 lượt.
+Con làm 2 lượt, đường của cô 8 lượt.
+Con làm 2 lượt, đường của cô 9 lượt.
+Con làm 2 lượt.
+Con làm 20 lượt, đường của cô 0 lượt.
+Con làm 20 lượt, đường của cô 1 lượt.
+Con làm 20 lượt, đường của cô 10 lượt.
+Con làm 20 lượt, đường của cô 11 lượt.
+Con làm 20 lượt, đường của cô 12 lượt.
+Con làm 20 lượt, đường của cô 13 lượt.
+Con làm 20 lượt, đường của cô 14 lượt.
+Con làm 20 lượt, đường của cô 15 lượt.
+Con làm 20 lượt, đường của cô 16 lượt.
+Con làm 20 lượt, đường của cô 17 lượt.
+Con làm 20 lượt, đường của cô 18 lượt.
+Con làm 20 lượt, đường của cô 19 lượt.
+Con làm 20 lượt, đường của cô 2 lượt.
+Con làm 20 lượt, đường của cô 20 lượt.
+Con làm 20 lượt, đường của cô 21 lượt.
+Con làm 20 lượt, đường của cô 22 lượt.
+Con làm 20 lượt, đường của cô 23 lượt.
+Con làm 20 lượt, đường của cô 24 lượt.
+Con làm 20 lượt, đường của cô 25 lượt.
+Con làm 20 lượt, đường của cô 26 lượt.
+Con làm 20 lượt, đường của cô 27 lượt.
+Con làm 20 lượt, đường của cô 28 lượt.
+Con làm 20 lượt, đường của cô 29 lượt.
+Con làm 20 lượt, đường của cô 3 lượt.
+Con làm 20 lượt, đường của cô 30 lượt.
+Con làm 20 lượt, đường của cô 4 lượt.
+Con làm 20 lượt, đường của cô 5 lượt.
+Con làm 20 lượt, đường của cô 6 lượt.
+Con làm 20 lượt, đường của cô 7 lượt.
+Con làm 20 lượt, đường của cô 8 lượt.
+Con làm 20 lượt, đường của cô 9 lượt.
+Con làm 20 lượt.
+Con làm 21 lượt, đường của cô 0 lượt.
+Con làm 21 lượt, đường của cô 1 lượt.
+Con làm 21 lượt, đường của cô 10 lượt.
+Con làm 21 lượt, đường của cô 11 lượt.
+Con làm 21 lượt, đường của cô 12 lượt.
+Con làm 21 lượt, đường của cô 13 lượt.
+Con làm 21 lượt, đường của cô 14 lượt.
+Con làm 21 lượt, đường của cô 15 lượt.
+Con làm 21 lượt, đường của cô 16 lượt.
+Con làm 21 lượt, đường của cô 17 lượt.
+Con làm 21 lượt, đường của cô 18 lượt.
+Con làm 21 lượt, đường của cô 19 lượt.
+Con làm 21 lượt, đường của cô 2 lượt.
+Con làm 21 lượt, đường của cô 20 lượt.
+Con làm 21 lượt, đường của cô 21 lượt.
+Con làm 21 lượt, đường của cô 22 lượt.
+Con làm 21 lượt, đường của cô 23 lượt.
+Con làm 21 lượt, đường của cô 24 lượt.
+Con làm 21 lượt, đường của cô 25 lượt.
+Con làm 21 lượt, đường của cô 26 lượt.
+Con làm 21 lượt, đường của cô 27 lượt.
+Con làm 21 lượt, đường của cô 28 lượt.
+Con làm 21 lượt, đường của cô 29 lượt.
+Con làm 21 lượt, đường của cô 3 lượt.
+Con làm 21 lượt, đường của cô 30 lượt.
+Con làm 21 lượt, đường của cô 4 lượt.
+Con làm 21 lượt, đường của cô 5 lượt.
+Con làm 21 lượt, đường của cô 6 lượt.
+Con làm 21 lượt, đường của cô 7 lượt.
+Con làm 21 lượt, đường của cô 8 lượt.
+Con làm 21 lượt, đường của cô 9 lượt.
+Con làm 21 lượt.
+Con làm 22 lượt, đường của cô 0 lượt.
+Con làm 22 lượt, đường của cô 1 lượt.
+Con làm 22 lượt, đường của cô 10 lượt.
+Con làm 22 lượt, đường của cô 11 lượt.
+Con làm 22 lượt, đường của cô 12 lượt.
+Con làm 22 lượt, đường của cô 13 lượt.
+Con làm 22 lượt, đường của cô 14 lượt.
+Con làm 22 lượt, đường của cô 15 lượt.
+Con làm 22 lượt, đường của cô 16 lượt.
+Con làm 22 lượt, đường của cô 17 lượt.
+Con làm 22 lượt, đường của cô 18 lượt.
+Con làm 22 lượt, đường của cô 19 lượt.
+Con làm 22 lượt, đường của cô 2 lượt.
+Con làm 22 lượt, đường của cô 20 lượt.
+Con làm 22 lượt, đường của cô 21 lượt.
+Con làm 22 lượt, đường của cô 22 lượt.
+Con làm 22 lượt, đường của cô 23 lượt.
+Con làm 22 lượt, đường của cô 24 lượt.
+Con làm 22 lượt, đường của cô 25 lượt.
+Con làm 22 lượt, đường của cô 26 lượt.
+Con làm 22 lượt, đường của cô 27 lượt.
+Con làm 22 lượt, đường của cô 28 lượt.
+Con làm 22 lượt, đường của cô 29 lượt.
+Con làm 22 lượt, đường của cô 3 lượt.
+Con làm 22 lượt, đường của cô 30 lượt.
+Con làm 22 lượt, đường của cô 4 lượt.
+Con làm 22 lượt, đường của cô 5 lượt.
+Con làm 22 lượt, đường của cô 6 lượt.
+Con làm 22 lượt, đường của cô 7 lượt.
+Con làm 22 lượt, đường của cô 8 lượt.
+Con làm 22 lượt, đường của cô 9 lượt.
+Con làm 22 lượt.
+Con làm 23 lượt, đường của cô 0 lượt.
+Con làm 23 lượt, đường của cô 1 lượt.
+Con làm 23 lượt, đường của cô 10 lượt.
+Con làm 23 lượt, đường của cô 11 lượt.
+Con làm 23 lượt, đường của cô 12 lượt.
+Con làm 23 lượt, đường của cô 13 lượt.
+Con làm 23 lượt, đường của cô 14 lượt.
+Con làm 23 lượt, đường của cô 15 lượt.
+Con làm 23 lượt, đường của cô 16 lượt.
+Con làm 23 lượt, đường của cô 17 lượt.
+Con làm 23 lượt, đường của cô 18 lượt.
+Con làm 23 lượt, đường của cô 19 lượt.
+Con làm 23 lượt, đường của cô 2 lượt.
+Con làm 23 lượt, đường của cô 20 lượt.
+Con làm 23 lượt, đường của cô 21 lượt.
+Con làm 23 lượt, đường của cô 22 lượt.
+Con làm 23 lượt, đường của cô 23 lượt.
+Con làm 23 lượt, đường của cô 24 lượt.
+Con làm 23 lượt, đường của cô 25 lượt.
+Con làm 23 lượt, đường của cô 26 lượt.
+Con làm 23 lượt, đường của cô 27 lượt.
+Con làm 23 lượt, đường của cô 28 lượt.
+Con làm 23 lượt, đường của cô 29 lượt.
+Con làm 23 lượt, đường của cô 3 lượt.
+Con làm 23 lượt, đường của cô 30 lượt.
+Con làm 23 lượt, đường của cô 4 lượt.
+Con làm 23 lượt, đường của cô 5 lượt.
+Con làm 23 lượt, đường của cô 6 lượt.
+Con làm 23 lượt, đường của cô 7 lượt.
+Con làm 23 lượt, đường của cô 8 lượt.
+Con làm 23 lượt, đường của cô 9 lượt.
+Con làm 23 lượt.
+Con làm 24 lượt, đường của cô 0 lượt.
+Con làm 24 lượt, đường của cô 1 lượt.
+Con làm 24 lượt, đường của cô 10 lượt.
+Con làm 24 lượt, đường của cô 11 lượt.
+Con làm 24 lượt, đường của cô 12 lượt.
+Con làm 24 lượt, đường của cô 13 lượt.
+Con làm 24 lượt, đường của cô 14 lượt.
+Con làm 24 lượt, đường của cô 15 lượt.
+Con làm 24 lượt, đường của cô 16 lượt.
+Con làm 24 lượt, đường của cô 17 lượt.
+Con làm 24 lượt, đường của cô 18 lượt.
+Con làm 24 lượt, đường của cô 19 lượt.
+Con làm 24 lượt, đường của cô 2 lượt.
+Con làm 24 lượt, đường của cô 20 lượt.
+Con làm 24 lượt, đường của cô 21 lượt.
+Con làm 24 lượt, đường của cô 22 lượt.
+Con làm 24 lượt, đường của cô 23 lượt.
+Con làm 24 lượt, đường của cô 24 lượt.
+Con làm 24 lượt, đường của cô 25 lượt.
+Con làm 24 lượt, đường của cô 26 lượt.
+Con làm 24 lượt, đường của cô 27 lượt.
+Con làm 24 lượt, đường của cô 28 lượt.
+Con làm 24 lượt, đường của cô 29 lượt.
+Con làm 24 lượt, đường của cô 3 lượt.
+Con làm 24 lượt, đường của cô 30 lượt.
+Con làm 24 lượt, đường của cô 4 lượt.
+Con làm 24 lượt, đường của cô 5 lượt.
+Con làm 24 lượt, đường của cô 6 lượt.
+Con làm 24 lượt, đường của cô 7 lượt.
+Con làm 24 lượt, đường của cô 8 lượt.
+Con làm 24 lượt, đường của cô 9 lượt.
+Con làm 24 lượt.
+Con làm 25 lượt, đường của cô 0 lượt.
+Con làm 25 lượt, đường của cô 1 lượt.
+Con làm 25 lượt, đường của cô 10 lượt.
+Con làm 25 lượt, đường của cô 11 lượt.
+Con làm 25 lượt, đường của cô 12 lượt.
+Con làm 25 lượt, đường của cô 13 lượt.
+Con làm 25 lượt, đường của cô 14 lượt.
+Con làm 25 lượt, đường của cô 15 lượt.
+Con làm 25 lượt, đường của cô 16 lượt.
+Con làm 25 lượt, đường của cô 17 lượt.
+Con làm 25 lượt, đường của cô 18 lượt.
+Con làm 25 lượt, đường của cô 19 lượt.
+Con làm 25 lượt, đường của cô 2 lượt.
+Con làm 25 lượt, đường của cô 20 lượt.
+Con làm 25 lượt, đường của cô 21 lượt.
+Con làm 25 lượt, đường của cô 22 lượt.
+Con làm 25 lượt, đường của cô 23 lượt.
+Con làm 25 lượt, đường của cô 24 lượt.
+Con làm 25 lượt, đường của cô 25 lượt.
+Con làm 25 lượt, đường của cô 26 lượt.
+Con làm 25 lượt, đường của cô 27 lượt.
+Con làm 25 lượt, đường của cô 28 lượt.
+Con làm 25 lượt, đường của cô 29 lượt.
+Con làm 25 lượt, đường của cô 3 lượt.
+Con làm 25 lượt, đường của cô 30 lượt.
+Con làm 25 lượt, đường của cô 4 lượt.
+Con làm 25 lượt, đường của cô 5 lượt.
+Con làm 25 lượt, đường của cô 6 lượt.
+Con làm 25 lượt, đường của cô 7 lượt.
+Con làm 25 lượt, đường của cô 8 lượt.
+Con làm 25 lượt, đường của cô 9 lượt.
+Con làm 25 lượt.
+Con làm 26 lượt, đường của cô 0 lượt.
+Con làm 26 lượt, đường của cô 1 lượt.
+Con làm 26 lượt, đường của cô 10 lượt.
+Con làm 26 lượt, đường của cô 11 lượt.
+Con làm 26 lượt, đường của cô 12 lượt.
+Con làm 26 lượt, đường của cô 13 lượt.
+Con làm 26 lượt, đường của cô 14 lượt.
+Con làm 26 lượt, đường của cô 15 lượt.
+Con làm 26 lượt, đường của cô 16 lượt.
+Con làm 26 lượt, đường của cô 17 lượt.
+Con làm 26 lượt, đường của cô 18 lượt.
+Con làm 26 lượt, đường của cô 19 lượt.
+Con làm 26 lượt, đường của cô 2 lượt.
+Con làm 26 lượt, đường của cô 20 lượt.
+Con làm 26 lượt, đường của cô 21 lượt.
+Con làm 26 lượt, đường của cô 22 lượt.
+Con làm 26 lượt, đường của cô 23 lượt.
+Con làm 26 lượt, đường của cô 24 lượt.
+Con làm 26 lượt, đường của cô 25 lượt.
+Con làm 26 lượt, đường của cô 26 lượt.
+Con làm 26 lượt, đường của cô 27 lượt.
+Con làm 26 lượt, đường của cô 28 lượt.
+Con làm 26 lượt, đường của cô 29 lượt.
+Con làm 26 lượt, đường của cô 3 lượt.
+Con làm 26 lượt, đường của cô 30 lượt.
+Con làm 26 lượt, đường của cô 4 lượt.
+Con làm 26 lượt, đường của cô 5 lượt.
+Con làm 26 lượt, đường của cô 6 lượt.
+Con làm 26 lượt, đường của cô 7 lượt.
+Con làm 26 lượt, đường của cô 8 lượt.
+Con làm 26 lượt, đường của cô 9 lượt.
+Con làm 26 lượt.
+Con làm 27 lượt, đường của cô 0 lượt.
+Con làm 27 lượt, đường của cô 1 lượt.
+Con làm 27 lượt, đường của cô 10 lượt.
+Con làm 27 lượt, đường của cô 11 lượt.
+Con làm 27 lượt, đường của cô 12 lượt.
+Con làm 27 lượt, đường của cô 13 lượt.
+Con làm 27 lượt, đường của cô 14 lượt.
+Con làm 27 lượt, đường của cô 15 lượt.
+Con làm 27 lượt, đường của cô 16 lượt.
+Con làm 27 lượt, đường của cô 17 lượt.
+Con làm 27 lượt, đường của cô 18 lượt.
+Con làm 27 lượt, đường của cô 19 lượt.
+Con làm 27 lượt, đường của cô 2 lượt.
+Con làm 27 lượt, đường của cô 20 lượt.
+Con làm 27 lượt, đường của cô 21 lượt.
+Con làm 27 lượt, đường của cô 22 lượt.
+Con làm 27 lượt, đường của cô 23 lượt.
+Con làm 27 lượt, đường của cô 24 lượt.
+Con làm 27 lượt, đường của cô 25 lượt.
+Con làm 27 lượt, đường của cô 26 lượt.
+Con làm 27 lượt, đường của cô 27 lượt.
+Con làm 27 lượt, đường của cô 28 lượt.
+Con làm 27 lượt, đường của cô 29 lượt.
+Con làm 27 lượt, đường của cô 3 lượt.
+Con làm 27 lượt, đường của cô 30 lượt.
+Con làm 27 lượt, đường của cô 4 lượt.
+Con làm 27 lượt, đường của cô 5 lượt.
+Con làm 27 lượt, đường của cô 6 lượt.
+Con làm 27 lượt, đường của cô 7 lượt.
+Con làm 27 lượt, đường của cô 8 lượt.
+Con làm 27 lượt, đường của cô 9 lượt.
+Con làm 27 lượt.
+Con làm 28 lượt, đường của cô 0 lượt.
+Con làm 28 lượt, đường của cô 1 lượt.
+Con làm 28 lượt, đường của cô 10 lượt.
+Con làm 28 lượt, đường của cô 11 lượt.
+Con làm 28 lượt, đường của cô 12 lượt.
+Con làm 28 lượt, đường của cô 13 lượt.
+Con làm 28 lượt, đường của cô 14 lượt.
+Con làm 28 lượt, đường của cô 15 lượt.
+Con làm 28 lượt, đường của cô 16 lượt.
+Con làm 28 lượt, đường của cô 17 lượt.
+Con làm 28 lượt, đường của cô 18 lượt.
+Con làm 28 lượt, đường của cô 19 lượt.
+Con làm 28 lượt, đường của cô 2 lượt.
+Con làm 28 lượt, đường của cô 20 lượt.
+Con làm 28 lượt, đường của cô 21 lượt.
+Con làm 28 lượt, đường của cô 22 lượt.
+Con làm 28 lượt, đường của cô 23 lượt.
+Con làm 28 lượt, đường của cô 24 lượt.
+Con làm 28 lượt, đường của cô 25 lượt.
+Con làm 28 lượt, đường của cô 26 lượt.
+Con làm 28 lượt, đường của cô 27 lượt.
+Con làm 28 lượt, đường của cô 28 lượt.
+Con làm 28 lượt, đường của cô 29 lượt.
+Con làm 28 lượt, đường của cô 3 lượt.
+Con làm 28 lượt, đường của cô 30 lượt.
+Con làm 28 lượt, đường của cô 4 lượt.
+Con làm 28 lượt, đường của cô 5 lượt.
+Con làm 28 lượt, đường của cô 6 lượt.
+Con làm 28 lượt, đường của cô 7 lượt.
+Con làm 28 lượt, đường của cô 8 lượt.
+Con làm 28 lượt, đường của cô 9 lượt.
+Con làm 28 lượt.
+Con làm 29 lượt, đường của cô 0 lượt.
+Con làm 29 lượt, đường của cô 1 lượt.
+Con làm 29 lượt, đường của cô 10 lượt.
+Con làm 29 lượt, đường của cô 11 lượt.
+Con làm 29 lượt, đường của cô 12 lượt.
+Con làm 29 lượt, đường của cô 13 lượt.
+Con làm 29 lượt, đường của cô 14 lượt.
+Con làm 29 lượt, đường của cô 15 lượt.
+Con làm 29 lượt, đường của cô 16 lượt.
+Con làm 29 lượt, đường của cô 17 lượt.
+Con làm 29 lượt, đường của cô 18 lượt.
+Con làm 29 lượt, đường của cô 19 lượt.
+Con làm 29 lượt, đường của cô 2 lượt.
+Con làm 29 lượt, đường của cô 20 lượt.
+Con làm 29 lượt, đường của cô 21 lượt.
+Con làm 29 lượt, đường của cô 22 lượt.
+Con làm 29 lượt, đường của cô 23 lượt.
+Con làm 29 lượt, đường của cô 24 lượt.
+Con làm 29 lượt, đường của cô 25 lượt.
+Con làm 29 lượt, đường của cô 26 lượt.
+Con làm 29 lượt, đường của cô 27 lượt.
+Con làm 29 lượt, đường của cô 28 lượt.
+Con làm 29 lượt, đường của cô 29 lượt.
+Con làm 29 lượt, đường của cô 3 lượt.
+Con làm 29 lượt, đường của cô 30 lượt.
+Con làm 29 lượt, đường của cô 4 lượt.
+Con làm 29 lượt, đường của cô 5 lượt.
+Con làm 29 lượt, đường của cô 6 lượt.
+Con làm 29 lượt, đường của cô 7 lượt.
+Con làm 29 lượt, đường của cô 8 lượt.
+Con làm 29 lượt, đường của cô 9 lượt.
+Con làm 29 lượt.
+Con làm 3 lượt, đường của cô 0 lượt.
+Con làm 3 lượt, đường của cô 1 lượt.
+Con làm 3 lượt, đường của cô 10 lượt.
+Con làm 3 lượt, đường của cô 11 lượt.
+Con làm 3 lượt, đường của cô 12 lượt.
+Con làm 3 lượt, đường của cô 13 lượt.
+Con làm 3 lượt, đường của cô 14 lượt.
+Con làm 3 lượt, đường của cô 15 lượt.
+Con làm 3 lượt, đường của cô 16 lượt.
+Con làm 3 lượt, đường của cô 17 lượt.
+Con làm 3 lượt, đường của cô 18 lượt.
+Con làm 3 lượt, đường của cô 19 lượt.
+Con làm 3 lượt, đường của cô 2 lượt.
+Con làm 3 lượt, đường của cô 20 lượt.
+Con làm 3 lượt, đường của cô 21 lượt.
+Con làm 3 lượt, đường của cô 22 lượt.
+Con làm 3 lượt, đường của cô 23 lượt.
+Con làm 3 lượt, đường của cô 24 lượt.
+Con làm 3 lượt, đường của cô 25 lượt.
+Con làm 3 lượt, đường của cô 26 lượt.
+Con làm 3 lượt, đường của cô 27 lượt.
+Con làm 3 lượt, đường của cô 28 lượt.
+Con làm 3 lượt, đường của cô 29 lượt.
+Con làm 3 lượt, đường của cô 3 lượt.
+Con làm 3 lượt, đường của cô 30 lượt.
+Con làm 3 lượt, đường của cô 4 lượt.
+Con làm 3 lượt, đường của cô 5 lượt.
+Con làm 3 lượt, đường của cô 6 lượt.
+Con làm 3 lượt, đường của cô 7 lượt.
+Con làm 3 lượt, đường của cô 8 lượt.
+Con làm 3 lượt, đường của cô 9 lượt.
+Con làm 3 lượt.
+Con làm 30 lượt, đường của cô 0 lượt.
+Con làm 30 lượt, đường của cô 1 lượt.
+Con làm 30 lượt, đường của cô 10 lượt.
+Con làm 30 lượt, đường của cô 11 lượt.
+Con làm 30 lượt, đường của cô 12 lượt.
+Con làm 30 lượt, đường của cô 13 lượt.
+Con làm 30 lượt, đường của cô 14 lượt.
+Con làm 30 lượt, đường của cô 15 lượt.
+Con làm 30 lượt, đường của cô 16 lượt.
+Con làm 30 lượt, đường của cô 17 lượt.
+Con làm 30 lượt, đường của cô 18 lượt.
+Con làm 30 lượt, đường của cô 19 lượt.
+Con làm 30 lượt, đường của cô 2 lượt.
+Con làm 30 lượt, đường của cô 20 lượt.
+Con làm 30 lượt, đường của cô 21 lượt.
+Con làm 30 lượt, đường của cô 22 lượt.
+Con làm 30 lượt, đường của cô 23 lượt.
+Con làm 30 lượt, đường của cô 24 lượt.
+Con làm 30 lượt, đường của cô 25 lượt.
+Con làm 30 lượt, đường của cô 26 lượt.
+Con làm 30 lượt, đường của cô 27 lượt.
+Con làm 30 lượt, đường của cô 28 lượt.
+Con làm 30 lượt, đường của cô 29 lượt.
+Con làm 30 lượt, đường của cô 3 lượt.
+Con làm 30 lượt, đường của cô 30 lượt.
+Con làm 30 lượt, đường của cô 4 lượt.
+Con làm 30 lượt, đường của cô 5 lượt.
+Con làm 30 lượt, đường của cô 6 lượt.
+Con làm 30 lượt, đường của cô 7 lượt.
+Con làm 30 lượt, đường của cô 8 lượt.
+Con làm 30 lượt, đường của cô 9 lượt.
+Con làm 30 lượt.
+Con làm 4 lượt, đường của cô 0 lượt.
+Con làm 4 lượt, đường của cô 1 lượt.
+Con làm 4 lượt, đường của cô 10 lượt.
+Con làm 4 lượt, đường của cô 11 lượt.
+Con làm 4 lượt, đường của cô 12 lượt.
+Con làm 4 lượt, đường của cô 13 lượt.
+Con làm 4 lượt, đường của cô 14 lượt.
+Con làm 4 lượt, đường của cô 15 lượt.
+Con làm 4 lượt, đường của cô 16 lượt.
+Con làm 4 lượt, đường của cô 17 lượt.
+Con làm 4 lượt, đường của cô 18 lượt.
+Con làm 4 lượt, đường của cô 19 lượt.
+Con làm 4 lượt, đường của cô 2 lượt.
+Con làm 4 lượt, đường của cô 20 lượt.
+Con làm 4 lượt, đường của cô 21 lượt.
+Con làm 4 lượt, đường của cô 22 lượt.
+Con làm 4 lượt, đường của cô 23 lượt.
+Con làm 4 lượt, đường của cô 24 lượt.
+Con làm 4 lượt, đường của cô 25 lượt.
+Con làm 4 lượt, đường của cô 26 lượt.
+Con làm 4 lượt, đường của cô 27 lượt.
+Con làm 4 lượt, đường của cô 28 lượt.
+Con làm 4 lượt, đường của cô 29 lượt.
+Con làm 4 lượt, đường của cô 3 lượt.
+Con làm 4 lượt, đường của cô 30 lượt.
+Con làm 4 lượt, đường của cô 4 lượt.
+Con làm 4 lượt, đường của cô 5 lượt.
+Con làm 4 lượt, đường của cô 6 lượt.
+Con làm 4 lượt, đường của cô 7 lượt.
+Con làm 4 lượt, đường của cô 8 lượt.
+Con làm 4 lượt, đường của cô 9 lượt.
+Con làm 4 lượt.
+Con làm 5 lượt, đường của cô 0 lượt.
+Con làm 5 lượt, đường của cô 1 lượt.
+Con làm 5 lượt, đường của cô 10 lượt.
+Con làm 5 lượt, đường của cô 11 lượt.
+Con làm 5 lượt, đường của cô 12 lượt.
+Con làm 5 lượt, đường của cô 13 lượt.
+Con làm 5 lượt, đường của cô 14 lượt.
+Con làm 5 lượt, đường của cô 15 lượt.
+Con làm 5 lượt, đường của cô 16 lượt.
+Con làm 5 lượt, đường của cô 17 lượt.
+Con làm 5 lượt, đường của cô 18 lượt.
+Con làm 5 lượt, đường của cô 19 lượt.
+Con làm 5 lượt, đường của cô 2 lượt.
+Con làm 5 lượt, đường của cô 20 lượt.
+Con làm 5 lượt, đường của cô 21 lượt.
+Con làm 5 lượt, đường của cô 22 lượt.
+Con làm 5 lượt, đường của cô 23 lượt.
+Con làm 5 lượt, đường của cô 24 lượt.
+Con làm 5 lượt, đường của cô 25 lượt.
+Con làm 5 lượt, đường của cô 26 lượt.
+Con làm 5 lượt, đường của cô 27 lượt.
+Con làm 5 lượt, đường của cô 28 lượt.
+Con làm 5 lượt, đường của cô 29 lượt.
+Con làm 5 lượt, đường của cô 3 lượt.
+Con làm 5 lượt, đường của cô 30 lượt.
+Con làm 5 lượt, đường của cô 4 lượt.
+Con làm 5 lượt, đường của cô 5 lượt.
+Con làm 5 lượt, đường của cô 6 lượt.
+Con làm 5 lượt, đường của cô 7 lượt.
+Con làm 5 lượt, đường của cô 8 lượt.
+Con làm 5 lượt, đường của cô 9 lượt.
+Con làm 5 lượt.
+Con làm 6 lượt, đường của cô 0 lượt.
+Con làm 6 lượt, đường của cô 1 lượt.
+Con làm 6 lượt, đường của cô 10 lượt.
+Con làm 6 lượt, đường của cô 11 lượt.
+Con làm 6 lượt, đường của cô 12 lượt.
+Con làm 6 lượt, đường của cô 13 lượt.
+Con làm 6 lượt, đường của cô 14 lượt.
+Con làm 6 lượt, đường của cô 15 lượt.
+Con làm 6 lượt, đường của cô 16 lượt.
+Con làm 6 lượt, đường của cô 17 lượt.
+Con làm 6 lượt, đường của cô 18 lượt.
+Con làm 6 lượt, đường của cô 19 lượt.
+Con làm 6 lượt, đường của cô 2 lượt.
+Con làm 6 lượt, đường của cô 20 lượt.
+Con làm 6 lượt, đường của cô 21 lượt.
+Con làm 6 lượt, đường của cô 22 lượt.
+Con làm 6 lượt, đường của cô 23 lượt.
+Con làm 6 lượt, đường của cô 24 lượt.
+Con làm 6 lượt, đường của cô 25 lượt.
+Con làm 6 lượt, đường của cô 26 lượt.
+Con làm 6 lượt, đường của cô 27 lượt.
+Con làm 6 lượt, đường của cô 28 lượt.
+Con làm 6 lượt, đường của cô 29 lượt.
+Con làm 6 lượt, đường của cô 3 lượt.
+Con làm 6 lượt, đường của cô 30 lượt.
+Con làm 6 lượt, đường của cô 4 lượt.
+Con làm 6 lượt, đường của cô 5 lượt.
+Con làm 6 lượt, đường của cô 6 lượt.
+Con làm 6 lượt, đường của cô 7 lượt.
+Con làm 6 lượt, đường của cô 8 lượt.
+Con làm 6 lượt, đường của cô 9 lượt.
+Con làm 6 lượt.
+Con làm 7 lượt, đường của cô 0 lượt.
+Con làm 7 lượt, đường của cô 1 lượt.
+Con làm 7 lượt, đường của cô 10 lượt.
+Con làm 7 lượt, đường của cô 11 lượt.
+Con làm 7 lượt, đường của cô 12 lượt.
+Con làm 7 lượt, đường của cô 13 lượt.
+Con làm 7 lượt, đường của cô 14 lượt.
+Con làm 7 lượt, đường của cô 15 lượt.
+Con làm 7 lượt, đường của cô 16 lượt.
+Con làm 7 lượt, đường của cô 17 lượt.
+Con làm 7 lượt, đường của cô 18 lượt.
+Con làm 7 lượt, đường của cô 19 lượt.
+Con làm 7 lượt, đường của cô 2 lượt.
+Con làm 7 lượt, đường của cô 20 lượt.
+Con làm 7 lượt, đường của cô 21 lượt.
+Con làm 7 lượt, đường của cô 22 lượt.
+Con làm 7 lượt, đường của cô 23 lượt.
+Con làm 7 lượt, đường của cô 24 lượt.
+Con làm 7 lượt, đường của cô 25 lượt.
+Con làm 7 lượt, đường của cô 26 lượt.
+Con làm 7 lượt, đường của cô 27 lượt.
+Con làm 7 lượt, đường của cô 28 lượt.
+Con làm 7 lượt, đường của cô 29 lượt.
+Con làm 7 lượt, đường của cô 3 lượt.
+Con làm 7 lượt, đường của cô 30 lượt.
+Con làm 7 lượt, đường của cô 4 lượt.
+Con làm 7 lượt, đường của cô 5 lượt.
+Con làm 7 lượt, đường của cô 6 lượt.
+Con làm 7 lượt, đường của cô 7 lượt.
+Con làm 7 lượt, đường của cô 8 lượt.
+Con làm 7 lượt, đường của cô 9 lượt.
+Con làm 7 lượt.
+Con làm 8 lượt, đường của cô 0 lượt.
+Con làm 8 lượt, đường của cô 1 lượt.
+Con làm 8 lượt, đường của cô 10 lượt.
+Con làm 8 lượt, đường của cô 11 lượt.
+Con làm 8 lượt, đường của cô 12 lượt.
+Con làm 8 lượt, đường của cô 13 lượt.
+Con làm 8 lượt, đường của cô 14 lượt.
+Con làm 8 lượt, đường của cô 15 lượt.
+Con làm 8 lượt, đường của cô 16 lượt.
+Con làm 8 lượt, đường của cô 17 lượt.
+Con làm 8 lượt, đường của cô 18 lượt.
+Con làm 8 lượt, đường của cô 19 lượt.
+Con làm 8 lượt, đường của cô 2 lượt.
+Con làm 8 lượt, đường của cô 20 lượt.
+Con làm 8 lượt, đường của cô 21 lượt.
+Con làm 8 lượt, đường của cô 22 lượt.
+Con làm 8 lượt, đường của cô 23 lượt.
+Con làm 8 lượt, đường của cô 24 lượt.
+Con làm 8 lượt, đường của cô 25 lượt.
+Con làm 8 lượt, đường của cô 26 lượt.
+Con làm 8 lượt, đường của cô 27 lượt.
+Con làm 8 lượt, đường của cô 28 lượt.
+Con làm 8 lượt, đường của cô 29 lượt.
+Con làm 8 lượt, đường của cô 3 lượt.
+Con làm 8 lượt, đường của cô 30 lượt.
+Con làm 8 lượt, đường của cô 4 lượt.
+Con làm 8 lượt, đường của cô 5 lượt.
+Con làm 8 lượt, đường của cô 6 lượt.
+Con làm 8 lượt, đường của cô 7 lượt.
+Con làm 8 lượt, đường của cô 8 lượt.
+Con làm 8 lượt, đường của cô 9 lượt.
+Con làm 8 lượt.
+Con làm 9 lượt, đường của cô 0 lượt.
+Con làm 9 lượt, đường của cô 1 lượt.
+Con làm 9 lượt, đường của cô 10 lượt.
+Con làm 9 lượt, đường của cô 11 lượt.
+Con làm 9 lượt, đường của cô 12 lượt.
+Con làm 9 lượt, đường của cô 13 lượt.
+Con làm 9 lượt, đường của cô 14 lượt.
+Con làm 9 lượt, đường của cô 15 lượt.
+Con làm 9 lượt, đường của cô 16 lượt.
+Con làm 9 lượt, đường của cô 17 lượt.
+Con làm 9 lượt, đường của cô 18 lượt.
+Con làm 9 lượt, đường của cô 19 lượt.
+Con làm 9 lượt, đường của cô 2 lượt.
+Con làm 9 lượt, đường của cô 20 lượt.
+Con làm 9 lượt, đường của cô 21 lượt.
+Con làm 9 lượt, đường của cô 22 lượt.
+Con làm 9 lượt, đường của cô 23 lượt.
+Con làm 9 lượt, đường của cô 24 lượt.
+Con làm 9 lượt, đường của cô 25 lượt.
+Con làm 9 lượt, đường của cô 26 lượt.
+Con làm 9 lượt, đường của cô 27 lượt.
+Con làm 9 lượt, đường của cô 28 lượt.
+Con làm 9 lượt, đường của cô 29 lượt.
+Con làm 9 lượt, đường của cô 3 lượt.
+Con làm 9 lượt, đường của cô 30 lượt.
+Con làm 9 lượt, đường của cô 4 lượt.
+Con làm 9 lượt, đường của cô 5 lượt.
+Con làm 9 lượt, đường của cô 6 lượt.
+Con làm 9 lượt, đường của cô 7 lượt.
+Con làm 9 lượt, đường của cô 8 lượt.
+Con làm 9 lượt, đường của cô 9 lượt.
+Con làm 9 lượt.
+Con tự xoay Rubik ảo, đưa bạn cam – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – trắng – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – trắng – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – vàng – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – vàng – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – xanh dương – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – xanh dương – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – xanh lá – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn cam – xanh lá – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn trắng
+Con tự xoay Rubik ảo, đưa bạn trắng – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn trắng – cam – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn trắng – cam – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn trắng – xanh dương
+Con tự xoay Rubik ảo, đưa bạn trắng – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn trắng – xanh dương – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn trắng – xanh lá
+Con tự xoay Rubik ảo, đưa bạn trắng – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn trắng – xanh lá – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn vàng
+Con tự xoay Rubik ảo, đưa bạn vàng – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn vàng – cam – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn vàng – cam – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn vàng – xanh dương
+Con tự xoay Rubik ảo, đưa bạn vàng – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn vàng – xanh dương – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn vàng – xanh lá
+Con tự xoay Rubik ảo, đưa bạn vàng – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn vàng – xanh lá – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh dương
+Con tự xoay Rubik ảo, đưa bạn xanh dương – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh dương – cam – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh dương – cam – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh dương – trắng
+Con tự xoay Rubik ảo, đưa bạn xanh dương – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh dương – trắng – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh dương – vàng
+Con tự xoay Rubik ảo, đưa bạn xanh dương – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh dương – vàng – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh lá
+Con tự xoay Rubik ảo, đưa bạn xanh lá – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh lá – cam – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh lá – cam – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh lá – trắng
+Con tự xoay Rubik ảo, đưa bạn xanh lá – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh lá – trắng – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh lá – vàng
+Con tự xoay Rubik ảo, đưa bạn xanh lá – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn xanh lá – vàng – cam về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – trắng – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – trắng – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – vàng – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – vàng – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – xanh dương về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – xanh dương – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – xanh dương – vàng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – xanh lá về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – xanh lá – trắng về nhà nhé!
+Con tự xoay Rubik ảo, đưa bạn đỏ – xanh lá – vàng về nhà nhé!
+Con xong bài 1 rồi!
+Con xong bài 2 rồi!
+Con xong bài 3 rồi!
+Con xong bài 4 rồi!
+Con xong bài 5 rồi!
+Con xong bài 6 rồi!
+Con xong bài 7 rồi!
+Con xong chặng 1 rồi!
+Con xong chặng 2 rồi!
+Con xong chặng 3 rồi!
+Con xong chặng 4 rồi!
+Con xong chặng 5 rồi!
+Con xong chặng 6 rồi!
+Con xong chặng 7 rồi!
+Còn 0 nhà trống.
+Còn 1 nhà trống.
+Còn 10 nhà trống.
+Còn 2 nhà trống.
+Còn 3 nhà trống.
+Còn 4 nhà trống.
+Còn 5 nhà trống.
+Còn 6 nhà trống.
+Còn 7 nhà trống.
+Còn 8 nhà trống.
+Còn 9 nhà trống.
+Còn khoảng 0 lượt nữa thôi!
+Còn khoảng 0 lượt nữa.
+Còn khoảng 1 lượt nữa thôi!
+Còn khoảng 1 lượt nữa.
+Còn khoảng 10 lượt nữa thôi!
+Còn khoảng 10 lượt nữa.
+Còn khoảng 11 lượt nữa thôi!
+Còn khoảng 11 lượt nữa.
+Còn khoảng 12 lượt nữa thôi!
+Còn khoảng 12 lượt nữa.
+Còn khoảng 13 lượt nữa thôi!
+Còn khoảng 13 lượt nữa.
+Còn khoảng 14 lượt nữa thôi!
+Còn khoảng 14 lượt nữa.
+Còn khoảng 15 lượt nữa thôi!
+Còn khoảng 15 lượt nữa.
+Còn khoảng 16 lượt nữa thôi!
+Còn khoảng 16 lượt nữa.
+Còn khoảng 17 lượt nữa thôi!
+Còn khoảng 17 lượt nữa.
+Còn khoảng 18 lượt nữa thôi!
+Còn khoảng 18 lượt nữa.
+Còn khoảng 19 lượt nữa thôi!
+Còn khoảng 19 lượt nữa.
+Còn khoảng 2 lượt nữa thôi!
+Còn khoảng 2 lượt nữa.
+Còn khoảng 20 lượt nữa thôi!
+Còn khoảng 20 lượt nữa.
+Còn khoảng 21 lượt nữa thôi!
+Còn khoảng 21 lượt nữa.
+Còn khoảng 22 lượt nữa thôi!
+Còn khoảng 22 lượt nữa.
+Còn khoảng 23 lượt nữa thôi!
+Còn khoảng 23 lượt nữa.
+Còn khoảng 24 lượt nữa thôi!
+Còn khoảng 24 lượt nữa.
+Còn khoảng 25 lượt nữa thôi!
+Còn khoảng 25 lượt nữa.
+Còn khoảng 26 lượt nữa thôi!
+Còn khoảng 26 lượt nữa.
+Còn khoảng 27 lượt nữa thôi!
+Còn khoảng 27 lượt nữa.
+Còn khoảng 28 lượt nữa thôi!
+Còn khoảng 28 lượt nữa.
+Còn khoảng 29 lượt nữa thôi!
+Còn khoảng 29 lượt nữa.
+Còn khoảng 3 lượt nữa thôi!
+Còn khoảng 3 lượt nữa.
+Còn khoảng 30 lượt nữa thôi!
+Còn khoảng 30 lượt nữa.
+Còn khoảng 4 lượt nữa thôi!
+Còn khoảng 4 lượt nữa.
+Còn khoảng 5 lượt nữa thôi!
+Còn khoảng 5 lượt nữa.
+Còn khoảng 6 lượt nữa thôi!
+Còn khoảng 6 lượt nữa.
+Còn khoảng 7 lượt nữa thôi!
+Còn khoảng 7 lượt nữa.
+Còn khoảng 8 lượt nữa thôi!
+Còn khoảng 8 lượt nữa.
+Còn khoảng 9 lượt nữa thôi!
+Còn khoảng 9 lượt nữa.
+Có 0 nhà trống.
+Có 1 nhà trống.
+Có 10 nhà trống.
+Có 2 nhà trống.
+Có 3 nhà trống.
+Có 4 nhà trống.
+Có 5 nhà trống.
+Có 6 nhà trống.
+Có 7 nhà trống.
+Có 8 nhà trống.
+Có 9 nhà trống.
+Có hai viên góc cam – trắng – xanh dương.
+Có hai viên góc cam – trắng – xanh lá.
+Có hai viên góc cam – trắng.
+Có hai viên góc cam – vàng – xanh dương.
+Có hai viên góc cam – vàng – xanh lá.
+Có hai viên góc cam – vàng.
+Có hai viên góc cam – xanh dương – trắng.
+Có hai viên góc cam – xanh dương – vàng.
+Có hai viên góc cam – xanh dương.
+Có hai viên góc cam – xanh lá – trắng.
+Có hai viên góc cam – xanh lá – vàng.
+Có hai viên góc cam – xanh lá.
+Có hai viên góc trắng
+Có hai viên góc trắng – cam – xanh dương.
+Có hai viên góc trắng – cam – xanh lá.
+Có hai viên góc trắng – cam.
+Có hai viên góc trắng – xanh dương
+Có hai viên góc trắng – xanh dương – cam.
+Có hai viên góc trắng – xanh dương.
+Có hai viên góc trắng – xanh lá
+Có hai viên góc trắng – xanh lá – cam.
+Có hai viên góc trắng – xanh lá.
+Có hai viên góc vàng
+Có hai viên góc vàng – cam – xanh dương.
+Có hai viên góc vàng – cam – xanh lá.
+Có hai viên góc vàng – cam.
+Có hai viên góc vàng – xanh dương
+Có hai viên góc vàng – xanh dương – cam.
+Có hai viên góc vàng – xanh dương.
+Có hai viên góc vàng – xanh lá
+Có hai viên góc vàng – xanh lá – cam.
+Có hai viên góc vàng – xanh lá.
+Có hai viên góc xanh dương
+Có hai viên góc xanh dương – cam – trắng.
+Có hai viên góc xanh dương – cam – vàng.
+Có hai viên góc xanh dương – cam.
+Có hai viên góc xanh dương – trắng
+Có hai viên góc xanh dương – trắng – cam.
+Có hai viên góc xanh dương – trắng.
+Có hai viên góc xanh dương – vàng
+Có hai viên góc xanh dương – vàng – cam.
+Có hai viên góc xanh dương – vàng.
+Có hai viên góc xanh lá
+Có hai viên góc xanh lá – cam – trắng.
+Có hai viên góc xanh lá – cam – vàng.
+Có hai viên góc xanh lá – cam.
+Có hai viên góc xanh lá – trắng
+Có hai viên góc xanh lá – trắng – cam.
+Có hai viên góc xanh lá – trắng.
+Có hai viên góc xanh lá – vàng
+Có hai viên góc xanh lá – vàng – cam.
+Có hai viên góc xanh lá – vàng.
+Có hai viên góc đỏ – trắng – xanh dương.
+Có hai viên góc đỏ – trắng – xanh lá.
+Có hai viên góc đỏ – trắng.
+Có hai viên góc đỏ – vàng – xanh dương.
+Có hai viên góc đỏ – vàng – xanh lá.
+Có hai viên góc đỏ – vàng.
+Có hai viên góc đỏ – xanh dương – trắng.
+Có hai viên góc đỏ – xanh dương – vàng.
+Có hai viên góc đỏ – xanh dương.
+Có hai viên góc đỏ – xanh lá – trắng.
+Có hai viên góc đỏ – xanh lá – vàng.
+Có hai viên góc đỏ – xanh lá.
+Gạt hàng trên cho bạn cam–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–trắng–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–trắng–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–vàng–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–vàng–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–xanh dương–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–xanh dương–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–xanh lá–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn cam–xanh lá–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–cam–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–cam–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–xanh dương–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–xanh dương–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–xanh lá–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–xanh lá–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–đỏ–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn trắng–đỏ–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–cam–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–cam–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–xanh dương–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–xanh dương–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–xanh lá–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–xanh lá–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–đỏ–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn vàng–đỏ–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–cam–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–cam–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–trắng–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–trắng–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–vàng–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–vàng–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–đỏ–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh dương–đỏ–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–cam–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–cam–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–trắng–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–trắng–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–vàng–cam đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–vàng–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–đỏ đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–đỏ–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn xanh lá–đỏ–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–trắng–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–trắng–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–vàng–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–vàng–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–xanh dương đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–xanh dương–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–xanh dương–vàng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–xanh lá đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–xanh lá–trắng đứng ngay trên nhà của bạn ấy nhé!
+Gạt hàng trên cho bạn đỏ–xanh lá–vàng đứng ngay trên nhà của bạn ấy nhé!
+Kiểm tra mặt 1/6
+Kiểm tra mặt 10/6
+Kiểm tra mặt 2/6
+Kiểm tra mặt 3/6
+Kiểm tra mặt 4/6
+Kiểm tra mặt 5/6
+Kiểm tra mặt 6/6
+Kiểm tra mặt 7/6
+Kiểm tra mặt 8/6
+Kiểm tra mặt 9/6
+Làm bài 1
+Làm bài 2
+Làm bài 3
+Làm bài 4
+Làm bài 5
+Làm bài 6
+Làm bài 7
+Làm theo 0 lượt
+Làm theo 1 lượt
+Làm theo 10 lượt
+Làm theo 2 lượt
+Làm theo 3 lượt
+Làm theo 4 lượt
+Làm theo 5 lượt
+Làm theo 6 lượt
+Làm theo 7 lượt
+Làm theo 8 lượt
+Làm theo 9 lượt
+Lên
+Lượt này làm bạn cam – trắng tạm rời nhà.
+Lượt này làm bạn cam – trắng – xanh dương tạm rời nhà.
+Lượt này làm bạn cam – trắng – xanh lá tạm rời nhà.
+Lượt này làm bạn cam – vàng tạm rời nhà.
+Lượt này làm bạn cam – vàng – xanh dương tạm rời nhà.
+Lượt này làm bạn cam – vàng – xanh lá tạm rời nhà.
+Lượt này làm bạn cam – xanh dương tạm rời nhà.
+Lượt này làm bạn cam – xanh dương – trắng tạm rời nhà.
+Lượt này làm bạn cam – xanh dương – vàng tạm rời nhà.
+Lượt này làm bạn cam – xanh lá tạm rời nhà.
+Lượt này làm bạn cam – xanh lá – trắng tạm rời nhà.
+Lượt này làm bạn cam – xanh lá – vàng tạm rời nhà.
+Lượt này làm bạn trắng
+Lượt này làm bạn trắng – cam tạm rời nhà.
+Lượt này làm bạn trắng – cam – xanh dương tạm rời nhà.
+Lượt này làm bạn trắng – cam – xanh lá tạm rời nhà.
+Lượt này làm bạn trắng – xanh dương
+Lượt này làm bạn trắng – xanh dương tạm rời nhà.
+Lượt này làm bạn trắng – xanh dương – cam tạm rời nhà.
+Lượt này làm bạn trắng – xanh lá
+Lượt này làm bạn trắng – xanh lá tạm rời nhà.
+Lượt này làm bạn trắng – xanh lá – cam tạm rời nhà.
+Lượt này làm bạn vàng
+Lượt này làm bạn vàng – cam tạm rời nhà.
+Lượt này làm bạn vàng – cam – xanh dương tạm rời nhà.
+Lượt này làm bạn vàng – cam – xanh lá tạm rời nhà.
+Lượt này làm bạn vàng – xanh dương
+Lượt này làm bạn vàng – xanh dương tạm rời nhà.
+Lượt này làm bạn vàng – xanh dương – cam tạm rời nhà.
+Lượt này làm bạn vàng – xanh lá
+Lượt này làm bạn vàng – xanh lá tạm rời nhà.
+Lượt này làm bạn vàng – xanh lá – cam tạm rời nhà.
+Lượt này làm bạn xanh dương
+Lượt này làm bạn xanh dương – cam tạm rời nhà.
+Lượt này làm bạn xanh dương – cam – trắng tạm rời nhà.
+Lượt này làm bạn xanh dương – cam – vàng tạm rời nhà.
+Lượt này làm bạn xanh dương – trắng
+Lượt này làm bạn xanh dương – trắng tạm rời nhà.
+Lượt này làm bạn xanh dương – trắng – cam tạm rời nhà.
+Lượt này làm bạn xanh dương – vàng
+Lượt này làm bạn xanh dương – vàng tạm rời nhà.
+Lượt này làm bạn xanh dương – vàng – cam tạm rời nhà.
+Lượt này làm bạn xanh lá
+Lượt này làm bạn xanh lá – cam tạm rời nhà.
+Lượt này làm bạn xanh lá – cam – trắng tạm rời nhà.
+Lượt này làm bạn xanh lá – cam – vàng tạm rời nhà.
+Lượt này làm bạn xanh lá – trắng
+Lượt này làm bạn xanh lá – trắng tạm rời nhà.
+Lượt này làm bạn xanh lá – trắng – cam tạm rời nhà.
+Lượt này làm bạn xanh lá – vàng
+Lượt này làm bạn xanh lá – vàng tạm rời nhà.
+Lượt này làm bạn xanh lá – vàng – cam tạm rời nhà.
+Lượt này làm bạn đỏ – trắng tạm rời nhà.
+Lượt này làm bạn đỏ – trắng – xanh dương tạm rời nhà.
+Lượt này làm bạn đỏ – trắng – xanh lá tạm rời nhà.
+Lượt này làm bạn đỏ – vàng tạm rời nhà.
+Lượt này làm bạn đỏ – vàng – xanh dương tạm rời nhà.
+Lượt này làm bạn đỏ – vàng – xanh lá tạm rời nhà.
+Lượt này làm bạn đỏ – xanh dương tạm rời nhà.
+Lượt này làm bạn đỏ – xanh dương – trắng tạm rời nhà.
+Lượt này làm bạn đỏ – xanh dương – vàng tạm rời nhà.
+Lượt này làm bạn đỏ – xanh lá tạm rời nhà.
+Lượt này làm bạn đỏ – xanh lá – trắng tạm rời nhà.
+Lượt này làm bạn đỏ – xanh lá – vàng tạm rời nhà.
+Lượt này đưa bạn cam – trắng về lại nhà.
+Lượt này đưa bạn cam – trắng – xanh dương về lại nhà.
+Lượt này đưa bạn cam – trắng – xanh lá về lại nhà.
+Lượt này đưa bạn cam – vàng về lại nhà.
+Lượt này đưa bạn cam – vàng – xanh dương về lại nhà.
+Lượt này đưa bạn cam – vàng – xanh lá về lại nhà.
+Lượt này đưa bạn cam – xanh dương về lại nhà.
+Lượt này đưa bạn cam – xanh dương – trắng về lại nhà.
+Lượt này đưa bạn cam – xanh dương – vàng về lại nhà.
+Lượt này đưa bạn cam – xanh lá về lại nhà.
+Lượt này đưa bạn cam – xanh lá – trắng về lại nhà.
+Lượt này đưa bạn cam – xanh lá – vàng về lại nhà.
+Lượt này đưa bạn trắng
+Lượt này đưa bạn trắng – cam về lại nhà.
+Lượt này đưa bạn trắng – cam – xanh dương về lại nhà.
+Lượt này đưa bạn trắng – cam – xanh lá về lại nhà.
+Lượt này đưa bạn trắng – xanh dương
+Lượt này đưa bạn trắng – xanh dương về lại nhà.
+Lượt này đưa bạn trắng – xanh dương – cam về lại nhà.
+Lượt này đưa bạn trắng – xanh lá
+Lượt này đưa bạn trắng – xanh lá về lại nhà.
+Lượt này đưa bạn trắng – xanh lá – cam về lại nhà.
+Lượt này đưa bạn vàng
+Lượt này đưa bạn vàng – cam về lại nhà.
+Lượt này đưa bạn vàng – cam – xanh dương về lại nhà.
+Lượt này đưa bạn vàng – cam – xanh lá về lại nhà.
+Lượt này đưa bạn vàng – xanh dương
+Lượt này đưa bạn vàng – xanh dương về lại nhà.
+Lượt này đưa bạn vàng – xanh dương – cam về lại nhà.
+Lượt này đưa bạn vàng – xanh lá
+Lượt này đưa bạn vàng – xanh lá về lại nhà.
+Lượt này đưa bạn vàng – xanh lá – cam về lại nhà.
+Lượt này đưa bạn xanh dương
+Lượt này đưa bạn xanh dương – cam về lại nhà.
+Lượt này đưa bạn xanh dương – cam – trắng về lại nhà.
+Lượt này đưa bạn xanh dương – cam – vàng về lại nhà.
+Lượt này đưa bạn xanh dương – trắng
+Lượt này đưa bạn xanh dương – trắng về lại nhà.
+Lượt này đưa bạn xanh dương – trắng – cam về lại nhà.
+Lượt này đưa bạn xanh dương – vàng
+Lượt này đưa bạn xanh dương – vàng về lại nhà.
+Lượt này đưa bạn xanh dương – vàng – cam về lại nhà.
+Lượt này đưa bạn xanh lá
+Lượt này đưa bạn xanh lá – cam về lại nhà.
+Lượt này đưa bạn xanh lá – cam – trắng về lại nhà.
+Lượt này đưa bạn xanh lá – cam – vàng về lại nhà.
+Lượt này đưa bạn xanh lá – trắng
+Lượt này đưa bạn xanh lá – trắng về lại nhà.
+Lượt này đưa bạn xanh lá – trắng – cam về lại nhà.
+Lượt này đưa bạn xanh lá – vàng
+Lượt này đưa bạn xanh lá – vàng về lại nhà.
+Lượt này đưa bạn xanh lá – vàng – cam về lại nhà.
+Lượt này đưa bạn đỏ – trắng về lại nhà.
+Lượt này đưa bạn đỏ – trắng – xanh dương về lại nhà.
+Lượt này đưa bạn đỏ – trắng – xanh lá về lại nhà.
+Lượt này đưa bạn đỏ – vàng về lại nhà.
+Lượt này đưa bạn đỏ – vàng – xanh dương về lại nhà.
+Lượt này đưa bạn đỏ – vàng – xanh lá về lại nhà.
+Lượt này đưa bạn đỏ – xanh dương về lại nhà.
+Lượt này đưa bạn đỏ – xanh dương – trắng về lại nhà.
+Lượt này đưa bạn đỏ – xanh dương – vàng về lại nhà.
+Lượt này đưa bạn đỏ – xanh lá về lại nhà.
+Lượt này đưa bạn đỏ – xanh lá – trắng về lại nhà.
+Lượt này đưa bạn đỏ – xanh lá – vàng về lại nhà.
+Muốn làm bài 1, con làm bài 1 trước nhé!
+Muốn làm bài 1, con làm bài 2 trước nhé!
+Muốn làm bài 1, con làm bài 3 trước nhé!
+Muốn làm bài 1, con làm bài 4 trước nhé!
+Muốn làm bài 1, con làm bài 5 trước nhé!
+Muốn làm bài 1, con làm bài 6 trước nhé!
+Muốn làm bài 1, con làm bài 7 trước nhé!
+Muốn làm bài 2, con làm bài 1 trước nhé!
+Muốn làm bài 2, con làm bài 2 trước nhé!
+Muốn làm bài 2, con làm bài 3 trước nhé!
+Muốn làm bài 2, con làm bài 4 trước nhé!
+Muốn làm bài 2, con làm bài 5 trước nhé!
+Muốn làm bài 2, con làm bài 6 trước nhé!
+Muốn làm bài 2, con làm bài 7 trước nhé!
+Muốn làm bài 3, con làm bài 1 trước nhé!
+Muốn làm bài 3, con làm bài 2 trước nhé!
+Muốn làm bài 3, con làm bài 3 trước nhé!
+Muốn làm bài 3, con làm bài 4 trước nhé!
+Muốn làm bài 3, con làm bài 5 trước nhé!
+Muốn làm bài 3, con làm bài 6 trước nhé!
+Muốn làm bài 3, con làm bài 7 trước nhé!
+Muốn làm bài 4, con làm bài 1 trước nhé!
+Muốn làm bài 4, con làm bài 2 trước nhé!
+Muốn làm bài 4, con làm bài 3 trước nhé!
+Muốn làm bài 4, con làm bài 4 trước nhé!
+Muốn làm bài 4, con làm bài 5 trước nhé!
+Muốn làm bài 4, con làm bài 6 trước nhé!
+Muốn làm bài 4, con làm bài 7 trước nhé!
+Muốn làm bài 5, con làm bài 1 trước nhé!
+Muốn làm bài 5, con làm bài 2 trước nhé!
+Muốn làm bài 5, con làm bài 3 trước nhé!
+Muốn làm bài 5, con làm bài 4 trước nhé!
+Muốn làm bài 5, con làm bài 5 trước nhé!
+Muốn làm bài 5, con làm bài 6 trước nhé!
+Muốn làm bài 5, con làm bài 7 trước nhé!
+Muốn làm bài 6, con làm bài 1 trước nhé!
+Muốn làm bài 6, con làm bài 2 trước nhé!
+Muốn làm bài 6, con làm bài 3 trước nhé!
+Muốn làm bài 6, con làm bài 4 trước nhé!
+Muốn làm bài 6, con làm bài 5 trước nhé!
+Muốn làm bài 6, con làm bài 6 trước nhé!
+Muốn làm bài 6, con làm bài 7 trước nhé!
+Muốn làm bài 7, con làm bài 1 trước nhé!
+Muốn làm bài 7, con làm bài 2 trước nhé!
+Muốn làm bài 7, con làm bài 3 trước nhé!
+Muốn làm bài 7, con làm bài 4 trước nhé!
+Muốn làm bài 7, con làm bài 5 trước nhé!
+Muốn làm bài 7, con làm bài 6 trước nhé!
+Muốn làm bài 7, con làm bài 7 trước nhé!
+Mình học chặng 1 nhé!
+Mình học chặng 2 nhé!
+Mình học chặng 3 nhé!
+Mình học chặng 4 nhé!
+Mình học chặng 5 nhé!
+Mình học chặng 6 nhé!
+Mình học chặng 7 nhé!
+Mình làm chặng 1 trước nhé!
+Mình làm chặng 2 trước nhé!
+Mình làm chặng 3 trước nhé!
+Mình làm chặng 4 trước nhé!
+Mình làm chặng 5 trước nhé!
+Mình làm chặng 6 trước nhé!
+Mình làm chặng 7 trước nhé!
+Mình đưa bạn cam–trắng về góc nhà nhé!
+Mình đưa bạn cam–trắng về nhà nhé!
+Mình đưa bạn cam–trắng–xanh dương về góc nhà nhé!
+Mình đưa bạn cam–trắng–xanh dương về nhà nhé!
+Mình đưa bạn cam–trắng–xanh lá về góc nhà nhé!
+Mình đưa bạn cam–trắng–xanh lá về nhà nhé!
+Mình đưa bạn cam–vàng về góc nhà nhé!
+Mình đưa bạn cam–vàng về nhà nhé!
+Mình đưa bạn cam–vàng–xanh dương về góc nhà nhé!
+Mình đưa bạn cam–vàng–xanh dương về nhà nhé!
+Mình đưa bạn cam–vàng–xanh lá về góc nhà nhé!
+Mình đưa bạn cam–vàng–xanh lá về nhà nhé!
+Mình đưa bạn cam–xanh dương về góc nhà nhé!
+Mình đưa bạn cam–xanh dương về nhà nhé!
+Mình đưa bạn cam–xanh dương–trắng về góc nhà nhé!
+Mình đưa bạn cam–xanh dương–trắng về nhà nhé!
+Mình đưa bạn cam–xanh dương–vàng về góc nhà nhé!
+Mình đưa bạn cam–xanh dương–vàng về nhà nhé!
+Mình đưa bạn cam–xanh lá về góc nhà nhé!
+Mình đưa bạn cam–xanh lá về nhà nhé!
+Mình đưa bạn cam–xanh lá–trắng về góc nhà nhé!
+Mình đưa bạn cam–xanh lá–trắng về nhà nhé!
+Mình đưa bạn cam–xanh lá–vàng về góc nhà nhé!
+Mình đưa bạn cam–xanh lá–vàng về nhà nhé!
+Mình đưa bạn trắng–cam về góc nhà nhé!
+Mình đưa bạn trắng–cam về nhà nhé!
+Mình đưa bạn trắng–cam–xanh dương về góc nhà nhé!
+Mình đưa bạn trắng–cam–xanh dương về nhà nhé!
+Mình đưa bạn trắng–cam–xanh lá về góc nhà nhé!
+Mình đưa bạn trắng–cam–xanh lá về nhà nhé!
+Mình đưa bạn trắng–xanh dương về góc nhà nhé!
+Mình đưa bạn trắng–xanh dương về nhà nhé!
+Mình đưa bạn trắng–xanh dương–cam về góc nhà nhé!
+Mình đưa bạn trắng–xanh dương–cam về nhà nhé!
+Mình đưa bạn trắng–xanh dương–đỏ về góc nhà nhé!
+Mình đưa bạn trắng–xanh dương–đỏ về nhà nhé!
+Mình đưa bạn trắng–xanh lá về góc nhà nhé!
+Mình đưa bạn trắng–xanh lá về nhà nhé!
+Mình đưa bạn trắng–xanh lá–cam về góc nhà nhé!
+Mình đưa bạn trắng–xanh lá–cam về nhà nhé!
+Mình đưa bạn trắng–xanh lá–đỏ về góc nhà nhé!
+Mình đưa bạn trắng–xanh lá–đỏ về nhà nhé!
+Mình đưa bạn trắng–đỏ về góc nhà nhé!
+Mình đưa bạn trắng–đỏ về nhà nhé!
+Mình đưa bạn trắng–đỏ–xanh dương về góc nhà nhé!
+Mình đưa bạn trắng–đỏ–xanh dương về nhà nhé!
+Mình đưa bạn trắng–đỏ–xanh lá về góc nhà nhé!
+Mình đưa bạn trắng–đỏ–xanh lá về nhà nhé!
+Mình đưa bạn vàng–cam về góc nhà nhé!
+Mình đưa bạn vàng–cam về nhà nhé!
+Mình đưa bạn vàng–cam–xanh dương về góc nhà nhé!
+Mình đưa bạn vàng–cam–xanh dương về nhà nhé!
+Mình đưa bạn vàng–cam–xanh lá về góc nhà nhé!
+Mình đưa bạn vàng–cam–xanh lá về nhà nhé!
+Mình đưa bạn vàng–xanh dương về góc nhà nhé!
+Mình đưa bạn vàng–xanh dương về nhà nhé!
+Mình đưa bạn vàng–xanh dương–cam về góc nhà nhé!
+Mình đưa bạn vàng–xanh dương–cam về nhà nhé!
+Mình đưa bạn vàng–xanh dương–đỏ về góc nhà nhé!
+Mình đưa bạn vàng–xanh dương–đỏ về nhà nhé!
+Mình đưa bạn vàng–xanh lá về góc nhà nhé!
+Mình đưa bạn vàng–xanh lá về nhà nhé!
+Mình đưa bạn vàng–xanh lá–cam về góc nhà nhé!
+Mình đưa bạn vàng–xanh lá–cam về nhà nhé!
+Mình đưa bạn vàng–xanh lá–đỏ về góc nhà nhé!
+Mình đưa bạn vàng–xanh lá–đỏ về nhà nhé!
+Mình đưa bạn vàng–đỏ về góc nhà nhé!
+Mình đưa bạn vàng–đỏ về nhà nhé!
+Mình đưa bạn vàng–đỏ–xanh dương về góc nhà nhé!
+Mình đưa bạn vàng–đỏ–xanh dương về nhà nhé!
+Mình đưa bạn vàng–đỏ–xanh lá về góc nhà nhé!
+Mình đưa bạn vàng–đỏ–xanh lá về nhà nhé!
+Mình đưa bạn xanh dương–cam về góc nhà nhé!
+Mình đưa bạn xanh dương–cam về nhà nhé!
+Mình đưa bạn xanh dương–cam–trắng về góc nhà nhé!
+Mình đưa bạn xanh dương–cam–trắng về nhà nhé!
+Mình đưa bạn xanh dương–cam–vàng về góc nhà nhé!
+Mình đưa bạn xanh dương–cam–vàng về nhà nhé!
+Mình đưa bạn xanh dương–trắng về góc nhà nhé!
+Mình đưa bạn xanh dương–trắng về nhà nhé!
+Mình đưa bạn xanh dương–trắng–cam về góc nhà nhé!
+Mình đưa bạn xanh dương–trắng–cam về nhà nhé!
+Mình đưa bạn xanh dương–trắng–đỏ về góc nhà nhé!
+Mình đưa bạn xanh dương–trắng–đỏ về nhà nhé!
+Mình đưa bạn xanh dương–vàng về góc nhà nhé!
+Mình đưa bạn xanh dương–vàng về nhà nhé!
+Mình đưa bạn xanh dương–vàng–cam về góc nhà nhé!
+Mình đưa bạn xanh dương–vàng–cam về nhà nhé!
+Mình đưa bạn xanh dương–vàng–đỏ về góc nhà nhé!
+Mình đưa bạn xanh dương–vàng–đỏ về nhà nhé!
+Mình đưa bạn xanh dương–đỏ về góc nhà nhé!
+Mình đưa bạn xanh dương–đỏ về nhà nhé!
+Mình đưa bạn xanh dương–đỏ–trắng về góc nhà nhé!
+Mình đưa bạn xanh dương–đỏ–trắng về nhà nhé!
+Mình đưa bạn xanh dương–đỏ–vàng về góc nhà nhé!
+Mình đưa bạn xanh dương–đỏ–vàng về nhà nhé!
+Mình đưa bạn xanh lá–cam về góc nhà nhé!
+Mình đưa bạn xanh lá–cam về nhà nhé!
+Mình đưa bạn xanh lá–cam–trắng về góc nhà nhé!
+Mình đưa bạn xanh lá–cam–trắng về nhà nhé!
+Mình đưa bạn xanh lá–cam–vàng về góc nhà nhé!
+Mình đưa bạn xanh lá–cam–vàng về nhà nhé!
+Mình đưa bạn xanh lá–trắng về góc nhà nhé!
+Mình đưa bạn xanh lá–trắng về nhà nhé!
+Mình đưa bạn xanh lá–trắng–cam về góc nhà nhé!
+Mình đưa bạn xanh lá–trắng–cam về nhà nhé!
+Mình đưa bạn xanh lá–trắng–đỏ về góc nhà nhé!
+Mình đưa bạn xanh lá–trắng–đỏ về nhà nhé!
+Mình đưa bạn xanh lá–vàng về góc nhà nhé!
+Mình đưa bạn xanh lá–vàng về nhà nhé!
+Mình đưa bạn xanh lá–vàng–cam về góc nhà nhé!
+Mình đưa bạn xanh lá–vàng–cam về nhà nhé!
+Mình đưa bạn xanh lá–vàng–đỏ về góc nhà nhé!
+Mình đưa bạn xanh lá–vàng–đỏ về nhà nhé!
+Mình đưa bạn xanh lá–đỏ về góc nhà nhé!
+Mình đưa bạn xanh lá–đỏ về nhà nhé!
+Mình đưa bạn xanh lá–đỏ–trắng về góc nhà nhé!
+Mình đưa bạn xanh lá–đỏ–trắng về nhà nhé!
+Mình đưa bạn xanh lá–đỏ–vàng về góc nhà nhé!
+Mình đưa bạn xanh lá–đỏ–vàng về nhà nhé!
+Mình đưa bạn đỏ–trắng về góc nhà nhé!
+Mình đưa bạn đỏ–trắng về nhà nhé!
+Mình đưa bạn đỏ–trắng–xanh dương về góc nhà nhé!
+Mình đưa bạn đỏ–trắng–xanh dương về nhà nhé!
+Mình đưa bạn đỏ–trắng–xanh lá về góc nhà nhé!
+Mình đưa bạn đỏ–trắng–xanh lá về nhà nhé!
+Mình đưa bạn đỏ–vàng về góc nhà nhé!
+Mình đưa bạn đỏ–vàng về nhà nhé!
+Mình đưa bạn đỏ–vàng–xanh dương về góc nhà nhé!
+Mình đưa bạn đỏ–vàng–xanh dương về nhà nhé!
+Mình đưa bạn đỏ–vàng–xanh lá về góc nhà nhé!
+Mình đưa bạn đỏ–vàng–xanh lá về nhà nhé!
+Mình đưa bạn đỏ–xanh dương về góc nhà nhé!
+Mình đưa bạn đỏ–xanh dương về nhà nhé!
+Mình đưa bạn đỏ–xanh dương–trắng về góc nhà nhé!
+Mình đưa bạn đỏ–xanh dương–trắng về nhà nhé!
+Mình đưa bạn đỏ–xanh dương–vàng về góc nhà nhé!
+Mình đưa bạn đỏ–xanh dương–vàng về nhà nhé!
+Mình đưa bạn đỏ–xanh lá về góc nhà nhé!
+Mình đưa bạn đỏ–xanh lá về nhà nhé!
+Mình đưa bạn đỏ–xanh lá–trắng về góc nhà nhé!
+Mình đưa bạn đỏ–xanh lá–trắng về nhà nhé!
+Mình đưa bạn đỏ–xanh lá–vàng về góc nhà nhé!
+Mình đưa bạn đỏ–xanh lá–vàng về nhà nhé!
+Ngôi sao đang ở tầng 1.
+Ngôi sao đang ở tầng 2.
+Ngôi sao đang ở tầng 3.
+Ngôi sao đang ở tầng 4.
+Ngôi sao đang ở tầng 5.
+Ngôi sao đang ở tầng 6.
+Ngôi sao đang ở tầng 7.
+Nhà cần màu cam – trắng – xanh dương.
+Nhà cần màu cam – trắng – xanh lá.
+Nhà cần màu cam – trắng.
+Nhà cần màu cam – vàng – xanh dương.
+Nhà cần màu cam – vàng – xanh lá.
+Nhà cần màu cam – vàng.
+Nhà cần màu cam – xanh dương – trắng.
+Nhà cần màu cam – xanh dương – vàng.
+Nhà cần màu cam – xanh dương.
+Nhà cần màu cam – xanh lá – trắng.
+Nhà cần màu cam – xanh lá – vàng.
+Nhà cần màu cam – xanh lá.
+Nhà cần màu trắng
+Nhà cần màu trắng – cam – xanh dương.
+Nhà cần màu trắng – cam – xanh lá.
+Nhà cần màu trắng – cam.
+Nhà cần màu trắng – xanh dương
+Nhà cần màu trắng – xanh dương – cam.
+Nhà cần màu trắng – xanh dương.
+Nhà cần màu trắng – xanh lá
+Nhà cần màu trắng – xanh lá – cam.
+Nhà cần màu trắng – xanh lá.
+Nhà cần màu vàng
+Nhà cần màu vàng – cam – xanh dương.
+Nhà cần màu vàng – cam – xanh lá.
+Nhà cần màu vàng – cam.
+Nhà cần màu vàng – xanh dương
+Nhà cần màu vàng – xanh dương – cam.
+Nhà cần màu vàng – xanh dương.
+Nhà cần màu vàng – xanh lá
+Nhà cần màu vàng – xanh lá – cam.
+Nhà cần màu vàng – xanh lá.
+Nhà cần màu xanh dương
+Nhà cần màu xanh dương – cam – trắng.
+Nhà cần màu xanh dương – cam – vàng.
+Nhà cần màu xanh dương – cam.
+Nhà cần màu xanh dương – trắng
+Nhà cần màu xanh dương – trắng – cam.
+Nhà cần màu xanh dương – trắng.
+Nhà cần màu xanh dương – vàng
+Nhà cần màu xanh dương – vàng – cam.
+Nhà cần màu xanh dương – vàng.
+Nhà cần màu xanh lá
+Nhà cần màu xanh lá – cam – trắng.
+Nhà cần màu xanh lá – cam – vàng.
+Nhà cần màu xanh lá – cam.
+Nhà cần màu xanh lá – trắng
+Nhà cần màu xanh lá – trắng – cam.
+Nhà cần màu xanh lá – trắng.
+Nhà cần màu xanh lá – vàng
+Nhà cần màu xanh lá – vàng – cam.
+Nhà cần màu xanh lá – vàng.
+Nhà cần màu đỏ – trắng – xanh dương.
+Nhà cần màu đỏ – trắng – xanh lá.
+Nhà cần màu đỏ – trắng.
+Nhà cần màu đỏ – vàng – xanh dương.
+Nhà cần màu đỏ – vàng – xanh lá.
+Nhà cần màu đỏ – vàng.
+Nhà cần màu đỏ – xanh dương – trắng.
+Nhà cần màu đỏ – xanh dương – vàng.
+Nhà cần màu đỏ – xanh dương.
+Nhà cần màu đỏ – xanh lá – trắng.
+Nhà cần màu đỏ – xanh lá – vàng.
+Nhà cần màu đỏ – xanh lá.
+Phải, 0 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 1 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 10 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 11 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 12 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 13 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 14 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 15 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 16 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 17 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 18 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 19 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 2 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 20 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 21 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 22 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 23 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 24 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 25 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 26 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 27 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 28 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 29 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 3 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 30 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 4 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 5 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 6 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 7 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 8 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Phải, 9 lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.
+Quay mặt có tâm cam vào camera
+Quay mặt có tâm trắng vào camera
+Quay mặt có tâm vàng vào camera
+Quay mặt có tâm xanh dương vào camera
+Quay mặt có tâm xanh lá vào camera
+Quay mặt có tâm đỏ vào camera
+Tâm cam ở phía trên.
+Tâm trắng ở phía trên.
+Tâm vàng ở phía trên.
+Tâm xanh dương ở phía trên.
+Tâm xanh lá ở phía trên.
+Tâm đỏ ở phía trên.
+Viên góc cam – trắng không có trên Rubik thật.
+Viên góc cam – trắng – xanh dương không có trên Rubik thật.
+Viên góc cam – trắng – xanh lá không có trên Rubik thật.
+Viên góc cam – vàng không có trên Rubik thật.
+Viên góc cam – vàng – xanh dương không có trên Rubik thật.
+Viên góc cam – vàng – xanh lá không có trên Rubik thật.
+Viên góc cam – xanh dương không có trên Rubik thật.
+Viên góc cam – xanh dương – trắng không có trên Rubik thật.
+Viên góc cam – xanh dương – vàng không có trên Rubik thật.
+Viên góc cam – xanh lá không có trên Rubik thật.
+Viên góc cam – xanh lá – trắng không có trên Rubik thật.
+Viên góc cam – xanh lá – vàng không có trên Rubik thật.
+Viên góc trắng
+Viên góc trắng – cam không có trên Rubik thật.
+Viên góc trắng – cam – xanh dương không có trên Rubik thật.
+Viên góc trắng – cam – xanh lá không có trên Rubik thật.
+Viên góc trắng – xanh dương
+Viên góc trắng – xanh dương không có trên Rubik thật.
+Viên góc trắng – xanh dương – cam không có trên Rubik thật.
+Viên góc trắng – xanh lá
+Viên góc trắng – xanh lá không có trên Rubik thật.
+Viên góc trắng – xanh lá – cam không có trên Rubik thật.
+Viên góc vàng
+Viên góc vàng – cam không có trên Rubik thật.
+Viên góc vàng – cam – xanh dương không có trên Rubik thật.
+Viên góc vàng – cam – xanh lá không có trên Rubik thật.
+Viên góc vàng – xanh dương
+Viên góc vàng – xanh dương không có trên Rubik thật.
+Viên góc vàng – xanh dương – cam không có trên Rubik thật.
+Viên góc vàng – xanh lá
+Viên góc vàng – xanh lá không có trên Rubik thật.
+Viên góc vàng – xanh lá – cam không có trên Rubik thật.
+Viên góc xanh dương
+Viên góc xanh dương – cam không có trên Rubik thật.
+Viên góc xanh dương – cam – trắng không có trên Rubik thật.
+Viên góc xanh dương – cam – vàng không có trên Rubik thật.
+Viên góc xanh dương – trắng
+Viên góc xanh dương – trắng không có trên Rubik thật.
+Viên góc xanh dương – trắng – cam không có trên Rubik thật.
+Viên góc xanh dương – vàng
+Viên góc xanh dương – vàng không có trên Rubik thật.
+Viên góc xanh dương – vàng – cam không có trên Rubik thật.
+Viên góc xanh lá
+Viên góc xanh lá – cam không có trên Rubik thật.
+Viên góc xanh lá – cam – trắng không có trên Rubik thật.
+Viên góc xanh lá – cam – vàng không có trên Rubik thật.
+Viên góc xanh lá – trắng
+Viên góc xanh lá – trắng không có trên Rubik thật.
+Viên góc xanh lá – trắng – cam không có trên Rubik thật.
+Viên góc xanh lá – vàng
+Viên góc xanh lá – vàng không có trên Rubik thật.
+Viên góc xanh lá – vàng – cam không có trên Rubik thật.
+Viên góc đỏ – trắng không có trên Rubik thật.
+Viên góc đỏ – trắng – xanh dương không có trên Rubik thật.
+Viên góc đỏ – trắng – xanh lá không có trên Rubik thật.
+Viên góc đỏ – vàng không có trên Rubik thật.
+Viên góc đỏ – vàng – xanh dương không có trên Rubik thật.
+Viên góc đỏ – vàng – xanh lá không có trên Rubik thật.
+Viên góc đỏ – xanh dương không có trên Rubik thật.
+Viên góc đỏ – xanh dương – trắng không có trên Rubik thật.
+Viên góc đỏ – xanh dương – vàng không có trên Rubik thật.
+Viên góc đỏ – xanh lá không có trên Rubik thật.
+Viên góc đỏ – xanh lá – trắng không có trên Rubik thật.
+Viên góc đỏ – xanh lá – vàng không có trên Rubik thật.
+Viên này có đủ 0.
+Viên này có đủ 1.
+Viên này có đủ 10.
+Viên này có đủ 11.
+Viên này có đủ 12.
+Viên này có đủ 13.
+Viên này có đủ 14.
+Viên này có đủ 15.
+Viên này có đủ 16.
+Viên này có đủ 17.
+Viên này có đủ 18.
+Viên này có đủ 19.
+Viên này có đủ 2.
+Viên này có đủ 20.
+Viên này có đủ 21.
+Viên này có đủ 22.
+Viên này có đủ 23.
+Viên này có đủ 24.
+Viên này có đủ 25.
+Viên này có đủ 26.
+Viên này có đủ 27.
+Viên này có đủ 28.
+Viên này có đủ 29.
+Viên này có đủ 3.
+Viên này có đủ 30.
+Viên này có đủ 4.
+Viên này có đủ 5.
+Viên này có đủ 6.
+Viên này có đủ 7.
+Viên này có đủ 8.
+Viên này có đủ 9.
+Xem lượt 1 bằng 3D
+Xem lượt 10 bằng 3D
+Xem lượt 2 bằng 3D
+Xem lượt 3 bằng 3D
+Xem lượt 4 bằng 3D
+Xem lượt 5 bằng 3D
+Xem lượt 6 bằng 3D
+Xem lượt 7 bằng 3D
+Xem lượt 8 bằng 3D
+Xem lượt 9 bằng 3D
+Xong bài 1!
+Xong bài 2!
+Xong bài 3!
+Xong bài 4!
+Xong bài 5!
+Xong bài 6!
+Xong bài 7!
+bạn cam – trắng
+bạn cam – trắng – xanh dương
+bạn cam – trắng – xanh lá
+bạn cam – vàng
+bạn cam – vàng – xanh dương
+bạn cam – vàng – xanh lá
+bạn cam – xanh dương
+bạn cam – xanh dương – trắng
+bạn cam – xanh dương – vàng
+bạn cam – xanh lá
+bạn cam – xanh lá – trắng
+bạn cam – xanh lá – vàng
+bạn cam–trắng về nhà rồi!
+bạn cam–trắng–xanh dương về nhà rồi!
+bạn cam–trắng–xanh lá về nhà rồi!
+bạn cam–vàng về nhà rồi!
+bạn cam–vàng–xanh dương về nhà rồi!
+bạn cam–vàng–xanh lá về nhà rồi!
+bạn cam–xanh dương về nhà rồi!
+bạn cam–xanh dương–trắng về nhà rồi!
+bạn cam–xanh dương–vàng về nhà rồi!
+bạn cam–xanh lá về nhà rồi!
+bạn cam–xanh lá–trắng về nhà rồi!
+bạn cam–xanh lá–vàng về nhà rồi!
+bạn trắng
+bạn trắng – cam
+bạn trắng – cam – xanh dương
+bạn trắng – cam – xanh lá
+bạn trắng – xanh dương
+bạn trắng – xanh dương – cam
+bạn trắng – xanh lá
+bạn trắng – xanh lá – cam
+bạn trắng–cam về nhà rồi!
+bạn trắng–cam–xanh dương về nhà rồi!
+bạn trắng–cam–xanh lá về nhà rồi!
+bạn trắng–xanh dương về nhà rồi!
+bạn trắng–xanh dương–cam về nhà rồi!
+bạn trắng–xanh dương–đỏ về nhà rồi!
+bạn trắng–xanh lá về nhà rồi!
+bạn trắng–xanh lá–cam về nhà rồi!
+bạn trắng–xanh lá–đỏ về nhà rồi!
+bạn trắng–đỏ về nhà rồi!
+bạn trắng–đỏ–xanh dương về nhà rồi!
+bạn trắng–đỏ–xanh lá về nhà rồi!
+bạn vàng
+bạn vàng – cam
+bạn vàng – cam – xanh dương
+bạn vàng – cam – xanh lá
+bạn vàng – xanh dương
+bạn vàng – xanh dương – cam
+bạn vàng – xanh lá
+bạn vàng – xanh lá – cam
+bạn vàng–cam về nhà rồi!
+bạn vàng–cam–xanh dương về nhà rồi!
+bạn vàng–cam–xanh lá về nhà rồi!
+bạn vàng–xanh dương về nhà rồi!
+bạn vàng–xanh dương–cam về nhà rồi!
+bạn vàng–xanh dương–đỏ về nhà rồi!
+bạn vàng–xanh lá về nhà rồi!
+bạn vàng–xanh lá–cam về nhà rồi!
+bạn vàng–xanh lá–đỏ về nhà rồi!
+bạn vàng–đỏ về nhà rồi!
+bạn vàng–đỏ–xanh dương về nhà rồi!
+bạn vàng–đỏ–xanh lá về nhà rồi!
+bạn xanh dương
+bạn xanh dương – cam
+bạn xanh dương – cam – trắng
+bạn xanh dương – cam – vàng
+bạn xanh dương – trắng
+bạn xanh dương – trắng – cam
+bạn xanh dương – vàng
+bạn xanh dương – vàng – cam
+bạn xanh dương–cam về nhà rồi!
+bạn xanh dương–cam–trắng về nhà rồi!
+bạn xanh dương–cam–vàng về nhà rồi!
+bạn xanh dương–trắng về nhà rồi!
+bạn xanh dương–trắng–cam về nhà rồi!
+bạn xanh dương–trắng–đỏ về nhà rồi!
+bạn xanh dương–vàng về nhà rồi!
+bạn xanh dương–vàng–cam về nhà rồi!
+bạn xanh dương–vàng–đỏ về nhà rồi!
+bạn xanh dương–đỏ về nhà rồi!
+bạn xanh dương–đỏ–trắng về nhà rồi!
+bạn xanh dương–đỏ–vàng về nhà rồi!
+bạn xanh lá
+bạn xanh lá – cam
+bạn xanh lá – cam – trắng
+bạn xanh lá – cam – vàng
+bạn xanh lá – trắng
+bạn xanh lá – trắng – cam
+bạn xanh lá – vàng
+bạn xanh lá – vàng – cam
+bạn xanh lá–cam về nhà rồi!
+bạn xanh lá–cam–trắng về nhà rồi!
+bạn xanh lá–cam–vàng về nhà rồi!
+bạn xanh lá–trắng về nhà rồi!
+bạn xanh lá–trắng–cam về nhà rồi!
+bạn xanh lá–trắng–đỏ về nhà rồi!
+bạn xanh lá–vàng về nhà rồi!
+bạn xanh lá–vàng–cam về nhà rồi!
+bạn xanh lá–vàng–đỏ về nhà rồi!
+bạn xanh lá–đỏ về nhà rồi!
+bạn xanh lá–đỏ–trắng về nhà rồi!
+bạn xanh lá–đỏ–vàng về nhà rồi!
+bạn đỏ – trắng
+bạn đỏ – trắng – xanh dương
+bạn đỏ – trắng – xanh lá
+bạn đỏ – vàng
+bạn đỏ – vàng – xanh dương
+bạn đỏ – vàng – xanh lá
+bạn đỏ – xanh dương
+bạn đỏ – xanh dương – trắng
+bạn đỏ – xanh dương – vàng
+bạn đỏ – xanh lá
+bạn đỏ – xanh lá – trắng
+bạn đỏ – xanh lá – vàng
+bạn đỏ–trắng về nhà rồi!
+bạn đỏ–trắng–xanh dương về nhà rồi!
+bạn đỏ–trắng–xanh lá về nhà rồi!
+bạn đỏ–vàng về nhà rồi!
+bạn đỏ–vàng–xanh dương về nhà rồi!
+bạn đỏ–vàng–xanh lá về nhà rồi!
+bạn đỏ–xanh dương về nhà rồi!
+bạn đỏ–xanh dương–trắng về nhà rồi!
+bạn đỏ–xanh dương–vàng về nhà rồi!
+bạn đỏ–xanh lá về nhà rồi!
+bạn đỏ–xanh lá–trắng về nhà rồi!
+bạn đỏ–xanh lá–vàng về nhà rồi!
+giữa tâm cam và tâm trắng
+giữa tâm cam và tâm trắng và tâm xanh dương
+giữa tâm cam và tâm trắng và tâm xanh lá
+giữa tâm cam và tâm vàng
+giữa tâm cam và tâm vàng và tâm xanh dương
+giữa tâm cam và tâm vàng và tâm xanh lá
+giữa tâm cam và tâm xanh dương
+giữa tâm cam và tâm xanh dương và tâm trắng
+giữa tâm cam và tâm xanh dương và tâm vàng
+giữa tâm cam và tâm xanh lá
+giữa tâm cam và tâm xanh lá và tâm trắng
+giữa tâm cam và tâm xanh lá và tâm vàng
+giữa tâm trắng và tâm cam
+giữa tâm trắng và tâm cam và tâm xanh dương
+giữa tâm trắng và tâm cam và tâm xanh lá
+giữa tâm trắng và tâm xanh dương
+giữa tâm trắng và tâm xanh dương và tâm cam
+giữa tâm trắng và tâm xanh dương và tâm đỏ
+giữa tâm trắng và tâm xanh lá
+giữa tâm trắng và tâm xanh lá và tâm cam
+giữa tâm trắng và tâm xanh lá và tâm đỏ
+giữa tâm trắng và tâm đỏ
+giữa tâm trắng và tâm đỏ và tâm xanh dương
+giữa tâm trắng và tâm đỏ và tâm xanh lá
+giữa tâm vàng và tâm cam
+giữa tâm vàng và tâm cam và tâm xanh dương
+giữa tâm vàng và tâm cam và tâm xanh lá
+giữa tâm vàng và tâm xanh dương
+giữa tâm vàng và tâm xanh dương và tâm cam
+giữa tâm vàng và tâm xanh dương và tâm đỏ
+giữa tâm vàng và tâm xanh lá
+giữa tâm vàng và tâm xanh lá và tâm cam
+giữa tâm vàng và tâm xanh lá và tâm đỏ
+giữa tâm vàng và tâm đỏ
+giữa tâm vàng và tâm đỏ và tâm xanh dương
+giữa tâm vàng và tâm đỏ và tâm xanh lá
+giữa tâm xanh dương và tâm cam
+giữa tâm xanh dương và tâm cam và tâm trắng
+giữa tâm xanh dương và tâm cam và tâm vàng
+giữa tâm xanh dương và tâm trắng
+giữa tâm xanh dương và tâm trắng và tâm cam
+giữa tâm xanh dương và tâm trắng và tâm đỏ
+giữa tâm xanh dương và tâm vàng
+giữa tâm xanh dương và tâm vàng và tâm cam
+giữa tâm xanh dương và tâm vàng và tâm đỏ
+giữa tâm xanh dương và tâm đỏ
+giữa tâm xanh dương và tâm đỏ và tâm trắng
+giữa tâm xanh dương và tâm đỏ và tâm vàng
+giữa tâm xanh lá và tâm cam
+giữa tâm xanh lá và tâm cam và tâm trắng
+giữa tâm xanh lá và tâm cam và tâm vàng
+giữa tâm xanh lá và tâm trắng
+giữa tâm xanh lá và tâm trắng và tâm cam
+giữa tâm xanh lá và tâm trắng và tâm đỏ
+giữa tâm xanh lá và tâm vàng
+giữa tâm xanh lá và tâm vàng và tâm cam
+giữa tâm xanh lá và tâm vàng và tâm đỏ
+giữa tâm xanh lá và tâm đỏ
+giữa tâm xanh lá và tâm đỏ và tâm trắng
+giữa tâm xanh lá và tâm đỏ và tâm vàng
+giữa tâm đỏ và tâm trắng
+giữa tâm đỏ và tâm trắng và tâm xanh dương
+giữa tâm đỏ và tâm trắng và tâm xanh lá
+giữa tâm đỏ và tâm vàng
+giữa tâm đỏ và tâm vàng và tâm xanh dương
+giữa tâm đỏ và tâm vàng và tâm xanh lá
+giữa tâm đỏ và tâm xanh dương
+giữa tâm đỏ và tâm xanh dương và tâm trắng
+giữa tâm đỏ và tâm xanh dương và tâm vàng
+giữa tâm đỏ và tâm xanh lá
+giữa tâm đỏ và tâm xanh lá và tâm trắng
+giữa tâm đỏ và tâm xanh lá và tâm vàng
+màu cam – trắng nằm cạnh tâm cùng màu.
+màu cam – trắng – xanh dương nằm cạnh tâm cùng màu.
+màu cam – trắng – xanh lá nằm cạnh tâm cùng màu.
+màu cam – vàng nằm cạnh tâm cùng màu.
+màu cam – vàng – xanh dương nằm cạnh tâm cùng màu.
+màu cam – vàng – xanh lá nằm cạnh tâm cùng màu.
+màu cam – xanh dương nằm cạnh tâm cùng màu.
+màu cam – xanh dương – trắng nằm cạnh tâm cùng màu.
+màu cam – xanh dương – vàng nằm cạnh tâm cùng màu.
+màu cam – xanh lá nằm cạnh tâm cùng màu.
+màu cam – xanh lá – trắng nằm cạnh tâm cùng màu.
+màu cam – xanh lá – vàng nằm cạnh tâm cùng màu.
+màu trắng
+màu trắng nhìn lên trời nhé!
+màu trắng – cam nằm cạnh tâm cùng màu.
+màu trắng – cam – xanh dương nằm cạnh tâm cùng màu.
+màu trắng – cam – xanh lá nằm cạnh tâm cùng màu.
+màu trắng – xanh dương
+màu trắng – xanh dương nằm cạnh tâm cùng màu.
+màu trắng – xanh dương – cam nằm cạnh tâm cùng màu.
+màu trắng – xanh lá
+màu trắng – xanh lá nằm cạnh tâm cùng màu.
+màu trắng – xanh lá – cam nằm cạnh tâm cùng màu.
+màu vàng
+màu vàng – cam nằm cạnh tâm cùng màu.
+màu vàng – cam – xanh dương nằm cạnh tâm cùng màu.
+màu vàng – cam – xanh lá nằm cạnh tâm cùng màu.
+màu vàng – xanh dương
+màu vàng – xanh dương nằm cạnh tâm cùng màu.
+màu vàng – xanh dương – cam nằm cạnh tâm cùng màu.
+màu vàng – xanh lá
+màu vàng – xanh lá nằm cạnh tâm cùng màu.
+màu vàng – xanh lá – cam nằm cạnh tâm cùng màu.
+màu xanh dương
+màu xanh dương – cam nằm cạnh tâm cùng màu.
+màu xanh dương – cam – trắng nằm cạnh tâm cùng màu.
+màu xanh dương – cam – vàng nằm cạnh tâm cùng màu.
+màu xanh dương – trắng
+màu xanh dương – trắng nằm cạnh tâm cùng màu.
+màu xanh dương – trắng – cam nằm cạnh tâm cùng màu.
+màu xanh dương – vàng
+màu xanh dương – vàng nằm cạnh tâm cùng màu.
+màu xanh dương – vàng – cam nằm cạnh tâm cùng màu.
+màu xanh lá
+màu xanh lá – cam nằm cạnh tâm cùng màu.
+màu xanh lá – cam – trắng nằm cạnh tâm cùng màu.
+màu xanh lá – cam – vàng nằm cạnh tâm cùng màu.
+màu xanh lá – trắng
+màu xanh lá – trắng nằm cạnh tâm cùng màu.
+màu xanh lá – trắng – cam nằm cạnh tâm cùng màu.
+màu xanh lá – vàng
+màu xanh lá – vàng nằm cạnh tâm cùng màu.
+màu xanh lá – vàng – cam nằm cạnh tâm cùng màu.
+màu đỏ – trắng nằm cạnh tâm cùng màu.
+màu đỏ – trắng – xanh dương nằm cạnh tâm cùng màu.
+màu đỏ – trắng – xanh lá nằm cạnh tâm cùng màu.
+màu đỏ – vàng nằm cạnh tâm cùng màu.
+màu đỏ – vàng – xanh dương nằm cạnh tâm cùng màu.
+màu đỏ – vàng – xanh lá nằm cạnh tâm cùng màu.
+màu đỏ – xanh dương nằm cạnh tâm cùng màu.
+màu đỏ – xanh dương – trắng nằm cạnh tâm cùng màu.
+màu đỏ – xanh dương – vàng nằm cạnh tâm cùng màu.
+màu đỏ – xanh lá nằm cạnh tâm cùng màu.
+màu đỏ – xanh lá – trắng nằm cạnh tâm cùng màu.
+màu đỏ – xanh lá – vàng nằm cạnh tâm cùng màu.
+Đã có 0 trên 0 bạn về nhà
+Đã có 0 trên 1 bạn về nhà
+Đã có 0 trên 10 bạn về nhà
+Đã có 0 trên 2 bạn về nhà
+Đã có 0 trên 3 bạn về nhà
+Đã có 0 trên 4 bạn về nhà
+Đã có 0 trên 5 bạn về nhà
+Đã có 0 trên 6 bạn về nhà
+Đã có 0 trên 7 bạn về nhà
+Đã có 0 trên 8 bạn về nhà
+Đã có 0 trên 9 bạn về nhà
+Đã có 1 trên 0 bạn về nhà
+Đã có 1 trên 1 bạn về nhà
+Đã có 1 trên 10 bạn về nhà
+Đã có 1 trên 2 bạn về nhà
+Đã có 1 trên 3 bạn về nhà
+Đã có 1 trên 4 bạn về nhà
+Đã có 1 trên 5 bạn về nhà
+Đã có 1 trên 6 bạn về nhà
+Đã có 1 trên 7 bạn về nhà
+Đã có 1 trên 8 bạn về nhà
+Đã có 1 trên 9 bạn về nhà
+Đã có 10 trên 0 bạn về nhà
+Đã có 10 trên 1 bạn về nhà
+Đã có 10 trên 10 bạn về nhà
+Đã có 10 trên 2 bạn về nhà
+Đã có 10 trên 3 bạn về nhà
+Đã có 10 trên 4 bạn về nhà
+Đã có 10 trên 5 bạn về nhà
+Đã có 10 trên 6 bạn về nhà
+Đã có 10 trên 7 bạn về nhà
+Đã có 10 trên 8 bạn về nhà
+Đã có 10 trên 9 bạn về nhà
+Đã có 11 trên 0 bạn về nhà
+Đã có 11 trên 1 bạn về nhà
+Đã có 11 trên 10 bạn về nhà
+Đã có 11 trên 2 bạn về nhà
+Đã có 11 trên 3 bạn về nhà
+Đã có 11 trên 4 bạn về nhà
+Đã có 11 trên 5 bạn về nhà
+Đã có 11 trên 6 bạn về nhà
+Đã có 11 trên 7 bạn về nhà
+Đã có 11 trên 8 bạn về nhà
+Đã có 11 trên 9 bạn về nhà
+Đã có 12 trên 0 bạn về nhà
+Đã có 12 trên 1 bạn về nhà
+Đã có 12 trên 10 bạn về nhà
+Đã có 12 trên 2 bạn về nhà
+Đã có 12 trên 3 bạn về nhà
+Đã có 12 trên 4 bạn về nhà
+Đã có 12 trên 5 bạn về nhà
+Đã có 12 trên 6 bạn về nhà
+Đã có 12 trên 7 bạn về nhà
+Đã có 12 trên 8 bạn về nhà
+Đã có 12 trên 9 bạn về nhà
+Đã có 13 trên 0 bạn về nhà
+Đã có 13 trên 1 bạn về nhà
+Đã có 13 trên 10 bạn về nhà
+Đã có 13 trên 2 bạn về nhà
+Đã có 13 trên 3 bạn về nhà
+Đã có 13 trên 4 bạn về nhà
+Đã có 13 trên 5 bạn về nhà
+Đã có 13 trên 6 bạn về nhà
+Đã có 13 trên 7 bạn về nhà
+Đã có 13 trên 8 bạn về nhà
+Đã có 13 trên 9 bạn về nhà
+Đã có 14 trên 0 bạn về nhà
+Đã có 14 trên 1 bạn về nhà
+Đã có 14 trên 10 bạn về nhà
+Đã có 14 trên 2 bạn về nhà
+Đã có 14 trên 3 bạn về nhà
+Đã có 14 trên 4 bạn về nhà
+Đã có 14 trên 5 bạn về nhà
+Đã có 14 trên 6 bạn về nhà
+Đã có 14 trên 7 bạn về nhà
+Đã có 14 trên 8 bạn về nhà
+Đã có 14 trên 9 bạn về nhà
+Đã có 15 trên 0 bạn về nhà
+Đã có 15 trên 1 bạn về nhà
+Đã có 15 trên 10 bạn về nhà
+Đã có 15 trên 2 bạn về nhà
+Đã có 15 trên 3 bạn về nhà
+Đã có 15 trên 4 bạn về nhà
+Đã có 15 trên 5 bạn về nhà
+Đã có 15 trên 6 bạn về nhà
+Đã có 15 trên 7 bạn về nhà
+Đã có 15 trên 8 bạn về nhà
+Đã có 15 trên 9 bạn về nhà
+Đã có 16 trên 0 bạn về nhà
+Đã có 16 trên 1 bạn về nhà
+Đã có 16 trên 10 bạn về nhà
+Đã có 16 trên 2 bạn về nhà
+Đã có 16 trên 3 bạn về nhà
+Đã có 16 trên 4 bạn về nhà
+Đã có 16 trên 5 bạn về nhà
+Đã có 16 trên 6 bạn về nhà
+Đã có 16 trên 7 bạn về nhà
+Đã có 16 trên 8 bạn về nhà
+Đã có 16 trên 9 bạn về nhà
+Đã có 17 trên 0 bạn về nhà
+Đã có 17 trên 1 bạn về nhà
+Đã có 17 trên 10 bạn về nhà
+Đã có 17 trên 2 bạn về nhà
+Đã có 17 trên 3 bạn về nhà
+Đã có 17 trên 4 bạn về nhà
+Đã có 17 trên 5 bạn về nhà
+Đã có 17 trên 6 bạn về nhà
+Đã có 17 trên 7 bạn về nhà
+Đã có 17 trên 8 bạn về nhà
+Đã có 17 trên 9 bạn về nhà
+Đã có 18 trên 0 bạn về nhà
+Đã có 18 trên 1 bạn về nhà
+Đã có 18 trên 10 bạn về nhà
+Đã có 18 trên 2 bạn về nhà
+Đã có 18 trên 3 bạn về nhà
+Đã có 18 trên 4 bạn về nhà
+Đã có 18 trên 5 bạn về nhà
+Đã có 18 trên 6 bạn về nhà
+Đã có 18 trên 7 bạn về nhà
+Đã có 18 trên 8 bạn về nhà
+Đã có 18 trên 9 bạn về nhà
+Đã có 19 trên 0 bạn về nhà
+Đã có 19 trên 1 bạn về nhà
+Đã có 19 trên 10 bạn về nhà
+Đã có 19 trên 2 bạn về nhà
+Đã có 19 trên 3 bạn về nhà
+Đã có 19 trên 4 bạn về nhà
+Đã có 19 trên 5 bạn về nhà
+Đã có 19 trên 6 bạn về nhà
+Đã có 19 trên 7 bạn về nhà
+Đã có 19 trên 8 bạn về nhà
+Đã có 19 trên 9 bạn về nhà
+Đã có 2 trên 0 bạn về nhà
+Đã có 2 trên 1 bạn về nhà
+Đã có 2 trên 10 bạn về nhà
+Đã có 2 trên 2 bạn về nhà
+Đã có 2 trên 3 bạn về nhà
+Đã có 2 trên 4 bạn về nhà
+Đã có 2 trên 5 bạn về nhà
+Đã có 2 trên 6 bạn về nhà
+Đã có 2 trên 7 bạn về nhà
+Đã có 2 trên 8 bạn về nhà
+Đã có 2 trên 9 bạn về nhà
+Đã có 20 trên 0 bạn về nhà
+Đã có 20 trên 1 bạn về nhà
+Đã có 20 trên 10 bạn về nhà
+Đã có 20 trên 2 bạn về nhà
+Đã có 20 trên 3 bạn về nhà
+Đã có 20 trên 4 bạn về nhà
+Đã có 20 trên 5 bạn về nhà
+Đã có 20 trên 6 bạn về nhà
+Đã có 20 trên 7 bạn về nhà
+Đã có 20 trên 8 bạn về nhà
+Đã có 20 trên 9 bạn về nhà
+Đã có 21 trên 0 bạn về nhà
+Đã có 21 trên 1 bạn về nhà
+Đã có 21 trên 10 bạn về nhà
+Đã có 21 trên 2 bạn về nhà
+Đã có 21 trên 3 bạn về nhà
+Đã có 21 trên 4 bạn về nhà
+Đã có 21 trên 5 bạn về nhà
+Đã có 21 trên 6 bạn về nhà
+Đã có 21 trên 7 bạn về nhà
+Đã có 21 trên 8 bạn về nhà
+Đã có 21 trên 9 bạn về nhà
+Đã có 22 trên 0 bạn về nhà
+Đã có 22 trên 1 bạn về nhà
+Đã có 22 trên 10 bạn về nhà
+Đã có 22 trên 2 bạn về nhà
+Đã có 22 trên 3 bạn về nhà
+Đã có 22 trên 4 bạn về nhà
+Đã có 22 trên 5 bạn về nhà
+Đã có 22 trên 6 bạn về nhà
+Đã có 22 trên 7 bạn về nhà
+Đã có 22 trên 8 bạn về nhà
+Đã có 22 trên 9 bạn về nhà
+Đã có 23 trên 0 bạn về nhà
+Đã có 23 trên 1 bạn về nhà
+Đã có 23 trên 10 bạn về nhà
+Đã có 23 trên 2 bạn về nhà
+Đã có 23 trên 3 bạn về nhà
+Đã có 23 trên 4 bạn về nhà
+Đã có 23 trên 5 bạn về nhà
+Đã có 23 trên 6 bạn về nhà
+Đã có 23 trên 7 bạn về nhà
+Đã có 23 trên 8 bạn về nhà
+Đã có 23 trên 9 bạn về nhà
+Đã có 24 trên 0 bạn về nhà
+Đã có 24 trên 1 bạn về nhà
+Đã có 24 trên 10 bạn về nhà
+Đã có 24 trên 2 bạn về nhà
+Đã có 24 trên 3 bạn về nhà
+Đã có 24 trên 4 bạn về nhà
+Đã có 24 trên 5 bạn về nhà
+Đã có 24 trên 6 bạn về nhà
+Đã có 24 trên 7 bạn về nhà
+Đã có 24 trên 8 bạn về nhà
+Đã có 24 trên 9 bạn về nhà
+Đã có 25 trên 0 bạn về nhà
+Đã có 25 trên 1 bạn về nhà
+Đã có 25 trên 10 bạn về nhà
+Đã có 25 trên 2 bạn về nhà
+Đã có 25 trên 3 bạn về nhà
+Đã có 25 trên 4 bạn về nhà
+Đã có 25 trên 5 bạn về nhà
+Đã có 25 trên 6 bạn về nhà
+Đã có 25 trên 7 bạn về nhà
+Đã có 25 trên 8 bạn về nhà
+Đã có 25 trên 9 bạn về nhà
+Đã có 26 trên 0 bạn về nhà
+Đã có 26 trên 1 bạn về nhà
+Đã có 26 trên 10 bạn về nhà
+Đã có 26 trên 2 bạn về nhà
+Đã có 26 trên 3 bạn về nhà
+Đã có 26 trên 4 bạn về nhà
+Đã có 26 trên 5 bạn về nhà
+Đã có 26 trên 6 bạn về nhà
+Đã có 26 trên 7 bạn về nhà
+Đã có 26 trên 8 bạn về nhà
+Đã có 26 trên 9 bạn về nhà
+Đã có 27 trên 0 bạn về nhà
+Đã có 27 trên 1 bạn về nhà
+Đã có 27 trên 10 bạn về nhà
+Đã có 27 trên 2 bạn về nhà
+Đã có 27 trên 3 bạn về nhà
+Đã có 27 trên 4 bạn về nhà
+Đã có 27 trên 5 bạn về nhà
+Đã có 27 trên 6 bạn về nhà
+Đã có 27 trên 7 bạn về nhà
+Đã có 27 trên 8 bạn về nhà
+Đã có 27 trên 9 bạn về nhà
+Đã có 28 trên 0 bạn về nhà
+Đã có 28 trên 1 bạn về nhà
+Đã có 28 trên 10 bạn về nhà
+Đã có 28 trên 2 bạn về nhà
+Đã có 28 trên 3 bạn về nhà
+Đã có 28 trên 4 bạn về nhà
+Đã có 28 trên 5 bạn về nhà
+Đã có 28 trên 6 bạn về nhà
+Đã có 28 trên 7 bạn về nhà
+Đã có 28 trên 8 bạn về nhà
+Đã có 28 trên 9 bạn về nhà
+Đã có 29 trên 0 bạn về nhà
+Đã có 29 trên 1 bạn về nhà
+Đã có 29 trên 10 bạn về nhà
+Đã có 29 trên 2 bạn về nhà
+Đã có 29 trên 3 bạn về nhà
+Đã có 29 trên 4 bạn về nhà
+Đã có 29 trên 5 bạn về nhà
+Đã có 29 trên 6 bạn về nhà
+Đã có 29 trên 7 bạn về nhà
+Đã có 29 trên 8 bạn về nhà
+Đã có 29 trên 9 bạn về nhà
+Đã có 3 trên 0 bạn về nhà
+Đã có 3 trên 1 bạn về nhà
+Đã có 3 trên 10 bạn về nhà
+Đã có 3 trên 2 bạn về nhà
+Đã có 3 trên 3 bạn về nhà
+Đã có 3 trên 4 bạn về nhà
+Đã có 3 trên 5 bạn về nhà
+Đã có 3 trên 6 bạn về nhà
+Đã có 3 trên 7 bạn về nhà
+Đã có 3 trên 8 bạn về nhà
+Đã có 3 trên 9 bạn về nhà
+Đã có 30 trên 0 bạn về nhà
+Đã có 30 trên 1 bạn về nhà
+Đã có 30 trên 10 bạn về nhà
+Đã có 30 trên 2 bạn về nhà
+Đã có 30 trên 3 bạn về nhà
+Đã có 30 trên 4 bạn về nhà
+Đã có 30 trên 5 bạn về nhà
+Đã có 30 trên 6 bạn về nhà
+Đã có 30 trên 7 bạn về nhà
+Đã có 30 trên 8 bạn về nhà
+Đã có 30 trên 9 bạn về nhà
+Đã có 4 trên 0 bạn về nhà
+Đã có 4 trên 1 bạn về nhà
+Đã có 4 trên 10 bạn về nhà
+Đã có 4 trên 2 bạn về nhà
+Đã có 4 trên 3 bạn về nhà
+Đã có 4 trên 4 bạn về nhà
+Đã có 4 trên 5 bạn về nhà
+Đã có 4 trên 6 bạn về nhà
+Đã có 4 trên 7 bạn về nhà
+Đã có 4 trên 8 bạn về nhà
+Đã có 4 trên 9 bạn về nhà
+Đã có 5 trên 0 bạn về nhà
+Đã có 5 trên 1 bạn về nhà
+Đã có 5 trên 10 bạn về nhà
+Đã có 5 trên 2 bạn về nhà
+Đã có 5 trên 3 bạn về nhà
+Đã có 5 trên 4 bạn về nhà
+Đã có 5 trên 5 bạn về nhà
+Đã có 5 trên 6 bạn về nhà
+Đã có 5 trên 7 bạn về nhà
+Đã có 5 trên 8 bạn về nhà
+Đã có 5 trên 9 bạn về nhà
+Đã có 6 trên 0 bạn về nhà
+Đã có 6 trên 1 bạn về nhà
+Đã có 6 trên 10 bạn về nhà
+Đã có 6 trên 2 bạn về nhà
+Đã có 6 trên 3 bạn về nhà
+Đã có 6 trên 4 bạn về nhà
+Đã có 6 trên 5 bạn về nhà
+Đã có 6 trên 6 bạn về nhà
+Đã có 6 trên 7 bạn về nhà
+Đã có 6 trên 8 bạn về nhà
+Đã có 6 trên 9 bạn về nhà
+Đã có 7 trên 0 bạn về nhà
+Đã có 7 trên 1 bạn về nhà
+Đã có 7 trên 10 bạn về nhà
+Đã có 7 trên 2 bạn về nhà
+Đã có 7 trên 3 bạn về nhà
+Đã có 7 trên 4 bạn về nhà
+Đã có 7 trên 5 bạn về nhà
+Đã có 7 trên 6 bạn về nhà
+Đã có 7 trên 7 bạn về nhà
+Đã có 7 trên 8 bạn về nhà
+Đã có 7 trên 9 bạn về nhà
+Đã có 8 trên 0 bạn về nhà
+Đã có 8 trên 1 bạn về nhà
+Đã có 8 trên 10 bạn về nhà
+Đã có 8 trên 2 bạn về nhà
+Đã có 8 trên 3 bạn về nhà
+Đã có 8 trên 4 bạn về nhà
+Đã có 8 trên 5 bạn về nhà
+Đã có 8 trên 6 bạn về nhà
+Đã có 8 trên 7 bạn về nhà
+Đã có 8 trên 8 bạn về nhà
+Đã có 8 trên 9 bạn về nhà
+Đã có 9 trên 0 bạn về nhà
+Đã có 9 trên 1 bạn về nhà
+Đã có 9 trên 10 bạn về nhà
+Đã có 9 trên 2 bạn về nhà
+Đã có 9 trên 3 bạn về nhà
+Đã có 9 trên 4 bạn về nhà
+Đã có 9 trên 5 bạn về nhà
+Đã có 9 trên 6 bạn về nhà
+Đã có 9 trên 7 bạn về nhà
+Đã có 9 trên 8 bạn về nhà
+Đã có 9 trên 9 bạn về nhà
+Đưa bạn cam–trắng lên làm cánh hoa
+Đưa bạn cam–trắng về nhà
+Đưa bạn cam–trắng–xanh dương lên làm cánh hoa
+Đưa bạn cam–trắng–xanh dương về nhà
+Đưa bạn cam–trắng–xanh lá lên làm cánh hoa
+Đưa bạn cam–trắng–xanh lá về nhà
+Đưa bạn cam–vàng lên làm cánh hoa
+Đưa bạn cam–vàng về nhà
+Đưa bạn cam–vàng–xanh dương lên làm cánh hoa
+Đưa bạn cam–vàng–xanh dương về nhà
+Đưa bạn cam–vàng–xanh lá lên làm cánh hoa
+Đưa bạn cam–vàng–xanh lá về nhà
+Đưa bạn cam–xanh dương lên làm cánh hoa
+Đưa bạn cam–xanh dương về nhà
+Đưa bạn cam–xanh dương–trắng lên làm cánh hoa
+Đưa bạn cam–xanh dương–trắng về nhà
+Đưa bạn cam–xanh dương–vàng lên làm cánh hoa
+Đưa bạn cam–xanh dương–vàng về nhà
+Đưa bạn cam–xanh lá lên làm cánh hoa
+Đưa bạn cam–xanh lá về nhà
+Đưa bạn cam–xanh lá–trắng lên làm cánh hoa
+Đưa bạn cam–xanh lá–trắng về nhà
+Đưa bạn cam–xanh lá–vàng lên làm cánh hoa
+Đưa bạn cam–xanh lá–vàng về nhà
+Đưa bạn trắng–cam lên làm cánh hoa
+Đưa bạn trắng–cam về nhà
+Đưa bạn trắng–cam–xanh dương lên làm cánh hoa
+Đưa bạn trắng–cam–xanh dương về nhà
+Đưa bạn trắng–cam–xanh lá lên làm cánh hoa
+Đưa bạn trắng–cam–xanh lá về nhà
+Đưa bạn trắng–xanh dương lên làm cánh hoa
+Đưa bạn trắng–xanh dương về nhà
+Đưa bạn trắng–xanh dương–cam lên làm cánh hoa
+Đưa bạn trắng–xanh dương–cam về nhà
+Đưa bạn trắng–xanh dương–đỏ lên làm cánh hoa
+Đưa bạn trắng–xanh dương–đỏ về nhà
+Đưa bạn trắng–xanh lá lên làm cánh hoa
+Đưa bạn trắng–xanh lá về nhà
+Đưa bạn trắng–xanh lá–cam lên làm cánh hoa
+Đưa bạn trắng–xanh lá–cam về nhà
+Đưa bạn trắng–xanh lá–đỏ lên làm cánh hoa
+Đưa bạn trắng–xanh lá–đỏ về nhà
+Đưa bạn trắng–đỏ lên làm cánh hoa
+Đưa bạn trắng–đỏ về nhà
+Đưa bạn trắng–đỏ–xanh dương lên làm cánh hoa
+Đưa bạn trắng–đỏ–xanh dương về nhà
+Đưa bạn trắng–đỏ–xanh lá lên làm cánh hoa
+Đưa bạn trắng–đỏ–xanh lá về nhà
+Đưa bạn vàng–cam lên làm cánh hoa
+Đưa bạn vàng–cam về nhà
+Đưa bạn vàng–cam–xanh dương lên làm cánh hoa
+Đưa bạn vàng–cam–xanh dương về nhà
+Đưa bạn vàng–cam–xanh lá lên làm cánh hoa
+Đưa bạn vàng–cam–xanh lá về nhà
+Đưa bạn vàng–xanh dương lên làm cánh hoa
+Đưa bạn vàng–xanh dương về nhà
+Đưa bạn vàng–xanh dương–cam lên làm cánh hoa
+Đưa bạn vàng–xanh dương–cam về nhà
+Đưa bạn vàng–xanh dương–đỏ lên làm cánh hoa
+Đưa bạn vàng–xanh dương–đỏ về nhà
+Đưa bạn vàng–xanh lá lên làm cánh hoa
+Đưa bạn vàng–xanh lá về nhà
+Đưa bạn vàng–xanh lá–cam lên làm cánh hoa
+Đưa bạn vàng–xanh lá–cam về nhà
+Đưa bạn vàng–xanh lá–đỏ lên làm cánh hoa
+Đưa bạn vàng–xanh lá–đỏ về nhà
+Đưa bạn vàng–đỏ lên làm cánh hoa
+Đưa bạn vàng–đỏ về nhà
+Đưa bạn vàng–đỏ–xanh dương lên làm cánh hoa
+Đưa bạn vàng–đỏ–xanh dương về nhà
+Đưa bạn vàng–đỏ–xanh lá lên làm cánh hoa
+Đưa bạn vàng–đỏ–xanh lá về nhà
+Đưa bạn xanh dương–cam lên làm cánh hoa
+Đưa bạn xanh dương–cam về nhà
+Đưa bạn xanh dương–cam–trắng lên làm cánh hoa
+Đưa bạn xanh dương–cam–trắng về nhà
+Đưa bạn xanh dương–cam–vàng lên làm cánh hoa
+Đưa bạn xanh dương–cam–vàng về nhà
+Đưa bạn xanh dương–trắng lên làm cánh hoa
+Đưa bạn xanh dương–trắng về nhà
+Đưa bạn xanh dương–trắng–cam lên làm cánh hoa
+Đưa bạn xanh dương–trắng–cam về nhà
+Đưa bạn xanh dương–trắng–đỏ lên làm cánh hoa
+Đưa bạn xanh dương–trắng–đỏ về nhà
+Đưa bạn xanh dương–vàng lên làm cánh hoa
+Đưa bạn xanh dương–vàng về nhà
+Đưa bạn xanh dương–vàng–cam lên làm cánh hoa
+Đưa bạn xanh dương–vàng–cam về nhà
+Đưa bạn xanh dương–vàng–đỏ lên làm cánh hoa
+Đưa bạn xanh dương–vàng–đỏ về nhà
+Đưa bạn xanh dương–đỏ lên làm cánh hoa
+Đưa bạn xanh dương–đỏ về nhà
+Đưa bạn xanh dương–đỏ–trắng lên làm cánh hoa
+Đưa bạn xanh dương–đỏ–trắng về nhà
+Đưa bạn xanh dương–đỏ–vàng lên làm cánh hoa
+Đưa bạn xanh dương–đỏ–vàng về nhà
+Đưa bạn xanh lá–cam lên làm cánh hoa
+Đưa bạn xanh lá–cam về nhà
+Đưa bạn xanh lá–cam–trắng lên làm cánh hoa
+Đưa bạn xanh lá–cam–trắng về nhà
+Đưa bạn xanh lá–cam–vàng lên làm cánh hoa
+Đưa bạn xanh lá–cam–vàng về nhà
+Đưa bạn xanh lá–trắng lên làm cánh hoa
+Đưa bạn xanh lá–trắng về nhà
+Đưa bạn xanh lá–trắng–cam lên làm cánh hoa
+Đưa bạn xanh lá–trắng–cam về nhà
+Đưa bạn xanh lá–trắng–đỏ lên làm cánh hoa
+Đưa bạn xanh lá–trắng–đỏ về nhà
+Đưa bạn xanh lá–vàng lên làm cánh hoa
+Đưa bạn xanh lá–vàng về nhà
+Đưa bạn xanh lá–vàng–cam lên làm cánh hoa
+Đưa bạn xanh lá–vàng–cam về nhà
+Đưa bạn xanh lá–vàng–đỏ lên làm cánh hoa
+Đưa bạn xanh lá–vàng–đỏ về nhà
+Đưa bạn xanh lá–đỏ lên làm cánh hoa
+Đưa bạn xanh lá–đỏ về nhà
+Đưa bạn xanh lá–đỏ–trắng lên làm cánh hoa
+Đưa bạn xanh lá–đỏ–trắng về nhà
+Đưa bạn xanh lá–đỏ–vàng lên làm cánh hoa
+Đưa bạn xanh lá–đỏ–vàng về nhà
+Đưa bạn đỏ–trắng lên làm cánh hoa
+Đưa bạn đỏ–trắng về nhà
+Đưa bạn đỏ–trắng–xanh dương lên làm cánh hoa
+Đưa bạn đỏ–trắng–xanh dương về nhà
+Đưa bạn đỏ–trắng–xanh lá lên làm cánh hoa
+Đưa bạn đỏ–trắng–xanh lá về nhà
+Đưa bạn đỏ–vàng lên làm cánh hoa
+Đưa bạn đỏ–vàng về nhà
+Đưa bạn đỏ–vàng–xanh dương lên làm cánh hoa
+Đưa bạn đỏ–vàng–xanh dương về nhà
+Đưa bạn đỏ–vàng–xanh lá lên làm cánh hoa
+Đưa bạn đỏ–vàng–xanh lá về nhà
+Đưa bạn đỏ–xanh dương lên làm cánh hoa
+Đưa bạn đỏ–xanh dương về nhà
+Đưa bạn đỏ–xanh dương–trắng lên làm cánh hoa
+Đưa bạn đỏ–xanh dương–trắng về nhà
+Đưa bạn đỏ–xanh dương–vàng lên làm cánh hoa
+Đưa bạn đỏ–xanh dương–vàng về nhà
+Đưa bạn đỏ–xanh lá lên làm cánh hoa
+Đưa bạn đỏ–xanh lá về nhà
+Đưa bạn đỏ–xanh lá–trắng lên làm cánh hoa
+Đưa bạn đỏ–xanh lá–trắng về nhà
+Đưa bạn đỏ–xanh lá–vàng lên làm cánh hoa
+Đưa bạn đỏ–xanh lá–vàng về nhà
+Đường ngắn nhất chỉ cần 0 lượt.
+Đường ngắn nhất chỉ cần 1 lượt.
+Đường ngắn nhất chỉ cần 10 lượt.
+Đường ngắn nhất chỉ cần 11 lượt.
+Đường ngắn nhất chỉ cần 12 lượt.
+Đường ngắn nhất chỉ cần 13 lượt.
+Đường ngắn nhất chỉ cần 14 lượt.
+Đường ngắn nhất chỉ cần 15 lượt.
+Đường ngắn nhất chỉ cần 16 lượt.
+Đường ngắn nhất chỉ cần 17 lượt.
+Đường ngắn nhất chỉ cần 18 lượt.
+Đường ngắn nhất chỉ cần 19 lượt.
+Đường ngắn nhất chỉ cần 2 lượt.
+Đường ngắn nhất chỉ cần 20 lượt.
+Đường ngắn nhất chỉ cần 21 lượt.
+Đường ngắn nhất chỉ cần 22 lượt.
+Đường ngắn nhất chỉ cần 23 lượt.
+Đường ngắn nhất chỉ cần 24 lượt.
+Đường ngắn nhất chỉ cần 25 lượt.
+Đường ngắn nhất chỉ cần 26 lượt.
+Đường ngắn nhất chỉ cần 27 lượt.
+Đường ngắn nhất chỉ cần 28 lượt.
+Đường ngắn nhất chỉ cần 29 lượt.
+Đường ngắn nhất chỉ cần 3 lượt.
+Đường ngắn nhất chỉ cần 30 lượt.
+Đường ngắn nhất chỉ cần 4 lượt.
+Đường ngắn nhất chỉ cần 5 lượt.
+Đường ngắn nhất chỉ cần 6 lượt.
+Đường ngắn nhất chỉ cần 7 lượt.
+Đường ngắn nhất chỉ cần 8 lượt.
+Đường ngắn nhất chỉ cần 9 lượt.
+đọc Thần chú số 1, 0 lần, đến khi đúng.
+đọc Thần chú số 1, 1 lần, đến khi đúng.
+đọc Thần chú số 1, 10 lần, đến khi đúng.
+đọc Thần chú số 1, 11 lần, đến khi đúng.
+đọc Thần chú số 1, 12 lần, đến khi đúng.
+đọc Thần chú số 1, 13 lần, đến khi đúng.
+đọc Thần chú số 1, 14 lần, đến khi đúng.
+đọc Thần chú số 1, 15 lần, đến khi đúng.
+đọc Thần chú số 1, 16 lần, đến khi đúng.
+đọc Thần chú số 1, 17 lần, đến khi đúng.
+đọc Thần chú số 1, 18 lần, đến khi đúng.
+đọc Thần chú số 1, 19 lần, đến khi đúng.
+đọc Thần chú số 1, 2 lần, đến khi đúng.
+đọc Thần chú số 1, 20 lần, đến khi đúng.
+đọc Thần chú số 1, 21 lần, đến khi đúng.
+đọc Thần chú số 1, 22 lần, đến khi đúng.
+đọc Thần chú số 1, 23 lần, đến khi đúng.
+đọc Thần chú số 1, 24 lần, đến khi đúng.
+đọc Thần chú số 1, 25 lần, đến khi đúng.
+đọc Thần chú số 1, 26 lần, đến khi đúng.
+đọc Thần chú số 1, 27 lần, đến khi đúng.
+đọc Thần chú số 1, 28 lần, đến khi đúng.
+đọc Thần chú số 1, 29 lần, đến khi đúng.
+đọc Thần chú số 1, 3 lần, đến khi đúng.
+đọc Thần chú số 1, 30 lần, đến khi đúng.
+đọc Thần chú số 1, 4 lần, đến khi đúng.
+đọc Thần chú số 1, 5 lần, đến khi đúng.
+đọc Thần chú số 1, 6 lần, đến khi đúng.
+đọc Thần chú số 1, 7 lần, đến khi đúng.
+đọc Thần chú số 1, 8 lần, đến khi đúng.
+đọc Thần chú số 1, 9 lần, đến khi đúng.
+đỏ
+đỏ chưa về nhà
+đỏ chưa về tới nhà.
+đỏ không có trên Rubik thật.
+đỏ nằm cạnh tâm cùng màu.
+đỏ tạm rời nhà.
+đỏ vào đúng nhà nhưng bị lật
+đỏ vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+đỏ về lại nhà.
+đỏ về nhà nhé!
+đỏ về nhà rồi
+đỏ về nhà rồi, màu khớp với tâm.
+đỏ đang ở nhà.
+đỏ – trắng
+đỏ – trắng chưa về nhà
+đỏ – trắng chưa về tới nhà.
+đỏ – trắng không có trên Rubik thật.
+đỏ – trắng nằm cạnh tâm cùng màu.
+đỏ – trắng tạm rời nhà.
+đỏ – trắng vào đúng nhà nhưng bị lật
+đỏ – trắng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+đỏ – trắng về lại nhà.
+đỏ – trắng về nhà nhé!
+đỏ – trắng về nhà rồi
+đỏ – trắng về nhà rồi, màu khớp với tâm.
+đỏ – trắng đang ở nhà.
+đỏ – trắng.
+đỏ – vàng
+đỏ – vàng chưa về nhà
+đỏ – vàng chưa về tới nhà.
+đỏ – vàng không có trên Rubik thật.
+đỏ – vàng nằm cạnh tâm cùng màu.
+đỏ – vàng tạm rời nhà.
+đỏ – vàng vào đúng nhà nhưng bị lật
+đỏ – vàng vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+đỏ – vàng về lại nhà.
+đỏ – vàng về nhà nhé!
+đỏ – vàng về nhà rồi
+đỏ – vàng về nhà rồi, màu khớp với tâm.
+đỏ – vàng đang ở nhà.
+đỏ – vàng.
+đỏ – xanh dương
+đỏ – xanh dương chưa về nhà
+đỏ – xanh dương chưa về tới nhà.
+đỏ – xanh dương không có trên Rubik thật.
+đỏ – xanh dương nằm cạnh tâm cùng màu.
+đỏ – xanh dương tạm rời nhà.
+đỏ – xanh dương vào đúng nhà nhưng bị lật
+đỏ – xanh dương vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+đỏ – xanh dương về lại nhà.
+đỏ – xanh dương về nhà nhé!
+đỏ – xanh dương về nhà rồi
+đỏ – xanh dương về nhà rồi, màu khớp với tâm.
+đỏ – xanh dương đang ở nhà.
+đỏ – xanh dương.
+đỏ – xanh lá
+đỏ – xanh lá chưa về nhà
+đỏ – xanh lá chưa về tới nhà.
+đỏ – xanh lá không có trên Rubik thật.
+đỏ – xanh lá nằm cạnh tâm cùng màu.
+đỏ – xanh lá tạm rời nhà.
+đỏ – xanh lá vào đúng nhà nhưng bị lật
+đỏ – xanh lá vào đúng nhà nhưng bị lật, màu chưa khớp với tâm
+đỏ – xanh lá về lại nhà.
+đỏ – xanh lá về nhà nhé!
+đỏ – xanh lá về nhà rồi
+đỏ – xanh lá về nhà rồi, màu khớp với tâm.
+đỏ – xanh lá đang ở nhà.
+đỏ – xanh lá.
+đỏ.
+🎉 Xong bài 1!
+🎉 Xong bài 2!
+🎉 Xong bài 3!
+🎉 Xong bài 4!
+🎉 Xong bài 5!
+🎉 Xong bài 6!
+🎉 Xong bài 7!

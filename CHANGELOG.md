@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.8.1 – 21/12/2026
+- **Giọng cô đọc liền mạch**: thu sẵn NGUYÊN CÂU cho mọi câu có chỗ thay đổi mà giá trị đếm được (tên bạn 2–3 màu, tên màu, số lượt, số bài), khoảng 3.300 câu mới (scripts/voice-variants.txt). Chỉ câu không đếm được mới còn ghép mảnh.
+- Phát bằng Web Audio: tải trước mọi file của câu cùng lúc, cắt khoảng lặng đầu/cuối, xếp lịch các mảnh nối sát nhau (không chờ tải giữa các mảnh); giữa hai câu nghỉ 0,22 giây. Máy không có Web Audio thì dùng cách cũ.
+
 ## 2.8.0 – 21/12/2026
 - **Bài 1 có Bông hoa cúc trên Rubik ảo** (cách Cơ bản của tài liệu): bấm ô bài 1 thì chọn 🌼 Bông hoa cúc hoặc 🏠 Chọn nhà, tìm bạn (Nâng cao, trắng ở trên, như cũ). Khối ảo cầm vàng ở trên; bé dùng 10 nút lượt (không có mặt sau) và Quay cả khối. Hình Hoa cúc n/4 ➜ Đáy n/4 cho bé biết đang ở phần nào; gợi ý 💡 theo đúng bộ giải.
 - Ở bài này, "Màu cần xem" tô xám đậm hơn để viên trắng nổi rõ.

@@ -96,8 +96,10 @@ async def main():
         if k in index:
             frags.setdefault(tok(l), index[k])
     ftexts = VOCAB[:]
-    if os.path.exists('scripts/voice-frag.txt'):
-        ftexts += [l.strip() for l in open('scripts/voice-frag.txt', encoding='utf-8') if l.strip()]
+    # mảnh ghép + câu biến thể (nguyên câu cho từng tên bạn, màu, số) để đọc liền một hơi
+    for fp in ('scripts/voice-variants.txt', 'scripts/voice-frag.txt'):
+        if os.path.exists(fp):
+            ftexts += [l.strip() for l in open(fp, encoding='utf-8') if l.strip()]
     ftodo = []
     for f in ftexts:
         t = tok(f)
@@ -121,7 +123,7 @@ async def main():
                     os.replace(tmp, path)
             return None
         return x
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(6) as ex:
         fleft = [x for x in ex.map(one_frag, ftodo) if x]
     await asyncio.gather(*(edge(t, fn) for t, fn in fleft))
     frags = {t: v for t, v in frags.items() if os.path.exists(os.path.join(OUT, v))}

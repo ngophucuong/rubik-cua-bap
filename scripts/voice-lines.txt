@@ -1,10 +1,12 @@
 , HAI lần
 , một lần
 1 lượt
+1 lần thần chú.
 2 cánh kề nhau
 2 cánh đối nhau
 2 lượt 🏠
 Buổi đầu chỉ chơi với tên động tác
+Bài 1
 Bài mới
 Bài này Rubik của con đã xong rồi!
 Bài này cần làm bài trước
@@ -41,10 +43,13 @@ Bảng nhớ nhanh
 Bấm 3 lượt mà ⭐ vẫn đứng yên.
 Bấm Hoàn tác nhé.
 Bấm Hoàn tác rồi thử lại nhé!
+Bấm Hoàn tác rồi thử lại nhé.
 Bấm Hoàn tác, thử lượt khác.
+Bấm Nhà tiếp theo để đưa bạn khác về nhà nhé!
 Bấm một lượt xoay để xem ngôi sao đi đâu.
 Bấm một lượt, rồi tìm lượt đưa Rubik về như cũ.
 Bấm ▶ Xem lại để xem từng lượt.
+Bấm 💡 nếu cần cô gợi ý.
 Bật giọng cô
 Bắt đầu
 Bị lạc
@@ -83,6 +88,7 @@ Chặng
 Chế độ mặc định
 Chỉ có chấm vàng ở giữa
 Chỉ một lượt thôi!
+Chỉ tô màu các bạn cần xem.
 Chọn bạn để thử
 Chọn màu để tô
 Chọn nhà, tìm bạn
@@ -93,29 +99,38 @@ Chụp lại
 Chụp lại Rubik
 Chụp lại từ đầu
 Chữ L
+Chữ T ra trước, rồi chọn thần chú
 Chữ thập
 Chữ thập trắng
 Chữ thập trắng làm ở mặt trên, nên lật cho trắng lên trên.
 Chữ thập trắng xong rồi!
 Chữ thập vàng
+Con bấm Hoàn tác rồi thử lại nhé.
 Con bị lạc
 Con bị lạc à?
 Con bị lạc – tìm đường về nhà
+Con chơi Rubik ảo, hay làm cùng cô trên Rubik thật?
 Con chọn màu ở giữa mặt phía trước nhé!
 Con chọn một cách
 Con chọn một ngôi nhà còn trống nhé!
 Con giỏi lắm!
 Con giỏi quá!
+Con gạt hàng trên cho nhiều cánh vàng khớp màu nhất.
+Con làm bông hoa cúc trên Rubik ảo, hay chọn nhà, tìm bạn?
 Con làm xong chặng này rồi!
 Con làm xong rồi
 Con lật rồi
 Con muốn xáo ít hay nhiều?
+Con nhìn mặt vàng
 Con nhìn ngôi sao nhé.
 Con phải đưa bạn ấy về lại.
 Con so với ảnh và chạm vào ô nhấp nháy để đổi màu nhé.
 Con so ảnh với các ô cô đọc nhé.
 Con thử
 Con tìm bạn khác nhé!
+Con tìm bạn ở hàng trên không có màu vàng.
+Con tìm góc vàng đã đúng nhà, quay cả khối cho góc ấy ở trên, bên phải, phía trước, rồi bấm Thần chú số 6.
+Con tự gạt, quay khối, bấm thần chú
 Con tự tìm bạn trên Rubik nhé!
 Con tự xoay Rubik ảo
 Con tự xoay Rubik ảo nhé!
@@ -125,6 +140,8 @@ Con xong rồi!
 Con đoán xem bạn ngôi sao sẽ đi đâu?
 Con đoán xong rồi, chạm để xem
 Con đã giải xong cả Rubik!
+Con đưa 4 bạn trắng lên quanh tâm vàng, màu trắng nhìn lên trời, thành bông hoa cúc.
+Con đưa từng bạn về nhà nhé.
 Con đọc thần chú số 1 sáu lần nhé
 Cài đặt
 Các bước
@@ -136,6 +153,7 @@ Các tầng
 Cách học
 Cách tập
 Cánh hoa đứng ngay trên tâm cùng màu thì xoay mặt đó 2 lần
+Cánh khớp màu ở sau và phải, Thần chú số 5
 Cánh vàng
 Cánh đã có thì để yên trên mặt vàng.
 Có bản mới
@@ -145,6 +163,8 @@ Có khi muốn ⭐ về nhà, phải cho một bạn đã về nhà rời đi m�
 Có trợ giúp
 Có vài ô cô chưa chắc.
 Cô bảo
+Cô chưa thấy đường từ chỗ này
+Cô chưa thấy đường từ chỗ này.
 Cô chọn giúp con
 Cô hô tên lượt, con xoay đúng lượt.
 Cô đã xoay lại mặt này
@@ -153,11 +173,15 @@ Cô đọc
 Cô đọc xong rồi!
 Công thức đưa bạn xuống tầng giữa.
 Cả chặng
+Cả khối ←
+Cả khối →
 Cấp độ chặng 1
 Cầm Rubik
 Cầm Rubik mặt trắng ở trên, mặt có tâm đã chọn hướng về phía mình.
 Cầm Rubik như hình
+Cầm màu vàng ở trên.
 Cầm như hình
+Cầm đúng chỗ rồi bấm Thần chú số 4 nhé.
 Cần cầm Rubik với mặt trắng ở trên hoặc dưới
 Cần cầm Rubik với mặt vàng ở trên hoặc dưới
 Cập nhật
@@ -190,6 +214,8 @@ Góc vàng về đúng nhà
 Góc về nhà
 Góc về đúng nhà khi nằm giữa ba tâm cùng màu với nó.
 Góc đúng nhà ở trên, bên phải, phía trước
+Góc đúng nhà ở trên-phải-trước
+Gạt hàng trên cho bạn ấy thành chữ T, quay cả khối cho chữ T ra trước, rồi chọn thần chú sang trái hay sang phải nhé.
 Gạt hàng trên cho các cánh trùng màu nhé!
 Gạt hàng trên cho các màu khớp nhau.
 Gạt hàng trên cho cánh hoa đứng ngay trên tâm cùng màu với nó.
@@ -197,7 +223,9 @@ Gạt hàng trên cho có 2 cánh trùng màu với tâm nhé!
 Gạt hàng trên cho màu các bạn khớp với tâm ở mặt bên.
 Gạt hàng trên cho màu mặt bên của viên trùng với ô giữa ngay dưới nó
 Gạt hàng trên tới khi màu các bạn khớp với tâm bên dưới.
+Gạt hàng trên và quay cả khối
 Gợi ý
+Hai cánh kề nhau thì để ở sau và bên phải, rồi bấm Thần chú số 5 nhé.
 Hai cánh trùng màu nằm đối nhau
 Hai cánh trùng màu ở sau và phải
 Hai lượt nhé!
@@ -239,6 +267,8 @@ Kiểm tra lại màu các viên cạnh.
 Kéo để xoay khối nhìn các mặt, chạm nhẹ để chọn.
 Làm 2 lần.
 Làm bài mới nhé!
+Làm bông hoa cúc, rồi thả từng cánh xuống đáy
+Làm cùng cô trên Rubik của con
 Làm lại
 Làm lần lượt từng bài.
 Làm thần chú 6 lần liền nhau, Rubik về y như lúc đầu.
@@ -246,6 +276,7 @@ Làm tiếp nhé!
 Làm xong
 Làm đủ cả chuỗi thì các tầng dưới lại y nguyên.
 Lát nữa xoay trả lại.
+Lên chữ thập là xong.
 Lên nhà!
 Lên tầng
 Lên, Trái, Xuống, Phải.
@@ -267,6 +298,7 @@ Lật thì ra, vào lại từ phía kia.
 Muốn học lại thì xáo trộn Rubik nhé.
 Muốn quay lại thì bấm Hoàn tác.
 Muốn sao lên tầng, xoay tầng có sao.
+Màu cần xem
 Màu của bạn chưa nằm cạnh tâm cùng màu.
 Màu nào của bạn phải nằm cạnh tâm cùng màu.
 Màu nào ở cạnh tâm cùng màu đó.
@@ -314,16 +346,19 @@ Nhà cần màu nào, bạn có màu ấy.
 Nhà góc cần viên góc.
 Nhà khác
 Nhà này cần bạn nào?
+Nhà tiếp theo
 Nhà trống
 Nhìn mặt trên, mặt trước và mặt bên phải nhé
 Nhìn từ phía sau
 Nhìn từ phía trước
 Như ảo thuật!
+Nhận hình, cầm đúng, Thần chú số 4
 Nhập dữ liệu học
 Nhập lại trạng thái
 Nhập màu
 Nhớ nhé
 Nhờ bố mẹ chạm vào từng ô để đổi màu nhé.
+Nâng cao
 Nên bạn 2 màu chỉ về nhà cạnh, bạn 3 màu chỉ về nhà góc.
 Nó làm lạc vài bạn một lúc rồi đưa về lại, nên các tầng dưới vẫn y nguyên.
 Nếu khó quá, bấm Chụp lại từ đầu.
@@ -369,12 +404,16 @@ Rubik đã xếp xong
 Rubik đã xếp xong rồi!
 Rubik đã xếp xong rồi.
 Rubik đúng sau bước này
+Rubik đủ màu.
 Rubik ảo
 Rubik ảo, chạm vào để chọn
+Rubik ảo, cách Cơ bản
 Rồi chạm dấu hỏi để xem nhé.
+Rồi gạt hàng trên cho mỗi cánh đứng trên tâm cùng màu, xoay mặt đó 2 lần để cánh chui xuống đáy.
 Rời tạm rồi về
 Sang trái
 Sao về nhà, bạn cũ ở nhà, mới là xong.
+Sau đó dùng Thần chú số 7 để quay màu vàng lên trên.
 So với ảnh, chạm vào ô để đổi màu.
 Solver lặp
 Sáu lần là về như cũ.
@@ -522,6 +561,7 @@ bạn ⭐ vào nhà nhưng bị lật
 bị lật!
 bố mẹ nhập
 chuỗi xoay không đạt mục tiêu —
+chấm, chữ L hay đường thẳng?
 chặng 1
 chặng 2
 chặng 3
@@ -562,6 +602,7 @@ khi đủ 4 góc, mọi thứ tự về chỗ.
 khác trạng thái dự kiến
 không tìm được đường lên cánh hoa
 không tìm được đường lên nhà
+không tạo được bài
 không tạo được ca bị lật
 không tạo được ca rời tạm
 không tạo được ca tầng chờ
@@ -589,9 +630,12 @@ thêm một cánh hoa!
 trên Rubik là các bạn chưa về nhà.
 trên thành dưới
 trắng
+trắng ở trên, Rubik thật hoặc ảo
 tìm cạnh tầng giữa
+tạo chữ thập trắng.
 và tâm
 vàng
+vàng ở trên
 về như cũ!
 về như cũ.
 xanh dương
@@ -647,6 +691,7 @@ xáo trộn cùng cô
 Đọc Thần chú số 1
 Đọc to thần chú khi xoay giúp bé nhớ nhanh hơn.
 Đổi cách cầm
+Đủ màu
 Đừng dừng lại và đừng xoay cả khối.
 đi – lên – về" đưa góc lên nhà mà chữ thập trắng vẫn y nguyên.
 đã có bạn
@@ -655,8 +700,10 @@ xáo trộn cùng cô
 đẩy cột bên phải lên trên
 đẩy cột bên trái lên trên
 để góc vuông ở phía sau bên trái, đọc Thần chú số 4 nhé!
+để nằm ngang.
 để đường thẳng nằm ngang, đọc Thần chú số 4 nhé!
 để ở sau và phải
+để ở sau, bên trái.
 đọc 1 lần rồi nhìn lại
 đọc Thần chú sang phải một lần để đẩy viên lên hàng trên.
 đọc Thần chú sang phải nhé!
@@ -681,6 +728,8 @@ xáo trộn cùng cô
 ⭐ đang ở tầng trên, mặt trước.
 ⭐ đi theo!
 ⭐ đứng yên.
+🌼 Bài 1
+🎉 Chữ thập trắng xong!
 🎉 Giỏi quá!
 🎉 Xong rồi!
 🎒 Túi mẹo
