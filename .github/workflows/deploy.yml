@@ -35,7 +35,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: public/voice
-          key: voice-v2-${{ hashFiles('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/gen-voice.py') }}
+          key: voice-v2-${{ hashFiles('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/voice-lesson.txt', 'scripts/gen-voice.py') }}
           restore-keys: voice-v2-
       - name: Thu giọng cô (edge-tts, lỗi thì app dùng giọng máy)
         continue-on-error: true

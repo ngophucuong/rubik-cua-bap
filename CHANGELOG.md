@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.5.1 – 21/12/2026
+- Thu sẵn giọng cô cho cả các câu trong bài học được ghép từ màu, số lượt, tên thần chú (192 đoạn, tests/voiceLesson.test.ts tự gom vào scripts/voice-lesson.txt). Trước đó khoảng 34% đoạn cô nói trong bài học còn dùng giọng máy; giờ là 0% (đo trên 30 khối xáo ngẫu nhiên).
+
 ## 2.5.0 – 21/12/2026
 Phần còn lại của tài liệu "Hướng dẫn giải Rubik 3x3 cho bé":
 - Bài nền tảng thêm 2 trò ở đầu: **"Cô bảo"** (cô hô tên lượt, bé bấm đúng nút) và **"Ảo thuật 6 lần"** (đọc Thần chú số 1 sáu lần, Rubik về như cũ; nút đúng tiếp theo sáng lên). Có câu mẹo vần cho cả hai.

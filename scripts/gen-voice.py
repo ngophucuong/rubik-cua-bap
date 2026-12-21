@@ -29,7 +29,7 @@ async def main():
     import edge_tts
     os.makedirs(OUT, exist_ok=True)
     lines = []
-    for f in ('scripts/voice-lines.txt', 'scripts/voice-extra.txt'):
+    for f in ('scripts/voice-lines.txt', 'scripts/voice-extra.txt', 'scripts/voice-lesson.txt'):
         if os.path.exists(f):
             lines += [l.strip() for l in open(f, encoding='utf-8') if l.strip()]
     index, todo = {}, []
