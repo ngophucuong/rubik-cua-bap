@@ -607,3 +607,7 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .customp .cpad { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
 @media (max-width: 640px) { .customp .cstep .mvicon { width: 26px; height: 26px; } .customp .cstep small { display: none; } .customp .cpad .padbtn .mvicon { width: 34px; height: 34px; } }
 .ccell.set { border: 3px solid var(--orange); border-style: solid; box-shadow: 0 0 0 2px #fff inset; }
+.qrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.qbtn { flex: 1 1 0; min-width: 72px; min-height: 76px; border-radius: 18px; background: #fff; border: 3px solid #D5DAE3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; font-weight: 900; color: var(--ink); }
+.qbtn.on { border-color: var(--orange); background: #FFF1E6; }
+.cswatch.big { width: 64px; height: 64px; border-radius: 16px; }

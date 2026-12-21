@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.10.1 – 21/12/2026
+- Bài tập tuỳ biến dễ cho bé hơn, theo quy ước mặt trên là TRẮNG: 1) chọn bài Chữ thập trắng (viên cạnh) hay Kín mặt trắng (viên góc); 2) chọn tâm hướng vào con; 3) chọn nhà 🏠 trước (4 nhà); 4) chạm ô màu trắng của bạn đó trên mặt trải phẳng. Cách chọn viên bất kỳ vẫn còn ở nút "Bố mẹ: chọn viên bất kỳ".
+
 ## 2.10.0 – 21/12/2026
 - **Bài tập tuỳ biến (bố mẹ đặt)**, ô 🎯 cuối danh sách Bài tập. Bố mẹ chọn 4 bước: màu tâm trên, màu tâm hướng vào mình, viên cần đưa về nhà (20 viên), rồi chạm trên mặt trải phẳng ô đang có màu đầu của viên. App tìm đường ngắn nhất (từng 1/4 vòng, không dùng mặt sau) đưa viên đó về đúng nhà. Bé bấm theo trên Rubik ảo hoặc xoay Rubik thật; có 💡 Gợi ý và ▶ Cô làm mẫu.
 - Vì chỉ biết các tâm và viên đó, các ô khác vẽ xám, và cô nhắc là các viên khác có thể xê dịch.

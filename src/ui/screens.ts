@@ -37,7 +37,7 @@ import { exportData, importData, load, log, resetData, save, setCube, stageProgr
 import { say } from '../voice';
 import { captureScreen } from './capture';
 import { spellPracticeScreen } from './spellPractice';
-import { customPlayScreen, customSetupScreen, type CustomSetup } from './custom';
+import { customPlayScreen, customQuickScreen, customSetupScreen, type CustomSetup } from './custom';
 import { makeStageStart } from '../core/spellPractice';
 import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
@@ -539,8 +539,13 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
 /** Bài tập tuỳ biến: bố mẹ đặt bài, xong thì quay lại màn đặt với lựa chọn cũ. */
 function openCustom(init?: CustomSetup) {
   const back = () => show(practiceScreen());
-  const open = (st: CustomSetup) => show(customPlayScreen(st, () => openCustom({ up: st.up, front: st.front })));
-  show(customSetupScreen(back, open, init));
+  const open = (st: CustomSetup) => show(customPlayScreen(st, () => (st.kind ? openCustom({ up: 'W', front: st.front, kind: st.kind }) : openCustomFull({ up: st.up, front: st.front }))));
+  show(customQuickScreen(back, open, () => openCustomFull(), init));
+}
+/** Cách đặt đầy đủ cho bố mẹ: mặt trên bất kỳ, viên bất kỳ. */
+function openCustomFull(init?: CustomSetup) {
+  const open = (st: CustomSetup) => show(customPlayScreen({ ...st, kind: undefined }, () => openCustomFull({ up: st.up, front: st.front })));
+  show(customSetupScreen(() => openCustom(), open, init));
 }
 
 /** Bài 1 và 3–6: chọn chơi trên Rubik ảo (luôn mở) hay làm cùng cô trên Rubik thật. */

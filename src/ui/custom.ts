@@ -22,7 +22,7 @@ const names = (cs: Color[]) => cs.map((c) => COLOR_NAME[c]).join(' – ');
 const FACE_NAME: Record<FaceName, string> = { U: 'Trên', F: 'Trước', R: 'Phải', B: 'Sau', L: 'Trái', D: 'Dưới' };
 const CENTERS = [4, 13, 22, 31, 40, 49];
 
-export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number }
+export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number; kind?: 'edge' | 'corner' }
 
 /** Màn đặt bài: 4 bước, mỗi bước chạm một lần. */
 export function customSetupScreen(onBack: () => void, open: (s: CustomSetup) => void, init: CustomSetup = { up: 'W', front: 'R' }): Screen {
@@ -166,4 +166,87 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
   render();
   say(`Đưa viên ${names(colors)} về ${homeText}. Đường ngắn nhất có ${plan0.length} lượt.`, true);
   return { el: root, dispose: () => view.dispose() };
+}
+
+
+/** Mặt trải phẳng: tâm có màu, ô của viên đã đặt có màu; chỉ chạm được ô đúng loại viên. */
+function netOf(base: CubeState, colors: Color[] | undefined, placed: CubeState | undefined, onPick: (i: number) => void) {
+  const pieceCells = placed && colors ? new Map([...findPiece(placed, colors)!.faceletOf].map(([c, i]) => [i, c])) : new Map<number, Color>();
+  const face = (f: FaceName) => h('div', { class: 'cface' },
+    ...FACELETS.filter((x) => x.face === f).map((x) => {
+      const isC = CENTERS.includes(x.index);
+      const col = isC ? base[x.index] : pieceCells.get(x.index);
+      const can = !!colors && !isC && kindAt(x.index) === (colors.length === 2 ? 'edge' : 'corner');
+      return h('button', {
+        class: 'ccell' + (can ? ' can' : '') + (!isC && col ? ' set' : ''),
+        style: col ? `background:${COLOR_CSS[col]}` : '',
+        disabled: can ? undefined : true,
+        'aria-label': `Mặt ${FACE_NAME[f]}, hàng ${x.row + 1}, cột ${x.col + 1}`,
+        on: { click: () => onPick(x.index) },
+      });
+    }),
+    h('small', {}, FACE_NAME[f]),
+  );
+  return h('div', { class: 'cnet' },
+    h('span'), face('U'), h('span'), h('span'),
+    face('L'), face('F'), face('R'), face('B'),
+    h('span'), face('D'), h('span'), h('span'),
+  );
+}
+
+/**
+ * Cách đặt bài cho bé (anh Cường 21/12): quy ước mặt trên là TRẮNG. Bé chọn bài (chữ thập: viên cạnh; kín mặt: viên góc),
+ * chọn tâm hướng vào mình, chọn NHÀ trước (bạn trắng nào), rồi chạm chỗ màu trắng của bạn ấy đang nằm.
+ */
+export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => void, onFull: () => void, init: CustomSetup = { up: 'W', front: 'R', kind: 'edge' }): Screen {
+  const st: CustomSetup = { ...init, up: 'W', kind: init.kind ?? 'edge' };
+  const root = h('div', { class: 'screen' });
+  const SIDES: Color[] = ['R', 'B', 'O', 'G']; // theo vòng: trước → phải → sau → trái (khi trắng ở trên)
+  function render() {
+    clear(root);
+    const base = baseState('W', st.front);
+    // các tâm bên theo thứ tự trước, phải, sau, trái của khối này
+    const ring = [base[22], base[13], base[49], base[40]] as Color[];
+    const homes: Color[][] = st.kind === 'edge' ? ring.map((c) => ['W', c]) : ring.map((c, k) => ['W', c, ring[(k + 1) % 4]]);
+    const placed = st.colors && st.facelet !== undefined ? placePiece(base, st.colors, st.facelet) : undefined;
+    const big = (on: boolean, click: () => void, label: string, ...kids: (Node | string)[]) =>
+      h('button', { class: 'qbtn' + (on ? ' on' : ''), 'aria-label': label, 'aria-pressed': String(on), on: { click } }, ...kids);
+    root.append(
+      topBar('Bài tập tuỳ biến', onBack),
+      h('div', { class: 'col scroll csetup' },
+        teacher('Mặt trắng ở trên nhé!', 'Cầm Rubik cho tâm trắng nằm trên cùng.', false),
+        h('div', { class: 'card' },
+          h('b', {}, '1. Bài nào?'),
+          h('div', { class: 'qrow' },
+            big(st.kind === 'edge', () => { st.kind = 'edge'; st.colors = undefined; st.facelet = undefined; render(); say('Chữ thập trắng: đưa bạn cạnh trắng về nhà.', true); }, 'Chữ thập trắng', pieceIcon(['W', 'R'], 52), h('span', {}, 'Chữ thập trắng')),
+            big(st.kind === 'corner', () => { st.kind = 'corner'; st.colors = undefined; st.facelet = undefined; render(); say('Kín mặt trắng: đưa bạn góc trắng về nhà.', true); }, 'Kín mặt trắng', pieceIcon(['W', 'R', 'B'], 52), h('span', {}, 'Kín mặt trắng')),
+          ),
+          h('b', {}, '2. Tâm nào hướng vào con?'),
+          h('div', { class: 'qrow' }, ...SIDES.map((c) => h('button', {
+            class: 'cswatch big' + (st.front === c ? ' on' : ''), style: `background:${COLOR_CSS[c]}`, 'aria-label': `Tâm ${COLOR_NAME[c]} hướng vào con`,
+            on: { click: () => { st.front = c; st.colors = undefined; st.facelet = undefined; render(); say(`Tâm ${COLOR_NAME[c]} hướng vào con`, true); } },
+          }))),
+        ),
+        h('div', { class: 'card' },
+          h('b', {}, '3. Chọn nhà 🏠'),
+          h('div', { class: 'qrow' }, ...homes.map((cs) => big(!!st.colors && st.colors.join() === cs.join(), () => {
+            st.colors = cs; st.facelet = undefined; render();
+            say(`Nhà của bạn ${names(cs)}. Giờ con tìm bạn ${names(cs)} trên Rubik, rồi chạm vào ô màu trắng của bạn ấy.`, true);
+          }, `Nhà của bạn ${names(cs)}`, pieceIcon(cs, 52, 'home')))),
+        ),
+        st.colors
+          ? h('div', { class: 'card' },
+              h('b', {}, `4. Bạn ${names(st.colors)} ⭐ đang ở đâu? Chạm ô màu trắng của bạn ấy`),
+              netOf(base, st.colors, placed, (i) => { st.facelet = i; render(); say('Đúng chỗ đó chưa? Đúng thì bấm Bắt đầu.', true); }),
+            )
+          : null,
+        h('button', { class: 'big', disabled: placed ? undefined : true, on: { click: () => open(st) } },
+          icon('play'), placed ? (atHome(placed, st.colors!) ? 'Bạn ấy đã ở nhà rồi' : 'Bắt đầu') : 'Chọn đủ 4 bước'),
+        h('button', { class: 'pill outline', on: { click: onFull } }, 'Bố mẹ: chọn viên bất kỳ, mặt trên bất kỳ'),
+      ),
+    );
+  }
+  render();
+  say('Mặt trắng ở trên. Con chọn bài, chọn tâm hướng vào con, chọn nhà, rồi chạm chỗ bạn ấy đang nằm.', true);
+  return { el: root };
 }
