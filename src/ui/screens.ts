@@ -40,7 +40,7 @@ import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
 import { TIPS, tipsListScreen } from './tips';
 import { memoBagScreen, memoCard } from './memos';
-import { celebrate, holdBadge, pieceIcon, swatch, teacher, topBar } from './components';
+import { celebrate, explainOnTap, holdBadge, pieceIcon, swatch, teacher, topBar } from './components';
 import { clear, h } from './dom';
 import { colorEditor } from './editor';
 import { parentGate } from './gates';
@@ -557,8 +557,12 @@ function nextGoalScreen(doneGoal: number): Screen {
 // Chọn nhà – tìm bạn (PRD 8, 9 + yêu cầu của bố: chọn NHÀ trước, rồi tìm NGÔI SAO)
 // ---------------------------------------------------------------------------
 
-export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone?: () => void): Screen {
-  let s: CubeState = load().cube.state;
+/**
+ * virt: đang làm trên Rubik ảo (khối ảo đã khác Rubik thật) — bé đưa lần lượt từng bạn về nhà trên chính khối đó
+ * cho tới khi đủ chữ thập / đủ 4 góc.
+ */
+export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone?: () => void, virt?: CubeState): Screen {
+  let s: CubeState = virt ?? load().cube.state;
   const root = h('div', { class: 'screen' });
   const gl = h('div', { class: 'gl' });
   const view = new CubeView(gl, s);
@@ -613,6 +617,16 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
   }
 
   const pieces = () => (kind === 'edge' ? crossEdges(s) : whiteCorners(s));
+  function progressHomes() {
+    const all = pieces();
+    const n = all.filter((p) => pieceHome(s, p)).length;
+    const el = h('div', { class: 'card homesbar', role: 'img', 'aria-label': `Đã có ${n} trên ${all.length} bạn về nhà` },
+      ...all.map((p) => h('span', { class: 'hb' + (pieceHome(s, p) ? ' on' : '') }, pieceHome(s, p) ? pieceIcon(p, 34) : pieceIcon(p, 34, 'home'), pieceHome(s, p) ? h('span', { class: 'okmark' }, icon('check')) : null)),
+      h('span', { class: 'hbn' }, `${n}/${all.length}`),
+    );
+    explainOnTap(el, () => (n ? `Đã có ${n} bạn về nhà. Còn ${all.length - n} nhà trống nữa.` : `Có ${all.length} nhà trống. Con đưa từng bạn về nhà nhé.`));
+    return el;
+  }
   const sameSet = (a: Color[], b: Color[]) => [...a].sort().join('') === [...b].sort().join('');
 
   function needFlip() {
@@ -622,23 +636,25 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
   function render() {
     clear(root);
     clear(side);
-    root.append(topBar(kind === 'edge' ? 'Chữ thập trắng: chọn nhà, tìm bạn' : 'Mặt trắng: chọn nhà, tìm bạn', () => back(), h('button', { class: 'pill', on: { click: recapture } }, icon('camera'), h('span', {}, 'Chụp lại'))), h('div', { class: 'split' }, stage3d, side));
+    root.append(topBar((virt ? '🎮 ' : '') + (kind === 'edge' ? 'Chữ thập trắng: chọn nhà, tìm bạn' : 'Mặt trắng: chọn nhà, tìm bạn'), () => back(), virt ? null : h('button', { class: 'pill', on: { click: recapture } }, icon('camera'), h('span', {}, 'Chụp lại'))), h('div', { class: 'split' }, stage3d, side));
     view.setState(s);
     view.showArrow(undefined);
     view.onPick = undefined;
     view.setGreyOut(load().settings.fullColor !== true);
 
     if (needFlip()) {
-      side.append(teacher('Lật Rubik để mặt trắng lên trên nhé!'), h('button', { class: 'big', on: { click: () => { s = applyAlg(s, 'z2'); setCube(s); render(); } } }, icon('flip'), 'Con lật rồi'));
+      side.append(teacher('Lật Rubik để mặt trắng lên trên nhé!'), h('button', { class: 'big', on: { click: () => { s = applyAlg(s, 'z2'); if (!virt) setCube(s); render(); } } }, icon('flip'), 'Con lật rồi'));
       view.setMarks({});
       return;
     }
     const left = pieces().filter((p) => !pieceHome(s, p));
     if (!left.length) {
       view.setMarks({});
-      celebrate(kind === 'edge' ? 'Chữ thập trắng xong rồi!' : 'Mặt trắng xong rồi!', 3, onDone ?? back);
+      celebrate(kind === 'edge' ? 'Chữ thập trắng xong rồi!' : 'Mặt trắng xong rồi!', 3, virt ? back : onDone ?? back);
       return;
     }
+    // thanh tiến độ: 4 nhà, nhà nào đã có bạn thì hiện bạn và dấu ✓
+    side.append(progressHomes());
 
     // BƯỚC 1: chọn nhà
     if (!home) {
@@ -729,7 +745,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
         h('div', { class: 'verdict ok' }, h('div', { class: 'row' }, icon('check'), h('span', { class: 'title' }, 'Đúng bạn rồi! Đường nào về nhà?')), compareRow(home, picked)),
         memoCard('chonnha', false),
         h('button', { class: 'big', on: { click: () => openVirtual(routes[0].moves) } }, h('span', { 'aria-hidden': 'true' }, '🎮'), 'Con tự xoay Rubik ảo'),
-        h('button', { class: 'pill outline', on: { click: () => { showRoutes = true; render(); } } }, icon('eye'), 'Xem đường cô chỉ'),
+        ...(virt ? [] : [h('button', { class: 'pill outline', on: { click: () => { showRoutes = true; render(); } } }, icon('eye'), 'Xem đường cô chỉ')]),
       );
       say('Đúng bạn rồi! Con tự xoay Rubik ảo để tìm đường về nhà nhé!');
       return;
@@ -812,8 +828,11 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
       target,
       group: pieces(),
       pathFor: (st, p) => (kind === 'edge' ? crossEdgePaths(st, p, 1)[0]?.moves ?? [] : cornerPath(st, p)),
-      onBack: () => show(homeFindScreen(kind, back, onDone)),
+      onBack: () => show(homeFindScreen(kind, back, onDone, virt)),
       onReal: () => go(realMoves),
+      hideReal: !!virt,
+      onNext: (st) => show(homeFindScreen(kind, back, onDone, st)),
+      nextLabel: pieces().filter((p) => !pieceHome(s, p)).length <= 1 ? 'Xong!' : 'Nhà tiếp theo',
     }));
   }
 

@@ -512,3 +512,10 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .tool.hot { animation: toolpulse 1.2s ease-in-out infinite; }
 .tipdots .dot.memo { background: #FFE08A; }
 .tipdots .dot.memo.on { background: #FFC21A; }
+
+/* thanh tiến độ 4 nhà (bài Chọn nhà, tìm bạn) */
+.homesbar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px; flex: 0 0 auto; }
+.homesbar .hb { position: relative; opacity: .55; }
+.homesbar .hb.on { opacity: 1; }
+.homesbar .hb .okmark { position: absolute; right: -4px; bottom: -4px; transform: scale(.75); }
+.homesbar .hbn { font-weight: 900; font-size: 18px; margin-left: 4px; }

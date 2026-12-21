@@ -33,6 +33,11 @@ export interface VirtualOpts {
   realLabel?: string;
   /** gọi một lần khi cô xác nhận xong */
   onWin?: () => void;
+  /** làm tiếp nhà khác trên chính khối ảo này (nhận trạng thái hiện tại) */
+  onNext?: (state: CubeState) => void;
+  nextLabel?: string;
+  /** ẩn nút Rubik thật (khi khối ảo đã khác Rubik thật) */
+  hideReal?: boolean;
   /** mẹo cần nhớ của bài (nút 💡) */
   memo?: string;
 }
@@ -129,7 +134,8 @@ export function virtualHomeScreen(o: VirtualOpts): Screen {
           w ? h('div', { class: 'row' },
             h('button', { class: 'tool grow', on: { click: () => replay() } }, icon('play'), h('span', { class: 'padlbl' }, 'Xem lại')),
             h('button', { class: 'tool grow', on: { click: () => { replayToken++; review = undefined; cube = o.start; history = []; moves = []; render(); } } }, icon('replay'), h('span', { class: 'padlbl' }, 'Làm lại')),
-            h('button', { class: 'tool grow hot', on: { click: () => o.onReal() } }, icon('route'), h('span', { class: 'padlbl' }, o.realLabel ?? 'Rubik thật')),
+            o.hideReal ? null : h('button', { class: 'tool grow' + (o.onNext ? '' : ' hot'), on: { click: () => o.onReal() } }, icon('route'), h('span', { class: 'padlbl' }, o.realLabel ?? 'Rubik thật')),
+            o.onNext ? h('button', { class: 'tool grow hot', on: { click: () => o.onNext!(cube) } }, icon('home'), h('span', { class: 'padlbl' }, o.nextLabel ?? 'Nhà tiếp theo')) : null,
           ) : null,
         ),
       ),
@@ -169,7 +175,7 @@ export function virtualHomeScreen(o: VirtualOpts): Screen {
     return 'Chưa xong: có bạn rời nhà chưa về';
   }
   function verdictSub(r: Review, n: number) {
-    if (r.won) return n <= best ? 'Giờ làm trên Rubik thật nhé!' : `Con làm ${n} lượt, đường của cô ${best} lượt.`;
+    if (r.won) return n <= best ? (o.onNext ? 'Bấm Nhà tiếp theo để đưa bạn khác về nhà nhé!' : 'Giờ làm trên Rubik thật nhé!') : `Con làm ${n} lượt, đường của cô ${best} lượt.`;
     return `Còn khoảng ${r.remaining} lượt nữa. Bấm ▶ Xem lại để xem từng lượt.`;
   }
   function verdictSay(r: Review, n: number) {

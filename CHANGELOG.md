@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.6.1 – 21/12/2026
+- Bài tập "Chọn nhà, tìm bạn" (chữ thập trắng và góc trắng) trên Rubik ảo: đưa xong một bạn thì bấm "Nhà tiếp theo", làm tiếp trên chính khối ảo đó cho tới đủ 4 bạn. Có thanh tiến độ 4 nhà (chạm để nghe).
+
 ## 2.6.0 – 21/12/2026
 - **Ghép giọng thu sẵn cho mọi câu có chỗ thay đổi** (số lượt, tên màu, tên bạn, tên bài): câu không có file trọn thì ghép từ các mảnh thu sẵn (phần tĩnh của mọi chuỗi trong mã, số 0–100, tên màu), chọn ít mảnh nhất. Chỉ khi có từ không mảnh nào phủ được mới dùng giọng máy. Mảnh được cắt bớt khoảng lặng đầu/cuối cho liền mạch.
 - Sửa lỗi: từ 2.4.0 bước thu giọng trên GitHub dừng giữa chừng (vướng thư mục file nghe thử) nên danh sách giọng không được cập nhật; các câu mới của 2.4.0–2.5.1 vẫn đọc bằng giọng máy. Đã bỏ thư mục nghe thử và sửa bước dọn file.
