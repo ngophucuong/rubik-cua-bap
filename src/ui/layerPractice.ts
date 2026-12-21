@@ -25,7 +25,7 @@ function faceletsAt(p: Vec3): number[] {
 const names = (cs: Color[]) => cs.map((c) => COLOR_NAME[c]).join(' – ');
 
 export function layerPracticeScreen(onBack: () => void): Screen {
-  const root = h('div', { class: 'screen' });
+  const root = h('div', { class: 'screen play' });
   const gl = h('div', { class: 'gl' });
   let kind: 'edge' | 'corner' = 'edge';
   let level: 1 | 2 = 1;
@@ -34,6 +34,7 @@ export function layerPracticeScreen(onBack: () => void): Screen {
   const view = new CubeView(gl, cube);
   view.greyOut = true;
   view.autoTurn = false;
+  view.setFit(2.7);
   let history: CubeState[] = [];
   let busy = false;
   let won = false;
@@ -64,7 +65,7 @@ export function layerPracticeScreen(onBack: () => void): Screen {
 
   /** Thẻ mục tiêu bằng hình: ⭐ [màu bạn] ➜ 🏠 [màu các tâm] (hoặc ➜ Tầng N) */
   const goalCard = () =>
-    h('div', { class: 'card goal', role: 'img', 'aria-label': task.home ? `Đưa bạn ${names(task.colors)} về nhà giữa tâm ${task.colors.map((c) => COLOR_NAME[c]).join(' và tâm ')}` : `Đưa bạn ${names(task.colors)} lên tầng ${task.target}` },
+    h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': task.home ? `Đưa bạn ${names(task.colors)} về nhà giữa tâm ${task.colors.map((c) => COLOR_NAME[c]).join(' và tâm ')}` : `Đưa bạn ${names(task.colors)} lên tầng ${task.target}` },
       h('span', { class: 'gpart' }, icon('star'), pieceIcon(task.colors, 48)),
       h('span', { class: 'eq', 'aria-hidden': 'true' }, '➜'),
       task.home
@@ -111,20 +112,19 @@ export function layerPracticeScreen(onBack: () => void): Screen {
         h('button', { class: 'chip' + (level === 2 ? ' on' : ''), on: { click: () => { level = 2; newTask(); } } }, '2 lượt 🏠'),
       ),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d layer3d', 'aria-label': 'Rubik 3D' }, gl, legend),
+        h('section', { class: 'stage3d layer3d', 'aria-label': 'Rubik 3D' }, gl, legend, goalCard()),
         h('div', { class: 'col' },
           won
             ? teacher(history.length <= task.best ? '🎉 Giỏi quá! Đúng đường ngắn nhất!' : `🎉 Xong rồi! Con làm ${history.length} lượt.`, history.length <= task.best ? 'Làm bài mới nhé!' : `Đường ngắn nhất chỉ cần ${task.best} lượt. Thử lại nhé!`, false)
             : flipped
               ? teacher('Đúng ô nhà, nhưng bạn bị lật!', 'Màu của bạn chưa nằm cạnh tâm cùng màu. Hoàn tác rồi thử đường khác nhé.', false)
               : teacher(goalText, `Ngôi sao đang ở tầng ${cur}. Bấm một lượt xoay để xem ngôi sao đi đâu. (${history.length} lượt)`, false),
-          goalCard(),
           pad,
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; won = false; hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
             h('button', { class: 'tool grow', disabled: won ? true : undefined, on: { click: () => { hint = hintMove(task, cube); render(); say('Thử lượt có mũi tên nhé!', true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
+            h('button', { class: 'tool grow' + (won ? ' hot' : ''), on: { click: newTask } }, icon('shuffle'), h('span', { class: 'padlbl' }, 'Bài mới')),
           ),
-          h('button', { class: 'big' + (won ? '' : ' outline'), on: { click: newTask } }, icon('shuffle'), 'Bài mới'),
         ),
       ),
     );

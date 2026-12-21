@@ -388,6 +388,13 @@ export class CubeView {
     this.finishAnim(false);
   }
 
+  /** bán kính cần vừa khung (khối + mũi tên). Màn chơi chỉ có mũi tên trên mặt nên dùng nhỏ hơn để khối to hơn. */
+  private fit = 3.0;
+  setFit(r: number) {
+    this.fit = r;
+    this.resize();
+  }
+
   private resize() {
     const w = this.host.clientWidth || 1;
     const h = this.host.clientHeight || 1;
@@ -398,7 +405,7 @@ export class CubeView {
     // Khối (bán kính 2.6) cộng mũi tên (tới 2.9) phải vừa cả chiều ngang lẫn chiều dọc.
     const vHalf = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
-    this.camDist = 3.0 / Math.sin(Math.min(vHalf, hHalf));
+    this.camDist = this.fit / Math.sin(Math.min(vHalf, hHalf));
     this.controls.minDistance = this.controls.maxDistance = this.camDist;
     this.camera.position.setLength(this.camDist);
   }

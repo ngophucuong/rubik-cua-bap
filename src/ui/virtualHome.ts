@@ -31,11 +31,12 @@ export interface VirtualOpts {
 }
 
 export function virtualHomeScreen(o: VirtualOpts): Screen {
-  const root = h('div', { class: 'screen' });
+  const root = h('div', { class: 'screen play' });
   const gl = h('div', { class: 'gl' });
   const view = new CubeView(gl, o.start);
   view.greyOut = true;
   view.autoTurn = false;
+  view.setFit(2.7);
   const doneAtStart = o.group.filter((p) => p.join() !== o.target.join() && pieceHome(o.start, p));
   const hz = makeHinter(o.start, o.target, o.group, o.pathFor);
   const best = hz.best;
@@ -78,26 +79,24 @@ export function virtualHomeScreen(o: VirtualOpts): Screen {
     const w = won(cube);
     const kicked = out(cube);
     const pad = movePad({ hint, disabled: w, onTurn: turn });
-    const goal = h('div', { class: 'card goal', role: 'img', 'aria-label': `Đưa bạn ${names(o.target)} về nhà giữa tâm ${o.target.map((c) => COLOR_NAME[c]).join(' và tâm ')}` },
+    const goal = h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Đưa bạn ${names(o.target)} về nhà giữa tâm ${o.target.map((c) => COLOR_NAME[c]).join(' và tâm ')}` },
       h('span', { class: 'gpart' }, icon('star'), pieceIcon(o.target, 48)),
       h('span', { class: 'eq', 'aria-hidden': 'true' }, '➜'),
       h('span', { class: 'gpart' }, pieceIcon(o.target, 48, 'home')),
     );
     const kickedRow = kicked.length
-      ? h('div', { class: 'card kicked', role: 'img', 'aria-label': 'Bạn bị đẩy ra khỏi nhà' },
+      ? h('div', { class: 'card kicked ov-kick', role: 'img', 'aria-label': 'Bạn bị đẩy ra khỏi nhà' },
           h('span', { class: 'kickout', 'aria-hidden': 'true' }, '⚠️', icon('home'), h('span', { class: 'out' }, '↗')),
           ...kicked.map((p) => pieceIcon(p, 44)))
       : null;
     root.append(
       topBar(o.title, () => o.onBack()),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl),
-        h('div', { class: 'col scroll' },
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik ảo' }, gl, goal, kickedRow),
+        h('div', { class: 'col' },
           w
             ? teacher(n <= best ? '🎉 Đúng đường ngắn nhất!' : `🎉 Bạn về nhà rồi! (${n} lượt)`, n <= best ? 'Giờ làm trên Rubik thật nhé!' : `Đường của cô chỉ ${best} lượt. Thử lại xem!`, false)
             : teacher('Con tự xoay Rubik ảo nhé!', `Đưa ⭐ về 🏠, giữ các bạn đã về nhà. (${n} lượt, cô làm ${best} lượt)`, false),
-          goal,
-          kickedRow,
           pad,
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: n && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; moves.pop(); hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),

@@ -735,7 +735,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
     const target = home!;
     const start = s;
     show(virtualHomeScreen({
-      title: `Rubik ảo: đưa ${friendName(target)} về nhà`,
+      title: "Rubik ảo",
       start,
       target,
       group: pieces(),

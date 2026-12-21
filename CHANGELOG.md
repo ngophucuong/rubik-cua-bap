@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.1.5 – 21/12/2026
+- Màn chơi (Rubik ảo, Lên tầng) vừa khít một màn hình trên iPhone và iPad, không phải cuộn: khối 3D chiếm phần còn lại, 12 nút xoay 4 cột × 3 hàng, hàng công cụ luôn ở đáy. Thẻ mục tiêu (⭐ viên ➜ 🏠) và thẻ ⚠️ bị đẩy ra nằm gọn ở góc trên khung 3D. Khối to hơn (khung chỉ chừa chỗ cho mũi tên trên mặt).
+- Điện thoại: chữ dưới nút xoay ẩn (chỉ còn hình), lời cô một dòng, cột tầng của bài Lên tầng nằm ngang dưới khối. "Bài mới" thành nút trong hàng công cụ (nhấp nháy cam khi làm xong).
+- Đã đo bằng script: nút cuối cùng nằm trong màn hình ở iPhone SE (375×548), iPhone 15 (393×660), iPhone Pro Max (430×740), iPad mini dọc/ngang, iPad ngang.
+
 ## 2.1.4 – 21/12/2026
 Cho bé chưa đọc thạo chữ:
 - Bàn xoay bằng hình (Rubik ảo và bài Lên tầng): mỗi nút là mặt trước Rubik 3×3 nhìn từ phía trước, cột/hàng/mặt sẽ xoay tô tím, mũi tên cam to chỉ chiều. Mặt sau: lưới tím phía sau khung nét đứt. Chữ chỉ còn nhỏ bên dưới cho bố mẹ. Chiều mũi tên lấy từ cùng nhãn đã kiểm chứng nên khớp với hoạt hình 3D. Bấm nút thì cô đọc tên lượt (nếu bật tiếng).

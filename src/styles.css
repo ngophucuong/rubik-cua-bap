@@ -374,3 +374,69 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 @media (max-width: 640px) { .padbtn .mvicon { width: 48px; height: 48px; } .padlbl { font-size: 10px; } }
 .piece3d { display: block; flex-shrink: 0; }
 .choice .piece3d { margin-top: 2px; }
+
+/* Màn chơi (Rubik ảo, Lên tầng): vừa khít một màn hình, không phải cuộn, khối 3D chiếm phần còn lại */
+.screen.play { height: 100dvh; overflow: hidden; gap: 8px; }
+.play .top { min-height: 52px; }
+.play .top h1 { font-size: clamp(18px, 3vmin, 26px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.play .split { flex: 1; min-height: 0; }
+.play .split > .col { gap: 8px; overflow: hidden; }
+.play .stage3d { border-radius: 26px; }
+.play .stage3d .gl { margin: 62px 0 10px; }
+.play .layer3d .gl { margin: 62px 0 10px 92px; }
+.play .stage3d .ov-goal { position: absolute; top: 8px; left: 8px; margin: 0; padding: 4px 12px; background: #F3F6FC; border-radius: 999px; box-shadow: none; white-space: nowrap; }
+.play .stage3d .ov-goal .piece3d { width: 40px; height: 40px; }
+.play .stage3d .ov-goal .ic { width: 24px; height: 24px; }
+.play .stage3d .ov-goal .eq { font-size: 20px; }
+.play .stage3d .ov-goal { gap: 4px; }
+.play .stage3d .ov-kick .kickout { font-size: 18px; }
+.play .stage3d .ov-kick .kickout .ic { width: 20px; height: 20px; }
+.play .stage3d .ov-kick { position: absolute; top: 8px; right: 8px; gap: 4px; margin: 0; padding: 4px 12px; border-radius: 999px; white-space: nowrap; flex-wrap: nowrap; }
+.play .stage3d .ov-kick .piece3d { width: 34px; height: 34px; }
+.play .stage3d .gl { margin-top: 56px; }
+.play .teacher p { font-size: clamp(17px, 2.6vmin, 24px); }
+.play .tool { min-height: 52px; }
+.play .big { min-height: 56px; font-size: 20px; }
+@media (max-aspect-ratio: 1/1) {
+  .play .split { display: flex; flex-direction: column; overflow: hidden; }
+  .play .split > .stage3d { flex: 1 1 auto; height: auto; min-height: 30vh; }
+  .play .split > .col { flex: 0 0 auto; }
+}
+@media (max-width: 640px) {
+  .play .teacher .face { width: 40px; height: 40px; font-size: 14px; }
+  .play .teacher .sub { display: none; }
+  .play .teacher .round { width: 44px; height: 44px; min-height: 44px; }
+  .play .card { padding: 8px 10px; }
+  .play .pad { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .play .padbtn { min-height: 52px; padding: 3px; border-radius: 14px; }
+  .play .padbtn .mvicon { width: 40px; height: 40px; }
+  .play .padlbl { display: none; }
+  .play .tool { min-height: 46px; flex-direction: row; gap: 6px; }
+  .play .tool .ic { width: 24px; height: 24px; }
+  .play .tool .bulb { font-size: 22px; }
+  .play .tool .padlbl { display: inline; font-size: 13px; }
+  .play .lchips .chip { min-height: 38px; }
+  .play .legend .lrow { padding: 5px 8px; font-size: 12px; }
+  .play .layer3d .gl { margin-left: 74px; }
+}
+.tool.hot { background: var(--orange); border-color: var(--orange-dark); color: #fff; animation: qpulse 1.2s ease-in-out infinite; }
+.tool.hot .padlbl { color: #fff; }
+.play .layer3d .ov-goal { left: 50%; transform: translateX(-50%); }
+@media (max-width: 640px) {
+  .play .legend { top: auto; bottom: 8px; left: 8px; right: 8px; transform: none; flex-direction: row; justify-content: center; gap: 6px; }
+  .play .layer3d .gl { margin: 56px 0 44px 0; }
+}
+@media (max-width: 640px) {
+  .play .padbtn { min-height: clamp(40px, 7.4vh, 56px); }
+  .play .padbtn .mvicon { width: clamp(30px, 5.6vh, 42px); height: clamp(30px, 5.6vh, 42px); }
+  .play .tool { min-height: clamp(40px, 6.6vh, 50px); }
+  .play .teacher { padding: 6px 10px; }
+  .play .teacher p { font-size: 16px; }
+  .play .teacher .round { width: 40px; height: 40px; min-height: 40px; }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  .play .teacher .face { display: none; }
+  .play .top { min-height: 44px; }
+  .play .top .round { width: 44px; height: 44px; min-height: 44px; }
+  .play .lchips .chip { min-height: 34px; font-size: 14px; }
+}
