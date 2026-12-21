@@ -83,6 +83,7 @@ export function moveWhy(s: CubeState, step: PlanStep, m: Move): MoveWhy {
   const t = step.target;
   if (!t) {
     const spell = step.say.match(/Thần chú (số \d|sang (trái|phải))/)?.[0] ?? 'công thức';
+    if (step.stage === 7) return { kind: 'formula', text: `Một phần của ${spell}. Hai tầng dưới trông như hỏng là bình thường: khi đủ 4 góc, mọi thứ tự về chỗ.`, movesStar: false };
     return { kind: 'formula', text: `Một phần của ${spell}. Làm đủ cả chuỗi thì các tầng dưới lại y nguyên.`, movesStar: false };
   }
 

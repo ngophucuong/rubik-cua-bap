@@ -19,6 +19,9 @@ import { virtualHomeScreen } from './virtualHome';
 import { memoBagScreen, memoCard, memoChip } from './memos';
 
 const CENTERS = [4, 13, 22, 31, 40, 49];
+/** Thần chú số 1 (tài liệu của anh Cường) và lượt hô của trò Cô bảo */
+const SPELL1 = "R U R' U'";
+const COBAO = "R U L' U' F R' D F'";
 const names = (cs: Color[]) => cs.map((c) => COLOR_NAME[c]).join(' – ');
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -35,7 +38,7 @@ interface Scene {
   note?: (i: number, before: CubeState, after: CubeState) => string;
 }
 type Try =
-  | { kind: 'rule'; text: string; start: CubeState; star?: Color[]; full?: boolean; need: number; check: (prev: CubeState, next: CubeState, start: CubeState) => { ok: boolean; msg: string } }
+  | { kind: 'rule'; text: string; start: CubeState; star?: Color[]; full?: boolean; need: number; check: (prev: CubeState, next: CubeState, start: CubeState, n: number) => { ok: boolean; msg: string; step?: boolean }; hint?: (n: number) => Move | undefined }
   | { kind: 'virtual'; start: CubeState; target: Color[] }
   | { kind: 'tap'; text: string; start: CubeState; need: number; judge: (facelet: number, s: CubeState) => { ok: boolean; msg: string; key?: string } };
 interface Tip { id: string; emoji: string; title: string; scenes: () => Scene[]; tryIt: () => Try }
@@ -46,6 +49,53 @@ const sameSpot = (a: CubeState, b: CubeState, p: Color[]) => {
 };
 
 export const TIPS: Tip[] = [
+  {
+    id: 'cobao', emoji: '🗣️', title: 'Cô bảo',
+    scenes: () => {
+      const s = solvedState();
+      const demo = parseAlg("R U' F");
+      return [
+        { text: 'Trò chơi Cô bảo: cô hô tên lượt, con bấm đúng nút đó và xoay Rubik thật theo.', state: s, full: true, demo, note: (i) => `Cô bảo: ${moveSpoken(demo[i])}!` },
+      ];
+    },
+    tryIt: () => {
+      const seq = parseAlg(COBAO);
+      return {
+        kind: 'rule', text: `Cô bảo: ${moveSpoken(seq[0])}!`, start: solvedState(), full: true, need: seq.length,
+        check: (a, b, _st, n) => {
+          const want = seq[n - 1];
+          if (!statesEqual(applyMove(a, want), b)) return { ok: false, msg: `Chưa đúng rồi. Bấm Hoàn tác nhé. Cô bảo: ${moveSpoken(want)}!` };
+          return { ok: true, msg: n < seq.length ? `Đúng! Cô bảo: ${moveSpoken(seq[n])}!` : 'Đúng hết rồi! Con giỏi quá!' };
+        },
+      };
+    },
+  },
+  {
+    id: 'aothuat', emoji: '🪄', title: 'Ảo thuật 6 lần',
+    scenes: () => {
+      const s = solvedState();
+      const spell = parseAlg(SPELL1);
+      return [
+        { text: 'Thần chú số 1: Lên – Trái – Xuống – Phải. Đây là thần chú quan trọng nhất.', state: s, full: true, demo: spell, note: (i) => moveSpoken(spell[i]) },
+        { text: 'Làm thần chú 6 lần liền nhau, Rubik về y như lúc đầu. Như ảo thuật!', state: s, full: true, demo: Array.from({ length: 6 }, () => spell).flat(), note: (i) => `Lần ${Math.floor(i / 4) + 1}${i === 23 ? ': về như cũ!' : ''}` },
+      ];
+    },
+    tryIt: () => {
+      const spell = parseAlg(SPELL1);
+      return {
+        kind: 'rule', text: 'Con đọc thần chú số 1 sáu lần nhé: Lên – Trái – Xuống – Phải.', start: solvedState(), full: true, need: 6,
+        hint: (n) => spell[n % 4],
+        check: (a, b, st, n) => {
+          const want = spell[(n - 1) % 4];
+          if (!statesEqual(applyMove(a, want), b)) return { ok: false, msg: `Chưa đúng. Lượt cần làm là ${moveSpoken(want)}. Bấm Hoàn tác rồi thử lại nhé!` };
+          if (n % 4 !== 0) return { ok: true, step: true, msg: `Đúng! Tiếp theo: ${moveSpoken(spell[n % 4])}.` };
+          const k = n / 4;
+          if (statesEqual(b, st)) return { ok: true, msg: 'Về y như lúc đầu! Ảo thuật thành công!' };
+          return { ok: true, msg: `Xong lần ${k}! Còn ${6 - k} lần nữa.` };
+        },
+      };
+    },
+  },
   {
     id: 'tam', emoji: '🎯', title: 'Tâm không đổi chỗ',
     scenes: () => {
@@ -333,8 +383,8 @@ function ruleScreen(t: Extract<Try, { kind: 'rule' }>, tip: Tip, onBack: () => v
     const prev = cube;
     history.push(cube);
     cube = applyMove(cube, m);
-    const r = t.check(prev, cube, t.start);
-    if (r.ok) count++;
+    const r = t.check(prev, cube, t.start, history.length);
+    if (r.ok && !r.step) count++;
     busy = false;
     render();
     toast.textContent = (r.ok ? '✅ ' : '👉 ') + r.msg;
@@ -355,7 +405,7 @@ function ruleScreen(t: Extract<Try, { kind: 'rule' }>, tip: Tip, onBack: () => v
           toast),
         h('div', { class: 'col' },
           teacher(t.text, undefined, history.length === 0),
-          movePad({ onTurn: turn }),
+          movePad({ onTurn: turn, hint: t.hint?.(history.length) }),
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; toast.textContent = ''; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
             h('button', { class: 'tool grow', on: { click: () => { cube = t.start; history = []; toast.textContent = ''; render(); } } }, icon('replay'), h('span', { class: 'padlbl' }, 'Làm lại')),

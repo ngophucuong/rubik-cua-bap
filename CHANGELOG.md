@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.5.0 – 21/12/2026
+Phần còn lại của tài liệu "Hướng dẫn giải Rubik 3x3 cho bé":
+- Bài nền tảng thêm 2 trò ở đầu: **"Cô bảo"** (cô hô tên lượt, bé bấm đúng nút) và **"Ảo thuật 6 lần"** (đọc Thần chú số 1 sáu lần, Rubik về như cũ; nút đúng tiếp theo sáng lên). Có câu mẹo vần cho cả hai.
+- **Hình nhận dạng** ở bước 5–7: 2 cánh kề nhau / đối nhau; góc đúng nhà đứng yên ở trên-phải-trước; góc cần quay và lời nhắc "hai tầng dưới trông như hỏng là bình thường". Chạm hình để nghe giải thích.
+- Bước 7: lời giải thích từng lượt nói rõ hai tầng dưới tạm hỏng là bình thường.
+- Góc bố mẹ có thẻ **"Cách tập"**: bảng nhớ nhanh 7 bước, thần chú kèm ký hiệu, và mẹo tập cùng bé.
+
 ## 2.4.0 – 21/12/2026
 Theo tài liệu "Hướng dẫn giải Rubik 3x3 cho bé" của anh Cường (cấp Cơ bản):
 - **Tên lượt** như lời bố hô: Phải lên/xuống, Trái lên/xuống, Trên sang trái/phải, Dưới sang trái/phải, Mặt trước quay phải/trái.

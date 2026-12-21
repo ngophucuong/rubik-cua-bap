@@ -21,7 +21,7 @@ import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
 import { isoCube } from './iso';
-import { holdBadge, teacher, topBar, swatch } from './components';
+import { explainOnTap, holdBadge, teacher, topBar, swatch } from './components';
 import type { Screen } from './router';
 import { centerColor } from '../core/cube';
 
@@ -395,6 +395,7 @@ export function playerScreen(o: PlayerOpts): Screen {
 
     // Chặng 4: hình chấm → chữ L → đường thẳng → chữ thập, tô đậm hình đang có
     if (step.stage === 4) side.append(yellowShapes(state));
+    else if (step.stage >= 5 && step.stage <= 7) side.append(llCasePics(step));
 
     // gợi ý Explorer sau 3 nhóm làm đúng liên tiếp (không bắt buộc)
     if (mode === 'step' && load().cleanStreak >= 3 && o.allowModes !== false) {
@@ -608,4 +609,42 @@ function yellowShapes(s: CubeState) {
       h('div', { class: 'shape' + (i === cur ? ' now' : i < cur ? ' done' : '') }, box(sh.cells, i === cur), h('small', {}, sh.name)),
     ]),
   );
+}
+
+
+/** Hình nhận dạng trường hợp ở bước 5–7 (theo tài liệu của anh Cường): nhìn từ trên xuống, mặt trước ở dưới hình. */
+function llCasePics(step: PlanStep) {
+  const sz = 16;
+  const grid = (fill: (i: number) => string, extra = '') => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    el.setAttribute('viewBox', '0 0 86 86');
+    el.setAttribute('width', '76');
+    const cells = Array.from({ length: 9 }, (_, i) => `<rect x="${(i % 3) * (sz + 2) + 16}" y="${Math.floor(i / 3) * (sz + 2) + 16}" width="${sz}" height="${sz}" rx="3" fill="${fill(i)}" stroke="#1B1F2A" stroke-width="1.5"/>`).join('');
+    el.innerHTML = cells + extra;
+    return el;
+  };
+  const Y = '#F7C531', G = '#D5DAE3';
+  const bar = (side: 'b' | 'l' | 'r' | 'f', ok: boolean) => {
+    const c = ok ? '#2BB673' : '#AEB6C5';
+    const pos = { b: [34, 4, 18, 8], f: [34, 74, 18, 8], l: [4, 34, 8, 18], r: [74, 34, 8, 18] }[side];
+    return `<rect x="${pos[0]}" y="${pos[1]}" width="${pos[2]}" height="${pos[3]}" rx="3" fill="${c}"/>`;
+  };
+  const cross = (i: number) => ([1, 3, 4, 5, 7].includes(i) ? Y : G);
+  const pics: { name: string; el: Element; now: boolean }[] = [];
+  if (step.stage === 5) {
+    const adj = /sau và (bên )?phải/.test(step.say), opp = /đối nhau/.test(step.say);
+    pics.push({ name: '2 cánh kề nhau: để ở sau và phải', el: grid(cross, bar('b', true) + bar('r', true) + bar('l', false) + bar('f', false)), now: adj });
+    pics.push({ name: '2 cánh đối nhau: đọc 1 lần rồi nhìn lại', el: grid(cross, bar('l', true) + bar('r', true) + bar('b', false) + bar('f', false)), now: opp });
+  } else if (step.stage === 6) {
+    const ring = '<circle cx="66" cy="66" r="11" fill="none" stroke="#2BB673" stroke-width="3"/>';
+    const arrows = '<path d="M24 20 Q43 6 62 20 M62 20 l-6 -2 M62 20 l-2 6" fill="none" stroke="#D35400" stroke-width="2.5" stroke-linecap="round"/><path d="M20 62 Q8 43 20 24" fill="none" stroke="#D35400" stroke-width="2.5" stroke-linecap="round"/>';
+    pics.push({ name: 'Góc đúng nhà ở trên, bên phải, phía trước: đứng yên', el: grid((i) => (i === 8 ? '#2BB673' : cross(i)), ring + arrows), now: true });
+  } else if (step.stage === 7) {
+    pics.push({ name: 'Góc cần quay nằm ở trên, bên phải, phía trước', el: grid((i) => (i === 8 ? '#D35400' : [1, 3, 4, 5, 7].includes(i) ? Y : G)), now: true });
+    pics.push({ name: 'Hai tầng dưới trông như hỏng là bình thường, đừng dừng lại', el: h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '😌'), now: false });
+  }
+  const box = h('div', { class: 'card shapes', role: 'img', 'aria-label': pics.map((p) => p.name).join('. ') },
+    ...pics.map((p) => h('div', { class: 'shape' + (p.now ? ' now' : '') }, p.el, h('small', {}, p.name))));
+  explainOnTap(box, () => pics.map((p) => p.name).join('. '));
+  return box;
 }

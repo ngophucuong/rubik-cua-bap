@@ -871,11 +871,11 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Góc bố mẹ
 // ---------------------------------------------------------------------------
 
-export function parentScreen(tab: 'cube' | 'progress' | 'settings' = 'cube'): Screen {
+export function parentScreen(tab: 'cube' | 'progress' | 'settings' | 'guide' = 'cube'): Screen {
   const d = load();
   const root = h('div', { class: 'screen' });
   const tabBtn = (t: typeof tab, label: string) => h('button', { class: 'pill' + (tab === t ? ' on' : ''), 'aria-pressed': String(tab === t), on: { click: () => show(parentScreen(t)) } }, label);
-  root.append(topBar('Góc bố mẹ', () => show(homeScreen())), h('div', { class: 'row wrap' }, tabBtn('cube', 'Rubik'), tabBtn('progress', 'Tiến độ'), tabBtn('settings', 'Cài đặt')));
+  root.append(topBar('Góc bố mẹ', () => show(homeScreen())), h('div', { class: 'row wrap' }, tabBtn('cube', 'Rubik'), tabBtn('guide', 'Cách tập'), tabBtn('progress', 'Tiến độ'), tabBtn('settings', 'Cài đặt')));
   const body = h('div', { class: 'card scroll col', style: 'flex:1' });
   root.append(body);
 
@@ -889,6 +889,34 @@ export function parentScreen(tab: 'cube' | 'progress' | 'settings' = 'cube'): Sc
       ),
       h('p', { class: 'muted', style: 'margin:0' }, 'Cầm Rubik mặt trắng ở trên, mặt có tâm đã chọn hướng về phía mình. Chạm màu ở bảng, rồi chạm ô để tô. Mặt "Trên" nhìn từ trên xuống (mặt trước ở dưới); mặt "Dưới" nhìn từ dưới lên (mặt trước ở trên).'),
       colorEditor(d.cube.state, (s) => { setCube(s); log({ type: 'reenter', state: s.join(''), note: 'bố mẹ nhập' }); show(parentScreen('cube')); }, { doneLabel: 'Lưu trạng thái' }),
+    );
+  } else if (tab === 'guide') {
+    // Theo tài liệu "Hướng dẫn giải Rubik 3x3 cho bé" (anh Cường, 21/12/2026)
+    const rows: [string, string, string][] = [
+      ['1', 'Bông hoa cúc → chữ thập trắng', 'Tự xoay, không cần thần chú'],
+      ['2', 'Bốn góc trắng', "Thần chú số 1: Lên – Trái – Xuống – Phải (R U R' U'), làm nhiều lần"],
+      ['3', 'Hàng giữa', "Sang trái: U' L' U L U F U' F' · Sang phải: U R U' R' U' F' U F"],
+      ['4', 'Chữ thập vàng', "Thần chú số 4: F R U R' U' F'"],
+      ['5', 'Ghép màu cánh vàng', "Thần chú số 5: R U R' U R U2 R' U"],
+      ['6', 'Góc vàng về đúng nhà', "Thần chú số 6: U R U' L' U R' U' L"],
+      ['7', 'Quay màu vàng của góc lên trên', "Thần chú số 7: Phải xuống – Dưới sang trái – Phải lên – Dưới sang phải (R' D' R D)"],
+    ];
+    const tbl = h('table', { class: 'prog' }, h('thead', {}, h('tr', {}, ...['Bước', 'Bé làm gì', 'Thần chú (ký hiệu cho bố mẹ)'].map((x) => h('th', {}, x)))), h('tbody', {}, ...rows.map((r) => h('tr', {}, ...r.map((c) => h('td', {}, c))))));
+    const tips = [
+      'Buổi đầu chỉ chơi với tên động tác: bố hô "Phải lên!", bé làm theo (trò "Cô bảo" trong Bài nền tảng).',
+      'Mỗi ngày một bước, 10–15 phút là đủ. Bé mệt thì dừng.',
+      'Bố có thể làm sẵn các bước trước để bé tập riêng bước mới. Ví dụ bố xong mặt trắng, bé chỉ làm bước 3.',
+      'Đọc to thần chú khi xoay giúp bé nhớ nhanh hơn. Trò "Ảo thuật 6 lần": làm thần chú số 1 sáu lần, Rubik về như cũ.',
+      'Lỡ rối quá thì quay lại từ bước gần nhất còn nguyên, không cần làm lại từ đầu (nút "Con bị lạc").',
+      'Bước 7: giữa chừng hai hàng dưới trông như hỏng, đó là bình thường. Đừng dừng lại và đừng xoay cả khối.',
+      'Khối Rubik loại xoay trơn, nhẹ tay sẽ dễ hơn nhiều cho tay nhỏ của bé.',
+    ];
+    body.append(
+      h('h2', { style: 'margin:0' }, 'Bảng nhớ nhanh'),
+      h('p', { class: 'muted', style: 'margin:0' }, 'Cầm: bước 1 tâm vàng ở trên; từ bước 2 đến hết, mặt trắng ở dưới đáy, vàng ở trên. Mỗi lần chỉ xoay một phần tư vòng.'),
+      tbl,
+      h('h2', { style: 'margin:0' }, 'Mẹo tập cùng bé'),
+      h('ul', { style: 'margin:0;padding-left:1.2em' }, ...tips.map((t) => h('li', {}, t))),
     );
   } else if (tab === 'progress') {
     const tbl = h('table', { class: 'prog' }, h('thead', {}, h('tr', {}, ...['Chặng', 'Sao', 'Đã học', 'Có trợ giúp', 'Tự làm', 'Lạc', 'Tự sửa', 'Thời gian'].map((x) => h('th', {}, x)))));

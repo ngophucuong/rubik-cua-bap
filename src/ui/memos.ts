@@ -33,6 +33,8 @@ export const MEMOS: Memo[] = [
   { id: 'roitam', emoji: '🚶', title: 'Rời tạm rồi về', rhyme: 'Bạn nào rời nhà, nhớ đón về nhà.', pic: () => row('🚶', '⭐🏠', '↩️') },
   { id: 'chonnha', emoji: '🏠', title: 'Chọn nhà, tìm bạn', rhyme: 'Nhà cần màu nào, bạn có màu ấy.', pic: () => row(pieceIcon(WG, 44, 'home'), '=', pieceIcon(WG, 48)) },
   { id: 'lentang', emoji: '⭐', title: 'Lên tầng', rhyme: 'Muốn sao lên tầng, xoay tầng có sao.', pic: () => row('⭐', moveIcon(parseAlg('R')[0], 48), '⬆️') },
+  { id: 'aothuat', emoji: '🪄', title: 'Ảo thuật 6 lần', rhyme: 'Lên, Trái, Xuống, Phải. Sáu lần là về như cũ.', pic: () => row(moveIcon(parseAlg('R')[0], 40), moveIcon(parseAlg('U')[0], 40), moveIcon(parseAlg("R'")[0], 40), moveIcon(parseAlg("U'")[0], 40), '×6', '=', '✓') },
+  { id: 'cobao', emoji: '🗣️', title: 'Cô bảo', rhyme: 'Cô hô tên lượt, con xoay đúng lượt.', pic: () => row('🗣️', '➜', moveIcon(parseAlg('R')[0], 48)) },
   { id: 'xong', emoji: '✋', title: 'Thế nào là xong', rhyme: 'Sao về nhà, bạn cũ ở nhà, mới là xong.', pic: () => row('⭐🏠', '+', '🏠✓', '=', '🎉') },
 ];
 export const memo = (id: string) => MEMOS.find((m) => m.id === id)!;
