@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.1.2 – 21/12/2026
+- "Chọn nhà, tìm bạn": trước đây chỉ hiện các nhà còn trống, bạn đã về nhà bị tô xám nên trông như thiếu nhà. Nay có hai nhóm: "🏠 Nhà trống" (bấm để chọn) và "✓ Đã có bạn về nhà" (ô xanh, có dấu ✓). Trên khối 3D, bạn đã về nhà giữ màu thật.
+- Dấu 🏠 đặt trên cả hai ô của nhà (ô trắng ở mặt trên và ô ngay trên tâm màu kia), nên thấy rõ nhà trắng–xanh lá nằm ngay trên tâm xanh lá.
+
 ## 2.1.1 – 20/12/2026
 - Sửa lỗi Bài tập: trước đây bấm ô 1–6 nào cũng lặng lẽ mở bài đang làm (thường là "Chữ thập trắng") và làm xong thì quay về danh sách, không biết làm gì tiếp. Nay:
   - Mỗi ô có dấu bằng hình: ✓ đã xong, 👉 đang làm, 🔒 cần làm bài trước (ô mờ).

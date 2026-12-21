@@ -611,11 +611,19 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
 
     // BƯỚC 1: chọn nhà
     if (!home) {
-      mark({ home: left.map((p) => [...homeFacelets(s, p).entries()].find(([c]) => c === 'W')![1]) });
+      // nhà trống: dấu 🏠 trên mọi ô của nhà (ô trắng và ô cạnh tâm màu kia); bạn đã về nhà: giữ màu thật để bé thấy
+      const doneP = pieces().filter((p) => pieceHome(s, p));
+      mark({ home: left.flatMap((p) => [...homeFacelets(s, p).values()]), extra: doneP.flatMap((p) => [...findPiece(s, p)!.faceletOf.values()]) });
       side.append(
-        teacher('Con chọn một ngôi nhà nhé!', 'Mỗi nhà cần một bạn có đúng các màu này'),
-        h('div', { class: 'card row wrap', role: 'group', 'aria-label': 'Các ngôi nhà còn trống', style: 'justify-content:center' },
-          ...left.map((p) => h('button', { class: 'choice', 'aria-label': 'Nhà ' + p.map((c) => COLOR_NAME[c]).join(' – '), on: { click: () => { home = p; picked = undefined; render(); } } }, icon('home'), h('span', { class: 'row', style: 'gap:4px' }, ...p.map((c) => swatch(c, true))))),
+        teacher('Con chọn một ngôi nhà còn trống nhé!', doneP.length ? `Có ${doneP.length} bạn đã về nhà rồi (dấu ✓). Còn ${left.length} nhà trống.` : 'Mỗi nhà cần một bạn có đúng các màu này'),
+        h('div', { class: 'card homes', role: 'group', 'aria-label': 'Các ngôi nhà' },
+          h('div', { class: 'flabel' }, icon('home'), h('span', {}, `Nhà trống (${left.length})`)),
+          h('div', { class: 'row wrap', style: 'justify-content:center;gap:10px' },
+            ...left.map((p) => h('button', { class: 'choice', 'aria-label': 'Nhà trống ' + p.map((c) => COLOR_NAME[c]).join(' – '), on: { click: () => { home = p; picked = undefined; render(); } } }, icon('home'), h('span', { class: 'row', style: 'gap:4px' }, ...p.map((c) => swatch(c, true))))),
+          ),
+          doneP.length ? h('div', { class: 'flabel', style: 'margin-top:6px' }, icon('check'), h('span', {}, `Đã có bạn về nhà (${doneP.length})`)) : null,
+          doneP.length ? h('div', { class: 'row wrap', style: 'justify-content:center;gap:10px' },
+            ...doneP.map((p) => h('div', { class: 'choice done', role: 'img', 'aria-label': 'Nhà ' + p.map((c) => COLOR_NAME[c]).join(' – ') + ' đã có bạn' }, h('span', { class: 'okmark' }, icon('check')), h('span', { class: 'row', style: 'gap:4px' }, ...p.map((c) => swatch(c, true)))))) : null,
         ),
         h('button', { class: 'pill', on: { click: () => { home = easiest(left); render(); } } }, icon('star'), 'Cô chọn giúp con'),
       );

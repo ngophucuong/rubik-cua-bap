@@ -354,3 +354,7 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .gstep.done { border-color: #22a55b; background: #E8F8EE; }
 .gstep.want { border-color: #8A95B0; border-style: dashed; }
 .garrow { font-size: 26px; font-weight: 900; color: var(--orange); }
+.card.homes { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.choice.done { border-color: #22a55b; background: #E8F8EE; cursor: default; }
+.choice.done .okmark { color: #22a55b; display: flex; }
+.choice.done .okmark .ic { width: 28px; height: 28px; }
