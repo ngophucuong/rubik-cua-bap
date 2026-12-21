@@ -17,6 +17,7 @@ import { COLOR_NAME, validateState } from '../core/validate';
 import {
   STAGES,
   crossEdgePaths,
+  cornerPath,
   crossEdges,
   currentStage,
   friendName,
@@ -35,6 +36,7 @@ import { exportData, importData, load, log, resetData, save, setCube, stageProgr
 import { say } from '../voice';
 import { captureScreen } from './capture';
 import { layerPracticeScreen } from './layerPractice';
+import { virtualHomeScreen } from './virtualHome';
 import { celebrate, holdBadge, swatch, teacher, topBar } from './components';
 import { clear, h } from './dom';
 import { colorEditor } from './editor';
@@ -545,28 +547,6 @@ function nextGoalScreen(doneGoal: number): Screen {
 // Chọn nhà – tìm bạn (PRD 8, 9 + yêu cầu của bố: chọn NHÀ trước, rồi tìm NGÔI SAO)
 // ---------------------------------------------------------------------------
 
-function cornerPath(s: CubeState, corner: Color[]): Move[] {
-  // dùng đúng thuật toán chặng 2 (đã kiểm chứng) cho một góc
-  const plan = planStage(2, s);
-  const st = plan.steps.find((x) => x.target && x.target.join('') === corner.join(''));
-  if (st && plan.steps[0] === st) return st.moves;
-  // tự tính riêng cho góc được chọn
-  const out: Move[] = [];
-  let t = s;
-  const home = homePos(t, corner);
-  const push = (ms: Move[]) => { out.push(...ms); t = applyAlg(t, ms); };
-  let loc = findPiece(t, corner)!.piece.pos;
-  if (loc[1] === 1 && !(loc[0] === home[0] && loc[2] === home[2])) { push(triggerAt(loc)); loc = findPiece(t, corner)!.piece.pos; }
-  if (loc[1] === -1) {
-    for (const d of ['', 'D', "D'", 'D2']) {
-      const p = findPiece(applyAlg(t, d), corner)!.piece.pos;
-      if (p[0] === home[0] && p[2] === home[2]) { push(parseAlg(d)); break; }
-    }
-  }
-  for (let k = 0; k < 6 && !pieceHome(t, corner); k++) push(triggerAt(home));
-  return out;
-}
-
 export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone?: () => void): Screen {
   let s: CubeState = load().cube.state;
   const root = h('div', { class: 'screen' });
@@ -582,6 +562,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
   let home: Color[] | undefined;
   let picked: Color[] | undefined;
   let routeIdx = 0;
+  let showRoutes = false;
 
   const pieces = () => (kind === 'edge' ? crossEdges(s) : whiteCorners(s));
   const sameSet = (a: Color[], b: Color[]) => [...a].sort().join('') === [...b].sort().join('');
@@ -642,7 +623,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
         h('div', { class: 'card friends', role: 'group', 'aria-label': 'Chọn bạn để thử' },
           h('div', { class: 'flabel' }, icon('star'), h('span', {}, 'Các bạn trên Rubik')),
           h('div', { class: 'row wrap', style: 'justify-content:center;gap:10px' },
-            ...numbered.map((x) => h('button', { class: 'choice friend', 'aria-label': `Thử bạn số ${x.n}: ${x.p.map((c) => COLOR_NAME[c]).join(' – ')}`, on: { click: () => { picked = x.p; routeIdx = 0; render(); } } }, h('span', { class: 'badge' }, String(x.n)), h('span', { class: 'row', style: 'gap:4px' }, ...x.p.map((c) => swatch(c, true))))),
+            ...numbered.map((x) => h('button', { class: 'choice friend', 'aria-label': `Thử bạn số ${x.n}: ${x.p.map((c) => COLOR_NAME[c]).join(' – ')}`, on: { click: () => { picked = x.p; routeIdx = 0; showRoutes = false; render(); } } }, h('span', { class: 'badge' }, String(x.n)), h('span', { class: 'row', style: 'gap:4px' }, ...x.p.map((c) => swatch(c, true))))),
           ),
         ),
         h('button', { class: 'pill outline', on: { click: () => { home = undefined; render(); } } }, icon('home'), 'Chọn nhà khác'),
@@ -671,6 +652,16 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
 
     // BƯỚC 4: đúng bạn — các đường về nhà
     const routes: { moves: Move[]; disturbed: number }[] = kind === 'edge' ? crossEdgePaths(s, home, 3) : [{ moves: cornerPath(s, home), disturbed: 0 }];
+    // Nghĩ trước: bé tự tìm đường trên Rubik ảo, hoặc xem các đường cô chỉ
+    if (!showRoutes) {
+      side.append(
+        h('div', { class: 'verdict ok' }, h('div', { class: 'row' }, icon('check'), h('span', { class: 'title' }, 'Đúng bạn rồi! Đường nào về nhà?')), compareRow(home, picked)),
+        h('button', { class: 'big', on: { click: () => openVirtual(routes[0].moves) } }, h('span', { 'aria-hidden': 'true' }, '🎮'), 'Con tự xoay Rubik ảo'),
+        h('button', { class: 'pill outline', on: { click: () => { showRoutes = true; render(); } } }, icon('eye'), 'Xem đường cô chỉ'),
+      );
+      say('Đúng bạn rồi! Con tự xoay Rubik ảo để tìm đường về nhà nhé!');
+      return;
+    }
     const r = routes[Math.min(routeIdx, routes.length - 1)];
     side.append(
       h('div', { class: 'verdict ok' }, h('div', { class: 'row' }, icon('check'), h('span', { class: 'title' }, 'Đúng bạn rồi! Có các đường về nhà:')), compareRow(home, picked)),
@@ -737,6 +728,21 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
         onFinish: () => celebrate(`${friendName(target)} về nhà rồi!`, 3, screenBack),
       }),
     );
+  }
+
+  function openVirtual(realMoves: Move[]) {
+    previewToken++;
+    const target = home!;
+    const start = s;
+    show(virtualHomeScreen({
+      title: `Rubik ảo: đưa ${friendName(target)} về nhà`,
+      start,
+      target,
+      group: pieces(),
+      pathFor: (st, p) => (kind === 'edge' ? crossEdgePaths(st, p, 1)[0]?.moves ?? [] : cornerPath(st, p)),
+      onBack: () => show(homeFindScreen(kind, back, onDone)),
+      onReal: () => go(realMoves),
+    }));
   }
 
   function recapture() {

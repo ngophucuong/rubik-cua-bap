@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.1.3 – 21/12/2026
+- Rubik ảo trong "Chọn nhà, tìm bạn" (chữ thập trắng và mặt trắng): tìm đúng bạn xong, bé tự nghĩ trước bằng nút "🎮 Con tự xoay Rubik ảo" (nút chính), hoặc "Xem đường cô chỉ".
+  - Bé bấm 12 nút xoay trên khối 3D ảo, không cần cầm Rubik thật. Ngôi sao, nhà và các bạn đã về nhà giữ màu thật, còn lại xám.
+  - Lượt nào đẩy bạn đã về nhà ra ngoài thì hiện ngay thẻ "⚠️ Bị đẩy ra" kèm màu các bạn đó. Chỉ xong khi ⭐ về nhà VÀ các bạn cũ đều ở nhà.
+  - Có Hoàn tác, Làm lại, 💡 Gợi ý (nút đúng nhấp nháy, khối hiện mũi tên). Bé đi lạc thì gợi ý chọn đường ngắn hơn: quay lại hoặc đi tiếp.
+  - Xong thì so với đường của cô. Nút "Làm trên Rubik thật" mở phần dẫn từng lượt trên Rubik thật.
+  - Kiểm thử: đi theo gợi ý luôn về đích, kể cả sau vài lượt bấm sai (chữ thập và góc trắng). Gợi ý chỉ dùng lượt có trên bàn xoay.
+
 ## 2.1.2 – 21/12/2026
 - "Chọn nhà, tìm bạn": trước đây chỉ hiện các nhà còn trống, bạn đã về nhà bị tô xám nên trông như thiếu nhà. Nay có hai nhóm: "🏠 Nhà trống" (bấm để chọn) và "✓ Đã có bạn về nhà" (ô xanh, có dấu ✓). Trên khối 3D, bạn đã về nhà giữ màu thật.
 - Dấu 🏠 đặt trên cả hai ô của nhà (ô trắng ở mặt trên và ô ngay trên tâm màu kia), nên thấy rõ nhà trắng–xanh lá nằm ngay trên tâm xanh lá.

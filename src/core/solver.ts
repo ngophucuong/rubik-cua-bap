@@ -868,3 +868,26 @@ export function planAll(s0: CubeState, level: Level = 'basic'): StagePlan[] {
 
 /** Ghép tất cả bước thành một chuỗi xoay. */
 export const planMoves = (p: StagePlan[]) => p.flatMap((x) => x.steps.flatMap((s) => s.moves));
+
+/** Đường đưa một góc trắng về nhà (dùng thuật toán chặng 2 đã kiểm chứng). */
+export function cornerPath(s: CubeState, corner: Color[]): Move[] {
+  // dùng đúng thuật toán chặng 2 (đã kiểm chứng) cho một góc
+  const plan = planStage(2, s);
+  const st = plan.steps.find((x) => x.target && x.target.join('') === corner.join(''));
+  if (st && plan.steps[0] === st) return st.moves;
+  // tự tính riêng cho góc được chọn
+  const out: Move[] = [];
+  let t = s;
+  const home = homePos(t, corner);
+  const push = (ms: Move[]) => { out.push(...ms); t = applyAlg(t, ms); };
+  let loc = findPiece(t, corner)!.piece.pos;
+  if (loc[1] === 1 && !(loc[0] === home[0] && loc[2] === home[2])) { push(triggerAt(loc)); loc = findPiece(t, corner)!.piece.pos; }
+  if (loc[1] === -1) {
+    for (const d of ['', 'D', "D'", 'D2']) {
+      const p = findPiece(applyAlg(t, d), corner)!.piece.pos;
+      if (p[0] === home[0] && p[2] === home[2]) { push(parseAlg(d)); break; }
+    }
+  }
+  for (let k = 0; k < 6 && !pieceHome(t, corner); k++) push(triggerAt(home));
+  return out;
+}
