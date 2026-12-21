@@ -37,6 +37,7 @@ import { exportData, importData, load, log, resetData, save, setCube, stageProgr
 import { say } from '../voice';
 import { captureScreen } from './capture';
 import { spellPracticeScreen } from './spellPractice';
+import { oneSpellScreen } from './oneSpell';
 import { customPlayScreen, customQuickScreen, customSetupScreen, type CustomSetup } from './custom';
 import { makeStageStart } from '../core/spellPractice';
 import { layerPracticeScreen } from './layerPractice';
@@ -465,13 +466,14 @@ export function practiceScreen(): Screen {
   const cur = currentStage(s);
   const curGoal = cur === 8 ? 7 : goalOf(cur);
   const tipsDone = (load().tipsDone ?? []).length;
-  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom'; name: string; img: () => Element }[] = [
+  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one'; name: string; img: () => Element }[] = [
     { id: 'tips', name: `Bài nền tảng (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
     { id: 'bag', name: `Túi mẹo (${(load().memos ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎒') },
     { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
     ...[1, 2, 3, 4, 5, 6].map((g) => ({ id: g as StageId, name: GOAL_NAME[g], img: () => goalImg(g) })),
     { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
     { id: 'lost', name: 'Con bị lạc – tìm đường về nhà', img: () => icon('route', 'iso') },
+    { id: 'one', name: 'Chỉ một thần chú (sau chữ thập trắng)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🔁') },
     { id: 'custom', name: 'Bài tập tuỳ biến (bố mẹ đặt)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎯') },
   ];
   const el = h(
@@ -503,8 +505,9 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom', realOnly = false) {
+function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one', realOnly = false) {
   if (id === 'custom') return openCustom();
+  if (id === 'one') return show(oneSpellScreen(() => show(practiceScreen())));
   if (id === 'bag') return show(memoBagScreen(() => show(practiceScreen())));
   if (id === 'tips') return show(tipsListScreen(() => show(practiceScreen())));
   if (id === 'layer') return show(layerPracticeScreen(() => show(practiceScreen())));

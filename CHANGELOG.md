@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.12.0 – 21/12/2026
+- Bài tập mới "🔁 Chỉ một thần chú" (theo video solv3D anh Cường gửi): sau chữ thập trắng, cả khối chỉ dùng thần chú tay phải (Phải lên – Trên sang trái – Phải xuống – Trên sang phải) và bản tay trái soi gương (Mặt trước quay trái – Trên sang phải – Mặt trước quay phải – Trên sang trái), qua 6 bước 3–8. Bước 6 dùng cách mới chỉ tay phải: tay phải, Trên ×2, tay phải, Trên sang trái, tay phải (cạnh khớp để phía trước).
+- Bé chọn bắt đầu từ bước nào; có 💡 Gợi ý, ▶ Làm mẫu (cô xoay CHẬM 1 lượt, mũi tên hiện trước rồi mới xoay, cô đọc tên lượt) và 🎬 Cả bước (cô làm chậm hết bước để Bắp làm theo trên khối thật, bấm Dừng lúc nào cũng được).
+- Đã kiểm chứng bằng máy: 300/300 khối xáo ngẫu nhiên giải xong, trung bình khoảng 207 lượt (cách theo tài liệu khoảng 161 lượt).
+
 ## 2.11.0 – 21/12/2026
 - Bài tập tuỳ biến bỏ bước "Chọn nhà" (anh Cường chọn 21/12): bước 3 là hình mặt trắng nhìn từ trên xuống, bé chạm thẳng vào ô chưa đúng (ô sai màu). Ô đó chính là nhà; cô giải thích nhà là gì, viên nào cần về, và thế nào là về đúng nhà (mặt trên trắng, ô hông nằm trên tâm cùng màu).
 - Bước 4: khi bé chạm chỗ viên đang nằm, cô nói rõ vì sao chưa đúng: nằm trên mặt trắng nhưng nhầm cánh/nhầm góc (ô hông nằm trên tâm khác màu), đúng chỗ nhưng bị lật, hay còn ở mặt khác.
