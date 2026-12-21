@@ -118,6 +118,8 @@ export class CubeView {
   disposed = false;
   /** true: ô không liên quan tô xám hẳn */
   greyOut = true;
+  /** chạm nhẹ vào một ô dán màu */
+  onPick?: (facelet: number) => void;
   setGreyOut(v: boolean) {
     this.greyOut = v;
     this.paint();
@@ -133,6 +135,23 @@ export class CubeView {
     this.camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     this.camera.position.copy(this.defaultCam);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    // Chạm nhẹ (không kéo) vào một ô: báo ô đó (bài tìm bạn đủ màu)
+    {
+      const el = this.renderer.domElement;
+      let down: { x: number; y: number; t: number } | undefined;
+      el.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+      el.addEventListener('pointerup', (e) => {
+        if (!down || !this.onPick) return;
+        const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+        if (moved > 10 || Date.now() - down.t > 600) return;
+        const r = el.getBoundingClientRect();
+        const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        const ray = new THREE.Raycaster();
+        ray.setFromCamera(ndc, this.camera);
+        const hit = ray.intersectObjects(this.stickerByFacelet, false)[0];
+        if (hit) this.onPick(this.stickerByFacelet.indexOf(hit.object as never));
+      });
+    }
     this.controls.enablePan = false;
     this.controls.enableZoom = false; // bé hay vô tình chụm ngón tay làm khối to quá khung
     this.controls.enableDamping = true;

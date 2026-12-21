@@ -70,3 +70,28 @@ it('gợi ý chỉ dùng lượt có trên bàn xoay (1/4 vòng mặt)', () => {
   }
   expect(hz.won(st)).toBe(true);
 });
+
+describe('cô xem lại các lượt', () => {
+  it('chỉ ra lượt đẩy bạn ra, bạn ⭐ chưa về, còn mấy lượt', async () => {
+    const { reviewMoves } = await import('../src/core/virtual');
+    const s = applyAlg(solvedState(), 'F2 B2 D');
+    const edges = crossEdges(s);
+    const t = edges.find((p) => !pieceHome(s, p))!;
+    const pf: PathFor = (st, p) => crossEdgePaths(st, p, 1)[0]?.moves ?? [];
+    const kickMove = parseAlg('U');
+    const r = reviewMoves(s, kickMove, t, edges, pf);
+    expect(r.won).toBe(false);
+    expect(r.kicked.length).toBeGreaterThan(0);
+    expect(r.kicked.every((k) => k.at === 1)).toBe(true);
+    expect(r.events[0].kicked.length).toBe(r.kicked.length);
+    expect(r.remaining).toBeGreaterThan(0);
+    // đi theo gợi ý tới đích thì cô báo xong
+    const hz = makeHinter(s, t, edges, pf);
+    let st = s;
+    const hist: Move[] = [];
+    while (!hz.won(st)) { const m = hz.hint(st, hist)!; st = applyMove(st, m); hist.push(m); }
+    const r2 = reviewMoves(s, hist, t, edges, pf);
+    expect(r2.won).toBe(true);
+    expect(r2.events.some((e) => e.starHome)).toBe(true);
+  });
+});

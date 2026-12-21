@@ -480,7 +480,7 @@ const RIGHT_OF_FACE: Partial<Record<FaceName, FaceName>> = { F: 'R', R: 'B', B: 
 const LEFT_OF_FACE: Partial<Record<FaceName, FaceName>> = { F: 'L', L: 'B', B: 'R', R: 'F' };
 const sideFaceOf = (p: readonly number[]) => SIDE_OF[[Math.sign(p[0]), 0, Math.sign(p[2])].join()] ;
 
-function basicCrossEdge(s0: CubeState, e: Color[]): Move[] {
+export function basicCrossEdge(s0: CubeState, e: Color[]): Move[] {
   const out: Move[] = [];
   let s = s0;
   const go = (ms: Move[]) => { out.push(...ms); s = applyAlg(s, ms); };

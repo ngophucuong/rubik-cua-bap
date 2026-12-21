@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.2.0 – 21/12/2026
+- **Cô xem lại** (Rubik ảo): bé xoay xong thì bấm "✋ Con xong rồi!". Cô xem lại từng lượt rồi nói bằng hình + giọng: xong chưa, vì sao (⭐ chưa về nhà / vào nhà nhưng bị lật / có bạn rời nhà chưa về), bạn nào rời nhà ở lượt số mấy, còn khoảng mấy lượt. Dải các lượt của bé có dấu 🏠 (⭐ về nhà), 🚶 (bạn rời tạm), ↩️ (bạn về lại), ⚠️ (lượt làm bạn rời mà chưa đưa về). "▶ Xem lại" cho khối xoay lại đúng các lượt của bé, ô lượt đang xem sáng lên.
+- **Chạm là cô giải thích**: chạm thẻ mục tiêu, thẻ bạn rời nhà, từng dòng/lượt trong bảng xem lại thì hiện bong bóng chữ và cô đọc to. Chạm thẻ bạn rời nhà thì trên khối chỉ còn các bạn đó nhấp nháy cùng ngôi nhà trống của họ.
+- **Rời tạm là bình thường**: khi đang chơi, bạn rời nhà hiện thẻ xanh nét đứt 🚶 "đang tạm rời nhà", không cảnh báo. Chỉ khi bé bấm xong mà bạn vẫn ở ngoài thì cô mới báo.
+- **Bài nền tảng** (ô đầu tiên trong Bài tập, 7 bài từ dễ đến khó, mỗi bài một ý: cô làm mẫu trên Rubik ảo rồi bé thử): ① Tâm không đổi chỗ (bé chạm 3 ô tâm) ② Viên cạnh, viên góc (bé chạm 3 viên góc) ③ Tầng không có ⭐ thì ⭐ đứng yên (bấm 3 lượt mà ⭐ không đi) ④ Lượt ngược để quay lại, 4 lần về như cũ ⑤ Đúng chỗ nhưng bị lật ⑥ Tầng chờ: xuống dưới rồi lên nhà ⑦ Rời tạm rồi về. Bài 5–7 thử trên Rubik ảo có cô xem lại. Bài xong có ✓.
+- **Tìm bạn đủ màu** (bậc nâng cao trong "Chọn nhà, tìm bạn"): nút "🔍 Tự tìm trên Rubik đủ màu". Bé xoay khối, chạm vào một viên. Cô giải thích viên đó: là ô tâm, là viên góc (nhà cạnh cần viên 2 màu), không có trắng, thiếu màu nào, hoặc đúng bạn rồi thì đưa về nhà.
+- Kiểm thử mới: các ca bài nền tảng tạo đúng ý (bị lật, tầng chờ, rời tạm rồi về); cô xem lại chỉ đúng lượt làm bạn rời nhà.
+
 ## 2.1.5 – 21/12/2026
 - Màn chơi (Rubik ảo, Lên tầng) vừa khít một màn hình trên iPhone và iPad, không phải cuộn: khối 3D chiếm phần còn lại, 12 nút xoay 4 cột × 3 hàng, hàng công cụ luôn ở đáy. Thẻ mục tiêu (⭐ viên ➜ 🏠) và thẻ ⚠️ bị đẩy ra nằm gọn ở góc trên khung 3D. Khối to hơn (khung chỉ chừa chỗ cho mũi tên trên mặt).
 - Điện thoại: chữ dưới nút xoay ẩn (chỉ còn hình), lời cô một dòng, cột tầng của bài Lên tầng nằm ngang dưới khối. "Bài mới" thành nút trong hàng công cụ (nhấp nháy cam khi làm xong).

@@ -94,3 +94,32 @@ export function pieceIcon(colors: Color[], size = 52, kind: 'piece' | 'home' | '
   }
   return svg(`<svg viewBox="0 0 60 61" width="${size}" height="${size}" aria-hidden="true">${body}</svg>`, 'piece3d');
 }
+
+/**
+ * Chạm vào một hình (thẻ mục tiêu, thẻ bị đẩy ra…) thì cô giải thích: bong bóng chữ hiện ngay dưới hình và đọc to.
+ * Giọng luôn đọc vì bé chủ động hỏi.
+ */
+export function explainOnTap<T extends HTMLElement>(el: T, text: () => string): T {
+  el.classList.add('tapexplain');
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  const show = (ev: Event) => {
+    ev.stopPropagation();
+    const t = text();
+    document.querySelectorAll('.bubble').forEach((b) => b.remove());
+    const r = el.getBoundingClientRect();
+    const b = h('div', { class: 'bubble', role: 'status' }, h('span', { class: 'bface', 'aria-hidden': 'true' }, 'Cô'), h('span', {}, t));
+    document.body.append(b);
+    const bw = Math.min(340, window.innerWidth - 24);
+    b.style.width = bw + 'px';
+    b.style.left = Math.max(12, Math.min(window.innerWidth - bw - 12, r.left + r.width / 2 - bw / 2)) + 'px';
+    b.style.top = r.bottom + 8 + 'px';
+    const close = () => { b.remove(); document.removeEventListener('pointerdown', close, true); };
+    setTimeout(() => document.addEventListener('pointerdown', close, true), 50);
+    setTimeout(close, Math.max(4000, t.length * 90));
+    say(t, true);
+  };
+  el.addEventListener('click', show);
+  el.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') show(e); });
+  return el;
+}

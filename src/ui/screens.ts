@@ -3,6 +3,7 @@ import {
   centerColor,
   findPiece,
   invertAlg,
+  PIECES,
   orientCube,
   parseAlg,
   randomScramble,
@@ -37,6 +38,7 @@ import { say } from '../voice';
 import { captureScreen } from './capture';
 import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
+import { TIPS, tipsListScreen } from './tips';
 import { celebrate, holdBadge, pieceIcon, swatch, teacher, topBar } from './components';
 import { clear, h } from './dom';
 import { colorEditor } from './editor';
@@ -415,7 +417,9 @@ export function practiceScreen(): Screen {
   const s = load().cube.state;
   const cur = currentStage(s);
   const curGoal = cur === 8 ? 7 : goalOf(cur);
-  const goals: { id: StageId | 'all' | 'lost' | 'layer'; name: string; img: () => Element }[] = [
+  const tipsDone = (load().tipsDone ?? []).length;
+  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips'; name: string; img: () => Element }[] = [
+    { id: 'tips', name: `Bài nền tảng (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
     { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
     ...[1, 2, 3, 4, 5, 6].map((g) => ({ id: g as StageId, name: GOAL_NAME[g], img: () => goalImg(g) })),
     { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
@@ -437,7 +441,7 @@ export function practiceScreen(): Screen {
             'aria-label': g.name + (typeof g.id === 'number' ? (g.id < curGoal ? ' (đã xong)' : g.id > curGoal ? ' (cần làm bài trước)' : ' (làm bài này)') : ''),
             on: { click: () => openGoal(g.id) },
           },
-          g.id === 'layer' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(i)),
+          g.id === 'layer' || g.id === 'tips' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(i - 1)),
           typeof g.id === 'number' && g.id < curGoal ? h('span', { class: 'tbadge ok' }, icon('check')) : null,
           typeof g.id === 'number' && g.id > curGoal ? h('span', { class: 'tbadge lock' }, icon('lock')) : null,
           typeof g.id === 'number' && g.id === curGoal ? h('span', { class: 'tbadge now' }, '👉') : null,
@@ -450,7 +454,8 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost' | 'layer') {
+function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips') {
+  if (id === 'tips') return show(tipsListScreen(() => show(practiceScreen())));
   if (id === 'layer') return show(layerPracticeScreen(() => show(practiceScreen())));
   const s = load().cube.state;
   const cur = currentStage(s);
@@ -552,6 +557,7 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
   const root = h('div', { class: 'screen' });
   const gl = h('div', { class: 'gl' });
   const view = new CubeView(gl, s);
+  view.setFit(2.7);
   // chỉ tô màu tâm + các viên liên quan, còn lại xám (trừ khi bố mẹ bật "Đủ màu")
   view.greyOut = load().settings.fullColor !== true;
   const CENTERS = [4, 13, 22, 31, 40, 49];
@@ -563,6 +569,43 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
   let picked: Color[] | undefined;
   let routeIdx = 0;
   let showRoutes = false;
+  let hunt = false;
+  let huntFeedback: HTMLElement | undefined;
+  let tapped: { facelets: number[] } | undefined;
+
+  /** Bé chạm một ô trên Rubik đủ màu: viên đó có hợp nhà không, vì sao (hình + chữ + giọng). */
+  function onHuntPick(f: number, want: Color[]) {
+    const pc = PIECES.find((p) => p.facelets.includes(f));
+    const need = want.map((c) => COLOR_NAME[c]).join(' và ');
+    let ok = false;
+    let msg: string;
+    let cols: Color[] = [];
+    if (!pc) {
+      msg = `Đây là ô tâm ${COLOR_NAME[s[f]]}. Tâm không bao giờ đi đâu, tâm chỉ cho biết nhà. Bạn cần tìm là viên ${want.length === 2 ? 'cạnh có 2' : 'góc có 3'} màu.`;
+      tapped = { facelets: [f] };
+    } else {
+      cols = pc.facelets.map((i) => s[i]);
+      tapped = { facelets: [...pc.facelets] };
+      const nm = cols.map((c) => COLOR_NAME[c]).join(', ');
+      if (cols.length !== want.length) msg = `Đây là viên ${cols.length === 3 ? 'góc có 3 màu' : 'cạnh có 2 màu'}: ${nm}. Nhà này là nhà ${want.length === 2 ? 'cạnh, cần viên 2 màu' : 'góc, cần viên 3 màu'}.`;
+      else if (!cols.includes('W')) msg = `Viên này có màu ${nm}, không có màu trắng. Nhà cần ${need}.`;
+      else if (sameSet(cols, want)) { ok = true; msg = `Đúng bạn rồi! Viên này có đủ ${need}.`; }
+      else {
+        const miss = want.filter((c) => !cols.includes(c)).map((c) => COLOR_NAME[c]).join(' và ');
+        msg = `Viên này có trắng, nhưng thiếu màu ${miss}. Nhà cần ${need}.`;
+      }
+    }
+    log({ type: ok ? 'path' : 'wrong-friend', note: `tìm đủ màu: nhà ${want.join('')} chạm ${cols.join('') || 'tâm'}` });
+    say(msg, true);
+    huntFeedback = h('div', { class: 'verdict ' + (ok ? 'ok' : 'bad') },
+      h('div', { class: 'row' }, icon(ok ? 'check' : 'cross'), h('span', { class: 'title' }, ok ? 'Đúng bạn rồi!' : 'Chưa phải bạn này')),
+      cols.length ? h('div', { class: 'hunt-cmp' }, pieceIcon(cols, 56), h('span', { class: 'eq' }, ok ? '=' : '≠'), pieceIcon(want, 56, 'home')) : null,
+      cols.length ? compareRow(want, cols) : null,
+      h('p', { style: 'margin:0;font-weight:800' }, msg),
+      ok ? h('button', { class: 'big green', on: { click: () => { hunt = false; huntFeedback = undefined; tapped = undefined; picked = want; routeIdx = 0; showRoutes = false; render(); } } }, icon('check'), 'Đưa bạn về nhà') : null,
+    );
+    render();
+  }
 
   const pieces = () => (kind === 'edge' ? crossEdges(s) : whiteCorners(s));
   const sameSet = (a: Color[], b: Color[]) => [...a].sort().join('') === [...b].sort().join('');
@@ -577,6 +620,8 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
     root.append(topBar(kind === 'edge' ? 'Chữ thập trắng: chọn nhà, tìm bạn' : 'Mặt trắng: chọn nhà, tìm bạn', () => back(), h('button', { class: 'pill', on: { click: recapture } }, icon('camera'), h('span', {}, 'Chụp lại'))), h('div', { class: 'split' }, stage3d, side));
     view.setState(s);
     view.showArrow(undefined);
+    view.onPick = undefined;
+    view.setGreyOut(load().settings.fullColor !== true);
 
     if (needFlip()) {
       side.append(teacher('Lật Rubik để mặt trắng lên trên nhé!'), h('button', { class: 'big', on: { click: () => { s = applyAlg(s, 'z2'); setCube(s); render(); } } }, icon('flip'), 'Con lật rồi'));
@@ -615,6 +660,24 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
     const cands = pieces().filter((p) => !pieceHome(s, p));
     const numbered = cands.map((p, i) => ({ p, n: i + 1, at: findPiece(s, p)! }));
     const hf = homeFacelets(s, home);
+    view.onPick = undefined;
+    view.setGreyOut(load().settings.fullColor !== true);
+    if (!picked && hunt) {
+      // NÂNG CAO: Rubik đủ màu, bé tự tìm bạn và chạm vào; cô giải thích viên đó hợp hay không, vì sao
+      view.setGreyOut(false);
+      view.setMarks({ home: [...hf.values()], star: tapped ? [...tapped.facelets] : undefined });
+      view.onPick = (f) => onHuntPick(f, home!);
+      side.append(
+        teacher('Con tự tìm bạn trên Rubik nhé!', 'Xoay khối để nhìn các mặt. Thấy bạn có đủ màu của nhà thì chạm vào bạn ấy.'),
+        houseNeeds(home),
+        huntFeedback ?? h('div', { class: 'card hunthint' }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '👆'), h('span', {}, 'Chạm vào một viên trên khối 3D')),
+        h('div', { class: 'row' },
+          h('button', { class: 'pill outline grow', on: { click: () => { hunt = false; huntFeedback = undefined; tapped = undefined; render(); } } }, icon('star'), 'Chọn theo số (dễ hơn)'),
+          h('button', { class: 'pill outline grow', on: { click: () => { home = undefined; hunt = false; huntFeedback = undefined; tapped = undefined; render(); } } }, icon('home'), 'Nhà khác'),
+        ),
+      );
+      return;
+    }
     if (!picked) {
       mark({ home: [...hf.values()], numbers: numbered.map((x) => ({ facelet: bestFacelet(x.at.faceletOf), n: x.n })), extra: numbered.flatMap((x) => [...x.at.faceletOf.values()]) });
       side.append(
@@ -626,7 +689,10 @@ export function homeFindScreen(kind: 'edge' | 'corner', back: () => void, onDone
             ...numbered.map((x) => h('button', { class: 'choice friend', 'aria-label': `Thử bạn số ${x.n}: ${x.p.map((c) => COLOR_NAME[c]).join(' – ')}`, on: { click: () => { picked = x.p; routeIdx = 0; showRoutes = false; render(); } } }, h('span', { class: 'badge' }, String(x.n)), pieceIcon(x.p, 60))),
           ),
         ),
-        h('button', { class: 'pill outline', on: { click: () => { home = undefined; render(); } } }, icon('home'), 'Chọn nhà khác'),
+        h('div', { class: 'row' },
+          h('button', { class: 'pill outline grow', on: { click: () => { hunt = true; huntFeedback = undefined; tapped = undefined; render(); } } }, h('span', { 'aria-hidden': 'true' }, '🔍'), 'Tự tìm trên Rubik đủ màu'),
+          h('button', { class: 'pill outline grow', on: { click: () => { home = undefined; render(); } } }, icon('home'), 'Nhà khác'),
+        ),
       );
       return;
     }

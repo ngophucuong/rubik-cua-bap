@@ -9,7 +9,7 @@ import { CubeView } from '../three/CubeView';
 import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
-import { pieceIcon, teacher, topBar } from './components';
+import { explainOnTap, pieceIcon, teacher, topBar } from './components';
 import { movePad } from './pad';
 import type { Screen } from './router';
 
@@ -65,13 +65,13 @@ export function layerPracticeScreen(onBack: () => void): Screen {
 
   /** Thẻ mục tiêu bằng hình: ⭐ [màu bạn] ➜ 🏠 [màu các tâm] (hoặc ➜ Tầng N) */
   const goalCard = () =>
-    h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': task.home ? `Đưa bạn ${names(task.colors)} về nhà giữa tâm ${task.colors.map((c) => COLOR_NAME[c]).join(' và tâm ')}` : `Đưa bạn ${names(task.colors)} lên tầng ${task.target}` },
+    explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': task.home ? `Đưa bạn ${names(task.colors)} về nhà giữa tâm ${task.colors.map((c) => COLOR_NAME[c]).join(' và tâm ')}` : `Đưa bạn ${names(task.colors)} lên tầng ${task.target}` },
       h('span', { class: 'gpart' }, icon('star'), pieceIcon(task.colors, 48)),
       h('span', { class: 'eq', 'aria-hidden': 'true' }, '➜'),
       task.home
         ? h('span', { class: 'gpart' }, pieceIcon(task.colors, 48, 'home'))
         : h('b', { class: 'tier' }, `Tầng ${task.target}`),
-    );
+    ), () => goalVoice());
 
   async function turn(m: Move) {
     if (busy || won) return;

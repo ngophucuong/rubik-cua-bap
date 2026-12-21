@@ -32,6 +32,8 @@ export interface AppData {
   progress: Partial<Record<StageId, StageProgress>>;
   journal: JournalEntry[];
   cleanStreak: number; // số nhóm liên tiếp làm đúng không cần trợ giúp (gợi ý Explorer)
+  /** các mẹo đã làm xong (Bài tập → Mẹo Rubik) */
+  tipsDone?: string[];
 }
 
 const KEY = 'rubik-cua-bap:v1';

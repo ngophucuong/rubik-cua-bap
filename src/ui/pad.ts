@@ -67,7 +67,7 @@ export function moveIcon(m: Move, size = 64): SVGSVGElement {
 }
 
 const WORD: Record<string, string> = { '↑': 'lên', '↓': 'xuống', '←': 'sang trái', '→': 'sang phải', '↻': 'xoay xuôi kim đồng hồ', '↺': 'xoay ngược kim đồng hồ' };
-const spoken = (m: Move) => { const t = moveShort(m); return t.slice(0, -1).trim() + ' ' + (WORD[t.slice(-1)] ?? ''); };
+export const moveSpoken = (m: Move) => { const t = moveShort(m); return t.slice(0, -1).trim() + ' ' + (WORD[t.slice(-1)] ?? ''); };
 
 /** 12 nút xoay bằng hình. Bấm: nói tên lượt rồi gọi onTurn. */
 export function movePad(o: { hint?: Move; disabled?: boolean; onTurn: (m: Move) => void }) {
@@ -77,7 +77,7 @@ export function movePad(o: { hint?: Move; disabled?: boolean; onTurn: (m: Move) 
         class: 'padbtn' + (o.hint && o.hint.base === m.base && o.hint.turns === m.turns ? ' hint' : ''),
         'aria-label': moveSay(m),
         disabled: o.disabled ? true : undefined,
-        on: { click: () => { say(spoken(m)); o.onTurn(m); } },
+        on: { click: () => { say(moveSpoken(m)); o.onTurn(m); } },
       }, moveIcon(m), h('span', { class: 'padlbl' }, moveShort(m))),
     ),
   );
