@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.9.0 – 21/12/2026
+- **Hành trình gọn hơn, 3D nằm đúng chỗ**: mỗi lượt là một dòng nhỏ (số, nút lượt, hình Trước → Sau thu nhỏ). Lượt đang chọn mở to, khối 3D nằm ngay trong thẻ đó và xoay mẫu đúng lượt ấy. Có ◀ ▶ đi từng lượt, chạm dòng nào thì 3D nhảy tới lượt đó, "Xem cả đường" phát liền. Lời giải thích giống nhau (cùng một thần chú) chỉ ghi một lần.
+
 ## 2.8.3 – 21/12/2026
 - Bấm chặng sau chặng Rubik của con đang ở (ví dụ chặng 7 khi Rubik ở chặng 2): lựa chọn đầu là 🧊 Rubik thật, cô dẫn lần lượt từ chặng hiện tại tới hết chặng đã chọn (chặng 7 là tới khi xếp xong 6 mặt). Có nút 📷 Chụp lại Rubik của con ngay trên màn này; chụp xong app tính lại chặng.
 

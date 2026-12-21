@@ -16,6 +16,7 @@ import { moveWhy, stepWhy, homeWhy } from '../core/explain';
 import { homeFacelets, pieceHome, type PlanStep, type StageId, crossEdges, whiteCorners, middleEdges, STAGES } from '../core/solver';
 import { goalImage } from './screens';
 import { CubeView } from '../three/CubeView';
+import { moveIcon } from './pad';
 import { load, save, setCube, log, SPEED_MS, type Mode, type Speed } from '../store';
 import { say } from '../voice';
 import { h, clear } from './dom';
@@ -323,44 +324,66 @@ export function playerScreen(o: PlayerOpts): Screen {
     const journey = mode === 'journey' && !u.undo;
     split.classList.toggle('journey', journey);
     split.classList.toggle('watching', journey && jFocus !== undefined);
+    if (!journey && stage3d.parentElement !== split) split.prepend(stage3d);
     if (journey) {
-      // Hành trình: mỗi lượt một thẻ tĩnh Trước → Sau, giống "Đường 1" anh Cường thích
+      // Hành trình: danh sách lượt gọn (hình nhỏ Trước → Sau). Lượt đang chọn mở to, khối 3D nằm NGAY trong thẻ đó,
+      // xoay mẫu đúng lượt ấy. ◀ ▶ đi từng lượt; "Cả đường" phát liền. Lời giải thích giống nhau (cùng thần chú) chỉ ghi một lần.
+      if (jFocus === undefined) jFocus = 0;
+      const n = u.moves.length;
+      const go = (k: number) => { jFocus = Math.max(0, Math.min(n - 1, k)); render(); };
       const cards: HTMLElement[] = [];
       let st = before;
+      let prevWhy = '';
+      let active: HTMLElement | undefined;
+      const stepper = () => h('div', { class: 'jnav' },
+        h('button', { class: 'round', 'aria-label': 'Lượt trước', disabled: jFocus! <= 0 ? true : undefined, on: { click: () => go(jFocus! - 1) } }, '◀'),
+        h('span', { class: 'jcount' }, jFocus! >= 0 ? `${jFocus! + 1}/${n}` : `Cả ${n} lượt`),
+        h('button', { class: 'round', 'aria-label': 'Lượt sau', disabled: jFocus! >= n - 1 ? true : undefined, on: { click: () => go(jFocus! + 1) } }, '▶'),
+      );
+      if (jFocus === -1) {
+        active = h('div', { class: 'jcard on jall' }, h('div', { class: 'jhead' }, h('b', {}, `▶ Cả đường: ${n} lượt`), stepper()), stage3d);
+        cards.push(active);
+      }
       u.moves.forEach((m, k) => {
         const nx = applyAlg(st, [m]);
         const fB = stepFocus(st, step), fA = stepFocus(nx, step);
         const keepB = fB ? (i: number) => fB.includes(i) : undefined;
         const keepA = fA ? (i: number) => fA.includes(i) : undefined;
-        const last = k === u.moves.length - 1;
-        cards.push(
-          h('div', { class: 'jcard' + (jFocus === k ? ' on' : '') },
-            h('div', { class: 'jhead' },
-              h('span', { class: 'node' }, String(k + 1)),
-              h('b', {}, moveShort(m)),
-              h('button', { class: 'pill outline', 'aria-label': `Xem lượt ${k + 1} bằng 3D`, on: { click: () => { jFocus = k; render(); } } }, icon('play'), 'Xem'),
-            ),
-            h('div', { class: 'jwhy' }, moveWhy(st, step, m).text),
-            h('div', { class: 'ba' },
-              h('div', { class: 'cap' }, isoCube(st, { size: 150, star: starOf(st), home: homeOf(st), layer: m, keep: keepB, label: 'Trước khi xoay' }), h('span', {}, 'Trước')),
-              h('div', { class: 'arrow' }, svgArrow()),
-              h('div', { class: 'cap' }, isoCube(nx, { size: 150, star: starOf(nx), home: homeOf(nx), keep: keepA, label: 'Sau khi xoay' }), h('span', {}, last && t ? '🏠 Về nhà!' : 'Sau')),
-            ),
-          ),
+        const last = k === n - 1;
+        const why = moveWhy(st, step, m).text;
+        const repeat = why === prevWhy;
+        prevWhy = why;
+        const thumbs = (size: number) => h('div', { class: 'ba jba' },
+          h('div', { class: 'cap' }, isoCube(st, { size, star: starOf(st), home: homeOf(st), layer: m, keep: keepB, label: 'Trước khi xoay' })),
+          h('div', { class: 'arrow' }, svgArrow()),
+          h('div', { class: 'cap' }, isoCube(nx, { size, star: starOf(nx), home: homeOf(nx), keep: keepA, label: last && t ? 'Về nhà' : 'Sau khi xoay' }), last && t ? h('span', {}, '🏠') : null),
         );
+        if (jFocus === k) {
+          active = h('div', { class: 'jcard on' },
+            h('div', { class: 'jhead' }, h('span', { class: 'node' }, String(k + 1)), moveIcon(m, 34), h('b', {}, moveShort(m)), stepper()),
+            h('div', { class: 'jwhy' }, why),
+            stage3d,
+            thumbs(64),
+          );
+          cards.push(active);
+        } else {
+          cards.push(h('button', { class: 'jcard jmini' + (k < (jFocus ?? 0) ? ' past' : ''), 'aria-label': `Lượt ${k + 1}: ${moveShort(m)}. Chạm để xem 3D`, on: { click: () => go(k) } },
+            h('div', { class: 'jrow' }, h('span', { class: 'node' }, String(k + 1)), moveIcon(m, 30), h('b', {}, moveShort(m)), thumbs(52)),
+            repeat ? null : h('div', { class: 'jwhy small' }, why),
+          ));
+        }
         st = nx;
       });
       side.append(
         h('div', { class: 'jlist' }, ...cards),
         h('div', { class: 'row' },
-          h('button', { class: 'pill outline grow', on: { click: () => { jFocus = -1; render(); } } }, icon('play'), 'Xem cả đường'),
+          h('button', { class: 'pill outline grow' + (jFocus === -1 ? ' on' : ''), on: { click: () => { jFocus = -1; render(); } } }, icon('play'), 'Xem cả đường'),
         ),
         ...actions,
       );
+      requestAnimationFrame(() => active?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
       stopLoop();
-      if (jFocus === undefined) return;
       if (jFocus >= 0) {
-        // phát lại đúng lượt đang chọn (playLoop đã được gọi ở nút Xem; gọi lại sau khi vẽ lại)
         const from = applyAlg(before, u.moves.slice(0, jFocus));
         playLoop({ moves: [u.moves[jFocus]], from });
         return;
