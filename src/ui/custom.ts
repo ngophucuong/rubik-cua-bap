@@ -286,17 +286,20 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
           }))),
         ),
         h('div', { class: 'card' },
-          h('b', {}, '3. Chọn nhà 🏠'),
-          h('div', { class: 'hint' }, 'Hình nhìn từ trên xuống: tâm hướng vào con ở phía dưới hình.'),
-          h('div', { class: 'qrow' }, ...homes.map((cs, k) => big(!!st.colors && st.colors.join() === cs.join(), () => {
-            st.colors = cs; st.facelet = undefined; st.keep = undefined; render();
-            say(`Nhà của bạn ${names(cs)}. Giờ con tìm bạn ${names(cs)} trên Rubik, rồi chạm vào ô màu trắng của bạn ấy.`, true);
-          }, `Nhà của bạn ${names(cs)}`, homePic(st.kind!, k, ring), h('small', {}, names(cs.slice(1)))))),
+          h('b', {}, '3. Trên mặt trắng, ô nào chưa đúng? Chạm vào ô đó'),
+          h('div', { class: 'hint' }, 'Hình nhìn từ trên xuống mặt trắng. Thanh màu quanh hình là tâm các mặt bên; tâm hướng vào con ở phía dưới.'),
+          topPick(st.kind!, ring, st.colors ? homes.findIndex((cs) => cs.join() === st.colors!.join()) : -1, (k) => {
+            st.colors = homes[k]; st.facelet = undefined; st.keep = undefined; render();
+            sayHome(st.kind!, homes[k]);
+          }),
+          st.colors ? h('div', { class: 'why' }, homeWhy(st.kind!, st.colors)) : null,
         ),
         st.colors
           ? h('div', { class: 'card' },
-              h('b', {}, `4. Bạn ${names(st.colors)} ⭐ đang ở đâu? Chạm ô màu trắng của bạn ấy`),
-              netOf(base, st.colors, placed, (i) => { st.facelet = i; render(); say('Đúng chỗ đó chưa? Đúng thì bấm Bắt đầu.', true); }),
+              h('b', {}, `4. Viên ${names(st.colors)} ⭐ đang nằm ở đâu? Chạm vào ô TRẮNG của nó`),
+              h('div', { class: 'hint' }, 'Cả khối chỉ có 1 viên này. Tìm ô trắng dính với ' + names(st.colors.slice(1)) + '.'),
+              netOf(base, st.colors, placed, (i) => { st.facelet = i; render(); const p = synthPlace(base, st.colors!, i); if (p) say(whereWhy(base, p, st.colors!, i)[1], true); }),
+              placed ? h('div', { class: 'why' }, whereWhy(base, placed, st.colors, st.facelet!).join(' ')) : null,
             )
           : null,
         st.colors && st.facelet !== undefined
@@ -310,12 +313,71 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
             )
           : null,
         h('button', { class: 'big', disabled: placed ? undefined : true, on: { click: () => open(st) } },
-          icon('play'), placed ? (atHome(placed, st.colors!) ? 'Bạn ấy đã ở nhà rồi' : 'Bắt đầu') : 'Chọn đủ 4 bước'),
+          icon('play'), placed ? (atHome(placed, st.colors!) ? 'Viên đó đã ở nhà rồi' : 'Bắt đầu') : 'Chạm đủ các bước'),
         h('button', { class: 'pill outline', on: { click: onFull } }, 'Bố mẹ: chọn viên bất kỳ, mặt trên bất kỳ'),
       ),
     );
   }
   render();
-  say('Mặt trắng ở trên. Con chọn bài, chọn tâm hướng vào con, chọn nhà, rồi chạm chỗ bạn ấy đang nằm.', true);
+  say('Mặt trắng ở trên. Con chọn bài, chọn tâm hướng vào con, chạm ô chưa đúng trên mặt trắng, rồi chạm chỗ viên cần đưa đang nằm.', true);
   return { el: root };
+}
+
+const EDGE_U = [7, 5, 1, 3]; // ô mặt trên của nhà cạnh: trước, phải, sau, trái
+const CORNER_U = [8, 2, 0, 6]; // nhà góc: trước-phải, phải-sau, sau-trái, trái-trước
+
+/** Mặt trắng nhìn từ trên xuống, có thanh màu tâm bên; chạm ô cạnh (hoặc góc) để chọn ô chưa đúng = nhà. */
+function topPick(kind: 'edge' | 'corner', ring: Color[], sel: number, onPick: (k: number) => void) {
+  const cells: (Node | null)[] = [];
+  const bar = (side: number) => h('span', { class: 'tbar s' + side, style: `background:${COLOR_CSS[ring[side]]}`, 'aria-hidden': 'true' });
+  const homeAt = (i: number) => (kind === 'edge' ? EDGE_U : CORNER_U).indexOf(i);
+  // lưới 5×5: hàng 0 và 4, cột 0 và 4 là thanh tâm bên
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    if ((r === 0 || r === 4) && (c === 0 || c === 4)) { cells.push(h('span')); continue; }
+    if (r === 0) { cells.push(c === 2 ? bar(2) : h('span')); continue; }
+    if (r === 4) { cells.push(c === 2 ? bar(0) : h('span')); continue; }
+    if (c === 0) { cells.push(r === 2 ? bar(3) : h('span')); continue; }
+    if (c === 4) { cells.push(r === 2 ? bar(1) : h('span')); continue; }
+    const i = (r - 1) * 3 + (c - 1);
+    if (i === 4) { cells.push(h('span', { class: 'tcell center', 'aria-label': 'Tâm trắng' })); continue; }
+    const k = homeAt(i);
+    cells.push(h('button', {
+      class: 'tcell' + (k >= 0 ? ' can' : '') + (k >= 0 && k === sel ? ' on' : ''),
+      disabled: k >= 0 ? undefined : true,
+      'aria-label': k >= 0 ? `Ô giữa tâm trắng và tâm ${(kind === 'edge' ? [ring[k]] : [ring[k], ring[(k + 1) % 4]]).map((x) => COLOR_NAME[x]).join(', tâm ')}` : 'Ô khác loại',
+      on: { click: () => onPick(k) },
+    }, k >= 0 && k === sel ? '🏠' : ''));
+  }
+  return h('div', { class: 'tpick' }, ...cells);
+}
+
+/** Nhà là gì: lời giải thích cho người mới (hiện chữ). */
+function homeWhy(kind: 'edge' | 'corner', cs: Color[]): string {
+  return kind === 'edge'
+    ? `🏠 Ô này là NHÀ của viên ${names(cs)}: chỗ giữa tâm trắng và tâm ${COLOR_NAME[cs[1]]}. Viên cạnh có 2 màu, cả khối chỉ có 1 viên ${names(cs)}. Về đúng nhà khi: mặt trên là trắng, ô hông là ${COLOR_NAME[cs[1]]} nằm ngay trên tâm ${COLOR_NAME[cs[1]]}.`
+    : `🏠 Ô này là NHÀ của viên ${names(cs)}: góc giữa tâm trắng, tâm ${COLOR_NAME[cs[1]]} và tâm ${COLOR_NAME[cs[2]]}. Viên góc có 3 màu, cả khối chỉ có 1 viên ${names(cs)}. Về đúng nhà khi: mặt trên là trắng, hai ô hông khớp với tâm bên dưới.`;
+}
+function sayHome(kind: 'edge' | 'corner', cs: Color[]) {
+  say(`Đây là nhà của viên ${names(cs)}.`, true);
+  if (kind === 'edge') say(`Nhà nằm giữa tâm trắng và tâm ${COLOR_NAME[cs[1]]}.`);
+  else say(`Nhà là góc giữa tâm trắng, tâm ${COLOR_NAME[cs[1]]} và tâm ${COLOR_NAME[cs[2]]}.`);
+  say('Giờ con tìm viên đó trên Rubik, rồi chạm vào ô màu trắng của nó.');
+}
+
+/** Viên đang ở đâu, vì sao chưa về nhà (đặc biệt khi đã nằm trên mặt trắng nhưng nhầm chỗ). */
+function whereWhy(base: CubeState, placed: CubeState, cs: Color[], facelet: number): [string, string] {
+  if (atHome(placed, cs)) return ['✓', `Viên ${names(cs)} đã ở đúng nhà rồi.`];
+  const f = findPiece(placed, cs)!;
+  const home = homeFacelets(placed, cs);
+  const sameSpot = [...f.faceletOf.values()].sort().join() === [...home.values()].sort().join();
+  if (sameSpot) return ['↻', `Đúng chỗ nhưng bị lật: màu trắng không nằm ở mặt trên.`];
+  if (facelet < 9) {
+    // nằm trên mặt trắng nhưng nhầm chỗ: ô hông nằm trên tâm khác màu
+    const side = cs[1];
+    const under = base[Math.floor(f.faceletOf.get(side)! / 9) * 9 + 4];
+    return cs.length === 2
+      ? ['✗', `Viên này ở trên mặt trắng nhưng nhầm cánh: ô hông ${COLOR_NAME[side]} đang nằm trên tâm ${COLOR_NAME[under]}, khác màu.`]
+      : ['✗', `Viên này ở trên mặt trắng nhưng nhầm góc: ô hông ${COLOR_NAME[side]} đang nằm trên tâm ${COLOR_NAME[under]}, khác màu.`];
+  }
+  return ['⭐', `Viên này đang ở mặt ${FACE_NAME[FACELETS[facelet].face]}, chưa lên mặt trắng.`];
 }

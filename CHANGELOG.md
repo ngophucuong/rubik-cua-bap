@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.11.0 – 21/12/2026
+- Bài tập tuỳ biến bỏ bước "Chọn nhà" (anh Cường chọn 21/12): bước 3 là hình mặt trắng nhìn từ trên xuống, bé chạm thẳng vào ô chưa đúng (ô sai màu). Ô đó chính là nhà; cô giải thích nhà là gì, viên nào cần về, và thế nào là về đúng nhà (mặt trên trắng, ô hông nằm trên tâm cùng màu).
+- Bước 4: khi bé chạm chỗ viên đang nằm, cô nói rõ vì sao chưa đúng: nằm trên mặt trắng nhưng nhầm cánh/nhầm góc (ô hông nằm trên tâm khác màu), đúng chỗ nhưng bị lật, hay còn ở mặt khác.
+
 ## 2.10.3 – 21/12/2026
 - Bài tập tuỳ biến có bước 5 "Nhà nào đã có bạn rồi? Cô sẽ giữ nguyên": chạm các nhà đã xong (bài góc mặc định đánh dấu 4 cánh chữ thập). Cô chọn cách không phá các bạn đó. Cạnh: tìm đường ngắn nhất giữ các cánh đã xong. Góc: đưa góc xuống tầng dưới, gạt cho nằm dưới nhà, quay cả khối cho nhà ở trên-phải-trước, rồi lặp Phải xuống – Dưới sang trái – Phải lên – Dưới sang phải.
 - Bàn xoay của bài có thêm nút Quay cả khối ←/→; đường đi chỉ hiện 7 lượt tới (+ số còn lại). Giữa chừng thần chú, cô giữ kế hoạch cũ chứ không tính lại.
