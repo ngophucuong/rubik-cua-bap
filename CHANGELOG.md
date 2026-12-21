@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.10.0 – 21/12/2026
+- **Bài tập tuỳ biến (bố mẹ đặt)**, ô 🎯 cuối danh sách Bài tập. Bố mẹ chọn 4 bước: màu tâm trên, màu tâm hướng vào mình, viên cần đưa về nhà (20 viên), rồi chạm trên mặt trải phẳng ô đang có màu đầu của viên. App tìm đường ngắn nhất (từng 1/4 vòng, không dùng mặt sau) đưa viên đó về đúng nhà. Bé bấm theo trên Rubik ảo hoặc xoay Rubik thật; có 💡 Gợi ý và ▶ Cô làm mẫu.
+- Vì chỉ biết các tâm và viên đó, các ô khác vẽ xám, và cô nhắc là các viên khác có thể xê dịch.
+
 ## 2.9.1 – 21/12/2026
 - Sửa lỗi 2.9.0: ở Hành trình, sau khi bấm "Con làm xong rồi" màn "Rubik của con có giống hình này không?" mất hình khối 3D (khối vẫn nằm trong thẻ lượt đã bị xoá). Giờ khối luôn về lại khung chính trước khi vẽ màn.
 

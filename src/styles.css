@@ -583,3 +583,27 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .jnav .round:disabled { opacity: .35; }
 .jcount { font-weight: 900; min-width: 44px; text-align: center; color: var(--ink); }
 .jcard .jhead b { font-size: 19px; }
+
+/* Bài tập tuỳ biến */
+.csetup { gap: 12px; max-width: 820px; margin: 0 auto; width: 100%; }
+.csetup .card { display: flex; flex-direction: column; gap: 10px; }
+.csetup .hint { font-size: 13px; color: #55607A; }
+.cswatch { width: 52px; height: 52px; border-radius: 12px; border: 3px solid #1b1f2a; padding: 0; }
+.cswatch.on { outline: 4px solid var(--orange); outline-offset: 3px; }
+.cpieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.cpiece { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 14px; background: #fff; border: 2px solid #D5DAE3; color: var(--ink); }
+.cpiece small { font-size: 11px; font-weight: 800; text-align: center; line-height: 1.2; }
+.cpiece.on { border-color: var(--orange); background: #FFF1E6; }
+.cnet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 520px; width: 100%; margin: 0 auto; }
+.cface { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; position: relative; }
+.cface small { grid-column: 1 / -1; text-align: center; font-size: 11px; font-weight: 800; color: #55607A; }
+.ccell { aspect-ratio: 1; border-radius: 4px; border: 1.5px solid #1b1f2a; background: #C9D0DC; padding: 0; min-height: 0; }
+.ccell.can { background: #EEF1F6; border-style: dashed; }
+.ccell:disabled { opacity: 1; }
+.cpath { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.cstep { display: flex; flex-direction: column; align-items: center; padding: 2px 4px; border-radius: 10px; background: #fff; opacity: .7; }
+.cstep.now { outline: 3px solid var(--orange); opacity: 1; }
+.cstep small { font-size: 10px; font-weight: 800; }
+.customp .cpad { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+@media (max-width: 640px) { .customp .cstep .mvicon { width: 26px; height: 26px; } .customp .cstep small { display: none; } .customp .cpad .padbtn .mvicon { width: 34px; height: 34px; } }
+.ccell.set { border: 3px solid var(--orange); border-style: solid; box-shadow: 0 0 0 2px #fff inset; }
