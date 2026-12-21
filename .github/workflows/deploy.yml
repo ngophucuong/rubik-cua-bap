@@ -43,6 +43,12 @@ jobs:
         run: |
           pip install edge-tts
           python scripts/gen-voice.py
+      - name: File nghe thử các giọng khác
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          pip install gTTS piper-tts
+          python scripts/voice-samples.py
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
