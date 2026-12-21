@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.9.1 – 21/12/2026
+- Sửa lỗi 2.9.0: ở Hành trình, sau khi bấm "Con làm xong rồi" màn "Rubik của con có giống hình này không?" mất hình khối 3D (khối vẫn nằm trong thẻ lượt đã bị xoá). Giờ khối luôn về lại khung chính trước khi vẽ màn.
+
 ## 2.9.0 – 21/12/2026
 - **Hành trình gọn hơn, 3D nằm đúng chỗ**: mỗi lượt là một dòng nhỏ (số, nút lượt, hình Trước → Sau thu nhỏ). Lượt đang chọn mở to, khối 3D nằm ngay trong thẻ đó và xoay mẫu đúng lượt ấy. Có ◀ ▶ đi từng lượt, chạm dòng nào thì 3D nhảy tới lượt đó, "Xem cả đường" phát liền. Lời giải thích giống nhau (cùng một thần chú) chỉ ghi một lần.
 

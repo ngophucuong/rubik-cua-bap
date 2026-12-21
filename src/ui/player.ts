@@ -234,6 +234,9 @@ export function playerScreen(o: PlayerOpts): Screen {
     clear(side);
     clear(overlay);
     clear(controls);
+    // khối 3D về lại khung chính (Hành trình có thể đã đưa nó vào trong thẻ lượt); màn "Giống không?" cần thấy khối
+    if (stage3d.parentElement !== split) split.prepend(stage3d);
+    split.classList.remove('journey', 'watching');
     root.append(header(), split);
     const u = currentUnit();
     if (!u) {
@@ -324,7 +327,6 @@ export function playerScreen(o: PlayerOpts): Screen {
     const journey = mode === 'journey' && !u.undo;
     split.classList.toggle('journey', journey);
     split.classList.toggle('watching', journey && jFocus !== undefined);
-    if (!journey && stage3d.parentElement !== split) split.prepend(stage3d);
     if (journey) {
       // Hành trình: danh sách lượt gọn (hình nhỏ Trước → Sau). Lượt đang chọn mở to, khối 3D nằm NGAY trong thẻ đó,
       // xoay mẫu đúng lượt ấy. ◀ ▶ đi từng lượt; "Cả đường" phát liền. Lời giải thích giống nhau (cùng thần chú) chỉ ghi một lần.
