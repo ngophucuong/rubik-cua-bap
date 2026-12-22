@@ -29,4 +29,4 @@ it('gom câu cô nói trong bài học để thu giọng sẵn', () => {
   const list = [...out.values()].sort();
   writeFileSync('scripts/voice-lesson.txt', list.join('\n') + '\n');
   expect(list.length).toBeGreaterThan(50);
-});
+}, 30000); // gom nhiều bài học: máy CI chậm có lúc quá 5 s
