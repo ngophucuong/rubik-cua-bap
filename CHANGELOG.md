@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.14.0 – 22/12/2026
+- Bài tập tuỳ biến: bước đầu chọn tâm ở trên (6 màu, mặc định trắng) thay vì luôn là trắng. Tên bài, hình, lời cô đổi theo màu đó (vd. "Chữ thập vàng", "chạm vào ô màu vàng của nó").
+- Sửa: chạm chọn ô / chọn viên không còn làm màn hình nhảy lên đầu trang.
+
 ## 2.13.1 – 22/12/2026
 - Sửa mất tiếng trên iPhone/iPad: từ 2.8.1 giọng cô phát bằng Web Audio, mà iOS tắt Web Audio khi gạt nút im lặng của máy, hoặc để nó "treo" sau khi khoá màn hình. Nay khai báo phát nội dung (navigator.audioSession = playback, Safari 16.4+), thử mở lại; mở không được thì tự phát bằng thẻ audio như cách cũ.
 - Nút 🔇 Im lặng có ở góc trên mọi màn (trước chỉ ở trang chủ). Tắt là im hẳn: trước đây nhiều câu vẫn đọc dù đã tắt. Bật lại thì cô nói "Đã bật giọng cô."

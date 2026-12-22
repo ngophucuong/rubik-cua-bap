@@ -543,7 +543,7 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
 /** Bài tập tuỳ biến: bố mẹ đặt bài, xong thì quay lại màn đặt với lựa chọn cũ. */
 function openCustom(init?: CustomSetup) {
   const back = () => show(practiceScreen());
-  const open = (st: CustomSetup) => show(customPlayScreen(st, () => (st.kind ? openCustom({ up: 'W', front: st.front, kind: st.kind }) : openCustomFull({ up: st.up, front: st.front }))));
+  const open = (st: CustomSetup) => show(customPlayScreen(st, () => (st.kind ? openCustom({ up: st.up, front: st.front, kind: st.kind }) : openCustomFull({ up: st.up, front: st.front }))));
   show(customQuickScreen(back, open, () => openCustomFull(), init));
 }
 /** Cách đặt đầy đủ cho bố mẹ: mặt trên bất kỳ, viên bất kỳ. */
