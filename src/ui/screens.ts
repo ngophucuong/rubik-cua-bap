@@ -39,7 +39,7 @@ import { say } from '../voice';
 import { captureScreen } from './capture';
 import { spellPracticeScreen } from './spellPractice';
 import { oneSpellScreen } from './oneSpell';
-import { customPlayScreen, customQuickScreen, customSetupScreen, type CustomSetup } from './custom';
+import { customLLPlayScreen, customPlayScreen, customQuickScreen, customSetupScreen, type CustomSetup } from './custom';
 import { makeStageStart } from '../core/spellPractice';
 import { layerPracticeScreen } from './layerPractice';
 import { virtualHomeScreen } from './virtualHome';
@@ -468,6 +468,7 @@ export function practiceScreen(): Screen {
   const curGoal = cur === 8 ? 7 : goalOf(cur);
   const tipsDone = (load().tipsDone ?? []).length;
   const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one'; name: string; img: () => Element }[] = [
+    { id: 'custom', name: 'Bài tập tuỳ biến: giải dần 6 mặt', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎯') },
     { id: 'tips', name: `Bài nền tảng (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
     { id: 'bag', name: `Túi mẹo (${(load().memos ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎒') },
     { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
@@ -475,7 +476,6 @@ export function practiceScreen(): Screen {
     { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
     { id: 'lost', name: 'Con bị lạc – tìm đường về nhà', img: () => icon('route', 'iso') },
     { id: 'one', name: 'Chỉ một thần chú (sau chữ thập trắng)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🔁') },
-    { id: 'custom', name: 'Bài tập tuỳ biến (bố mẹ đặt)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎯') },
   ];
   const el = h(
     'div',
@@ -543,8 +543,12 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
 /** Bài tập tuỳ biến: bố mẹ đặt bài, xong thì quay lại màn đặt với lựa chọn cũ. */
 function openCustom(init?: CustomSetup) {
   const back = () => show(practiceScreen());
-  const open = (st: CustomSetup) => show(customPlayScreen(st, () => (st.kind ? openCustom({ up: st.up, front: st.front, kind: st.kind }) : openCustomFull({ up: st.up, front: st.front }))));
-  show(customQuickScreen(back, open, () => openCustomFull(), init));
+  const pic = (t: number) => goalImage(t as StageId, 52);
+  const again = (st: CustomSetup) => openCustom({ up: st.up, front: st.front, kind: st.kind, task: st.task });
+  const open = (st: CustomSetup) => show((st.task ?? 1) >= 4
+    ? customLLPlayScreen(st, () => again(st), () => goalImage(st.task as StageId, 96))
+    : customPlayScreen(st, () => (st.kind ? again(st) : openCustomFull({ up: st.up, front: st.front }))));
+  show(customQuickScreen(back, open, () => openCustomFull(), init, pic));
 }
 /** Cách đặt đầy đủ cho bố mẹ: mặt trên bất kỳ, viên bất kỳ. */
 function openCustomFull(init?: CustomSetup) {

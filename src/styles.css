@@ -637,3 +637,17 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .holdnext .hold { background: #FFF1E6; }
 /* điện thoại: 4 nút dưới khối 3D (thêm nút im lặng) → nhãn "Như Rubik của con" nhích lên trên các nút */
 @media (max-width: 640px) { .stage3d .phase { bottom: 66px; } }
+/* 2.15: bài tuỳ biến 7 bài */
+.qtasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.qtasks .qbtn { position: relative; min-height: 104px; }
+.qtasks .qbtn small { font-size: 12px; line-height: 1.15; text-align: center; }
+.qtasks .qbtn svg { max-width: 56px; max-height: 56px; }
+.qnum { position: absolute; top: 4px; left: 6px; font-size: 13px; font-weight: 900; color: #55607A; }
+.cnet.mid .ccell.can { cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.cnet.mid .ccell.home { background: #FFF1E6; border: 3px solid var(--orange); border-style: solid; }
+.llpick { display: grid; grid-template-columns: 16px repeat(5, 1fr) 16px; grid-template-rows: 16px repeat(5, auto) 16px; gap: 4px; width: min(300px, 78vw); margin: 6px auto; }
+.lcell { aspect-ratio: 1; border-radius: 7px; border: 2px solid #1b1f2a; background: #C9D0DC; padding: 0; min-height: 0; }
+.lcell.can { cursor: pointer; box-shadow: 0 0 0 3px #FFF1E6, 0 0 0 5px var(--orange); }
+.lcell:disabled { opacity: 1; }
+.why.bad { background: #FFECEC; border-color: #E06666; }
+.lcell.rim { transform: scale(0.82); border-radius: 5px; }

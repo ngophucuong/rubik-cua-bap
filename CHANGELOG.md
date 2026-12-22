@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## 2.15.0 – 22/12/2026
+- Bài tập tuỳ biến lên đầu danh sách Bài tập, tên mới "Bài tập tuỳ biến: giải dần 6 mặt" (anh Cường đề nghị 22/12).
+- Có đủ 7 bài theo 7 bước của tài liệu: 1 Chữ thập, 2 Kín mặt (như cũ), và mới: 3 Tầng giữa, 4 Chữ thập vàng, 5 Cạnh vàng khớp màu, 6 Góc vàng về chỗ, 7 Xoay góc vàng. Từ bài 3 cầm như tài liệu: trắng ở dưới, vàng ở trên.
+- Bài 3: chạm ô sai ở tầng giữa (= nhà), rồi chạm viên cần đưa. Viên ở tầng trên: gạt hàng trên thành chữ T rồi thần chú sang trái/phải. Viên kẹt ở tầng giữa (nhầm chỗ hoặc bị lật): cô lấy ra trước rồi mới đưa về.
+- Bài 4–7: chạm hình mặt vàng cho giống khối đang cầm (cánh nào vàng; màu ô hông; 3 màu mỗi góc; ô vàng của góc ở đâu). Hình sai (khối thật không thể như vậy) thì cô báo kiểm tra lại. Đường đi đúng thần chú số 4, 5, 6, 7 của tài liệu, cô nói từng bước.
+- Bé xoay lệch đường giữa chừng thần chú: cô chỉ quay ngược về chỗ lệch rồi đi tiếp, không tính lại sai.
+
 ## 2.14.1 – 22/12/2026
 - Học giải Rubik: lượt "Lật cả khối" ở đầu chặng 1 trước đây chỉ nói "trên thành dưới", dễ lật úp về phía trước (mặt trước thành mặt sau) thay vì xoay như vô lăng. Khối thật lệch hướng cầm nên các lượt sau sai, đi một lúc là lạc. Nay cô nói rõ "xoay như vô lăng nửa vòng, mặt trước vẫn nhìn vào con". Mọi lượt quay/lật cả khối đều nói tâm nào ở trên, tâm nào trước mặt sau khi xoay, và có thêm hình "➜ Sau khi xoay" cạnh "Cầm như hình".
 - Sửa 2.13.1: nút im lặng làm chật tiêu đề màn học trên điện thoại. Màn học để nút im lặng ở hàng nút dưới khối 3D.
