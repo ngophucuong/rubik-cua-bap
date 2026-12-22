@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.15.1 – 22/12/2026
+- Sửa bài tuỳ biến 3 (anh Cường báo): khối 3D tô màu các cạnh tầng giữa mà bé chưa khai báo, như thể đã đúng, nên không giống khối thật. Nay chỉ tô tầng dưới (đã xong), các tâm và viên đang đưa; các ô khác để xám, cả lúc xoay và lúc cô làm mẫu.
+- Bài 6: góc trên để xám trên khối 3D vì bé chỉ khai 3 màu của góc, chưa khai màu nào quay đâu. Bài 4–7 nói rõ là cho khối đã xong 2 tầng dưới.
+
 ## 2.15.0 – 22/12/2026
 - Bài tập tuỳ biến lên đầu danh sách Bài tập, tên mới "Bài tập tuỳ biến: giải dần 6 mặt" (anh Cường đề nghị 22/12).
 - Có đủ 7 bài theo 7 bước của tài liệu: 1 Chữ thập, 2 Kín mặt (như cũ), và mới: 3 Tầng giữa, 4 Chữ thập vàng, 5 Cạnh vàng khớp màu, 6 Góc vàng về chỗ, 7 Xoay góc vàng. Từ bài 3 cầm như tài liệu: trắng ở dưới, vàng ở trên.

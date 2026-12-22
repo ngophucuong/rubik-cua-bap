@@ -126,9 +126,9 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
   const mid = setup.task === 3;
   const solve = (s: CubeState) => (mid ? middlePath(s, colors) : solvePiece(s, colors, keep));
   const plan0 = solve(start);
-  const keepText = mid ? ' Mặt dưới và các bạn tầng giữa đã về nhà vẫn giữ nguyên.' : keep.length ? ` Cô giữ nguyên ${keep.length} bạn đã về nhà.` : ' Cô chỉ lo viên này, các viên khác có thể xê dịch.';
-  // bài 3: app biết cả tầng dưới và các cạnh tầng giữa đã ở nhà
-  const midKnown = mid ? PIECES.map((p) => p.facelets.map((i) => start[i])).filter((cs) => cs.length > 1 && (cs.includes(start[31]) || (!cs.includes(start[4]) && atHome(start, cs) && cs.join() !== colors.join()))) : [];
+  const keepText = mid ? ' Mặt dưới vẫn giữ nguyên. Các ô xám là chỗ cô chưa biết màu.' : keep.length ? ` Cô giữ nguyên ${keep.length} bạn đã về nhà.` : ' Cô chỉ lo viên này, các viên khác có thể xê dịch.';
+  // bài 3: app chỉ biết tầng dưới (đã xong) và viên đang đưa. Các cạnh tầng giữa khác bé chưa khai báo: để xám.
+  const midKnown = mid ? PIECES.map((p) => p.facelets.map((i) => start[i])).filter((cs) => cs.length > 1 && cs.includes(start[31])) : [];
   const homeText = `nhà giữa tâm ${colors.map((c) => COLOR_NAME[c]).join(' và tâm ')}`;
 
   // Giữ kế hoạch đã tính: giữa chừng thần chú, các bạn đã về nhà tạm rời nhà nên không tính lại từ đầu được.
@@ -330,7 +330,7 @@ function knownOf(task: number, s: CubeState): number[] {
   const centers = top.filter((f) => kindAt(f.index) === 'center').map((f) => f.index);
   if (task === 4) return [...lower, ...centers, ...edge.filter((i) => s[i] === s[4])];
   if (task === 5) return [...lower, ...centers, ...edge];
-  if (task === 6) return [...lower, ...centers, ...edge, ...corner];
+  if (task === 6) return [...lower, ...centers, ...edge]; // bé chỉ khai 3 màu của góc, chưa khai màu nào quay đâu: góc để xám
   return [...lower, ...centers, ...edge, ...corner];
 }
 
@@ -452,7 +452,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
         )
       : h('div', { class: 'card' },
           h('b', {}, num() + 'Cầm Rubik: mặt trắng đã xong ở dưới, vàng ở trên'),
-          h('div', { class: 'hint' }, 'Giống tài liệu: từ bước 2 đến hết, mặt trắng luôn ở dưới đáy. Tâm nào hướng vào con?'),
+          h('div', { class: 'hint' }, task === 3 ? 'Giống tài liệu: từ bước 2 đến hết, mặt trắng luôn ở dưới đáy. Tâm nào hướng vào con?' : 'Bài này cho khối đã xong mặt trắng và tầng giữa (2 tầng dưới). Tâm nào hướng vào con?'),
           frontRow(),
         );
     const parts: (Node | null)[] = [taskCard, holdCard];
