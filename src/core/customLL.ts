@@ -157,3 +157,26 @@ export function llPlan(task: number, s: CubeState): { moves: Move[]; says: strin
 }
 export const llGoal = (task: number) => STAGE_GOAL[task as StageId];
 
+
+/**
+ * Bài 6 (anh Cường 22/12: "không chọn được màu vàng ở góc"): bé tô đúng 3 ô của mỗi góc như mắt thấy.
+ * paint[j] = màu 3 ô của góc ở chỗ j, theo thứ tự ô của viên (bắt đầu ô mặt trên, theo chiều kim đồng hồ).
+ * Trả về góc nào, vàng quay đâu; góc nào không có trên khối thật thì báo chỗ đó.
+ */
+export function cornersFromPaint(base: CubeState, paint: Color[][]): { cornerPiece: number[]; cornerTwist: number[] } | { bad: number } {
+  const home = CORNER_SLOTS.map((ui) => pieceAt(posOfU(ui)).facelets.map((f) => base[f]));
+  const cornerPiece: number[] = [], cornerTwist: number[] = [];
+  for (let j = 0; j < 4; j++) {
+    let found = false;
+    for (let t = 0; t < 3 && !found; t++) {
+      const r = [0, 1, 2].map((i) => paint[j][(i + t) % 3]);
+      const k = home.findIndex((hc) => hc.join() === r.join());
+      if (k >= 0) { cornerPiece.push(k); cornerTwist.push(t); found = true; }
+    }
+    if (!found) return { bad: j };
+  }
+  return { cornerPiece, cornerTwist };
+}
+/** Màu 3 ô của mỗi góc trên khối dựng sẵn (để làm hình ban đầu cho bé tô). */
+export const cornerPaint = (s: CubeState): Color[][] => CORNER_SLOTS.map((ui) => pieceAt(posOfU(ui)).facelets.map((f) => s[f]));
+export const cornerFacelets = (): number[][] => CORNER_SLOTS.map((ui) => pieceAt(posOfU(ui)).facelets);

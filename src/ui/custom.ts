@@ -4,7 +4,7 @@
  * hoặc tự bấm trên Rubik ảo. Chỉ biết viên này nên các viên khác vẽ xám và có thể bị xê dịch.
  */
 import { FACELETS, PIECES, applyMove, faceletAt, findPiece, type Color, type CubeState, type FaceName, type Move, type Vec3 } from '../core/cube';
-import { CORNER_SLOTS, EDGE_SLOTS, llGoal, llPlan, middlePath, modelProblem, solvedModel, synthLL, type LLModel } from '../core/customLL';
+import { CORNER_SLOTS, EDGE_SLOTS, cornerFacelets, cornerPaint, cornersFromPaint, llGoal, llPlan, middlePath, modelProblem, solvedModel, synthLL, type LLModel } from '../core/customLL';
 import { allPieces, atHome, baseState, homeFacelets, kindAt, placePiece, solvePiece, synthPlace } from '../core/custom';
 import { centerColor } from '../core/cube';
 import { cubeTurnIcon } from './spellPractice';
@@ -26,7 +26,7 @@ const FACE_NAME: Record<FaceName, string> = { U: 'Trên', F: 'Trước', R: 'Ph�
 const CENTERS = [4, 13, 22, 31, 40, 49];
 
 /** task: 1 chữ thập, 2 kín mặt (mặt đầu tiên ở trên); 3 tầng giữa, 4–7 mặt trên (mặt trắng đã xong ở dưới, vàng ở trên). */
-export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number; kind?: 'edge' | 'corner'; keep?: Color[][]; task?: number; ll?: LLModel }
+export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number; kind?: 'edge' | 'corner'; keep?: Color[][]; task?: number; ll?: LLModel; paint?: Color[][] }
 
 /** Tên 7 bài tuỳ biến, theo 7 bước của tài liệu. */
 export const TASK_NAME = (t: number, upName: string): string =>
@@ -330,7 +330,7 @@ function knownOf(task: number, s: CubeState): number[] {
   const centers = top.filter((f) => kindAt(f.index) === 'center').map((f) => f.index);
   if (task === 4) return [...lower, ...centers, ...edge.filter((i) => s[i] === s[4])];
   if (task === 5) return [...lower, ...centers, ...edge];
-  if (task === 6) return [...lower, ...centers, ...edge]; // bé chỉ khai 3 màu của góc, chưa khai màu nào quay đâu: góc để xám
+  if (task === 6) return [...lower, ...centers, ...edge, ...corner]; // bé tô đủ 3 ô của mỗi góc
   return [...lower, ...centers, ...edge, ...corner];
 }
 
@@ -409,7 +409,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
   fixUp();
   const freshLL = (t: number): LLModel => (t === 4 ? { ...solvedModel(), edgeUp: [false, false, false, false] } : solvedModel());
   if ((st.task ?? 1) >= 4 && !st.ll) st.ll = freshLL(st.task!);
-  const reset = () => { st.colors = undefined; st.facelet = undefined; st.keep = undefined; st.ll = st.task! >= 4 ? freshLL(st.task!) : undefined; };
+  const reset = () => { st.colors = undefined; st.facelet = undefined; st.keep = undefined; st.paint = undefined; st.ll = st.task! >= 4 ? freshLL(st.task!) : undefined; };
   function render() {
     // giữ chỗ cuộn: vẽ lại màn không được nhảy lên đầu trang
     const keepScroll = root.querySelector('.scroll')?.scrollTop ?? 0;
@@ -526,13 +526,21 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
       if (placed) startLabel = atHome(placed, st.colors!) ? 'Viên đó đã ở nhà rồi' : 'Bắt đầu';
     } else {
       const m = st.ll!;
-      const fixed: LLModel = task === 5 ? { ...m, cornerPiece: parity4(m.edgePiece) ? [1, 0, 2, 3] : [0, 1, 2, 3] } : m;
-      const problem = modelProblem(fixed);
+      let fixed: LLModel = task === 5 ? { ...m, cornerPiece: parity4(m.edgePiece) ? [1, 0, 2, 3] : [0, 1, 2, 3] } : m;
+      // bài 6: bé tô đủ 3 ô của mỗi góc như mắt thấy (cả chỗ màu vàng), app suy ra góc nào và vàng quay đâu
+      let paintBad: string | undefined;
+      if (task === 6) {
+        if (!st.paint) st.paint = cornerPaint(synthLL(base, solvedModel()));
+        const r = cornersFromPaint(base, st.paint);
+        if ('bad' in r) paintBad = `Góc ${SLOT_NAME[r.bad]} chưa đúng: trên khối thật không có góc tô như vậy. Con nhìn lại 3 ô của góc đó nhé (một ô vàng, hai ô màu hai mặt bên).`;
+        else fixed = { ...fixed, ...r };
+      }
+      const problem = paintBad ?? modelProblem(fixed);
       const done = !problem && llGoal(task)(synthLL(base, fixed));
       parts.push(h('div', { class: 'card' },
         h('b', {}, num() + LL_ASK[task]),
         h('div', { class: 'hint' }, LL_HINT[task]),
-        llPick(base, fixed, task, ring, (next) => { st.ll = next; render(); }),
+        llPick(base, fixed, task, ring, (next) => { st.ll = next; render(); }, st.paint, (pt) => { st.paint = pt; render(); }),
         problem ? h('div', { class: 'why bad' }, '⚠️ ' + problem) : done ? h('div', { class: 'why' }, '✓ Hình này đã xong bài rồi. Con chạm cho giống khối đang cầm nhé.') : null,
       ));
       st.ll = fixed;
@@ -559,16 +567,17 @@ const TASK_SAY: Record<number, string> = {
   6: 'Góc vàng về chỗ: đưa 4 góc về đúng nhà.',
   7: 'Xoay góc vàng: quay màu vàng của góc lên trên.',
 };
+const SLOT_NAME = ['trước bên phải', 'sau bên phải', 'sau bên trái', 'trước bên trái'];
 const LL_ASK: Record<number, string> = {
   4: 'Trên mặt vàng, cánh nào đang có màu vàng? Chạm vào các cánh đó',
   5: 'Ô hông của mỗi cánh vàng màu gì? Chạm để đổi cho giống khối của con',
-  6: 'Mỗi góc trên có 3 màu. Chạm góc để đổi cho đúng 3 màu của nó',
+  6: 'Mỗi góc trên có 3 ô. Chạm từng ô để đổi màu cho giống khối của con',
   7: 'Màu vàng của mỗi góc đang ở đâu? Chạm vào ô vàng của góc',
 };
 const LL_HINT: Record<number, string> = {
   4: 'Hình nhìn từ trên xuống. Cánh là 4 ô giữa mỗi cạnh. Không cần nhìn 4 góc.',
   5: 'Chữ thập vàng đã xong. Thanh màu ngoài cùng là tâm các mặt bên; hàng ngay trong là ô hông.',
-  6: 'Chưa cần màu vàng quay lên. Chỉ cần đúng 3 màu của góc, ở đâu cũng được.',
+  6: 'Nhìn cả ô trên và 2 ô hông của mỗi góc. Màu vàng nằm ở đâu thì tô vàng ở đó, chạm nhiều lần để đổi màu.',
   7: 'Góc nào cũng đã đúng chỗ. Chạm ô vàng: ở trên, bên trái hay bên phải của góc.',
 };
 const parity4 = (p: number[]) => { let k = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (p[i] > p[j]) k++; return k % 2; };
@@ -611,7 +620,9 @@ function middleWhy(placed: CubeState, cs: Color[]): string {
  * Bài 4–7: mặt trên nhìn từ trên xuống, có hàng ô hông và thanh tâm bên (lưới 7×7).
  * Chỉ tô màu những gì bài cần; chạm để đổi cho giống khối thật.
  */
-function llPick(base: CubeState, m: LLModel, task: number, ring: Color[], onChange: (m: LLModel) => void) {
+function llPick(base: CubeState, m: LLModel, task: number, ring: Color[], onChange: (m: LLModel) => void, paint?: Color[][], onPaint?: (p: Color[][]) => void) {
+  const CF = cornerFacelets();
+  const paintAt = (f: number): [number, number] => { const j = CF.findIndex((fs) => fs.includes(f)); return [j, CF[j].indexOf(f)]; };
   const s = synthLL(base, m);
   const top = base[4];
   const N: Vec3[] = [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0]];
@@ -628,6 +639,7 @@ function llPick(base: CubeState, m: LLModel, task: number, ring: Color[], onChan
       if (task === 4) return s[f] === top ? top : undefined;
       return s[f];
     }
+    if (task === 6 && paint) { const [j, i] = paintAt(f); return paint[j][i]; }
     return task >= 6 ? s[f] : undefined;
   };
   const tap = (f: number): (() => void) | undefined => {
@@ -640,7 +652,13 @@ function llPick(base: CubeState, m: LLModel, task: number, ring: Color[], onChan
     }
     if (kind === 'corner') {
       const j = cornerSlotOf(uOf(f));
-      if (task === 6) return () => { const n = clone(); n.cornerPiece[j] = (n.cornerPiece[j] + 1) % 4; onChange(n); const c = n.cornerPiece[j]; say(`Góc ${names([top, ring[c], ring[(c + 1) % 4]])}.`, true); };
+      if (task === 6 && paint && onPaint) return () => {
+        const [pj, pi] = paintAt(f);
+        const order = [top, ...ring];
+        const next = order[(order.indexOf(paint[pj][pi]) + 1) % order.length];
+        onPaint(paint.map((row, a) => row.map((c, b) => (a === pj && b === pi ? next : c))));
+        say(`Màu ${COLOR_NAME[next]}.`, true);
+      };
       if (task === 7) return () => { const n = clone(); n.cornerTwist[j] = pieceOf(f).facelets.indexOf(f); onChange(n); say(n.cornerTwist[j] === 0 ? 'Màu vàng quay lên trên rồi.' : 'Màu vàng quay ra mặt bên.', true); };
     }
     return undefined;

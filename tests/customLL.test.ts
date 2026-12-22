@@ -81,3 +81,21 @@ describe('Bài tập tuỳ biến: mặt trên (bài 4–7)', () => {
     expect(CORNER_SLOTS.length).toBe(4);
   });
 });
+
+describe('Bài 6 tô màu góc (ca anh Cường 22/12)', () => {
+  it('khối thật của anh: 4 góc sai chỗ, vàng quay ra mặt bên → 2 lần thần chú số 6, giữa là quay cả khối', async () => {
+    const { cornersFromPaint } = await import('../src/core/customLL');
+    const base = baseState('Y', 'G');
+    // thứ tự ô mỗi góc: ô trên rồi theo chiều kim đồng hồ (chỗ trước-phải, sau-phải, sau-trái, trước-trái)
+    const paint = [['B', 'Y', 'R'], ['G', 'R', 'Y'], ['O', 'G', 'Y'], ['O', 'Y', 'B']] as Color[][];
+    const r = cornersFromPaint(base, paint);
+    expect('bad' in r).toBe(false);
+    const m = { ...solvedModel(), ...(r as { cornerPiece: number[]; cornerTwist: number[] }) };
+    expect(modelProblem(m)).toBeUndefined();
+    const s = synthLL(base, m);
+    expect(llGoal(6)(applyAlg(s, "U R U' L' U R' U' L y U R U' L' U R' U' L"))).toBe(true);
+    expect(llGoal(6)(applyAlg(s, llPlan(6, s).moves))).toBe(true);
+    // tô sai (hai màu bên đảo chỗ) thì báo góc đó
+    expect(cornersFromPaint(base, [paint[0], paint[1], ['O', 'Y', 'G'], paint[3]])).toEqual({ bad: 2 });
+  });
+});
