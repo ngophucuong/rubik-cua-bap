@@ -55,6 +55,9 @@ type AC = AudioContext;
 let ctx: AC | null = null;
 function audioCtx(): AC | null {
   if (ctx) return ctx;
+  // iPhone/iPad: Web Audio mặc định bị tắt khi gạt nút im lặng của máy. Khai báo đây là "phát nội dung"
+  // (như video, nhạc) để giọng cô vẫn nghe được (Safari 16.4+). Máy cũ hơn: dùng thẻ <audio> bên dưới.
+  try { const n = navigator as unknown as { audioSession?: { type: string } }; if (n.audioSession) n.audioSession.type = 'playback'; } catch { /* bỏ qua */ }
   const C = (window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext }).AudioContext
     ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!C) return null;
@@ -64,7 +67,7 @@ function audioCtx(): AC | null {
 function unlockCtx() {
   const c = audioCtx();
   if (!c) return;
-  if (c.state === 'suspended') void c.resume().catch(() => {});
+  if (c.state !== 'running') void c.resume().catch(() => {});
   // iOS: phát một bộ đệm câm trong lần chạm để mở tiếng
   try { const b = c.createBuffer(1, 1, 22050); const src = c.createBufferSource(); src.buffer = b; src.connect(c.destination); src.start(0); } catch { /* bỏ qua */ }
 }
@@ -164,8 +167,11 @@ function planOf(text: string): { seg: string; files?: string[] }[] {
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function say(text: string, force = false) {
-  if (!force && !load().settings.voice) return;
+/** Đang tắt tiếng (chế độ im lặng của app): không phát bất kỳ âm thanh nào. */
+export const muted = () => !load().settings.voice;
+
+export function say(text: string, _now = false) {
+  if (muted()) return;
   const my = ++token;
   halt();
   const w = window as unknown as { __voiceLog?: string[] };
@@ -174,7 +180,14 @@ export function say(text: string, force = false) {
     await ready;
     if (my !== token) return;
     const plan = planOf(text);
-    const c = audioCtx();
+    let c = audioCtx();
+    // iOS có thể để Web Audio ở trạng thái "interrupted" (sau khi khoá màn hình, có cuộc gọi…): thử mở lại,
+    // không được thì phát bằng thẻ <audio> như cách cũ, để không bao giờ câm lặng.
+    if (c && c.state !== 'running') {
+      await Promise.race([c.resume().catch(() => {}), wait(300)]);
+      if ((c.state as string) !== 'running') c = null;
+    }
+    if (my !== token) return;
     // tải trước tất cả file của câu cùng lúc
     const bufs = c ? plan.map((p) => (p.files ? Promise.all(p.files.map(loadBuf)) : Promise.resolve(null))) : [];
     let at = 0; // thời điểm (đồng hồ Web Audio) phần đã xếp lịch phát xong
@@ -185,7 +198,6 @@ export function say(text: string, force = false) {
         const bs = await bufs[k];
         if (my !== token) return;
         if (bs && bs.every(Boolean)) {
-          if (c.state === 'suspended') await c.resume().catch(() => {});
           let t = Math.max(c.currentTime + 0.02, at ? at + SENTENCE_GAP : 0);
           for (const b of bs as AudioBuffer[]) {
             const src = c.createBufferSource();

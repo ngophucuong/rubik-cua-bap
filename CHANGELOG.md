@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.13.1 – 22/12/2026
+- Sửa mất tiếng trên iPhone/iPad: từ 2.8.1 giọng cô phát bằng Web Audio, mà iOS tắt Web Audio khi gạt nút im lặng của máy, hoặc để nó "treo" sau khi khoá màn hình. Nay khai báo phát nội dung (navigator.audioSession = playback, Safari 16.4+), thử mở lại; mở không được thì tự phát bằng thẻ audio như cách cũ.
+- Nút 🔇 Im lặng có ở góc trên mọi màn (trước chỉ ở trang chủ). Tắt là im hẳn: trước đây nhiều câu vẫn đọc dù đã tắt. Bật lại thì cô nói "Đã bật giọng cô."
+
 ## 2.13.0 – 22/12/2026
 - Bài tập 2–6 có thêm cách chơi "🔁 Chỉ một thần chú" (anh Cường đề nghị 22/12): Rubik ảo, chỉ dùng thần chú tay phải và tay trái, làm đúng phần của bài đó (bài 2 = bước 3 góc trắng, bài 3 = bước 4, bài 4 = bước 5, bài 5 = bước 6, bài 6 = bước 7–8). Có ⭐/🏠, Gợi ý, Làm mẫu xoay chậm, Cả bước.
 - Bài 2 giờ cũng có màn chọn cách chơi (Rubik thật hoặc Chỉ một thần chú).

@@ -1,7 +1,7 @@
 import type { Color } from '../core/cube';
 import { pieceFaces } from '../core/pieceFaces';
 import { COLOR_CSS } from '../three/CubeView';
-import { say } from '../voice';
+import { say, stopVoice } from '../voice';
 import { load, save } from '../store';
 import { h, svg } from './dom';
 import { icon } from './icons';
@@ -13,7 +13,29 @@ export function topBar(title: string, onBack?: () => void, ...right: (Node | nul
     onBack ? h('button', { class: 'round', 'aria-label': 'Quay lại', on: { click: onBack } }, icon('back')) : null,
     h('h1', {}, title),
     ...right,
+    muteButton(),
   );
+}
+
+/** Nút im lặng có ở mọi màn: tắt là không phát âm thanh nào nữa (kể cả giọng máy); bật lại thì cô nói một câu để biết. */
+export function muteButton() {
+  const btn = h('button', { class: 'round mutebtn' });
+  const paint = () => {
+    const on = load().settings.voice;
+    btn.className = 'round mutebtn' + (on ? '' : ' on');
+    btn.setAttribute('aria-label', on ? 'Tắt tiếng' : 'Bật tiếng');
+    btn.replaceChildren(icon(on ? 'speaker' : 'mute'));
+  };
+  btn.addEventListener('click', () => {
+    const d = load();
+    d.settings.voice = !d.settings.voice;
+    save(d);
+    if (!d.settings.voice) stopVoice();
+    else say('Đã bật giọng cô.', true);
+    paint();
+  });
+  paint();
+  return btn;
 }
 
 /** Lời cô: chữ to + nút loa đọc lại. Chữ chỉ là phụ, hình và giọng là chính. */

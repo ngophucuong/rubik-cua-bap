@@ -14,6 +14,7 @@ import {
   type FaceName,
   type Move,
 } from '../core/cube';
+import { muteButton } from './components';
 import { COLOR_NAME, validateState } from '../core/validate';
 import {
   STAGES,
@@ -82,7 +83,7 @@ export function goalImage(st: StageId | 8, size = 130) {
 
 export function homeScreen(): Screen {
   const d = load();
-  const voiceBtn = h('button', { class: 'round' + (d.settings.voice ? '' : ' on'), 'aria-label': d.settings.voice ? 'Tắt giọng cô' : 'Bật giọng cô', on: { click: () => { d.settings.voice = !d.settings.voice; save(d); show(homeScreen()); } } }, icon(d.settings.voice ? 'speaker' : 'mute'));
+  const voiceBtn = muteButton();
   const el = h(
     'div',
     { class: 'screen' },
