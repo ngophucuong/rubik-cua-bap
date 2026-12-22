@@ -534,7 +534,7 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .spellseq { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; }
 .spellseq .mvicon { width: 22px; height: 22px; }
 .spellp .card.shapes { padding: 6px; }
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(640px, 100%); }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; width: min(720px, 100%); }
 .modebtn { min-height: 160px; border-radius: 22px; background: #fff; border: 3px solid #2F6FEB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; color: var(--ink); }
 .modebtn b { font-size: 22px; }
 .modebtn small { font-size: 14px; color: #55607A; text-align: center; }

@@ -529,7 +529,7 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
     if (cur === 8) return show(scrambleScreen(back));
     return learnStage(cur as StageId, back, true);
   }
-  if (typeof id === 'number' && id !== 2 && !realOnly) return show(goalModeScreen(id));
+  if (typeof id === 'number' && !realOnly) return show(goalModeScreen(id));
   if (cur === 8) {
     say('Rubik đã xếp xong rồi. Mình xáo trộn trước nhé!');
     return show(scrambleScreen(back));
@@ -554,16 +554,20 @@ function openCustomFull(init?: CustomSetup) {
 /** Bài 1 và 3–6: chọn chơi trên Rubik ảo (luôn mở) hay làm cùng cô trên Rubik thật. */
 function goalModeScreen(g: number): Screen {
   const back = () => show(practiceScreen());
-  say(g === 1 ? 'Bài 1: tạo chữ thập trắng. Con làm bông hoa cúc trên Rubik ảo, hay chọn nhà, tìm bạn?' : `Bài ${g}: ${GOAL_NAME[g].toLowerCase()}. Con chơi Rubik ảo, hay làm cùng cô trên Rubik thật?`);
+  say(g === 1 ? 'Bài 1: tạo chữ thập trắng. Con làm bông hoa cúc trên Rubik ảo, hay chọn nhà, tìm bạn?' : `Bài ${g}: ${GOAL_NAME[g].toLowerCase()}. Con chọn cách chơi nhé.`);
   const el = h('div', { class: 'screen' },
     topBar(`Bài ${g}: ${GOAL_NAME[g]}`, back),
     h('div', { class: 'col scroll', style: 'align-items:center' },
       explainOnTap(h('div', { class: 'card', style: 'display:flex;justify-content:center' }, goalImg(g, 120)), () => `Mục tiêu: ${GOAL_NAME[g].toLowerCase()}`),
       h('div', { class: 'modes' },
-        h('button', { class: 'modebtn', on: { click: () => show(spellPracticeScreen(g, () => show(goalModeScreen(g)), goalImg)) } },
+        g === 2 ? null : h('button', { class: 'modebtn', on: { click: () => show(spellPracticeScreen(g, () => show(goalModeScreen(g)), goalImg)) } },
           h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, g === 1 ? '🌼' : '🎮'), h('b', {}, g === 1 ? 'Bông hoa cúc' : 'Rubik ảo'), h('small', {}, g === 1 ? 'Rubik ảo, cách Cơ bản: vàng ở trên' : 'Con tự gạt, quay khối, bấm thần chú')),
         h('button', { class: 'modebtn', on: { click: () => openGoal(g as StageId, true) } },
           h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, g === 1 ? '🏠' : '🧊'), h('b', {}, g === 1 ? 'Chọn nhà, tìm bạn' : 'Rubik thật'), h('small', {}, g === 1 ? 'Nâng cao: trắng ở trên, Rubik thật hoặc ảo' : 'Làm cùng cô trên Rubik của con')),
+        g >= 2
+          ? h('button', { class: 'modebtn', on: { click: () => show(oneSpellScreen(() => show(goalModeScreen(g)), { goal: g })) } },
+              h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🔁'), h('b', {}, 'Chỉ một thần chú'), h('small', {}, 'Rubik ảo, chỉ dùng tay phải và tay trái'))
+          : null,
       ),
     ),
   );

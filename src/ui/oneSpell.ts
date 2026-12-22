@@ -5,7 +5,7 @@
  */
 import { FACELETS, applyMove, findPiece, isSolved, parseAlg, type Color, type CubeState, type Move } from '../core/cube';
 import { homeFacelets } from '../core/solver';
-import { FLIP, ONE_ALGS, ONE_NAME, ONE_STEPS, makeOneHinter, makeOneTask, oneStepOf, type OneAction, type OneKey, type OneStep } from '../core/oneSpell';
+import { FLIP, ONE_GOAL, ONE_ALGS, ONE_NAME, ONE_STEPS, makeOneHinter, makeOneTask, oneStepOf, type OneAction, type OneKey, type OneStep } from '../core/oneSpell';
 import { makeStageStart } from '../core/spellPractice';
 import { moveShort, moveSpoken } from '../core/moveText';
 import { load } from '../store';
@@ -58,10 +58,16 @@ function flipIcon(size = 58): SVGSVGElement {
   return el;
 }
 
-export function oneSpellScreen(onBack: () => void): Screen {
+/** opts: bài tập g (2..6) chỉ làm bước g+1 (bài 6: bước 7–8) theo cách "Chỉ một thần chú". */
+export function oneSpellScreen(onBack: () => void, opts: { goal?: number } = {}): Screen {
+  const g = opts.goal;
+  const first: OneStep = g ? ((g + 1) as OneStep) : 3;
+  const last: OneStep = g ? (g === 6 ? 8 : ((g + 1) as OneStep)) : 8;
+  const steps = ONE_STEPS.filter((x) => x.id >= first && x.id <= last);
+  const reached = (c: CubeState) => (last === 8 ? isSolved(c) : ONE_GOAL[last](c));
   const root = h('div', { class: 'screen play spellp onesp' });
   const gl = h('div', { class: 'gl' });
-  let from: OneStep = 3;
+  let from: OneStep = first;
   const newCube = () => makeOneTask(from, () => makeStageStart(2));
   let cube: CubeState = newCube();
   let hinter = makeOneHinter();
@@ -104,9 +110,9 @@ export function oneSpellScreen(onBack: () => void): Screen {
     busy = false;
     shown = undefined;
     lost = false;
-    if (isSolved(cube)) {
+    if (reached(cube)) {
       won = true;
-      say(`Giỏi quá! Xong cả khối rồi! Con dùng ${spells} lần thần chú.`, true);
+      say(last === 8 ? `Giỏi quá! Xong cả khối rồi! Con dùng ${spells} lần thần chú.` : `Giỏi quá! Con xong bài ${g} rồi! Con dùng ${spells} lần thần chú.`, true);
     } else {
       const st = stepNow();
       if (st > lastStep) say(NEXT[st], true);
@@ -187,7 +193,7 @@ export function oneSpellScreen(onBack: () => void): Screen {
     do {
       if (!(await demoOne())) break;
       render();
-    } while (playing && !isSolved(cube) && stepNow() === st0);
+    } while (playing && !reached(cube) && stepNow() === st0);
     playing = false;
     after();
   }
@@ -265,19 +271,19 @@ export function oneSpellScreen(onBack: () => void): Screen {
     view.setMarks({ star, home, focus: FACELETS.filter((f) => (st <= 4 ? true : yUp ? f.pos[1] === 1 : f.pos[1] === -1)).map((f) => f.index) });
     view.showArrow(busy ? undefined : hintMove());
     const msg = won
-      ? teacher('🎉 Xong cả khối!', `Con dùng ${spells} lần thần chú. Làm bài mới nhé!`, false)
+      ? teacher(last === 8 ? '🎉 Xong cả khối!' : `🎉 Xong bài ${g}!`, `Con dùng ${spells} lần thần chú. Làm bài mới nhé!`, false)
       : lost
         ? teacher('Cô chưa thấy đường từ chỗ này', 'Bấm Hoàn tác rồi thử lại nhé.', false)
         : shown
           ? teacher(shown.kind === 'move' ? `👉 ${label(shown.move)}` : `👉 ${ONE_NAME[shown.key]}`, shown.say, false)
           : teacher(`Bước ${st}: ${stepName(st).name}`, `${stepName(st).short}. Bấm 💡 nếu cần cô gợi ý. (${spells} lần thần chú)`, false);
     root.append(
-      topBar('🔁 Chỉ một thần chú', () => onBack()),
+      topBar(g ? `🔁 Bài ${g}: Chỉ một thần chú` : '🔁 Chỉ một thần chú', () => onBack()),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d sp3d', 'aria-label': 'Rubik 3D' }, gl, goalCard(st, tg), colorToggle(view, () => render())),
         h('div', { class: 'col' },
           h('div', { class: 'onesteps', role: 'group', 'aria-label': 'Bắt đầu từ bước' },
-            ...ONE_STEPS.map((x) => h('button', {
+            ...steps.map((x) => h('button', {
               class: 'onestep' + (x.id === st && !won ? ' now' : '') + (x.id < st || won ? ' done' : ''),
               'aria-label': `Bắt đầu từ bước ${x.id}: ${x.name}`,
               disabled: busy ? true : undefined,
@@ -300,6 +306,7 @@ export function oneSpellScreen(onBack: () => void): Screen {
   }
 
   render();
-  say('Chỉ một thần chú! Cả khối chỉ cần thần chú tay phải, và bản tay trái soi gương. Chữ thập trắng đã xong, con bắt đầu từ bước 3 nhé.', true);
+  if (g) say(INTRO[first], true);
+  else say('Chỉ một thần chú! Cả khối chỉ cần thần chú tay phải, và bản tay trái soi gương. Chữ thập trắng đã xong, con bắt đầu từ bước 3 nhé.', true);
   return { el: root, dispose: () => view.dispose() };
 }

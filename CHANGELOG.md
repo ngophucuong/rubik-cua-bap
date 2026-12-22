@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.13.0 – 22/12/2026
+- Bài tập 2–6 có thêm cách chơi "🔁 Chỉ một thần chú" (anh Cường đề nghị 22/12): Rubik ảo, chỉ dùng thần chú tay phải và tay trái, làm đúng phần của bài đó (bài 2 = bước 3 góc trắng, bài 3 = bước 4, bài 4 = bước 5, bài 5 = bước 6, bài 6 = bước 7–8). Có ⭐/🏠, Gợi ý, Làm mẫu xoay chậm, Cả bước.
+- Bài 2 giờ cũng có màn chọn cách chơi (Rubik thật hoặc Chỉ một thần chú).
+
 ## 2.12.1 – 21/12/2026
 - "Chỉ một thần chú" có ⭐ ngôi sao và 🏠 ngôi nhà như các bài khác: ngôi sao trên viên đang đưa đi, ngôi nhà ở chỗ nó phải về, kèm thẻ ⭐ viên ➜ 🏠 nhà ở góc khối 3D (chạm vào để cô giải thích kết quả cần đạt). Bước 5–7 đánh dấu cả 4 cánh/góc vàng.
 
