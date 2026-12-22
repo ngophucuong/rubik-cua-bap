@@ -545,9 +545,11 @@ function openCustom(init?: CustomSetup) {
   const back = () => show(practiceScreen());
   const pic = (t: number) => goalImage(t as StageId, 52);
   const again = (st: CustomSetup) => openCustom({ up: st.up, front: st.front, kind: st.kind, task: st.task });
+  // bài 4–6 xong là xong cả bước: nút "Bài tiếp" mở bài kế. Bài 1–3 mỗi lần chỉ 1 viên, nên quay lại đưa viên khác.
+  const next = (st: CustomSetup) => ((st.task ?? 1) >= 4 && (st.task ?? 1) < 7 ? () => openCustom({ up: st.up, front: st.front, kind: 'edge', task: (st.task ?? 1) + 1 }) : undefined);
   const open = (st: CustomSetup) => show((st.task ?? 1) >= 4
-    ? customLLPlayScreen(st, () => again(st), () => goalImage(st.task as StageId, 96))
-    : customPlayScreen(st, () => (st.kind ? again(st) : openCustomFull({ up: st.up, front: st.front }))));
+    ? customLLPlayScreen(st, () => again(st), () => goalImage(st.task as StageId, 96), next(st))
+    : customPlayScreen(st, () => (st.kind ? again(st) : openCustomFull({ up: st.up, front: st.front })), next(st)));
   show(customQuickScreen(back, open, () => openCustomFull(), init, pic));
 }
 /** Cách đặt đầy đủ cho bố mẹ: mặt trên bất kỳ, viên bất kỳ. */

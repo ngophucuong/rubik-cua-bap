@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.15.2 – 22/12/2026
+- Bài tập tuỳ biến: khi đang chọn bài 3–7, ô bài 1–2 hiện "Chữ thập vàng"/"Kín mặt vàng", trùng tên bài 4 (anh Cường hỏi xong tầng giữa thì làm bài gì). Nay bài 1–2 luôn mang màu mặt đầu tiên (trắng), và 7 ô chia 3 nhóm: Mặt đầu tiên (1–2), Tầng giữa (3), Mặt cuối – vàng ở trên (4–7).
+- Xong bài 4, 5, 6 có nút "Bài tiếp" mở thẳng bài kế. Bài 1–3 mỗi lần đưa 1 viên nên nút là "Viên khác".
+
 ## 2.15.1 – 22/12/2026
 - Sửa bài tuỳ biến 3 (anh Cường báo): khối 3D tô màu các cạnh tầng giữa mà bé chưa khai báo, như thể đã đúng, nên không giống khối thật. Nay chỉ tô tầng dưới (đã xong), các tâm và viên đang đưa; các ô khác để xám, cả lúc xoay và lúc cô làm mẫu.
 - Bài 6: góc trên để xám trên khối 3D vì bé chỉ khai 3 màu của góc, chưa khai màu nào quay đâu. Bài 4–7 nói rõ là cho khối đã xong 2 tầng dưới.

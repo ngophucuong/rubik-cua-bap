@@ -107,7 +107,7 @@ export function customSetupScreen(onBack: () => void, open: (s: CustomSetup) => 
 }
 
 /** Màn chơi: đường ngắn nhất cho viên đó, xem mẫu từng lượt hoặc bé tự bấm. */
-export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen {
+export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?: () => void): Screen {
   const colors = setup.colors!;
   const keep = setup.keep ?? [];
   const start = (setup.kind ? synthPlace : placePiece)(baseState(setup.up, setup.front), colors, setup.facelet!)!;
@@ -189,7 +189,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; made.pop(); hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
             h('button', { class: 'tool grow', disabled: done || busy ? true : undefined, on: { click: () => { hint = path[0]; render(); say(`Thử nút có viền cam: ${moveSpoken(path[0])}`, true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
-            h('button', { class: 'tool grow' + (done ? ' hot' : ''), disabled: busy ? true : undefined, on: { click: () => { if (done) onBack(); else turn(path[0]); } } }, icon('play'), h('span', { class: 'padlbl' }, done ? 'Bài khác' : 'Cô làm mẫu')),
+            h('button', { class: 'tool grow' + (done ? ' hot' : ''), disabled: busy ? true : undefined, on: { click: () => { if (done) (onNext ?? onBack)(); else turn(path[0]); } } }, icon('play'), h('span', { class: 'padlbl' }, done ? (onNext ? `Bài tiếp: ${(setup.task ?? 1) + 1}` : (setup.task ?? 1) <= 3 ? 'Viên khác' : 'Bài khác') : 'Cô làm mẫu')),
           ),
         ),
       ),
@@ -205,7 +205,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void): Screen
  * Màn chơi bài 4–7: khối dựng từ hình bé chạm (mặt trắng xong ở dưới, vàng trên). Đường đi theo đúng tài liệu
  * (thần chú số 4, 5, 6, 7), cô nói từng bước. Ô app không biết màu vẽ xám và đi theo viên khi xoay.
  */
-export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalPic?: () => Node): Screen {
+export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalPic?: () => Node, onNext?: () => void): Screen {
   const task = setup.task!;
   const start = synthLL(baseState(setup.up, setup.front), setup.ll!);
   const goal = llGoal(task);
@@ -288,7 +288,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { const p = history.pop()!; made.pop(); cube = p.cube; known = p.known; hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
             h('button', { class: 'tool grow', disabled: done || busy || !path.length ? true : undefined, on: { click: () => { hint = path[0]; render(); say(`Thử nút có viền cam: ${moveSpoken(path[0])}`, true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
-            h('button', { class: 'tool grow' + (done ? ' hot' : ''), disabled: busy || (!done && !path.length) ? true : undefined, on: { click: () => { if (done) onBack(); else turn(path[0]); } } }, icon('play'), h('span', { class: 'padlbl' }, done ? 'Bài khác' : 'Cô làm mẫu')),
+            h('button', { class: 'tool grow' + (done ? ' hot' : ''), disabled: busy || (!done && !path.length) ? true : undefined, on: { click: () => { if (done) (onNext ?? onBack)(); else turn(path[0]); } } }, icon('play'), h('span', { class: 'padlbl' }, done ? (onNext ? `Bài tiếp: ${(setup.task ?? 1) + 1}` : (setup.task ?? 1) <= 3 ? 'Viên khác' : 'Bài khác') : 'Cô làm mẫu')),
           ),
         ),
       ),
@@ -424,17 +424,21 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
     const num = () => `${++n}. `;
     const big = (on: boolean, click: () => void, label: string, ...kids: (Node | string)[]) =>
       h('button', { class: 'qbtn' + (on ? ' on' : ''), 'aria-label': label, 'aria-pressed': String(on), on: { click } }, ...kids);
-    const pic = (t: number) => (t <= 2 || !taskPic ? homePic(t === 1 ? 'edge' : 'corner', 0, ring, 52, t <= 2 ? U : 'W') : taskPic(t));
+    // bài 1–2 luôn mang màu MẶT ĐẦU TIÊN (đang chọn bài 3–7 thì mặt đầu là trắng, ở dưới), không lẫn với "chữ thập vàng" của mặt cuối
+    const firstC: Color = task <= 2 ? U : 'W';
+    const pic = (t: number) => (t <= 2 || !taskPic ? homePic(t === 1 ? 'edge' : 'corner', 0, ring, 52, firstC) : taskPic(t));
+    const tname = (t: number) => TASK_NAME(t, COLOR_NAME[firstC]);
+    const group = (label: string) => h('div', { class: 'qgroup' }, label);
     const taskCard = h('div', { class: 'card' },
       h('b', {}, num() + 'Bài nào?'),
-      h('div', { class: 'qtasks' }, ...[1, 2, 3, 4, 5, 6, 7].map((t) => big(task === t, () => {
+      h('div', { class: 'qtasks' }, ...[1, 2, 3, 4, 5, 6, 7].flatMap((t) => [t === 1 ? group(`Mặt đầu tiên (${COLOR_NAME[firstC]})`) : t === 3 ? group('Tầng giữa') : t === 4 ? group('Mặt cuối (vàng, ở trên)') : null, big(task === t, () => {
         const wasLower = task <= 2;
         st.task = t;
         st.kind = t === 2 ? 'corner' : 'edge';
         if (t <= 2 && !wasLower) st.up = 'W';
         fixUp(); reset(); render();
         say(TASK_SAY[t] ?? TASK_NAME(t, COLOR_NAME[st.up]), true);
-      }, `Bài ${t}: ${TASK_NAME(t, t <= 2 ? UN : 'trắng')}`, h('span', { class: 'qnum' }, String(t)), pic(t), h('small', {}, TASK_NAME(t, t <= 2 ? UN : 'trắng'))))),
+      }, `Bài ${t}: ${tname(t)}`, h('span', { class: 'qnum' }, String(t)), pic(t), h('small', {}, tname(t)))].filter((x) => !!x) as Node[])),
     );
     const frontRow = () => h('div', { class: 'qrow' }, ...sidesOf(U).map((c) => h('button', {
       class: 'cswatch big' + (st.front === c ? ' on' : ''), style: `background:${COLOR_CSS[c]}`, 'aria-label': `Tâm ${COLOR_NAME[c]} hướng vào con`,
