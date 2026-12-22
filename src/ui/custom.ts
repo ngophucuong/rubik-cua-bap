@@ -26,7 +26,7 @@ const FACE_NAME: Record<FaceName, string> = { U: 'Trên', F: 'Trước', R: 'Ph�
 const CENTERS = [4, 13, 22, 31, 40, 49];
 
 /** task: 1 chữ thập, 2 kín mặt (mặt đầu tiên ở trên); 3 tầng giữa, 4–7 mặt trên (mặt trắng đã xong ở dưới, vàng ở trên). */
-export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number; kind?: 'edge' | 'corner'; keep?: Color[][]; task?: number; ll?: LLModel; paint?: Color[][] }
+export interface CustomSetup { up: Color; front: Color; colors?: Color[]; facelet?: number; kind?: 'edge' | 'corner'; keep?: Color[][]; task?: number; ll?: LLModel; paint?: Color[][]; touched?: boolean }
 
 /** Tên 7 bài tuỳ biến, theo 7 bước của tài liệu. */
 export const TASK_NAME = (t: number, upName: string): string =>
@@ -409,7 +409,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
   fixUp();
   const freshLL = (t: number): LLModel => (t === 4 ? { ...solvedModel(), edgeUp: [false, false, false, false] } : solvedModel());
   if ((st.task ?? 1) >= 4 && !st.ll) st.ll = freshLL(st.task!);
-  const reset = () => { st.colors = undefined; st.facelet = undefined; st.keep = undefined; st.paint = undefined; st.ll = st.task! >= 4 ? freshLL(st.task!) : undefined; };
+  const reset = () => { st.colors = undefined; st.facelet = undefined; st.keep = undefined; st.paint = undefined; st.touched = false; st.ll = st.task! >= 4 ? freshLL(st.task!) : undefined; };
   function render() {
     // giữ chỗ cuộn: vẽ lại màn không được nhảy lên đầu trang
     const keepScroll = root.querySelector('.scroll')?.scrollTop ?? 0;
@@ -462,6 +462,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
     const parts: (Node | null)[] = [taskCard, holdCard];
     let ready = false;
     let startLabel = 'Chạm đủ các bước';
+    let carry: (() => void) | undefined;
     if (task <= 2) {
       const homes: Color[][] = task === 1 ? ring.map((c) => [U, c]) : ring.map((c, k) => [U, c, ring[(k + 1) % 4]]);
       const placed = st.colors && st.facelet !== undefined ? synthPlace(base, st.colors, st.facelet) : undefined;
@@ -536,20 +537,37 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
         else fixed = { ...fixed, ...r };
       }
       const problem = paintBad ?? modelProblem(fixed);
+      // bài 5–7 hình mặc định là khối đã xong bài: phải chạm khai rồi mới tính (bài 4 mặc định là chấm vàng, dùng luôn được)
+      const touched = task === 4 || !!st.touched;
       const done = !problem && llGoal(task)(synthLL(base, fixed));
       parts.push(h('div', { class: 'card' },
         h('b', {}, num() + LL_ASK[task]),
         h('div', { class: 'hint' }, LL_HINT[task]),
-        llPick(base, fixed, task, ring, (next) => { st.ll = next; render(); }, st.paint, (pt) => { st.paint = pt; render(); }),
-        problem ? h('div', { class: 'why bad' }, '⚠️ ' + problem) : done ? h('div', { class: 'why' }, '✓ Hình này đã xong bài rồi. Con chạm cho giống khối đang cầm nhé.') : null,
+        llPick(base, fixed, task, ring, (next) => { st.ll = next; st.touched = true; render(); }, st.paint, (pt) => { st.paint = pt; st.touched = true; render(); }),
+        !touched ? h('div', { class: 'why' }, '👆 Hình đang vẽ sẵn như khối đã xong bài. Con chạm cho giống khối đang cầm, rồi mới bấm Bắt đầu.')
+          : problem ? h('div', { class: 'why bad' }, '⚠️ ' + problem)
+          : done ? h('div', { class: 'why' }, task < 7 ? `✓ Khối của con đã xong bài ${task} rồi! Bấm nút dưới để sang bài ${task + 1}, cô giữ các màu con đã chạm.` : '✓ Khối của con đã giải xong cả 6 mặt rồi!') : null,
       ));
       st.ll = fixed;
-      ready = !problem && !done;
-      startLabel = problem ? 'Kiểm tra lại hình' : done ? 'Đã xong bài này' : 'Bắt đầu';
+      ready = touched && !problem && !done;
+      startLabel = !touched ? 'Chạm cho giống khối của con' : problem ? 'Kiểm tra lại hình' : done ? 'Đã xong bài này' : 'Bắt đầu';
+      if (touched && done && task < 7) carry = () => {
+        // sang bài kế với chính khối này: giữ tâm trước và những gì đã khai
+        const t = task + 1;
+        const n = solvedModel();
+        if (t === 5) { n.edgeUp = [...fixed.edgeUp]; }
+        if (t === 6) { n.edgePiece = [...fixed.edgePiece]; }
+        if (t === 7) { n.cornerPiece = [...fixed.cornerPiece]; n.cornerTwist = [...fixed.cornerTwist]; }
+        st.task = t; st.ll = n; st.paint = undefined; st.touched = t === 7; // bài 6 đã khai đủ góc nên bài 7 dùng luôn
+        render();
+        say(TASK_SAY[t], true);
+      };
     }
     const sc = h('div', { class: 'col scroll csetup' },
       ...parts,
-      h('button', { class: 'big', disabled: ready ? undefined : true, on: { click: () => open(st) } }, icon('play'), startLabel),
+      carry
+        ? h('button', { class: 'big', on: { click: carry } }, icon('play'), `Sang bài ${task + 1} với khối này`)
+        : h('button', { class: 'big', disabled: ready ? undefined : true, on: { click: () => open(st) } }, icon('play'), startLabel),
       task <= 2 ? h('button', { class: 'pill outline', on: { click: onFull } }, 'Bố mẹ: chọn viên bất kỳ, mặt trên bất kỳ') : null,
     );
     root.append(topBar('Bài tập tuỳ biến', onBack), sc);

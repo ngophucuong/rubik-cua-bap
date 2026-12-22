@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.15.4 – 22/12/2026
+- Sửa bài tuỳ biến 5–7 báo "đã xong" khi chưa chạm gì (anh Cường báo): hình vẽ sẵn là khối đã xong bài nên app tưởng khối thật cũng xong. Nay phải chạm khai cho giống khối đang cầm thì mới tính; chưa chạm thì nút là "Chạm cho giống khối của con".
+- Khai xong mà khối đã xong bài đó: nút "Sang bài tiếp với khối này" mở bài kế, giữ tâm trước và những gì đã khai (vd. góc đã tô ở bài 6 dùng luôn cho bài 7, không phải chạm lại).
+
 ## 2.15.3 – 22/12/2026
 - Bài tuỳ biến 6 (anh Cường báo "không chọn được màu vàng ở góc"): trước chỉ đổi được bộ 3 màu của góc, vàng luôn vẽ ở trên. Nay chạm từng ô của góc (ô trên và 2 ô hông) để tô đúng như mắt thấy, kể cả chỗ màu vàng. Tô ra góc không có trên khối thật thì cô báo đúng góc đó. Khối 3D hiện đủ màu góc như đã tô.
 
