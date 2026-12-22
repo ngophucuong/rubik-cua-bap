@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.14.1 – 22/12/2026
+- Học giải Rubik: lượt "Lật cả khối" ở đầu chặng 1 trước đây chỉ nói "trên thành dưới", dễ lật úp về phía trước (mặt trước thành mặt sau) thay vì xoay như vô lăng. Khối thật lệch hướng cầm nên các lượt sau sai, đi một lúc là lạc. Nay cô nói rõ "xoay như vô lăng nửa vòng, mặt trước vẫn nhìn vào con". Mọi lượt quay/lật cả khối đều nói tâm nào ở trên, tâm nào trước mặt sau khi xoay, và có thêm hình "➜ Sau khi xoay" cạnh "Cầm như hình".
+- Sửa 2.13.1: nút im lặng làm chật tiêu đề màn học trên điện thoại. Màn học để nút im lặng ở hàng nút dưới khối 3D.
+
 ## 2.14.0 – 22/12/2026
 - Bài tập tuỳ biến: bước đầu chọn tâm ở trên (6 màu, mặc định trắng) thay vì luôn là trắng. Tên bài, hình, lời cô đổi theo màu đó (vd. "Chữ thập vàng", "chạm vào ô màu vàng của nó").
 - Sửa: chạm chọn ô / chọn viên không còn làm màn hình nhảy lên đầu trang.

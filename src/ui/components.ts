@@ -13,16 +13,17 @@ export function topBar(title: string, onBack?: () => void, ...right: (Node | nul
     onBack ? h('button', { class: 'round', 'aria-label': 'Quay lại', on: { click: onBack } }, icon('back')) : null,
     h('h1', {}, title),
     ...right,
-    muteButton(),
+    // màn có sẵn nút bên phải (vd. chọn cách học) thì nút im lặng nằm chỗ khác để tiêu đề không bị chèn
+    right.some(Boolean) ? null : muteButton(),
   );
 }
 
 /** Nút im lặng có ở mọi màn: tắt là không phát âm thanh nào nữa (kể cả giọng máy); bật lại thì cô nói một câu để biết. */
-export function muteButton() {
-  const btn = h('button', { class: 'round mutebtn' });
+export function muteButton(cls = 'round') {
+  const btn = h('button', { class: cls + ' mutebtn' });
   const paint = () => {
     const on = load().settings.voice;
-    btn.className = 'round mutebtn' + (on ? '' : ' on');
+    btn.className = cls + ' mutebtn' + (on ? '' : ' on');
     btn.setAttribute('aria-label', on ? 'Tắt tiếng' : 'Bật tiếng');
     btn.replaceChildren(icon(on ? 'speaker' : 'mute'));
   };
@@ -51,11 +52,11 @@ export function teacher(text: string, sub?: string, autoSay = true) {
 }
 
 /** Hình nhỏ "cầm như hình": trên / trước / phải. */
-export function holdBadge(up: Color, front: Color, right: Color) {
+export function holdBadge(up: Color, front: Color, right: Color, label = 'Cầm như hình') {
   const el = svg(
     `<svg viewBox="0 0 40 42" role="img" aria-label="Cầm Rubik như hình"><polygon points="20,3 37,12 20,21 3,12" fill="${COLOR_CSS[up]}" stroke="#1B1F2A" stroke-width="2.5" stroke-linejoin="round"/><polygon points="3,12 20,21 20,39 3,30" fill="${COLOR_CSS[front]}" stroke="#1B1F2A" stroke-width="2.5" stroke-linejoin="round"/><polygon points="20,21 37,12 37,30 20,39" fill="${COLOR_CSS[right]}" stroke="#1B1F2A" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
   );
-  return h('div', { class: 'hold' }, el, h('span', {}, 'Cầm như hình'));
+  return h('div', { class: 'hold' }, el, h('span', {}, label));
 }
 
 export function swatch(c: Color, sm = false) {

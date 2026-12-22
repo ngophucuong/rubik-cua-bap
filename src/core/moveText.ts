@@ -18,7 +18,7 @@ const TEXT: Record<string, string> = {
   "F'": 'Mặt trước quay trái: xoay cả mặt trước ngược kim đồng hồ',
   B: 'Mặt sau: hàng trên cùng của mặt sau đi về bên TRÁI',
   "B'": 'Mặt sau: hàng trên cùng của mặt sau đi về bên PHẢI',
-  z2: 'Lật cả khối Rubik: trên thành dưới',
+  z2: 'Lật cả khối như xoay vô lăng nửa vòng: trên thành dưới, mặt trước vẫn nhìn vào con',
   x: 'Lật cả khối ra sau',
   y: 'Quay cả khối sang trái',
   "y'": 'Quay cả khối sang phải',

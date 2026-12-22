@@ -10,6 +10,7 @@
  *  - Hoàn tác: hiển thị phép xoay ngược để đưa khối thật về như trước.
  *  - Con bị lạc: chụp lại / nhập lại, tính lại đường đi từ trạng thái thật.
  */
+import { muteButton } from './components';
 import { applyAlg, invertAlg, findPiece, type CubeState, type Move } from '../core/cube';
 import { moveSay, moveShort } from '../core/moveText';
 import { moveWhy, stepWhy, homeWhy } from '../core/explain';
@@ -262,8 +263,10 @@ export function playerScreen(o: PlayerOpts): Screen {
       : undefined;
     // lớp phủ trên khối 3D: cách cầm + tiến độ
     const up = centerColor(state, 'U');
+    const rot = !u.undo && u.moves.some((m) => m.base === 'x' || m.base === 'y' || m.base === 'z');
     overlay.append(
       holdBadge(up, centerColor(state, 'F'), centerColor(state, 'R')),
+      ...(rot ? [h('div', { class: 'holdnext' }, h('span', { 'aria-hidden': 'true' }, '➜'), holdBadge(centerColor(after, 'U'), centerColor(after, 'F'), centerColor(after, 'R'), 'Sau khi xoay'))] : []),
       // tiến độ: các nút bước của bạn đang đưa về nhà, hoặc thanh màu cam
       nodesEl ?? h('div', { class: 'progress', role: 'progressbar', 'aria-label': `Bước ${idx + 1} trên ${units.length}`, 'aria-valuemin': '0', 'aria-valuemax': String(units.length), 'aria-valuenow': String(idx) }, h('span', { style: `width:${Math.round((100 * idx) / Math.max(1, units.length))}%` })),
     );
@@ -272,7 +275,7 @@ export function playerScreen(o: PlayerOpts): Screen {
     const replayBtn = h('button', { class: 'chip', 'aria-label': 'Xem lại', on: { click: () => { paused = false; stopLoop(); playLoop(); } } }, icon('replay'));
     // Bé chỉ cần 2 nút: dừng/chạy và xem lại. Tốc độ chỉnh ở Góc bố mẹ; góc nhìn tự về chuẩn.
     const colorBtn = h('button', { class: 'chip' + (fullColor ? '' : ' on'), 'aria-label': fullColor ? 'Đang đủ màu. Chạm để chỉ tô màu cần xem' : 'Đang chỉ tô màu cần xem. Chạm để xem đủ màu', 'aria-pressed': String(!fullColor), on: { click: () => { fullColor = !fullColor; const d = load(); d.settings.fullColor = fullColor; save(d); view.setGreyOut(!fullColor); render(); } } }, icon('eye'));
-    controls.append(colorBtn, pauseBtn, replayBtn);
+    controls.append(colorBtn, pauseBtn, replayBtn, muteButton('chip'));
 
     if (!verifying && !u.undo && !o.noWhy && mode !== 'stage' && step.kind === 'piece' && step.target && !introDone.has(u.step) && units.findIndex((x) => x.step === u.step) === idx) {
       renderIntro(step);
@@ -305,6 +308,11 @@ export function playerScreen(o: PlayerOpts): Screen {
     } else {
       main = step.say;
       sub = stepWhy(state, step);
+    }
+    // Quay/lật cả khối dễ hiểu 2 cách (lật úp về trước hay xoay như vô lăng): nói rõ tâm nào ở đâu SAU khi xoay,
+    // để Rubik thật không bị lệch hướng cầm rồi lạc ở các lượt sau.
+    if (!u.undo && u.moves.some((m) => m.base === 'x' || m.base === 'y' || m.base === 'z')) {
+      sub = `Xong rồi: tâm ${COLOR_NAME_P[centerColor(after, 'U')]} ở trên, tâm ${COLOR_NAME_P[centerColor(after, 'F')]} trước mặt con. ` + (sub ?? '');
     }
     // Đoán trước: lượt làm bạn ngôi sao đổi chỗ thì che hình "Sau" cho bé đoán
     const guessing = guessOn && mode === 'step' && !!why1?.movesStar && revealed !== idx && !verifying;

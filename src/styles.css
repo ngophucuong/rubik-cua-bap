@@ -64,7 +64,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid 
 .stage3d { position: relative; background: var(--card); border-radius: 36px; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
 .stage3d .gl { flex: 1; min-height: 0; position: relative; }
 .stage3d .gl canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-.stage3d .overlay { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.stage3d .overlay { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
 .stage3d .overlay > * { pointer-events: auto; }
 .stage3d .controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 10px; }
 .chip { min-height: 48px; padding: 0 16px; border-radius: 999px; background: var(--bg); display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
@@ -632,3 +632,8 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .onestep.done { background: #E6F6EC; border-color: #7CC49A; }
 .onesp .sppad.pad3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .onesp .row .tool .padlbl { font-size: 12px; }
+/* 2.14.1: lượt quay/lật cả khối: hình cầm SAU khi xoay */
+.holdnext { display: flex; align-items: center; gap: 4px; font-weight: 900; color: var(--orange); }
+.holdnext .hold { background: #FFF1E6; }
+/* điện thoại: 4 nút dưới khối 3D (thêm nút im lặng) → nhãn "Như Rubik của con" nhích lên trên các nút */
+@media (max-width: 640px) { .stage3d .phase { bottom: 66px; } }
