@@ -5,11 +5,11 @@
  */
 import { FACELETS, PIECES, applyMove, faceletAt, findPiece, type Color, type CubeState, type FaceName, type Move, type Vec3 } from '../core/cube';
 import { meoCard, meoFor, type Meo } from './meo';
-import { CORNER_SLOTS, EDGE_SLOTS, cornerFacelets, cornerMeoPath, edgeMeoPath, spellTags, cornerPaint, cornersFromPaint, llGoal, llPlan, middlePath, modelProblem, solvedModel, synthLL, type LLModel } from '../core/customLL';
+import { CORNER_SLOTS, EDGE_SLOTS, cornerFacelets, cornerMeoPath, edgeMeoPath, spellTags, SPELLS, cornerPaint, cornersFromPaint, llGoal, llPlan, middlePath, modelProblem, solvedModel, synthLL, type LLModel } from '../core/customLL';
 import { allPieces, atHome, baseState, homeFacelets, kindAt, placePiece, solvePiece, synthPlace } from '../core/custom';
 import { centerColor } from '../core/cube';
 import { cubeTurnIcon } from './spellPractice';
-import { moveShort, moveSpoken } from '../core/moveText';
+import { moveCode, moveShort, moveSpoken } from '../core/moveText';
 import { PAD_MOVES } from '../core/layers';
 import { COLOR_NAME } from '../core/validate';
 import { CubeView, COLOR_CSS } from '../three/CubeView';
@@ -196,7 +196,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
               'aria-label': moveShort(m), disabled: done || busy ? true : undefined, on: { click: () => turn(m) },
-            }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m))))),
+            }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m)), h('b', { class: 'padcode' }, moveCode(m))))),
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; made.pop(); hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
             h('button', { class: 'tool grow', disabled: done || busy ? true : undefined, on: { click: () => { hint = path[0]; render(); say(`Thử nút có viền cam: ${moveSpoken(path[0])}`, true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
@@ -297,7 +297,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
               'aria-label': moveShort(m), disabled: done || busy ? true : undefined, on: { click: () => turn(m) },
-            }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m))))),
+            }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m)), h('b', { class: 'padcode' }, moveCode(m))))),
           h('div', { class: 'row' },
             h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { const p = history.pop()!; made.pop(); cube = p.cube; known = p.known; hint = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
             h('button', { class: 'tool grow', disabled: done || busy || !path.length ? true : undefined, on: { click: () => { hint = path[0]; render(); say(`Thử nút có viền cam: ${moveSpoken(path[0])}`, true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
@@ -318,17 +318,18 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
 /** Hàng đường đi: lượt thuộc thần chú có nền tím (anh Cường 23/12: "chỗ nào dùng thần chú thì đánh dấu"). */
 function pathRow(path: Move[], tags: SpellTag[], max: number) {
   return h('div', { class: 'cpath', 'aria-label': `Đường đi: ${path.length} lượt` }, ...path.slice(0, max).map((m, k) =>
-    h('span', { class: 'cstep' + (k === 0 ? ' now' : '') + (tags[k] ? ' sp' : '') + (tags[k] && tags[k]!.i === 0 ? ' sp0' : '') }, m.base === 'y' || m.base === 'z' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('small', {}, moveShort(m)))),
+    h('span', { class: 'cstep' + (k === 0 ? ' now' : '') + (tags[k] ? ' sp' : '') + (tags[k] && tags[k]!.i === 0 ? ' sp0' : '') }, m.base === 'y' || m.base === 'z' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('b', { class: 'mcode' }, moveCode(m)), h('small', {}, moveShort(m)))),
   path.length > max ? h('span', { class: 'cmore' }, `+${path.length - max}`) : null);
 }
 /** Trên khối 3D: nhãn thần chú đang làm, và nút 💡 Mẹo mở thẻ mẹo của tầng. */
 function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void): (Node | null)[] {
   return [
-    tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}`) : null,
+    tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}`, h('code', {}, SPELL_CODE[tag.name] ?? '')) : null,
     h('button', { class: 'meobtn' + (open ? ' on' : ''), 'aria-label': 'Mẹo của tầng này', on: { click: toggle } }, open ? '✕' : '💡 Mẹo'),
     open ? h('div', { class: 'meopop' }, meoCard(meo(), true)) : null,
   ];
 }
+const SPELL_CODE: Record<string, string> = Object.fromEntries(SPELLS.map((sp) => [sp.name, sp.alg]));
 const SPELL_SAY: Record<string, string> = {
   'Thần chú số 1': 'Bắt đầu thần chú số 1.', 'Thần chú tay trái': 'Bắt đầu thần chú tay trái.', 'Thần chú sang phải': 'Bắt đầu thần chú sang phải.',
   'Thần chú sang trái': 'Bắt đầu thần chú sang trái.', 'Thần chú số 4': 'Bắt đầu thần chú số 4.', 'Thần chú số 5': 'Bắt đầu thần chú số 5.',

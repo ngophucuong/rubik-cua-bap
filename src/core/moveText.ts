@@ -50,3 +50,6 @@ export function moveShort(m: Move): string {
 /** Tên lượt để cô đọc (giống nhãn trên nút). Danh sách này có trong scripts/voice-extra.txt để thu giọng sẵn. */
 const WORD: Record<string, string> = { '↑': 'lên', '↓': 'xuống', '←': 'sang trái', '→': 'sang phải', '↻': 'quay phải', '↺': 'quay trái' };
 export const moveSpoken = (m: Move) => { const t = moveShort(m); return t.slice(0, -1).trim() + ' ' + (WORD[t.slice(-1)] ?? ''); };
+
+/** Ký hiệu chuẩn quốc tế (R, U', F2…), anh Cường 23/12: "viết thêm các ký hiệu chuẩn". */
+export const moveCode = (m: Move): string => m.base + (m.turns === 2 ? '2' : m.turns === -1 ? "'" : '');

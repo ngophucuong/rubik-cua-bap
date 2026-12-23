@@ -10,16 +10,16 @@ import { FACELETS } from '../core/cube';
 import { h } from './dom';
 import { say } from '../voice';
 
-export interface Meo { title: string; chuan: string; cong: string; where?: string; how?: string; note?: string }
+export interface Meo { title: string; chuan: string; cong: string; where?: string; how?: string; note?: string; code?: string }
 
 const BASE: Record<number, Meo> = {
-  1: { title: 'Mẹo tầng 1: Chữ thập', chuan: 'Mặt đầu tiên ở dưới. Viên cạnh ở tầng trên, màu mặt đầu nhìn lên (một cánh hoa), màu bên hông trùng tâm ngay dưới.', cong: 'Xoay mặt đó 2 lần: cánh rơi xuống đáy, về nhà.' },
-  2: { title: 'Mẹo tầng 2: Góc', chuan: 'Mặt đầu tiên ở dưới. Góc ở tầng trên, nằm ngay trên nhà của nó, quay cả khối để nhà ở trước bên phải.', cong: 'Lặp thần chú số 1 (Phải lên, Trên sang trái, Phải xuống, Trên sang phải) đến khi góc vào nhà. Luôn là 1, 3 hoặc 5 lần.' },
-  3: { title: 'Mẹo tầng 3: Tầng giữa', chuan: 'Nhà ở ngay bên phải hoặc bên trái của tâm cùng màu. Viên ở tầng trên, màu bên hông trùng tâm ngay dưới thành chữ T, chữ T ở mặt trước.', cong: 'Màu trên đỉnh viên trùng tâm bên phải: thần chú sang phải. Trùng tâm bên trái: thần chú sang trái.' },
-  4: { title: 'Mẹo tầng 4: Chữ thập vàng', chuan: 'Vàng ở trên. Chữ L để ở sau bên trái. Đường thẳng để nằm ngang.', cong: 'Thần chú số 4: Mặt trước quay phải, thần chú số 1, Mặt trước quay trái.' },
-  5: { title: 'Mẹo tầng 4: Khớp cạnh vàng', chuan: 'Gạt hàng trên cho 2 cạnh cạnh nhau khớp màu với tâm, quay cả khối để 2 cạnh đó ở phía sau và bên phải.', cong: 'Thần chú số 5.' },
-  6: { title: 'Mẹo tầng 5: Góc vàng về chỗ', chuan: 'Góc đúng chỗ khi nằm giữa 3 tâm cùng màu, vàng nhìn đâu cũng được. Để góc đã đúng chỗ ở trên bên phải phía trước.', cong: 'Thần chú số 6, lặp đến khi cả 4 góc đúng chỗ.' },
-  7: { title: 'Mẹo tầng 5: Xoay góc vàng', chuan: 'Góc cần xoay ở trên bên phải phía trước.', cong: 'Thần chú số 7, lặp đến khi vàng nhìn lên (2 hoặc 4 lần). Rồi chỉ gạt hàng trên, không quay cả khối. Phần dưới trông như hỏng là bình thường.' },
+  1: { code: "F2 (cánh ở mặt trước)", title: 'Mẹo tầng 1: Chữ thập', chuan: 'Mặt đầu tiên ở dưới. Viên cạnh ở tầng trên, màu mặt đầu nhìn lên (một cánh hoa), màu bên hông trùng tâm ngay dưới.', cong: 'Xoay mặt đó 2 lần: cánh rơi xuống đáy, về nhà.' },
+  2: { code: "R U R' U'", title: 'Mẹo tầng 2: Góc', chuan: 'Mặt đầu tiên ở dưới. Góc ở tầng trên, nằm ngay trên nhà của nó, quay cả khối để nhà ở trước bên phải.', cong: 'Lặp thần chú số 1 (Phải lên, Trên sang trái, Phải xuống, Trên sang phải) đến khi góc vào nhà. Luôn là 1, 3 hoặc 5 lần.' },
+  3: { code: "sang phải: U R U' R' U' F' U F · sang trái: U' L' U L U F U' F'", title: 'Mẹo tầng 3: Tầng giữa', chuan: 'Nhà ở ngay bên phải hoặc bên trái của tâm cùng màu. Viên ở tầng trên, màu bên hông trùng tâm ngay dưới thành chữ T, chữ T ở mặt trước.', cong: 'Màu trên đỉnh viên trùng tâm bên phải: thần chú sang phải. Trùng tâm bên trái: thần chú sang trái.' },
+  4: { code: "F R U R' U' F'", title: 'Mẹo tầng 4: Chữ thập vàng', chuan: 'Vàng ở trên. Chữ L để ở sau bên trái. Đường thẳng để nằm ngang.', cong: 'Thần chú số 4: Mặt trước quay phải, thần chú số 1, Mặt trước quay trái.' },
+  5: { code: "R U R' U R U2 R' U", title: 'Mẹo tầng 4: Khớp cạnh vàng', chuan: 'Gạt hàng trên cho 2 cạnh cạnh nhau khớp màu với tâm, quay cả khối để 2 cạnh đó ở phía sau và bên phải.', cong: 'Thần chú số 5.' },
+  6: { code: "U R U' L' U R' U' L", title: 'Mẹo tầng 5: Góc vàng về chỗ', chuan: 'Góc đúng chỗ khi nằm giữa 3 tâm cùng màu, vàng nhìn đâu cũng được. Để góc đã đúng chỗ ở trên bên phải phía trước.', cong: 'Thần chú số 6, lặp đến khi cả 4 góc đúng chỗ.' },
+  7: { code: "R' D' R D", title: 'Mẹo tầng 5: Xoay góc vàng', chuan: 'Góc cần xoay ở trên bên phải phía trước.', cong: 'Thần chú số 7, lặp đến khi vàng nhìn lên (2 hoặc 4 lần). Rồi chỉ gạt hàng trên, không quay cả khối. Phần dưới trông như hỏng là bình thường.' },
 };
 
 /** Khối sau khi lật cho mặt đầu (màu đầu của viên) xuống dưới, như sổ mẹo cầm. */
@@ -97,6 +97,13 @@ export function meoCard(meo: Meo, compact = false): HTMLElement {
     meo.note ? h('div', { class: 'meonote' }, '🔄 ' + meo.note) : null,
     h('div', {}, h('span', { class: 'mk' }, '📍 Vị trí chuẩn: '), meo.chuan),
     h('div', {}, h('span', { class: 'mk' }, '✨ Công thức: '), meo.cong),
+    meo.code ? h('div', { class: 'meocode' }, h('span', { class: 'mk' }, '🔤 Ký hiệu: '), h('code', {}, meo.code)) : null,
     meo.where ? h('div', { class: 'meocase' }, h('span', { class: 'mk' }, '⭐ Viên đang ở: '), meo.where, ' ', h('span', { class: 'mk' }, '➜ '), meo.how ?? '') : null,
+    h('div', { class: 'meolegend' }, ...LEGEND.map(([c, t]) => h('span', {}, h('code', {}, c), ' ', t))),
   );
 }
+/** Bảng ký hiệu chuẩn ↔ tên lượt theo tài liệu (nhìn từ phía trước). */
+const LEGEND: [string, string][] = [
+  ['R', 'Phải lên'], ["R'", 'Phải xuống'], ['L', 'Trái xuống'], ["L'", 'Trái lên'], ['U', 'Trên sang trái'], ["U'", 'Trên sang phải'],
+  ['D', 'Dưới sang phải'], ["D'", 'Dưới sang trái'], ['F', 'Mặt trước quay phải'], ["F'", 'Mặt trước quay trái'], ['y', 'Quay cả khối sang trái'], ['2', 'làm 2 lần'],
+];

@@ -664,3 +664,11 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .stage3d .meobtn.on { background: #fff; }
 .stage3d .meopop { position: absolute; top: 52px; left: 10px; right: 10px; max-height: calc(100% - 64px); overflow: auto; z-index: 4; }
 .card.meo .meonote { font-weight: 800; color: #7B4FD6; }
+.cstep .mcode { font-size: 11px; font-weight: 900; color: #3B2A7A; font-family: ui-monospace, Menlo, monospace; line-height: 1; }
+.padbtn { position: relative; }
+.padbtn .padcode { position: absolute; top: 2px; right: 5px; font-size: 11px; font-weight: 900; color: #3B2A7A; font-family: ui-monospace, Menlo, monospace; }
+.card.meo code, .spellnow code { font-family: ui-monospace, Menlo, monospace; font-weight: 800; }
+.spellnow code { margin-left: 8px; background: rgba(255,255,255,.2); padding: 1px 6px; border-radius: 6px; }
+.card.meo .meolegend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; color: #55607A; border-top: 1px dashed #E8D9A0; padding-top: 4px; }
+.card.meo .meolegend code { color: #3B2A7A; }
+.stage3d .spellnow { white-space: normal; max-width: 94%; width: max-content; text-align: center; font-size: 13px; }

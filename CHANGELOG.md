@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.16.1 – 23/12/2026
+- Bài tập tuỳ biến có thêm ký hiệu chuẩn quốc tế (R, R', U, U', F, L, D, y, 2…) cạnh tên lượt tiếng Việt (anh Cường đề nghị 23/12): trên hàng đường đi, góc mỗi nút xoay, nhãn thần chú trên khối 3D, và dòng "🔤 Ký hiệu" cùng bảng ký hiệu ↔ tên lượt trong thẻ mẹo. Cô vẫn đọc tên tiếng Việt.
+
 ## 2.16.0 – 23/12/2026
 - Bài tập tuỳ biến có mẹo theo tầng từ "Sổ mẹo giải Rubik theo tầng" (anh Cường đề nghị 23/12). Mỗi bài có thẻ 💡 Mẹo: vị trí chuẩn, công thức, và dòng "viên đang ở đâu ➜ đưa về vị trí chuẩn thế nào" theo đúng khối con khai. Thẻ có ở màn đặt bài và nút 💡 Mẹo trên khối 3D lúc chơi; chạm thẻ để cô đọc.
 - Đánh dấu thần chú: lượt nào thuộc thần chú có nền tím trên hàng đường đi, khối 3D có nhãn "✨ Thần chú số … · lượt …/…". Cô nói "Bắt đầu thần chú …" khi vào thần chú.
