@@ -1,0 +1,206 @@
+/**
+ * Rubik ảo 7 tầng (anh Cường 24/12): 7 ô bài tập mở một khối ảo đã xong sẵn các tầng trước, bé tự xoay tầng của bài.
+ * Màn chơi giống Bài tập tuỳ biến (đường đi có đánh dấu thần chú, ký hiệu, 💡 Mẹo, Gợi ý, Cô làm mẫu),
+ * thêm nút KIỂM TRA giữa chừng và nhật ký từng lần chơi.
+ */
+import { applyMove, centerColor, type CubeState, type Move } from '../core/cube';
+import { planStage, type StageId } from '../core/solver';
+import { makeStageStart } from '../core/spellPractice';
+import { checkStage } from '../core/virtualCheck';
+import { quarter, spellTags } from '../core/customLL';
+import { moveCode, moveShort, moveSpoken } from '../core/moveText';
+import { PAD_MOVES } from '../core/layers';
+import { COLOR_NAME } from '../core/validate';
+import { CubeView } from '../three/CubeView';
+import { load, logVirt, type VirtEntry } from '../store';
+import { say } from '../voice';
+import { h, clear } from './dom';
+import { icon } from './icons';
+import { teacher, topBar } from './components';
+import { moveIcon } from './pad';
+import { cubeTurnIcon } from './spellPractice';
+import { OFF_SAY, detour, pathRow, stageExtras, type SpellTag } from './custom';
+import { meoFor } from './meo';
+import type { Screen } from './router';
+
+export const STAGE7_NAME: Record<number, string> = {
+  1: 'Tạo chữ thập trắng', 2: 'Hoàn thành mặt trắng', 3: 'Hoàn thành tầng giữa', 4: 'Tạo chữ thập vàng',
+  5: 'Ghép màu các cánh vàng', 6: 'Góc vàng về chỗ', 7: 'Xoay góc vàng',
+};
+const STAGE_SAY: Record<number, string> = {
+  1: 'Rubik ảo: tạo chữ thập trắng.', 2: 'Rubik ảo: hoàn thành mặt trắng.', 3: 'Rubik ảo: hoàn thành tầng giữa.', 4: 'Rubik ảo: tạo chữ thập vàng.',
+  5: 'Rubik ảo: ghép màu các cánh vàng.', 6: 'Rubik ảo: đưa góc vàng về chỗ.', 7: 'Rubik ảo: xoay góc vàng.',
+};
+const FLIP: Move = { base: 'z', turns: 2 } as Move;
+
+export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: () => void, onNext?: () => void, goalPic?: () => Node): Screen {
+  const start = makeStageStart(stage);
+  let cube: CubeState = start;
+  let history: CubeState[] = [];
+  let made: Move[] = [];
+  let busy = false;
+  let hint: Move | undefined;
+  let meoOpen = false;
+  let check: { title: string; lines: string[] } | undefined;
+  let logged = false;
+  const stats = { t: Date.now(), hints: 0, checks: 0, demos: 0, undos: 0 };
+  const name = STAGE7_NAME[stage];
+  const goal = (s: CubeState) => checkStage(stage, s).finished;
+  const root = h('div', { class: 'screen play customp virt' });
+  const gl = h('div', { class: 'gl' });
+  const view = new CubeView(gl, cube);
+  view.autoTurn = false;
+  view.setFit(2.7);
+
+  // Giữ kế hoạch đã tính; bé xoay lệch thì quay ngược về chỗ lệch (giữa thần chú các tầng dưới tạm rời nhà).
+  let plan: { keys: string[]; moves: Move[]; says: string[] } = { keys: [], moves: [], says: [] };
+  const fresh = (s: CubeState): { moves: Move[]; says: string[] } => {
+    try {
+      const p = planStage(stage, s, 'basic');
+      const moves: Move[] = [], says: string[] = [];
+      for (const st of p.steps) for (const m of quarter(st.moves)) { moves.push(m); says.push(st.say); }
+      return { moves, says };
+    } catch { return { moves: [], says: [] }; }
+  };
+  const setPlan = (p: { moves: Move[]; says: string[] }) => {
+    const keys: string[] = [];
+    let t = cube;
+    for (const m of p.moves) { keys.push(t.join('')); t = applyMove(t, m); }
+    plan = { keys, ...p };
+  };
+  const onPlan = () => plan.keys.lastIndexOf(cube.join(''));
+  const pathNow = (): { moves: Move[]; says: string[] } => {
+    const i = onPlan();
+    if (i >= 0) return { moves: plan.moves.slice(i), says: plan.says.slice(i) };
+    const f = fresh(cube);
+    const d = f.moves.length ? undefined : detour(plan.keys, history, made);
+    setPlan(d ? { moves: [...d.back, ...plan.moves.slice(d.j)], says: [...d.back.map(() => OFF_SAY), ...plan.says.slice(d.j)] } : f);
+    return { moves: plan.moves, says: plan.says };
+  };
+
+  const record = (result: VirtEntry['result']) => {
+    if (logged || (!history.length && result === 'quit')) return;
+    logged = true;
+    logVirt({ t: stats.t, stage, result, moves: history.length, ms: Date.now() - stats.t, hints: stats.hints, checks: stats.checks, demos: stats.demos, undos: stats.undos });
+  };
+
+  async function turn(m: Move, demo = false) {
+    if (busy || goal(cube)) return;
+    busy = true;
+    hint = undefined;
+    check = undefined;
+    if (demo) stats.demos++;
+    say(moveSpoken(m));
+    view.showArrow(m);
+    await view.animateMove(m, 650);
+    history.push(cube);
+    made.push(m);
+    cube = applyMove(cube, m);
+    busy = false;
+    if (goal(cube)) { record('done'); say('Giỏi quá! Xong tầng này rồi!', true); }
+    render();
+  }
+
+  function doCheck() {
+    stats.checks++;
+    const c = checkStage(stage, cube);
+    pathNow();
+    const j = onPlan();
+    // đang trên đường "quay ngược về chỗ lệch" thì coi như lệch đường
+    const i = j >= 0 && plan.says[j] === OFF_SAY ? -1 : j;
+    const tags: SpellTag[] = i >= 0 ? spellTags(plan.moves) : [];
+    const inSpell = i >= 0 && !!tags[i] && tags[i]!.i > 0;
+    const lines: string[] = [`✅ Tầng này đã xong ${c.home.length}/4.`];
+    const sayL: string[] = [`Tầng này đã xong ${c.home.length} trên 4.`];
+    if (c.finished) { check = { title: '🎉 Xong tầng này rồi!', lines: [] }; say('Xong tầng này rồi!', true); render(); return; }
+    if (!c.prevOk) {
+      const t = inSpell ? 'Con đang giữa thần chú. Tầng trước tạm rời nhà là bình thường, làm tiếp cho hết thần chú nhé.'
+        : i >= 0 ? 'Tầng trước đang tạm rời nhà nhưng con vẫn đi đúng đường cô tính. Làm tiếp nhé.'
+        : 'Tầng trước đang bị xê dịch. Con bấm Hoàn tác để quay lại chỗ còn đúng, hoặc bấm Gợi ý.';
+      lines.push((inSpell || i >= 0 ? '🙂 ' : '⚠️ ') + t); sayL.push(t);
+    } else if (i >= 0) {
+      const t = 'Con đang đi đúng đường.'; lines.push('👍 ' + t); sayL.push(t);
+    } else {
+      const t = 'Con đi đường khác cô, không sao, các tầng trước vẫn giữ nguyên.'; lines.push('👍 ' + t); sayL.push(t);
+    }
+    const next = pathNow().says[0];
+    if (next) { lines.push('👉 Tiếp theo: ' + next); sayL.push(next); }
+    check = { title: '🔍 Cô kiểm tra', lines };
+    say(sayL[0], true);
+    sayL.slice(1).forEach((x) => say(x));
+    render();
+  }
+
+  function render() {
+    clear(root);
+    const done = goal(cube);
+    const { moves: path, says } = done ? { moves: [], says: [] } : pathNow();
+    const idx = plan.moves.length - path.length;
+    const tags: SpellTag[] = path.length ? spellTags(plan.moves).slice(idx) : [];
+    view.setState(cube);
+    view.setMarks({});
+    view.showArrow(busy ? undefined : hint);
+    const goalCard = h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Mục tiêu: ${name}` }, goalPic ? goalPic() : h('b', {}, name));
+    root.append(
+      topBar('Rubik ảo: ' + name, () => { record('quit'); onBack(); }),
+      h('div', { class: 'split' },
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard,
+          ...stageExtras(tags[0], () => meoFor(stage), meoOpen, () => { meoOpen = !meoOpen; check = undefined; render(); }),
+          path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(FLIP) } }, '🔄 Lật cả khối') : null,
+          check ? h('div', { class: 'meopop' }, h('div', { class: 'card checkcard', on: { click: () => { check = undefined; render(); } } }, h('b', {}, check.title), ...check.lines.map((l) => h('div', {}, l)), h('small', {}, 'Chạm để đóng'))) : null,
+        ),
+        h('div', { class: 'col' },
+          done
+            ? teacher('🎉 Xong tầng!', `${name}: xong rồi. (${history.length} lượt)`, false)
+            : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
+            : teacher(`Còn ${path.length} lượt`, `${says[0] ?? ''} Tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
+          pathRow(path, tags, 8),
+          h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
+            ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
+              class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
+              'aria-label': moveShort(m), disabled: done || busy ? true : undefined, on: { click: () => turn(m) },
+            }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m)), h('b', { class: 'padcode' }, moveCode(m))))),
+          done
+            ? h('div', { class: 'row' },
+                h('button', { class: 'tool grow', on: { click: () => onBack() } }, icon('undo'), h('span', { class: 'padlbl' }, 'Về Bài tập')),
+                h('button', { class: 'tool grow', on: { click: onAgain } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '🔀'), h('span', { class: 'padlbl' }, 'Xáo khối mới')),
+                onNext ? h('button', { class: 'tool grow hot', on: { click: onNext } }, icon('play'), h('span', { class: 'padlbl' }, 'Tầng tiếp')) : null,
+              )
+            : h('div', { class: 'row' },
+                h('button', { class: 'tool grow', disabled: history.length && !busy ? undefined : true, on: { click: () => { cube = history.pop()!; made.pop(); stats.undos++; hint = undefined; check = undefined; render(); } } }, icon('undo'), h('span', { class: 'padlbl' }, 'Hoàn tác')),
+                h('button', { class: 'tool grow', disabled: busy || !path.length ? true : undefined, on: { click: () => { stats.hints++; hint = path[0]; render(); say(`Thử nút có viền cam: ${moveSpoken(path[0])}`, true); } } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'padlbl' }, 'Gợi ý')),
+                h('button', { class: 'tool grow checkbtn', disabled: busy ? true : undefined, on: { click: doCheck } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '🔍'), h('span', { class: 'padlbl' }, 'KIỂM TRA')),
+                h('button', { class: 'tool grow', disabled: busy || !path.length ? true : undefined, on: { click: () => turn(path[0], true) } }, icon('play'), h('span', { class: 'padlbl' }, 'Cô làm mẫu')),
+              ),
+        ),
+      ),
+    );
+  }
+  render();
+  say(STAGE_SAY[stage], true);
+  const first = pathNow().says[0];
+  if (first) say(first);
+  return { el: root, dispose: () => { record('quit'); view.dispose(); } };
+}
+
+/** Nhật ký các lần chơi Rubik ảo. */
+export function virtualLogScreen(onBack: () => void): Screen {
+  const list = [...(load().virtLog ?? [])].reverse();
+  const fmt = (t: number) => { const d = new Date(t); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const dur = (ms: number) => { const s = Math.round(ms / 1000); return s < 60 ? `${s} giây` : `${Math.floor(s / 60)} phút ${s % 60} giây`; };
+  const done = list.filter((e) => e.result === 'done').length;
+  return {
+    el: h('div', { class: 'screen' },
+      topBar('Nhật ký Rubik ảo', onBack),
+      h('div', { class: 'col scroll' },
+        teacher(list.length ? `${list.length} lần chơi, xong ${done} lần` : 'Chưa có lần chơi nào', list.length ? 'Mới nhất ở trên. Gợi ý, Kiểm tra, Cô làm mẫu càng ít là con càng tự làm được.' : 'Con chọn một trong 7 bài Rubik ảo để chơi nhé.', false),
+        ...list.map((e) => h('div', { class: 'card vlog' + (e.result === 'done' ? ' ok' : '') },
+          h('div', { class: 'vlhead' }, h('b', {}, `${e.result === 'done' ? '✅' : '⏸️'} Bài ${e.stage}: ${STAGE7_NAME[e.stage]}`), h('small', {}, fmt(e.t))),
+          h('div', { class: 'vlstats' },
+            h('span', {}, `🔄 ${e.moves} lượt`), h('span', {}, `⏱️ ${dur(e.ms)}`), h('span', {}, `💡 ${e.hints}`), h('span', {}, `🔍 ${e.checks}`), h('span', {}, `▶ ${e.demos}`), h('span', {}, `↩ ${e.undos}`)),
+          h('small', {}, e.result === 'done' ? 'Xong tầng' : 'Bỏ dở'),
+        )),
+      ),
+    ),
+  };
+}

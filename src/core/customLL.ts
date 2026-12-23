@@ -150,11 +150,13 @@ export function llPlan(task: number, s: CubeState): { moves: Move[]; says: strin
   for (const st of stages) {
     if (STAGE_GOAL[st](t)) continue;
     const p = planStage(st, t, 'basic');
-    for (const step of p.steps) for (const m of step.moves) { moves.push(m); says.push(step.say); }
+    for (const step of p.steps) for (const m of quarter(step.moves)) { moves.push(m); says.push(step.say); }
     t = p.end;
   }
   return { moves, says };
 }
+/** Lượt ×2 tách thành 2 lượt 1/4 (bàn phím của bé chỉ có lượt 1/4; giữ nguyên Lật cả khối). */
+export const quarter = (ms: Move[]): Move[] => ms.flatMap((m) => (m.turns === 2 && m.base !== 'z' ? [{ ...m, turns: 1 } as Move, { ...m, turns: 1 } as Move] : [m]));
 export const llGoal = (task: number) => STAGE_GOAL[task as StageId];
 
 
@@ -286,7 +288,7 @@ const mkey = (m: Move) => `${m.base}${m.turns}`;
 /** Mỗi lượt thuộc thần chú nào (tên, lượt thứ mấy trong thần chú, dài bao nhiêu). */
 export function spellTags(moves: Move[]): ({ name: string; i: number; n: number } | undefined)[] {
   const out: ({ name: string; i: number; n: number } | undefined)[] = moves.map(() => undefined);
-  const pats = SPELLS.map((sp) => ({ name: sp.name, keys: parseAlg(sp.alg).map(mkey) }));
+  const pats = SPELLS.map((sp) => ({ name: sp.name, keys: quarter(parseAlg(sp.alg)).map(mkey) }));
   for (let i = 0; i < moves.length;) {
     const hit = pats.find((p) => p.keys.every((k, j) => moves[i + j] && mkey(moves[i + j]) === k));
     if (!hit) { i++; continue; }

@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.17.0 – 24/12/2026
+- Bài tập: 7 ô từ "Tạo chữ thập trắng" đến "Xoay góc vàng" thành Rubik ảo 7 tầng (anh Cường đề nghị 24/12). Bấm ô nào, app xáo một khối ảo đã xong sẵn các tầng trước, bé tự xoay tầng của bài. Màn chơi giống Bài tập tuỳ biến: đường đi có ký hiệu và đánh dấu thần chú, 💡 Mẹo, Gợi ý, Cô làm mẫu, Hoàn tác, nút 🔄 Lật cả khối khi cần.
+- Nút 🔍 KIỂM TRA: bấm giữa chừng, cô báo tầng này đã xong mấy/4, tầng trước có đang bị xê dịch không (giữa thần chú thì là bình thường), bước tiếp theo nên làm.
+- 📒 Nhật ký Rubik ảo: mỗi lần chơi lưu ngày giờ, bài, số lượt, thời gian, số lần Gợi ý / Kiểm tra / Cô làm mẫu / Hoàn tác, xong hay bỏ dở. Ô bài có ✓ khi đã từng chơi xong.
+- Xong tầng: nút "Xáo khối mới" và "Tầng tiếp".
+- Sửa: lượt ×2 (vd. Trên ×2 trong thần chú số 5) nay tách thành 2 lượt, bé bấm 2 lần không bị tính là lệch đường (cả Bài tập tuỳ biến). Số trên ô bài tập ghi đúng số bài.
+- Cách chơi cũ của 7 ô (chọn Rubik thật / Rubik ảo theo thần chú) được thay; ô "🔁 Chỉ một thần chú" vẫn giữ.
+
 ## 2.16.1 – 23/12/2026
 - Bài tập tuỳ biến có thêm ký hiệu chuẩn quốc tế (R, R', U, U', F, L, D, y, 2…) cạnh tên lượt tiếng Việt (anh Cường đề nghị 23/12): trên hàng đường đi, góc mỗi nút xoay, nhãn thần chú trên khối 3D, và dòng "🔤 Ký hiệu" cùng bảng ký hiệu ↔ tên lượt trong thẻ mẹo. Cô vẫn đọc tên tiếng Việt.
 

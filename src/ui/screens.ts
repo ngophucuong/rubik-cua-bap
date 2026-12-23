@@ -39,6 +39,7 @@ import { say } from '../voice';
 import { captureScreen } from './capture';
 import { spellPracticeScreen } from './spellPractice';
 import { oneSpellScreen } from './oneSpell';
+import { STAGE7_NAME, virtualLogScreen, virtualStageScreen } from './virtualStage';
 import { customLLPlayScreen, customPlayScreen, customQuickScreen, customSetupScreen, type CustomSetup } from './custom';
 import { makeStageStart } from '../core/spellPractice';
 import { layerPracticeScreen } from './layerPractice';
@@ -465,14 +466,16 @@ const goalImg = (g: number, size = 130) => goalImage((g === 6 ? 7 : g) as StageI
 export function practiceScreen(): Screen {
   const s = load().cube.state;
   const cur = currentStage(s);
-  const curGoal = cur === 8 ? 7 : goalOf(cur);
   const tipsDone = (load().tipsDone ?? []).length;
-  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one'; name: string; img: () => Element }[] = [
+  // ô 1–7 là Rubik ảo: ✓ khi đã có lần chơi xong tầng đó (nhật ký)
+  const vdone = new Set((load().virtLog ?? []).filter((e) => e.result === 'done').map((e) => e.stage as number));
+  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog'; name: string; img: () => Element }[] = [
     { id: 'custom', name: 'Bài tập tuỳ biến: giải dần 6 mặt', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎯') },
     { id: 'tips', name: `Bài nền tảng (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
     { id: 'bag', name: `Túi mẹo (${(load().memos ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎒') },
     { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
-    ...[1, 2, 3, 4, 5, 6].map((g) => ({ id: g as StageId, name: GOAL_NAME[g], img: () => goalImg(g) })),
+    ...[1, 2, 3, 4, 5, 6, 7].map((g) => ({ id: g as StageId, name: STAGE7_NAME[g], img: () => goalImage(g as StageId, 130) })),
+    { id: 'vlog', name: `Nhật ký Rubik ảo (${(load().virtLog ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '📒') },
     { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
     { id: 'lost', name: 'Con bị lạc – tìm đường về nhà', img: () => icon('route', 'iso') },
     { id: 'one', name: 'Chỉ một thần chú (sau chữ thập trắng)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🔁') },
@@ -485,18 +488,16 @@ export function practiceScreen(): Screen {
     h(
       'div',
       { class: 'grid-tiles' },
-      ...goals.map((g, i) =>
+      ...goals.map((g) =>
         h(
           'button',
           {
-            class: 'tile' + (typeof g.id === 'number' ? (g.id < curGoal ? ' done' : g.id === curGoal ? ' now' : ' locked') : ''),
-            'aria-label': g.name + (typeof g.id === 'number' ? (g.id < curGoal ? ' (đã xong)' : g.id > curGoal ? ' (cần làm bài trước)' : ' (làm bài này)') : ''),
+            class: 'tile' + (typeof g.id === 'number' && vdone.has(g.id) ? ' done' : ''),
+            'aria-label': g.name + (typeof g.id === 'number' ? (vdone.has(g.id) ? ' (đã xong trên Rubik ảo)' : ' (Rubik ảo)') : ''),
             on: { click: () => openGoal(g.id) },
           },
-          typeof g.id !== 'number' && g.id !== 'all' && g.id !== 'lost' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(i - 2)),
-          typeof g.id === 'number' && g.id < curGoal ? h('span', { class: 'tbadge ok' }, icon('check')) : null,
-          typeof g.id === 'number' && g.id > curGoal ? h('span', { class: 'tbadge lock' }, icon('lock')) : null,
-          typeof g.id === 'number' && g.id === curGoal ? h('span', { class: 'tbadge now' }, '👉') : null,
+          typeof g.id !== 'number' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(g.id)),
+          typeof g.id === 'number' && vdone.has(g.id) ? h('span', { class: 'tbadge ok' }, icon('check')) : null,
           g.img(),
           h('span', {}, g.name),
         ),
@@ -506,7 +507,7 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one', realOnly = false) {
+function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog', realOnly = false) {
   if (id === 'custom') return openCustom();
   if (id === 'one') return show(oneSpellScreen(() => show(practiceScreen())));
   if (id === 'bag') return show(memoBagScreen(() => show(practiceScreen())));
@@ -530,7 +531,8 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
     if (cur === 8) return show(scrambleScreen(back));
     return learnStage(cur as StageId, back, true);
   }
-  if (typeof id === 'number' && !realOnly) return show(goalModeScreen(id));
+  if (id === 'vlog') return show(virtualLogScreen(back));
+  if (typeof id === 'number' && !realOnly) return openVirtual(id);
   if (cur === 8) {
     say('Rubik đã xếp xong rồi. Mình xáo trộn trước nhé!');
     return show(scrambleScreen(back));
@@ -538,6 +540,12 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
   const curGoal = goalOf(cur);
   if (id !== curGoal) return show(goalGateScreen(id, curGoal));
   runGoal(curGoal, cur as StageId);
+}
+
+/** Rubik ảo 7 tầng (anh Cường 24/12): khối ảo đã xong các tầng trước, bé tự xoay tầng của bài. */
+function openVirtual(st: StageId) {
+  const back = () => show(practiceScreen());
+  show(virtualStageScreen(st, back, () => openVirtual(st), st < 7 ? () => openVirtual((st + 1) as StageId) : undefined, () => goalImage(st, 96)));
 }
 
 /** Bài tập tuỳ biến: bố mẹ đặt bài, xong thì quay lại màn đặt với lựa chọn cũ. */

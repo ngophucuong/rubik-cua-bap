@@ -186,7 +186,8 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }) : [])),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }) : []),
+          path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Về nhà rồi!', `Viên ${names(colors)} đã nằm đúng ${homeText}. (${history.length} lượt)`, false)
@@ -316,13 +317,13 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
 }
 
 /** Hàng đường đi: lượt thuộc thần chú có nền tím (anh Cường 23/12: "chỗ nào dùng thần chú thì đánh dấu"). */
-function pathRow(path: Move[], tags: SpellTag[], max: number) {
+export function pathRow(path: Move[], tags: SpellTag[], max: number) {
   return h('div', { class: 'cpath', 'aria-label': `Đường đi: ${path.length} lượt` }, ...path.slice(0, max).map((m, k) =>
     h('span', { class: 'cstep' + (k === 0 ? ' now' : '') + (tags[k] ? ' sp' : '') + (tags[k] && tags[k]!.i === 0 ? ' sp0' : '') }, m.base === 'y' || m.base === 'z' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('b', { class: 'mcode' }, moveCode(m)), h('small', {}, moveShort(m)))),
   path.length > max ? h('span', { class: 'cmore' }, `+${path.length - max}`) : null);
 }
 /** Trên khối 3D: nhãn thần chú đang làm, và nút 💡 Mẹo mở thẻ mẹo của tầng. */
-function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void): (Node | null)[] {
+export function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void): (Node | null)[] {
   return [
     tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}`, h('code', {}, SPELL_CODE[tag.name] ?? '')) : null,
     h('button', { class: 'meobtn' + (open ? ' on' : ''), 'aria-label': 'Mẹo của tầng này', on: { click: toggle } }, open ? '✕' : '💡 Mẹo'),
@@ -330,26 +331,26 @@ function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () =>
   ];
 }
 const SPELL_CODE: Record<string, string> = Object.fromEntries(SPELLS.map((sp) => [sp.name, sp.alg]));
-const SPELL_SAY: Record<string, string> = {
+export const SPELL_SAY: Record<string, string> = {
   'Thần chú số 1': 'Bắt đầu thần chú số 1.', 'Thần chú tay trái': 'Bắt đầu thần chú tay trái.', 'Thần chú sang phải': 'Bắt đầu thần chú sang phải.',
   'Thần chú sang trái': 'Bắt đầu thần chú sang trái.', 'Thần chú số 4': 'Bắt đầu thần chú số 4.', 'Thần chú số 5': 'Bắt đầu thần chú số 5.',
   'Thần chú số 6': 'Bắt đầu thần chú số 6.', 'Thần chú số 7': 'Bắt đầu thần chú số 7.',
 };
-type SpellTag = { name: string; i: number; n: number } | undefined;
+export type SpellTag = { name: string; i: number; n: number } | undefined;
 
 const inv = (m: Move): Move => ({ ...m, turns: m.turns === 2 ? 2 : -m.turns } as Move);
 /**
  * Bé xoay lệch khỏi đường cô tính: quay ngược các lượt lệch về trạng thái gần nhất còn trên đường, rồi đi tiếp đường cũ.
  * (Giữa chừng thần chú, tầng dưới đang tạm rời nhà, tính lại từ đầu sẽ không đúng tài liệu.)
  */
-function detour(keys: string[], states: CubeState[], made: Move[]): { back: Move[]; j: number } | undefined {
+export function detour(keys: string[], states: CubeState[], made: Move[]): { back: Move[]; j: number } | undefined {
   for (let i = states.length - 1; i >= 0; i--) {
     const j = keys.lastIndexOf(states[i].join(''));
     if (j >= 0) return { back: made.slice(i).reverse().map(inv), j };
   }
   return undefined;
 }
-const OFF_SAY = 'Con xoay lệch đường rồi. Làm theo cô để quay lại nhé.';
+export const OFF_SAY = 'Con xoay lệch đường rồi. Làm theo cô để quay lại nhé.';
 
 /** Đường theo tài liệu; nếu khối không còn đúng dạng (không tính được) thì trả đường rỗng. */
 function safePlan(task: number, s: CubeState): { moves: Move[]; says: string[] } {

@@ -36,6 +36,26 @@ export interface AppData {
   tipsDone?: string[];
   /** các mẹo cần nhớ bé đã học (Túi mẹo) */
   memos?: string[];
+  /** nhật ký các lần chơi Rubik ảo 7 tầng */
+  virtLog?: VirtEntry[];
+}
+
+/** Một lần chơi Rubik ảo 7 tầng (anh Cường 24/12: "nhật ký lần chơi"). */
+export interface VirtEntry {
+  t: number; // lúc bắt đầu
+  stage: StageId;
+  result: 'done' | 'quit';
+  moves: number; // số lượt bé xoay (cả lượt cô làm mẫu)
+  ms: number;
+  hints: number;
+  checks: number;
+  demos: number;
+  undos: number;
+}
+export function logVirt(e: VirtEntry) {
+  const d = load();
+  d.virtLog = [...(d.virtLog ?? []), e].slice(-300);
+  save(d);
 }
 
 const KEY = 'rubik-cua-bap:v1';
