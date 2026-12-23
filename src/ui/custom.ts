@@ -4,7 +4,8 @@
  * hoặc tự bấm trên Rubik ảo. Chỉ biết viên này nên các viên khác vẽ xám và có thể bị xê dịch.
  */
 import { FACELETS, PIECES, applyMove, faceletAt, findPiece, type Color, type CubeState, type FaceName, type Move, type Vec3 } from '../core/cube';
-import { CORNER_SLOTS, EDGE_SLOTS, cornerFacelets, cornerPaint, cornersFromPaint, llGoal, llPlan, middlePath, modelProblem, solvedModel, synthLL, type LLModel } from '../core/customLL';
+import { meoCard, meoFor, type Meo } from './meo';
+import { CORNER_SLOTS, EDGE_SLOTS, cornerFacelets, cornerMeoPath, edgeMeoPath, spellTags, cornerPaint, cornersFromPaint, llGoal, llPlan, middlePath, modelProblem, solvedModel, synthLL, type LLModel } from '../core/customLL';
 import { allPieces, atHome, baseState, homeFacelets, kindAt, placePiece, solvePiece, synthPlace } from '../core/custom';
 import { centerColor } from '../core/cube';
 import { cubeTurnIcon } from './spellPractice';
@@ -124,7 +125,14 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
   view.autoTurn = false;
   view.setFit(2.7);
   const mid = setup.task === 3;
-  const solve = (s: CubeState) => (mid ? middlePath(s, colors) : solvePiece(s, colors, keep));
+  // bài 1–2 (đặt nhanh) theo sổ mẹo: lật mặt đầu xuống dưới, đưa về vị trí chuẩn rồi làm công thức
+  const meoTask = setup.kind ? (setup.task ?? (setup.kind === 'corner' ? 2 : 1)) : 0;
+  const solve = (s: CubeState) => (mid ? middlePath(s, colors)
+    : meoTask === 1 ? edgeMeoPath(s, colors, keep) ?? solvePiece(s, colors, keep)
+    : meoTask === 2 ? cornerMeoPath(s, colors)
+    : solvePiece(s, colors, keep));
+  let meoOpen = false;
+  let lastSpell = '';
   const plan0 = solve(start);
   const keepText = mid ? ' Mặt dưới vẫn giữ nguyên. Các ô xám là chỗ cô chưa biết màu.' : keep.length ? ` Cô giữ nguyên ${keep.length} bạn đã về nhà.` : ' Cô chỉ lo viên này, các viên khác có thể xê dịch.';
   // bài 3: app chỉ biết tầng dưới (đã xong) và viên đang đưa. Các cạnh tầng giữa khác bé chưa khai báo: để xám.
@@ -165,6 +173,10 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
     clear(root);
     const done = atHome(cube, colors);
     const path = done ? [] : pathNow();
+    const idx = plan.moves.length - path.length;
+    const tags: SpellTag[] = path.length ? spellTags(plan.moves).slice(idx) : [];
+    const spKey = tags[0] && tags[0].i === 0 ? `${tags[0].name}@${idx}@${plan.keys[0]}` : '';
+    if (spKey && spKey !== lastSpell) { lastSpell = spKey; say(SPELL_SAY[tags[0]!.name]); }
     view.setState(cube);
     view.setMarks({ star: [...findPiece(cube, colors)!.faceletOf.values()], home: [...homeFacelets(cube, colors).values()], focus: [...CENTERS, ...[...keep, ...midKnown].filter((cs) => mid || atHome(cube, cs)).flatMap((cs) => [...findPiece(cube, cs)!.faceletOf.values()])] });
     view.showArrow(busy ? undefined : hint);
@@ -174,13 +186,12 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }) : [])),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Về nhà rồi!', `Viên ${names(colors)} đã nằm đúng ${homeText}. (${history.length} lượt)`, false)
             : teacher(`Còn ${path.length} lượt`, `Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.${keepText}`, false),
-          h('div', { class: 'cpath', 'aria-label': `Đường đi: ${path.length} lượt` }, ...(done ? [] : path.slice(0, 7)).map((m, k) =>
-            h('span', { class: 'cstep' + (k === 0 ? ' now' : '') }, m.base === 'y' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('small', {}, moveShort(m)))), path.length > 7 ? h('span', { class: 'cmore' }, `+${path.length - 7}`) : null),
+          pathRow(done ? [] : path, tags, 7),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
@@ -242,6 +253,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
   };
   const name = TASK_NAME(task, 'trắng');
   let lastSay: string | undefined;
+  let meoOpen = false;
 
   async function turn(m: Move) {
     if (busy) return;
@@ -264,6 +276,8 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
     clear(root);
     const done = goal(cube);
     const { moves: path, says } = done ? { moves: [], says: [] } : pathNow();
+    const idx = plan.moves.length - path.length;
+    const tags: SpellTag[] = path.length ? spellTags(plan.moves).slice(idx) : [];
     view.setState(cube);
     view.setMarks({ focus: known.map((c, i) => (c === KNOWN ? i : -1)).filter((i) => i >= 0) });
     view.showArrow(busy ? undefined : hint);
@@ -272,14 +286,13 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); })),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Xong bài!', `${name}: xong rồi. (${history.length} lượt)`, false)
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
             : teacher(`Còn ${path.length} lượt`, `${says[0] ?? ''} Cầm Rubik: trắng ở dưới, vàng ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
-          h('div', { class: 'cpath', 'aria-label': `Đường đi: ${path.length} lượt` }, ...path.slice(0, 8).map((m, k) =>
-            h('span', { class: 'cstep' + (k === 0 ? ' now' : '') }, m.base === 'y' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('small', {}, moveShort(m)))), path.length > 8 ? h('span', { class: 'cmore' }, `+${path.length - 8}`) : null),
+          pathRow(path, tags, 8),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
@@ -301,6 +314,27 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
   if (first) say(first);
   return { el: root, dispose: () => view.dispose() };
 }
+
+/** Hàng đường đi: lượt thuộc thần chú có nền tím (anh Cường 23/12: "chỗ nào dùng thần chú thì đánh dấu"). */
+function pathRow(path: Move[], tags: SpellTag[], max: number) {
+  return h('div', { class: 'cpath', 'aria-label': `Đường đi: ${path.length} lượt` }, ...path.slice(0, max).map((m, k) =>
+    h('span', { class: 'cstep' + (k === 0 ? ' now' : '') + (tags[k] ? ' sp' : '') + (tags[k] && tags[k]!.i === 0 ? ' sp0' : '') }, m.base === 'y' || m.base === 'z' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('small', {}, moveShort(m)))),
+  path.length > max ? h('span', { class: 'cmore' }, `+${path.length - max}`) : null);
+}
+/** Trên khối 3D: nhãn thần chú đang làm, và nút 💡 Mẹo mở thẻ mẹo của tầng. */
+function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void): (Node | null)[] {
+  return [
+    tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}`) : null,
+    h('button', { class: 'meobtn' + (open ? ' on' : ''), 'aria-label': 'Mẹo của tầng này', on: { click: toggle } }, open ? '✕' : '💡 Mẹo'),
+    open ? h('div', { class: 'meopop' }, meoCard(meo(), true)) : null,
+  ];
+}
+const SPELL_SAY: Record<string, string> = {
+  'Thần chú số 1': 'Bắt đầu thần chú số 1.', 'Thần chú tay trái': 'Bắt đầu thần chú tay trái.', 'Thần chú sang phải': 'Bắt đầu thần chú sang phải.',
+  'Thần chú sang trái': 'Bắt đầu thần chú sang trái.', 'Thần chú số 4': 'Bắt đầu thần chú số 4.', 'Thần chú số 5': 'Bắt đầu thần chú số 5.',
+  'Thần chú số 6': 'Bắt đầu thần chú số 6.', 'Thần chú số 7': 'Bắt đầu thần chú số 7.',
+};
+type SpellTag = { name: string; i: number; n: number } | undefined;
 
 const inv = (m: Move): Move => ({ ...m, turns: m.turns === 2 ? 2 : -m.turns } as Move);
 /**
@@ -504,6 +538,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
       );
       ready = !!placed;
       if (placed) startLabel = atHome(placed, st.colors!) ? 'Viên đó đã ở nhà rồi' : 'Bắt đầu';
+      parts.push(meoCard(meoFor(task, placed, st.colors)));
     } else if (task === 3) {
       const placed = st.colors && st.facelet !== undefined ? synthPlace(base, st.colors, st.facelet) : undefined;
       const bottom = (i: number) => FACELETS[i].pos[1] === -1;
@@ -525,6 +560,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
       );
       ready = !!placed;
       if (placed) startLabel = atHome(placed, st.colors!) ? 'Viên đó đã ở nhà rồi' : 'Bắt đầu';
+      parts.push(meoCard(meoFor(3, placed, st.colors)));
     } else {
       const m = st.ll!;
       let fixed: LLModel = task === 5 ? { ...m, cornerPiece: parity4(m.edgePiece) ? [1, 0, 2, 3] : [0, 1, 2, 3] } : m;
@@ -549,6 +585,7 @@ export function customQuickScreen(onBack: () => void, open: (s: CustomSetup) => 
           : done ? h('div', { class: 'why' }, task < 7 ? `✓ Khối của con đã xong bài ${task} rồi! Bấm nút dưới để sang bài ${task + 1}, cô giữ các màu con đã chạm.` : '✓ Khối của con đã giải xong cả 6 mặt rồi!') : null,
       ));
       st.ll = fixed;
+      parts.push(meoCard(meoFor(task, undefined, undefined, touched && !problem ? fixed : undefined)));
       ready = touched && !problem && !done;
       startLabel = !touched ? 'Chạm cho giống khối của con' : problem ? 'Kiểm tra lại hình' : done ? 'Đã xong bài này' : 'Bắt đầu';
       if (touched && done && task < 7) carry = () => {

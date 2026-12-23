@@ -652,3 +652,15 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .why.bad { background: #FFECEC; border-color: #E06666; }
 .lcell.rim { transform: scale(0.82); border-radius: 5px; }
 .qgroup { grid-column: 1 / -1; font-size: 13px; font-weight: 900; color: #55607A; margin-top: 4px; }
+/* 2.16: mẹo theo tầng, đánh dấu thần chú */
+.card.meo { background: #FFFBEA; border: 2px solid #F2C94C; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.35; cursor: pointer; }
+.card.meo .mk { font-weight: 900; }
+.card.meo .meocase { background: #FFF1E6; border-radius: 10px; padding: 6px 8px; }
+.card.meo.compact { font-size: 13px; padding: 10px; }
+.cstep.sp { background: #EFE7FF; border-radius: 10px; box-shadow: inset 0 -3px 0 #7B4FD6; }
+.cstep.sp0 { box-shadow: inset 0 -3px 0 #7B4FD6, inset 3px 0 0 #7B4FD6; }
+.stage3d .spellnow { position: absolute; left: 50%; transform: translateX(-50%); bottom: 10px; background: #7B4FD6; color: #fff; font-weight: 900; font-size: 14px; padding: 5px 12px; border-radius: 999px; white-space: nowrap; z-index: 3; }
+.stage3d .meobtn { position: absolute; top: 10px; right: 10px; z-index: 4; background: #FFFBEA; border: 2px solid #F2C94C; border-radius: 999px; padding: 6px 12px; font-weight: 900; font-size: 14px; min-height: 0; color: var(--ink); }
+.stage3d .meobtn.on { background: #fff; }
+.stage3d .meopop { position: absolute; top: 52px; left: 10px; right: 10px; max-height: calc(100% - 64px); overflow: auto; z-index: 4; }
+.card.meo .meonote { font-weight: 800; color: #7B4FD6; }

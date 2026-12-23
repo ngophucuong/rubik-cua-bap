@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.16.0 – 23/12/2026
+- Bài tập tuỳ biến có mẹo theo tầng từ "Sổ mẹo giải Rubik theo tầng" (anh Cường đề nghị 23/12). Mỗi bài có thẻ 💡 Mẹo: vị trí chuẩn, công thức, và dòng "viên đang ở đâu ➜ đưa về vị trí chuẩn thế nào" theo đúng khối con khai. Thẻ có ở màn đặt bài và nút 💡 Mẹo trên khối 3D lúc chơi; chạm thẻ để cô đọc.
+- Đánh dấu thần chú: lượt nào thuộc thần chú có nền tím trên hàng đường đi, khối 3D có nhãn "✨ Thần chú số … · lượt …/…". Cô nói "Bắt đầu thần chú …" khi vào thần chú.
+- Bài 1 và 2 giờ đi đúng cách của sổ mẹo: lượt đầu lật cả khối cho mặt đầu tiên xuống dưới. Bài 1 đưa cạnh về cánh hoa rồi xoay mặt trước 2 lần. Bài 2 đưa góc lên ngay trên nhà ở trước bên phải rồi lặp thần chú số 1 (góc kẹt dưới thì làm thần chú 1 lần để lấy lên). Các viên đã về nhà vẫn giữ nguyên.
+
 ## 2.15.4 – 22/12/2026
 - Sửa bài tuỳ biến 5–7 báo "đã xong" khi chưa chạm gì (anh Cường báo): hình vẽ sẵn là khối đã xong bài nên app tưởng khối thật cũng xong. Nay phải chạm khai cho giống khối đang cầm thì mới tính; chưa chạm thì nút là "Chạm cho giống khối của con".
 - Khai xong mà khối đã xong bài đó: nút "Sang bài tiếp với khối này" mở bài kế, giữ tâm trước và những gì đã khai (vd. góc đã tô ở bài 6 dùng luôn cho bài 7, không phải chạm lại).

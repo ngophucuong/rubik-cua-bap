@@ -99,3 +99,48 @@ describe('Bài 6 tô màu góc (ca anh Cường 22/12)', () => {
     expect(cornersFromPaint(base, [paint[0], paint[1], ['O', 'Y', 'G'], paint[3]])).toEqual({ bad: 2 });
   });
 });
+
+describe('Bài 1–2 theo sổ mẹo', () => {
+  it('bài 1: mọi chỗ của cạnh, giữ các cạnh khác đã về nhà, đi qua vị trí cánh hoa rồi xoay mặt trước 2 lần', async () => {
+    const { edgeMeoPath } = await import('../src/core/customLL');
+    for (const up of ['W', 'R'] as Color[]) {
+      const base = baseState(up, up === 'W' ? 'G' : 'W');
+      const ring = [base[22], base[13], base[49], base[40]] as Color[];
+      for (let k = 0; k < 4; k++) {
+        const cs = [up, ring[k]];
+        const keep = ring.filter((_, j) => j !== k).map((c) => [up, c]);
+        for (let f = 0; f < 54; f++) {
+          const s = synthPlace(base, cs, f);
+          if (!s) continue;
+          const kk = keep.filter((x) => atHome(s, x));
+          const p = edgeMeoPath(s, cs, kk);
+          expect(p).toBeDefined();
+          const e = applyAlg(s, p!);
+          expect(atHome(e, cs)).toBe(true);
+          for (const x of kk) expect(atHome(e, x)).toBe(true);
+          if (!atHome(s, cs)) expect(p!.slice(-2).map((m) => m.base + m.turns).join()).toBe('F1,F1');
+        }
+      }
+    }
+  });
+  it('bài 2: mọi chỗ của góc, giữ chữ thập và các góc khác, chỉ dùng quay khối, gạt hàng trên và thần chú số 1', async () => {
+    const { cornerMeoPath, spellTags } = await import('../src/core/customLL');
+    const base = baseState('W', 'R');
+    const ring = [base[22], base[13], base[49], base[40]] as Color[];
+    for (let k = 0; k < 4; k++) {
+      const cs = ['W', ring[k], ring[(k + 1) % 4]] as Color[];
+      const keep = [...ring.map((c) => ['W', c]), ...ring.map((c, j) => ['W', c, ring[(j + 1) % 4]]).filter((_, j) => j !== k)] as Color[][];
+      for (let f = 0; f < 54; f++) {
+        const s = synthPlace(base, cs, f);
+        if (!s) continue;
+        const kk = keep.filter((x) => atHome(s, x));
+        const p = cornerMeoPath(s, cs);
+        const e = applyAlg(s, p);
+        expect(atHome(e, cs)).toBe(true);
+        for (const x of kk) expect(atHome(e, x)).toBe(true);
+        const tags = spellTags(p);
+        p.forEach((m, i) => { if (!['y', 'z', 'U'].includes(m.base)) expect(tags[i]?.name).toBe('Thần chú số 1'); });
+      }
+    }
+  });
+});

@@ -5,9 +5,9 @@
  *  - Bài 4–7 mặt trên: bé chạm hình mặt trên giống khối đang cầm (cánh nào vàng, màu cạnh, góc nào, vàng quay đâu)
  *    → app dựng khối khớp đúng những gì đã chạm và chỉ thần chú theo tài liệu (planStage).
  */
-import { FACELETS, applyMove, findPiece, parseAlg, pieceAt, type Color, type CubeState, type Move, type Vec3 } from './cube';
+import { FACELETS, applyMove, findPiece, movePerm, parseAlg, pieceAt, type Color, type CubeState, type Move, type Vec3 } from './cube';
 import { ALGS, STAGE_GOAL, planStage, type StageId } from './solver';
-import { atHome } from './custom';
+import { atHome, homeFacelets } from './custom';
 
 const M = (a: string): Move => parseAlg(a)[0];
 const yq = (j: number): Move[] => (j === 0 ? [] : j === 1 ? [M('y')] : j === 2 ? [M('y'), M('y')] : [M("y'")]);
@@ -180,3 +180,118 @@ export function cornersFromPaint(base: CubeState, paint: Color[][]): { cornerPie
 /** Màu 3 ô của mỗi góc trên khối dựng sẵn (để làm hình ban đầu cho bé tô). */
 export const cornerPaint = (s: CubeState): Color[][] => CORNER_SLOTS.map((ui) => pieceAt(posOfU(ui)).facelets.map((f) => s[f]));
 export const cornerFacelets = (): number[][] => CORNER_SLOTS.map((ui) => pieceAt(posOfU(ui)).facelets);
+
+// ---------------------------------------------------------------------------
+// Bài 1–2 theo "Sổ mẹo giải Rubik theo tầng" (anh Cường 23/12): lật cho mặt đầu tiên xuống dưới,
+// đưa viên về VỊ TRÍ CHUẨN rồi làm công thức.
+// ---------------------------------------------------------------------------
+const Z2: Move = { base: 'z', turns: 2 } as Move;
+const SOLVE_NB: Move[] = ['R', "R'", 'L', "L'", 'U', "U'", 'D', "D'", 'F', "F'"].map((a) => M(a));
+const RH = parseAlg(ALGS.sexy);
+
+/** Tìm đường ngắn nhất (theo vị trí riêng các viên theo dõi) tới khi goal(vị trí) đúng. */
+function trackSearch(s: CubeState, tracked: Color[][], goal: (pos: number[]) => boolean, maxD = 7): Move[] | undefined {
+  const pos0 = tracked.flatMap((cs) => { const f = findPiece(s, cs)!; return cs.map((c) => f.faceletOf.get(c)!); });
+  if (goal(pos0)) return [];
+  let frontier: { pos: number[]; path: Move[] }[] = [{ pos: pos0, path: [] }];
+  const seen = new Set([pos0.join(',')]);
+  for (let d = 0; d < maxD; d++) {
+    const next: typeof frontier = [];
+    for (const { pos, path } of frontier) for (const m of SOLVE_NB) {
+      const pm = movePerm(m);
+      const np = pos.map((p) => pm[p]);
+      const k = np.join(',');
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const pp = [...path, m];
+      if (goal(np)) return pp;
+      next.push({ pos: np, path: pp });
+    }
+    frontier = next;
+    if (seen.size > 300000) return undefined;
+  }
+  return undefined;
+}
+
+/**
+ * Bài 1 (chữ thập): lật cả khối cho mặt đầu tiên xuống dưới. Quay cả khối cho nhà ra phía trước.
+ * Đưa viên lên tầng trên thành "cánh hoa": màu mặt đầu nhìn lên, màu hông nằm ngay trên tâm cùng màu (vị trí chuẩn).
+ * Rồi xoay mặt trước 2 lần. Các cạnh đã về nhà (keep) không bị đụng.
+ */
+export function edgeMeoPath(s0: CubeState, colors: Color[], keep: Color[][] = []): Move[] | undefined {
+  if (atHome(s0, colors)) return [];
+  let s = s0;
+  const out: Move[] = [];
+  const push = (ms: Move[]) => { for (const m of ms) { out.push(m); s = applyMove(s, m); } };
+  if (s[31] !== colors[0]) push([Z2]);
+  if (atHome(s, colors)) return out;
+  const kept = keep.filter((cs) => cs.join() !== colors.join() && atHome(s, cs));
+  // quay cả khối cho nhà (giữa tâm dưới và tâm màu hông) ra phía trước
+  for (let j = 0; j < 4 && s[22] !== colors[1]; j++) push([M('y')]);
+  const keepHome = kept.map((cs) => { const hf = homeFacelets(s, cs); return cs.map((c) => hf.get(c)!); });
+  // vị trí chuẩn: màu đầu ở ô 7 (mặt trên, sát mặt trước), màu hông ở ô 19 (mặt trước, hàng trên)
+  const goal = (pos: number[]) => pos[0] === 7 && pos[1] === 19 && keepHome.every((hf, i) => hf.every((f, k) => pos[2 + i * 2 + k] === f));
+  const p = trackSearch(s, [colors, ...kept], goal);
+  if (!p) return undefined;
+  push(p);
+  push([M('F'), M('F')]);
+  return atHome(s, colors) && kept.every((cs) => atHome(s, cs)) ? out : undefined;
+}
+
+/**
+ * Bài 2 (góc): lật cả khối cho mặt đầu tiên xuống dưới. Góc kẹt ở tầng dưới: quay cả khối cho nó ra trước-phải,
+ * làm thần chú 1 lần để lấy lên. Góc ở tầng trên: quay cả khối cho nhà ra trước-phải, gạt hàng trên cho góc nằm
+ * ngay trên nhà (vị trí chuẩn), rồi lặp thần chú số 1 đến khi góc vào nhà (1, 3 hoặc 5 lần).
+ */
+export function cornerMeoPath(s0: CubeState, colors: Color[]): Move[] {
+  let s = s0;
+  const out: Move[] = [];
+  const push = (ms: Move[]) => { for (const m of ms) { out.push(m); s = applyMove(s, m); } };
+  if (atHome(s, colors)) return out;
+  if (s[31] !== colors[0]) push([Z2]);
+  const at = (p: readonly number[], x: number, y: number, z: number) => p[0] === x && p[1] === y && p[2] === z;
+  for (let guard = 0; guard < 3 && !atHome(s, colors); guard++) {
+    const p = findPiece(s, colors)!.piece.pos;
+    if (p[1] === -1) {
+      let j = 0;
+      for (; j < 4; j++) if (at(findPiece(run(s, yq(j)), colors)!.piece.pos, 1, -1, 1)) break;
+      push([...yq(j), ...RH]);
+      continue;
+    }
+    let j = 0;
+    for (; j < 4; j++) { const t = run(s, yq(j)); const hf = homeFacelets(t, colors); if (at(FACELETS[hf.get(colors[0])!].pos, 1, -1, 1)) break; }
+    push(yq(j));
+    let k = 0;
+    for (; k < 4; k++) if (at(findPiece(run(s, uq(k)), colors)!.piece.pos, 1, 1, 1)) break;
+    push(uq(k));
+    for (let n = 0; n < 6 && !atHome(s, colors); n++) push(RH);
+  }
+  return tidyY(out);
+}
+
+// ---------------------------------------------------------------------------
+// Đánh dấu thần chú trên đường đi (anh Cường 23/12: "chỗ nào dùng thần chú thì đánh dấu")
+// ---------------------------------------------------------------------------
+export const SPELLS: { name: string; alg: string }[] = [
+  { name: 'Thần chú sang phải', alg: ALGS.middleRight },
+  { name: 'Thần chú sang trái', alg: ALGS.middleLeft },
+  { name: 'Thần chú số 5', alg: ALGS.edges5 },
+  { name: 'Thần chú số 6', alg: ALGS.corners6 },
+  { name: 'Thần chú số 4', alg: ALGS.yellowCross },
+  { name: 'Thần chú số 1', alg: ALGS.sexy },
+  { name: 'Thần chú tay trái', alg: "F' U' F U" },
+  { name: 'Thần chú số 7', alg: "R' D' R D" },
+];
+const mkey = (m: Move) => `${m.base}${m.turns}`;
+/** Mỗi lượt thuộc thần chú nào (tên, lượt thứ mấy trong thần chú, dài bao nhiêu). */
+export function spellTags(moves: Move[]): ({ name: string; i: number; n: number } | undefined)[] {
+  const out: ({ name: string; i: number; n: number } | undefined)[] = moves.map(() => undefined);
+  const pats = SPELLS.map((sp) => ({ name: sp.name, keys: parseAlg(sp.alg).map(mkey) }));
+  for (let i = 0; i < moves.length;) {
+    const hit = pats.find((p) => p.keys.every((k, j) => moves[i + j] && mkey(moves[i + j]) === k));
+    if (!hit) { i++; continue; }
+    hit.keys.forEach((_, j) => { out[i + j] = { name: hit.name, i: j, n: hit.keys.length }; });
+    i += hit.keys.length;
+  }
+  return out;
+}
