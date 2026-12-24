@@ -696,3 +696,14 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .stage3d .vbubble .vbrow .mvicon, .stage3d .vbubble .vbrow svg { width: 34px; height: 34px; flex-shrink: 0; }
 .stage3d .vbubble small { color: #55607A; font-size: 12px; }
 @media (min-width: 900px) { .stage3d .vbubble { left: auto; width: 380px; font-size: 15px; } }
+/* Dấu hiệu nhận biết bằng hình */
+.signs { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.signhead { font-weight: 900; font-size: 14px; color: #3B2A7A; }
+.card.sign { display: flex; gap: 10px; align-items: center; padding: 8px; border: 2px solid #E3E8F2; cursor: pointer; }
+.card.sign.now { border-color: var(--orange); box-shadow: 0 0 0 3px #FFD9B8; }
+.card.sign .signpic { flex-shrink: 0; display: flex; }
+.card.sign .signtxt { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; font-weight: 700; line-height: 1.3; min-width: 0; }
+.card.sign .signtxt b { font-size: 15px; }
+.card.sign code { font-size: 12px; background: #EFE7FF; color: #3B2A7A; padding: 1px 5px; border-radius: 6px; align-self: flex-start; }
+.signscreen .signstage { margin: 10px 0 2px; font-weight: 900; font-size: 18px; }
+@media (min-width: 900px) { .signscreen .signgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }

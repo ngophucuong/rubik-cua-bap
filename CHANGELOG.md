@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.19.0 – 24/12/2026
+- Dấu hiệu nhận biết bằng hình (anh Cường đề nghị): mỗi bước 1–7 có các thẻ "con thấy hình gì → cầm thế nào → làm gì", vẽ bằng ô màu (⭐ viên cần đưa, 🏠 nhà, ô xám không cần để ý). Bước 1–3 vẽ mặt trên và 3 mặt bên; bước 4–7 vẽ tầng trên nhìn từ trên xuống kèm hàng trên và tâm các mặt bên. Chạm thẻ thì cô đọc.
+- Ô mới "🔎 Dấu hiệu nhận biết" trong Bài tập xem đủ 7 bước. Thẻ 💡 Mẹo (Rubik ảo và Bài tập tuỳ biến) có thêm các dấu hiệu của tầng. Rubik ảo bước 4–7: dấu hiệu đang thấy trên khối được đưa lên đầu (👉), và nút KIỂM TRA hiện luôn thẻ dấu hiệu đó.
+
 ## 2.18.0 – 24/12/2026
 - Rubik ảo tầng 1–3 (anh Cường đề nghị): bé chọn nhà còn trống trước (💡 Gợi ý: cô chỉ nhà có ngôi sao gần nhà nhất; "Cô chọn nhà"), rồi chạm tìm ngôi sao trên khối 3D. Chạm sai, cô giải thích vì sao bằng hình và giọng: là tâm, là viên góc chứ không phải cạnh, thiếu màu, hoặc viên đã về nhà khác. Đúng ngôi sao thì cô dẫn đưa viên đó về nhà theo mẹo của tầng, không phá viên đã về nhà; xong viên thì chọn nhà tiếp.
 - Khi lượt tiếp theo là quay cả khối (y, y'), cô giải thích cho bé: quay sang trái hay phải, vì sao phải cầm lại (đưa nhà ra trước mặt / góc trước bên phải / chữ T ra trước; thần chú chỉ làm ở mặt trước và mặt phải), và quay cả khối thì không viên nào rời nhà. Có bong bóng ngay trên khối vì điện thoại ẩn dòng chữ nhỏ.

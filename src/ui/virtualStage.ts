@@ -22,6 +22,7 @@ import { moveIcon } from './pad';
 import { cubeTurnIcon } from './spellPractice';
 import { OFF_SAY, detour, pathRow, stageExtras, type SpellTag } from './custom';
 import { meoFor, yWhy } from './meo';
+import { SIGNS, signCard, signList, signNow } from './signs';
 import type { Screen } from './router';
 
 export const STAGE7_NAME: Record<number, string> = {
@@ -46,7 +47,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
   let busy = false;
   let hint: Move | undefined;
   let meoOpen = false;
-  let check: { title: string; lines: string[] } | undefined;
+  let check: { title: string; lines: string[]; sign?: (typeof SIGNS)[number][number] } | undefined;
   let logged = false;
   // tầng 1–3: bé chọn nhà còn trống, tìm ngôi sao rồi mới đưa về nhà (anh Cường 24/12)
   const picking = stage <= 3;
@@ -203,7 +204,8 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
     }
     const next = pathNow().says[0];
     if (next) { lines.push('👉 Tiếp theo: ' + next); sayL.push(next); }
-    check = { title: '🔍 Cô kiểm tra', lines };
+    const sn = signNow(stage, cube);
+    check = { title: '🔍 Cô kiểm tra', lines, sign: SIGNS[stage].find((x) => x.id === sn) };
     say(sayL[0], true);
     sayL.slice(1).forEach((x) => say(x));
     render();
@@ -246,7 +248,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
       topBar('Rubik ảo: ' + name, () => { record('quit'); onBack(); }),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard,
-          ...stageExtras(tags[0], () => meoFor(stage), meoOpen, () => { meoOpen = !meoOpen; check = undefined; render(); }),
+          ...stageExtras(tags[0], () => meoFor(stage), meoOpen, () => { meoOpen = !meoOpen; check = undefined; render(); }, () => signList(stage, signNow(stage, cube))),
           path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(FLIP) } }, '🔄 Lật cả khối') : null,
           // bong bóng ngay trên khối (điện thoại ẩn dòng chữ nhỏ của cô): vì sao chạm sai, vì sao quay cả khối
           !check && picking && phase === 'star' && tap ? h('div', { class: 'card vbubble' + (tap.ok ? ' ok' : ' bad'), on: { click: () => { tap = undefined; render(); } } },
@@ -254,7 +256,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
             h('div', {}, tap.msg)) : null,
           !check && yw ? h('div', { class: 'card vbubble y' },
             h('div', { class: 'vbrow' }, cubeTurnIcon(path[0]), h('b', {}, yw[0])), h('div', {}, yw[1]), h('small', {}, '🙂 ' + yw[2])) : null,
-          check ? h('div', { class: 'meopop' }, h('div', { class: 'card checkcard', on: { click: () => { check = undefined; render(); } } }, h('b', {}, check.title), ...check.lines.map((l) => h('div', {}, l)), h('small', {}, 'Chạm để đóng'))) : null,
+          check ? h('div', { class: 'meopop' }, h('div', { class: 'card checkcard', on: { click: () => { check = undefined; render(); } } }, h('b', {}, check.title), ...check.lines.map((l) => h('div', {}, l)), h('small', {}, 'Chạm để đóng')), check.sign ? signCard(check.sign, true) : null) : null,
         ),
         h('div', { class: 'col' },
           done

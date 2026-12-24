@@ -16,6 +16,7 @@ import { CubeView, COLOR_CSS } from '../three/CubeView';
 import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
+import { signList, signNow } from './signs';
 import { explainOnTap, pieceIcon, teacher, topBar } from './components';
 import { moveIcon } from './pad';
 import type { Screen } from './router';
@@ -186,7 +187,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }) : []),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(mid ? 3 : meoTask)) : []),
           path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
         h('div', { class: 'col' },
           done
@@ -287,7 +288,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); })),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(task, signNow(task, cube)))),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Xong bài!', `${name}: xong rồi. (${history.length} lượt)`, false)
@@ -323,11 +324,11 @@ export function pathRow(path: Move[], tags: SpellTag[], max: number) {
   path.length > max ? h('span', { class: 'cmore' }, `+${path.length - max}`) : null);
 }
 /** Trên khối 3D: nhãn thần chú đang làm, và nút 💡 Mẹo mở thẻ mẹo của tầng. */
-export function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void): (Node | null)[] {
+export function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void, signs?: () => Node): (Node | null)[] {
   return [
     tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}`, h('code', {}, SPELL_CODE[tag.name] ?? '')) : null,
     h('button', { class: 'meobtn' + (open ? ' on' : ''), 'aria-label': 'Mẹo của tầng này', on: { click: toggle } }, open ? '✕' : '💡 Mẹo'),
-    open ? h('div', { class: 'meopop' }, meoCard(meo(), true)) : null,
+    open ? h('div', { class: 'meopop' }, meoCard(meo(), true), signs ? signs() : null) : null,
   ];
 }
 const SPELL_CODE: Record<string, string> = Object.fromEntries(SPELLS.map((sp) => [sp.name, sp.alg]));

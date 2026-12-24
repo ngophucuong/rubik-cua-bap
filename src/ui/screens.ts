@@ -40,6 +40,7 @@ import { captureScreen } from './capture';
 import { spellPracticeScreen } from './spellPractice';
 import { oneSpellScreen } from './oneSpell';
 import { STAGE7_NAME, virtualLogScreen, virtualStageScreen } from './virtualStage';
+import { signsScreen } from './signs';
 import { customLLPlayScreen, customPlayScreen, customQuickScreen, customSetupScreen, type CustomSetup } from './custom';
 import { makeStageStart } from '../core/spellPractice';
 import { layerPracticeScreen } from './layerPractice';
@@ -469,12 +470,13 @@ export function practiceScreen(): Screen {
   const tipsDone = (load().tipsDone ?? []).length;
   // ô 1–7 là Rubik ảo: ✓ khi đã có lần chơi xong tầng đó (nhật ký)
   const vdone = new Set((load().virtLog ?? []).filter((e) => e.result === 'done').map((e) => e.stage as number));
-  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog'; name: string; img: () => Element }[] = [
+  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog' | 'signs'; name: string; img: () => Element }[] = [
     { id: 'custom', name: 'Bài tập tuỳ biến: giải dần 6 mặt', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎯') },
     { id: 'tips', name: `Bài nền tảng (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
     { id: 'bag', name: `Túi mẹo (${(load().memos ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎒') },
     { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
     ...[1, 2, 3, 4, 5, 6, 7].map((g) => ({ id: g as StageId, name: STAGE7_NAME[g], img: () => goalImage(g as StageId, 130) })),
+    { id: 'signs', name: 'Dấu hiệu nhận biết (nhìn hình)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🔎') },
     { id: 'vlog', name: `Nhật ký Rubik ảo (${(load().virtLog ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '📒') },
     { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
     { id: 'lost', name: 'Con bị lạc – tìm đường về nhà', img: () => icon('route', 'iso') },
@@ -507,7 +509,7 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog', realOnly = false) {
+function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog' | 'signs', realOnly = false) {
   if (id === 'custom') return openCustom();
   if (id === 'one') return show(oneSpellScreen(() => show(practiceScreen())));
   if (id === 'bag') return show(memoBagScreen(() => show(practiceScreen())));
@@ -532,6 +534,7 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
     return learnStage(cur as StageId, back, true);
   }
   if (id === 'vlog') return show(virtualLogScreen(back));
+  if (id === 'signs') return show(signsScreen(back, topBar, teacher));
   if (typeof id === 'number' && !realOnly) return openVirtual(id);
   if (cur === 8) {
     say('Rubik đã xếp xong rồi. Mình xáo trộn trước nhé!');
