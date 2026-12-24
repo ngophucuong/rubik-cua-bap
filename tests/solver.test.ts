@@ -235,7 +235,7 @@ describe('chặng 1 hai cấp độ', () => {
     expect(basicLen).toBeGreaterThanOrEqual(advLen);
     expect(basicLen).toBeLessThan(advLen * 2.2);
     process.stdout.write(`XX basic ${basicLen / 60} advanced ${advLen / 60}\n`);
-  });
+  }, 30000); // 60 khối × 2 cấp độ: chạy ~5–6 giây trên máy CI, quá giới hạn mặc định 5 giây
 
   it('Cơ bản: mỗi bạn đi theo thứ tự xuống tầng dưới → dưới nhà → về nhà (lý do từng lượt)', async () => {
     const { planStage } = await import('../src/core/solver');
