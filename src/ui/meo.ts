@@ -107,3 +107,24 @@ const LEGEND: [string, string][] = [
   ['R', 'Phải lên'], ["R'", 'Phải xuống'], ['L', 'Trái xuống'], ["L'", 'Trái lên'], ['U', 'Trên sang trái'], ["U'", 'Trên sang phải'],
   ['D', 'Dưới sang phải'], ["D'", 'Dưới sang trái'], ['F', 'Mặt trước quay phải'], ["F'", 'Mặt trước quay trái'], ['y', 'Quay cả khối sang trái'], ['2', 'làm 2 lần'],
 ];
+
+/**
+ * Vì sao phải cầm lại khối bằng y / y' (anh Cường 24/12: giải thích cho bé). Nói đúng lúc lượt tiếp theo là quay cả khối.
+ * Tầng 1–3: theo mẹo của tầng (nhà ra trước). Tầng 4–7: thần chú luôn làm ở mặt trước và mặt phải.
+ */
+export const Y_WHAT: Record<string, string> = {
+  y: 'Quay cả khối sang trái: mặt bên phải ra trước mặt con.',
+  "y'": 'Quay cả khối sang phải: mặt bên trái ra trước mặt con.',
+};
+export const Y_WHY: Record<number, string> = {
+  1: 'Vì sao? Để nhà của ngôi sao ra ngay trước mặt con. Mẹo đưa viên về nhà chỉ làm ở mặt trước.',
+  2: 'Vì sao? Để nhà của viên góc ra góc trước bên phải. Thần chú số 1 chỉ đưa viên vào góc trước bên phải.',
+  3: 'Vì sao? Để chữ T ra ngay trước mặt con. Thần chú sang phải, sang trái chỉ làm ở mặt trước.',
+  4: 'Vì sao? Để chỗ cần sửa ra đúng chỗ thần chú làm việc. Thần chú luôn làm ở mặt trước và mặt phải.',
+};
+export const Y_SAFE = 'Quay cả khối thì không viên nào rời nhà, con chỉ cầm khối theo hướng khác thôi.';
+/** Câu giải thích khi lượt tiếp theo là y / y'. */
+export function yWhy(m: { base: string; turns: number } | undefined, stage: number): string[] | undefined {
+  if (!m || m.base !== 'y') return undefined;
+  return [Y_WHAT[m.turns === 1 ? 'y' : "y'"], Y_WHY[Math.min(stage, 4)], Y_SAFE];
+}

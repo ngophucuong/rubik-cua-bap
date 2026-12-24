@@ -682,3 +682,17 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .card.vlog.ok { border-left: 6px solid #2FA34A; }
 .vlhead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .vlstats { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-weight: 700; }
+/* Rubik ảo tầng 1–3: chọn nhà còn trống */
+.homepick { display: flex; gap: 6px; justify-content: center; flex-wrap: nowrap; }
+.hpbtn { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 6px; border-radius: 12px; border: 2px solid #D5DCEA; background: #fff; min-width: 0; flex: 1 1 0; max-width: 110px; }
+.hpbtn small { font-size: 10px; font-weight: 800; line-height: 1.1; text-align: center; }
+.hpbtn.on { opacity: .55; background: #E8F7EE; border-color: #8FD3A8; }
+.hpbtn.hint { border-color: var(--orange); box-shadow: 0 0 0 3px #FFD9B8; }
+.hpbtn.sel { border-color: var(--blue, #2F6FEB); box-shadow: 0 0 0 3px #CFE0FF; }
+.stage3d .vbubble { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 3; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; font-weight: 700; line-height: 1.3; padding: 8px 10px; border: 2px solid #F0B429; background: #FFFBEB; }
+.stage3d .vbubble.bad { border-color: #E57373; background: #FFF1F1; }
+.stage3d .vbubble.ok { border-color: #4CAF50; background: #EFFAF1; }
+.stage3d .vbubble .vbrow { display: flex; align-items: center; gap: 8px; }
+.stage3d .vbubble .vbrow .mvicon, .stage3d .vbubble .vbrow svg { width: 34px; height: 34px; flex-shrink: 0; }
+.stage3d .vbubble small { color: #55607A; font-size: 12px; }
+@media (min-width: 900px) { .stage3d .vbubble { left: auto; width: 380px; font-size: 15px; } }

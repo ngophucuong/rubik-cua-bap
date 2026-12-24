@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.18.0 – 24/12/2026
+- Rubik ảo tầng 1–3 (anh Cường đề nghị): bé chọn nhà còn trống trước (💡 Gợi ý: cô chỉ nhà có ngôi sao gần nhà nhất; "Cô chọn nhà"), rồi chạm tìm ngôi sao trên khối 3D. Chạm sai, cô giải thích vì sao bằng hình và giọng: là tâm, là viên góc chứ không phải cạnh, thiếu màu, hoặc viên đã về nhà khác. Đúng ngôi sao thì cô dẫn đưa viên đó về nhà theo mẹo của tầng, không phá viên đã về nhà; xong viên thì chọn nhà tiếp.
+- Khi lượt tiếp theo là quay cả khối (y, y'), cô giải thích cho bé: quay sang trái hay phải, vì sao phải cầm lại (đưa nhà ra trước mặt / góc trước bên phải / chữ T ra trước; thần chú chỉ làm ở mặt trước và mặt phải), và quay cả khối thì không viên nào rời nhà. Có bong bóng ngay trên khối vì điện thoại ẩn dòng chữ nhỏ.
+
 ## 2.17.0 – 24/12/2026
 - Bài tập: 7 ô từ "Tạo chữ thập trắng" đến "Xoay góc vàng" thành Rubik ảo 7 tầng (anh Cường đề nghị 24/12). Bấm ô nào, app xáo một khối ảo đã xong sẵn các tầng trước, bé tự xoay tầng của bài. Màn chơi giống Bài tập tuỳ biến: đường đi có ký hiệu và đánh dấu thần chú, 💡 Mẹo, Gợi ý, Cô làm mẫu, Hoàn tác, nút 🔄 Lật cả khối khi cần.
 - Nút 🔍 KIỂM TRA: bấm giữa chừng, cô báo tầng này đã xong mấy/4, tầng trước có đang bị xê dịch không (giữa thần chú thì là bình thường), bước tiếp theo nên làm.
