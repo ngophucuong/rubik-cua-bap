@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.19.1 – 24/12/2026
+- Hình dấu hiệu nhận biết vẽ thành khối 3D nhìn chéo từ trên (anh Cường: "dạng 3D dễ hình dung với bé hơn kiểu mở hộp"). Mặt trước quay về phía con, 2 tầng dưới tô đúng màu ở bước 4–7. Bước 5 vẽ 2 khối: phía trước và quay ra sau, để thấy đủ 4 cánh. Chữ T đỉnh trùng tâm trái vẽ khối nhìn từ bên trái.
+
 ## 2.19.0 – 24/12/2026
 - Dấu hiệu nhận biết bằng hình (anh Cường đề nghị): mỗi bước 1–7 có các thẻ "con thấy hình gì → cầm thế nào → làm gì", vẽ bằng ô màu (⭐ viên cần đưa, 🏠 nhà, ô xám không cần để ý). Bước 1–3 vẽ mặt trên và 3 mặt bên; bước 4–7 vẽ tầng trên nhìn từ trên xuống kèm hàng trên và tâm các mặt bên. Chạm thẻ thì cô đọc.
 - Ô mới "🔎 Dấu hiệu nhận biết" trong Bài tập xem đủ 7 bước. Thẻ 💡 Mẹo (Rubik ảo và Bài tập tuỳ biến) có thêm các dấu hiệu của tầng. Rubik ảo bước 4–7: dấu hiệu đang thấy trên khối được đưa lên đầu (👉), và nút KIỂM TRA hiện luôn thẻ dấu hiệu đó.

@@ -707,3 +707,6 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .card.sign code { font-size: 12px; background: #EFE7FF; color: #3B2A7A; padding: 1px 5px; border-radius: 6px; align-self: flex-start; }
 .signscreen .signstage { margin: 10px 0 2px; font-weight: 900; font-size: 18px; }
 @media (min-width: 900px) { .signscreen .signgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } }
+.card.sign .signpic.two { gap: 2px; }
+.card.sign.wide { flex-direction: column; align-items: stretch; }
+.card.sign.wide .signpic { justify-content: center; }

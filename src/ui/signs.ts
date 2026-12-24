@@ -13,7 +13,7 @@ import { say } from '../voice';
 type Faces = { top: string; front?: string; left?: string; right?: string };
 /** Tầng trên nhìn từ trên xuống: mặt trên + hàng trên và tâm của 4 mặt bên (b, l, r, f: 3 ô hàng trên rồi tâm, theo hình vẽ). */
 type LL = { top: string; b: string; l: string; r: string; f: string };
-export interface Sign { id: string; title: string; see: string; hold: string; act: string; code?: string; f2l?: Faces; ll?: LL }
+export interface Sign { id: string; title: string; see: string; hold: string; act: string; code?: string; f2l?: Faces; ll?: LL; view?: 'right' | 'left'; back?: boolean }
 
 const F1: Sign[] = [
   { id: 'petal', title: 'Cánh hoa đứng trên tâm cùng màu', f2l: { top: '....Y..w.', front: '.r..R..h.', left: '....B....', right: '....G....' },
@@ -34,7 +34,7 @@ const F2: Sign[] = [
 const F3: Sign[] = [
   { id: 't-right', title: 'Chữ T, đỉnh trùng tâm bên phải', f2l: { top: '....Y..g.', front: '.r..Rh...', left: '....B....', right: '...hG....' },
     see: 'Viên không có vàng đứng trên tâm cùng màu thành chữ T. Màu trên đỉnh trùng tâm bên phải.', hold: 'Chữ T ở mặt trước.', act: 'Thần chú sang phải.', code: "U R U' R' U' F' U F" },
-  { id: 't-left', title: 'Chữ T, đỉnh trùng tâm bên trái', f2l: { top: '....Y..b.', front: '.r.hR....', left: '....Bh...', right: '....G....' },
+  { id: 't-left', view: 'left', title: 'Chữ T, đỉnh trùng tâm bên trái', f2l: { top: '....Y..b.', front: '.r.hR....', left: '....Bh...', right: '....G....' },
     see: 'Chữ T ở mặt trước. Màu trên đỉnh trùng tâm bên trái.', hold: 'Chữ T ở mặt trước.', act: 'Thần chú sang trái.', code: "U' L' U L U F U' F'" },
   { id: 'mid-stuck', title: 'Viên kẹt ở tầng giữa', f2l: { top: '....Y....', front: '....Rg...', left: '....B....', right: '...rG....' },
     see: 'Viên tầng giữa nằm sai chỗ hoặc bị lật, không còn viên nào ở trên để làm chữ T.', hold: 'Quay cả khối cho viên đó ra trước bên phải.', act: 'Làm thần chú sang phải 1 lần cho viên lên tầng trên, rồi tìm chữ T.', code: "U R U' R' U' F' U F" },
@@ -50,11 +50,11 @@ const F4: Sign[] = [
     see: 'Có dấu cộng vàng.', hold: '', act: 'Xong chữ thập vàng, sang bước sau.' },
 ];
 const F5: Sign[] = [
-  { id: 'adj', title: '2 cánh cạnh nhau khớp màu', ll: { top: '.Y.YYY.Y.', b: '.O.O', l: '.R.B', r: '.G.G', f: '.B.R' },
+  { id: 'adj', back: true, title: '2 cánh cạnh nhau khớp màu', ll: { top: '.Y.YYY.Y.', b: '.O.O', l: '.R.B', r: '.G.G', f: '.B.R' },
     see: '2 cánh nằm cạnh nhau có màu trùng tâm bên dưới.', hold: 'Quay cả khối cho 2 cánh đó ở phía sau và bên phải.', act: 'Thần chú số 5.', code: "R U R' U R U2 R' U" },
-  { id: 'opp', title: '2 cánh đối nhau khớp màu', ll: { top: '.Y.YYY.Y.', b: '.O.O', l: '.G.B', r: '.B.G', f: '.R.R' },
+  { id: 'opp', back: true, title: '2 cánh đối nhau khớp màu', ll: { top: '.Y.YYY.Y.', b: '.O.O', l: '.G.B', r: '.B.G', f: '.R.R' },
     see: '2 cánh khớp màu nằm đối diện nhau.', hold: 'Cầm sao cũng được.', act: 'Thần chú số 5 một lần, rồi nhìn lại: sẽ có 2 cánh cạnh nhau.', code: "R U R' U R U2 R' U" },
-  { id: 'none', title: 'Chưa thấy 2 cánh khớp', ll: { top: '.Y.YYY.Y.', b: '.B.O', l: '.O.B', r: '.R.G', f: '.G.R' },
+  { id: 'none', back: true, title: 'Chưa thấy 2 cánh khớp', ll: { top: '.Y.YYY.Y.', b: '.B.O', l: '.O.B', r: '.R.G', f: '.G.R' },
     see: 'Chưa có 2 cánh nào trùng tâm.', hold: 'Vàng ở trên.', act: 'Gạt hàng trên đến khi có ít nhất 2 cánh khớp màu tâm.', code: 'U' },
 ];
 const F6: Sign[] = [
@@ -76,57 +76,81 @@ const fill = (ch: string) => {
   if (ch === 'h') return '#FFFFFF';
   return COLOR_CSS[ch.toUpperCase() as Color] ?? '#D5DAE4';
 };
-function sticker(x: number, y: number, w: number, hh: number, ch: string): string {
-  if (ch === '_') return '';
-  const star = ch !== '.' && ch !== 'h' && ch === ch.toLowerCase();
-  let out = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2.5" fill="${fill(ch)}" stroke="${ch === 'h' ? '#2F6FEB' : '#1B1F2A'}" stroke-width="${ch === 'h' ? 1.6 : 1.2}"${ch === 'h' ? ' stroke-dasharray="3 2"' : ''}/>`;
-  const cx = x + w / 2, cy = y + hh / 2, k = Math.min(w, hh) / 16;
-  if (ch === 'h') out += `<path transform="translate(${cx} ${cy}) scale(${k})" d="M-5 1 L0 -4.5 L5 1 M-3.5 0 V5 H3.5 V0" fill="none" stroke="#2F6FEB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
-  if (star) out += `<rect x="${x - 1.4}" y="${y - 1.4}" width="${w + 2.8}" height="${hh + 2.8}" rx="3.5" fill="none" stroke="#E8590C" stroke-width="2.4"/><text x="${x + w + 1}" y="${y + 4.5}" text-anchor="middle" font-size="9" fill="#FFC21A" stroke="#E8590C" stroke-width="0.9" paint-order="stroke">★</text>`;
-  return out;
-}
-function face(x: number, y: number, c: number, s9: string): string {
-  let o = '';
-  for (let i = 0; i < 9; i++) o += sticker(x + (i % 3) * c, y + Math.floor(i / 3) * c, c - 2, c - 2, s9[i] ?? '.');
-  return o;
-}
-/** Hình của một dấu hiệu (SVG). */
-export function signSvg(sg: Sign, size = 120): HTMLElement {
-  let body = '', vb = '';
-  if (sg.ll) {
-    const c = 18, t = 11, o = 2 * t + 6, L = sg.ll;
-    body += face(o, o, c, L.top);
-    // hàng trên của mặt sau (trên hình), trước (dưới), trái, phải; rồi ô tâm ngay ngoài
-    for (let i = 0; i < 3; i++) {
-      body += sticker(o + i * c, o - t - 2, c - 2, t - 1, L.b[i]);
-      body += sticker(o + i * c, o + 3 * c + 1, c - 2, t - 1, L.f[i]);
-      body += sticker(o - t - 2, o + i * c, t - 1, c - 2, L.l[i]);
-      body += sticker(o + 3 * c + 1, o + i * c, t - 1, c - 2, L.r[i]);
-    }
-    body += sticker(o + c, o - 2 * t - 3, c - 2, t - 1, L.b[3]) + sticker(o + c, o + 3 * c + t + 2, c - 2, t - 1, L.f[3]);
-    body += sticker(o - 2 * t - 3, o + c, t - 1, c - 2, L.l[3]) + sticker(o + 3 * c + t + 2, o + c, t - 1, c - 2, L.r[3]);
-    const W = 2 * o + 3 * c;
-    body += `<text x="${W / 2}" y="${W + 12}" text-anchor="middle" font-size="10" font-weight="800" fill="#55607A" font-family="Nunito, sans-serif">▲ phía con</text>`;
-    vb = `0 0 ${W} ${W + 16}`;
-  } else if (sg.f2l) {
-    const c = 16, F = sg.f2l, W = 9 * c + 4;
-    body += face(3 * c + 2, 0, c, F.top);
-    body += face(0, 3 * c + 2, c, F.left ?? '.........') + face(3 * c + 2, 3 * c + 2, c, F.front ?? '.........') + face(6 * c + 4, 3 * c + 2, c, F.right ?? '.........');
-    body += `<text x="${3 * c + 2 + 1.5 * c}" y="${6 * c + 14}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#55607A" font-family="Nunito, sans-serif">mặt trước</text>`;
-    body += `<text x="${1.5 * c}" y="${6 * c + 14}" text-anchor="middle" font-size="9" fill="#55607A" font-family="Nunito, sans-serif">trái</text><text x="${7.5 * c + 4}" y="${6 * c + 14}" text-anchor="middle" font-size="9" fill="#55607A" font-family="Nunito, sans-serif">phải</text>`;
-    body += `<text x="${3 * c - 2}" y="${1.5 * c + 4}" text-anchor="end" font-size="9" fill="#55607A" font-family="Nunito, sans-serif">trên</text>`;
-    vb = `0 0 ${W} ${6 * c + 18}`;
+type V3 = [number, number, number];
+type FaceKey = 'U' | 'F' | 'R' | 'L' | 'B';
+/** Ô thứ i (hàng*3+cột) của mặt, theo cách viết dữ liệu: 4 góc trong không gian (x phải, y lên, z trước; khối cạnh 3). */
+function quad(fk: FaceKey, i: number): V3[] {
+  const r = Math.floor(i / 3), c = i % 3, a = -1.5;
+  switch (fk) {
+    case 'U': return [[a + c, 1.5, a + r], [a + c + 1, 1.5, a + r], [a + c + 1, 1.5, a + r + 1], [a + c, 1.5, a + r + 1]];
+    case 'F': return [[a + c, 1.5 - r, 1.5], [a + c + 1, 1.5 - r, 1.5], [a + c + 1, 0.5 - r, 1.5], [a + c, 0.5 - r, 1.5]];
+    case 'R': return [[1.5, 1.5 - r, 1.5 - c], [1.5, 1.5 - r, 0.5 - c], [1.5, 0.5 - r, 0.5 - c], [1.5, 0.5 - r, 1.5 - c]];
+    case 'L': return [[-1.5, 1.5 - r, a + c], [-1.5, 1.5 - r, a + c + 1], [-1.5, 0.5 - r, a + c + 1], [-1.5, 0.5 - r, a + c]];
+    case 'B': return [[1.5 - c, 1.5 - r, -1.5], [0.5 - c, 1.5 - r, -1.5], [0.5 - c, 0.5 - r, -1.5], [1.5 - c, 0.5 - r, -1.5]];
   }
-  const el = h('span', { class: 'signpic', 'aria-hidden': 'true' });
-  el.innerHTML = `<svg viewBox="${vb}" width="${size}" style="max-width:100%;height:auto">${body}</svg>`;
+}
+/** Hướng nhìn: 'right' thấy trên-trước-phải; 'left' thấy trên-trái-trước; 'back' thấy trên-sau-trái. */
+type View = 'right' | 'left' | 'back';
+const ROT: Record<View, (p: V3) => V3> = { right: (p) => p, left: (p) => [p[2], p[1], -p[0]], back: (p) => [-p[0], p[1], -p[2]] };
+const VISIBLE: Record<View, FaceKey[]> = { right: ['U', 'F', 'R'], left: ['U', 'L', 'F'], back: ['U', 'B', 'L'] };
+
+/** Khối 3D (nhìn chéo từ trên) của một dấu hiệu. */
+function isoSvg(faces: Partial<Record<FaceKey, string>>, view: View, size: number, label?: string): string {
+  const k = 13, cx = 3 * k * 0.866 + 4, cy = 3.2 * k;
+  const pr = (p0: V3) => { const p = ROT[view](p0); return [cx + (p[0] - p[2]) * 0.866 * k, cy - p[1] * k * 1.0 + (p[0] + p[2]) * 0.5 * k] as const; };
+  let body = '';
+  // thân khối màu đen
+  for (const fk of VISIBLE[view]) {
+    const q = [quad(fk, 0)[0], quad(fk, 2)[1], quad(fk, 8)[2], quad(fk, 6)[3]].map(pr);
+    body += `<polygon points="${q.map((x) => x.join(',')).join(' ')}" fill="#1B1F2A" stroke="#1B1F2A" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+  const marks: string[] = [];
+  for (const fk of VISIBLE[view]) {
+    const str = faces[fk] ?? '.........';
+    for (let i = 0; i < 9; i++) {
+      const ch = str[i] ?? '.';
+      const q = quad(fk, i);
+      const m: V3 = [0, 1, 2].map((d) => q.reduce((t, p) => t + p[d], 0) / 4) as V3;
+      const ins = q.map((p) => p.map((v, d) => m[d] + (v - m[d]) * 0.8) as V3).map(pr);
+      const pts = ins.map((x) => x.join(',')).join(' ');
+      const home = ch === 'h';
+      const star = ch !== '.' && !home && ch === ch.toLowerCase();
+      body += `<polygon points="${pts}" fill="${fill(ch)}" stroke="${home ? '#2F6FEB' : 'none'}" stroke-width="1.4"${home ? ' stroke-dasharray="2.5 1.8"' : ''} stroke-linejoin="round"/>`;
+      const [mx, my] = pr(m);
+      if (star) marks.push(`<polygon points="${pts}" fill="none" stroke="#E8590C" stroke-width="2.2" stroke-linejoin="round"/><text x="${mx}" y="${my + 3.2}" text-anchor="middle" font-size="9" fill="#FFC21A" stroke="#7A2E00" stroke-width="0.7" paint-order="stroke">★</text>`);
+      if (home) marks.push(`<path transform="translate(${mx} ${my}) scale(0.75)" d="M-5 1 L0 -4.5 L5 1 M-3.5 0 V5 H3.5 V0" fill="none" stroke="#2F6FEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`);
+    }
+  }
+  const W = 2 * cx, H = 6.4 * k + (label ? 12 : 0);
+  const lab = label ? `<text x="${cx}" y="${H - 2}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#55607A" font-family="Nunito, sans-serif">${label}</text>` : '';
+  return `<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" width="${size}" style="max-width:100%;height:auto">${body}${marks.join('')}${lab}</svg>`;
+}
+const rev = (x: string) => x.split('').reverse().join('');
+/** Tầng trên (dữ liệu nhìn từ trên xuống) thành các mặt 3D; 2 tầng dưới đã xong nên tô màu tâm. */
+function llFaces(L: LL): Partial<Record<FaceKey, string>> {
+  const side = (row: string, c: string) => row + c.repeat(6);
+  return { U: L.top, F: side(L.f.slice(0, 3), L.f[3]), R: side(rev(L.r.slice(0, 3)), L.r[3]), B: side(rev(L.b.slice(0, 3)), L.b[3]), L: side(L.l.slice(0, 3), L.l[3]) };
+}
+/** Hình của một dấu hiệu: khối 3D. Bước 5 cần thấy cả 4 mặt nên vẽ thêm khối nhìn từ phía sau. */
+export function signSvg(sg: Sign, size = 120): HTMLElement {
+  let html = '';
+  if (sg.ll) {
+    const f = llFaces(sg.ll);
+    html = sg.back ? isoSvg(f, 'right', size * 0.75, 'phía trước') + isoSvg(f, 'back', size * 0.75, 'quay ra sau') : isoSvg(f, 'right', size);
+  } else if (sg.f2l) {
+    const F = sg.f2l;
+    html = isoSvg({ U: F.top, F: F.front, R: F.right, L: F.left }, sg.view ?? 'right', size);
+  }
+  const el = h('span', { class: 'signpic' + (sg.back ? ' two' : ''), 'aria-hidden': 'true' });
+  el.innerHTML = html;
   return el;
 }
 
 /** Một thẻ dấu hiệu: hình + 3 câu "thấy / cầm / làm". Chạm thì cô đọc. */
 export function signCard(sg: Sign, now = false): HTMLElement {
   const read = () => { say(sg.title, true); say('Con thấy: ' + sg.see); if (sg.hold) say('Cầm: ' + sg.hold); say('Làm: ' + sg.act); };
-  return h('div', { class: 'card sign' + (now ? ' now' : ''), role: 'button', tabindex: '0', 'aria-label': sg.title, on: { click: read } },
-    signSvg(sg, sg.ll ? 110 : 150),
+  return h('div', { class: 'card sign' + (now ? ' now' : '') + (sg.back ? ' wide' : ''), role: 'button', tabindex: '0', 'aria-label': sg.title, on: { click: read } },
+    signSvg(sg, sg.back ? 210 : 120),
     h('div', { class: 'signtxt' },
       h('b', {}, (now ? '👉 ' : '') + sg.title),
       h('div', {}, h('span', { class: 'mk' }, '👀 '), sg.see),
@@ -150,7 +174,7 @@ export function signsScreen(onBack: () => void, topBar: (t: string, b: () => voi
     el: h('div', { class: 'screen signscreen' },
       topBar('Dấu hiệu nhận biết', onBack),
       h('div', { class: 'col scroll' },
-        teacher('Nhìn hình, biết làm gì', 'Mỗi bước: con thấy hình gì, cầm thế nào, rồi đọc thần chú nào. Chạm vào thẻ để cô đọc. ⭐ là viên cần đưa, 🏠 là nhà, ô xám là chỗ không cần để ý.', false),
+        teacher('Nhìn hình, biết làm gì', 'Mỗi bước: con thấy hình gì, cầm thế nào, rồi đọc thần chú nào. Chạm vào thẻ để cô đọc. ⭐ là viên cần đưa, 🏠 là nhà, ô xám là chỗ không cần để ý. Hình khối nhìn chéo từ trên xuống, mặt trước quay về phía con.', false),
         ...[1, 2, 3, 4, 5, 6, 7].flatMap((st) => [h('div', { class: 'signstage' }, STAGE_TITLE[st] + (st <= 3 ? ' (trắng ở dưới)' : ' (vàng ở trên)')), h('div', { class: 'signgrid' }, ...SIGNS[st].map((sg) => signCard(sg)))]),
       ),
     ),
