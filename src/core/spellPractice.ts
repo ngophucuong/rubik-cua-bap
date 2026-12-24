@@ -11,7 +11,7 @@ export type SpellKey = keyof typeof ALGS;
 /** Bài tập số g (3..6) dùng các chặng nào. Bài 6 gộp chặng 6 và 7. */
 export const GOAL_STAGES: Record<number, StageId[]> = { 1: [1], 3: [3], 4: [4], 5: [5], 6: [6, 7] };
 /** Các nút thần chú của từng bài. */
-export const GOAL_SPELLS: Record<number, SpellKey[]> = { 1: [], 3: ['middleLeft', 'middleRight'], 4: ['yellowCross'], 5: ['edges5'], 6: ['corners6', 'twist7'] };
+export const GOAL_SPELLS: Record<number, SpellKey[]> = { 1: [], 3: ['middleLeft', 'middleRight'], 4: ['yellowCross'], 5: ['edges5'], 6: ['corners6', 'sexy'] };
 
 export interface SpellTask { goal: number; start: CubeState }
 

@@ -918,37 +918,46 @@ function planStage6(s0: CubeState): StagePlan {
   return { stage: 6, steps, start: s0, end: s };
 }
 
+/**
+ * Bước 7 (anh Cường 24/12 đổi cho dễ nhớ): úp mặt vàng xuống đáy, giữ nguyên mặt trước đến hết.
+ * Góc đang làm luôn ở dưới – trước – phải. Vàng của góc nhìn sang phải: thần chú số 1 hai lần; nhìn ra trước: bốn lần;
+ * không thấy vàng ở trước hay phải (vàng úp xuống đáy): góc đã xong. Giữa các góc chỉ xoay tầng đáy, không quay cả khối.
+ * Đã kiểm trên máy: vàng phải → luôn 2 lần, vàng trước → luôn 4 lần.
+ */
+export const STEP7_SAY = {
+  flip: 'Lật cả khối: mặt vàng úp xuống đáy, mặt trắng lên trên. Mặt trước vẫn quay về phía con, cầm nguyên như thế đến hết bước này nhé!',
+  right: 'Nhìn góc dưới, trước, phải: màu vàng nhìn sang bên phải. Đọc thần chú số 1 hai lần. Hai tầng trên trông như hỏng là bình thường nhé!',
+  front: 'Nhìn góc dưới, trước, phải: màu vàng nhìn ra phía trước. Đọc thần chú số 1 bốn lần. Hai tầng trên trông như hỏng là bình thường nhé!',
+  next: 'Góc này xong rồi. Giữ nguyên tay cầm, chỉ xoay tầng đáy một nấc, rồi nhìn lại góc dưới, trước, phải.',
+  end: 'Xoay tầng đáy cho các màu khớp nhau. Xong rồi!',
+};
 function planStage7(s0: CubeState): StagePlan {
   const steps: PlanStep[] = [];
-  let s = ensureYellowUp(s0, steps, 7);
-  const Y = opposite(whiteOf(s), s);
+  const Y = opposite('W', s0);
+  let s = s0;
   const run = (st: PlanStep | undefined) => { if (st) { steps.push(st); s = applyAlg(s, st.moves); } };
-  const ufrYellowUp = (t: CubeState) => t[8] === Y; // ô U trên-phải-trước
-  // Bước đầu: quay cả khối (một lần) cho một góc chưa xong nằm ở trên-phải-trước
-  const first = [0, 1, 2, 3].find((y) => !ufrYellowUp(applyAlg(s, yTurns(y))));
-  if (first !== undefined) run(turnCube(7, first, 'Quay cả khối cho một góc chưa có màu vàng ở trên nằm ở trên, bên phải, phía trước nhé!'));
-  for (let corner = 0; corner < 4; corner++) {
-    if (!ufrYellowUp(s)) {
-      // đọc Thần chú số 7 (2 hoặc 4 lần) đến khi màu vàng của góc này quay lên trên
-      let n = 0;
-      const all: Move[] = [];
-      let t = s;
-      while (!ufrYellowUp(t) && n < 6) { t = applyAlg(t, ALGS.twist7); all.push(...parseAlg(ALGS.twist7)); n++; }
-      assertGoal(ufrYellowUp(t), 'xoay góc vàng');
-      steps.push({ stage: 7, kind: 'alg', moves: all, groups: chunk(all, Array(n).fill(4)), say: `Đọc Thần chú số 7 ${n === 2 ? 'hai' : 'bốn'} lần, đến khi màu vàng của góc quay lên trên. Hai tầng dưới trông như hỏng là bình thường nhé!` });
-      s = t;
-    }
-    // giữ nguyên tay cầm, chỉ gạt hàng trên đưa góc chưa xong tiếp theo vào chỗ trên-phải-trước
-    if (yellowFaceFacelets(s).every((i) => s[i] === Y)) break;
-    const q = [1, 2, 3].find((k) => !ufrYellowUp(applyAlg(s, uTurns(k))))!;
-    const mv = uTurns(q);
-    run({ stage: 7, kind: 'turn-top', moves: mv, groups: [mv], say: 'Giữ nguyên tay cầm, chỉ gạt hàng trên để đưa góc chưa xong tiếp theo vào chỗ trên, bên phải, phía trước.' });
+  if (centerColor(s, 'U') === Y) {
+    const mv = parseAlg('z2');
+    run({ stage: 7, kind: 'flip', moves: mv, groups: [mv], say: STEP7_SAY.flip });
+  } else if (centerColor(s, 'D') !== Y) throw new Error('Cần cầm Rubik với mặt vàng ở trên hoặc dưới');
+  const DFR = { d: 3 * 9 + 2, f: 2 * 9 + 8, r: 1 * 9 + 6 };
+  const done = (t: CubeState) => t[DFR.d] === Y;
+  const allYellowDown = (t: CubeState) => [0, 1, 2, 3, 4, 5, 6, 7, 8].every((k) => t[3 * 9 + k] === Y);
+  const D1: Move[] = [{ base: 'D', turns: 1 }];
+  for (let guard = 0; guard < 8 && !allYellowDown(s); guard++) {
+    if (done(s)) { run({ stage: 7, kind: 'turn-top', moves: D1, groups: [D1], say: STEP7_SAY.next }); continue; }
+    const right = s[DFR.r] === Y;
+    const n = right ? 2 : 4;
+    const all: Move[] = [];
+    for (let k = 0; k < n; k++) all.push(...parseAlg(ALGS.sexy));
+    run({ stage: 7, kind: 'alg', moves: all, groups: chunk(all, Array(n).fill(4)), say: right ? STEP7_SAY.right : STEP7_SAY.front });
+    assertGoal(done(s), 'xoay góc vàng');
   }
-  // gạt hàng trên cho các màu khớp nhau
-  const q = [0, 1, 2, 3].find((k) => allDone(applyAlg(s, uTurns(k))));
-  assertGoal(q !== undefined, 'chặng 7: gạt hàng trên cho khớp');
-  const mv = uTurns(q!);
-  if (mv.length) run({ stage: 7, kind: 'turn-top', moves: mv, groups: [mv], say: 'Gạt hàng trên cho các màu khớp nhau. Xong rồi!' });
+  const dTurns = (q: number): Move[] => (q === 0 ? [] : q === 2 ? [{ base: 'D', turns: 2 }] : q === 1 ? [{ base: 'D', turns: 1 }] : [{ base: 'D', turns: -1 }]);
+  const q = [0, 1, 2, 3].find((k) => allDone(applyAlg(s, dTurns(k))));
+  assertGoal(q !== undefined, 'chặng 7: xoay tầng đáy cho khớp');
+  const mv = dTurns(q!);
+  if (mv.length) run({ stage: 7, kind: 'turn-top', moves: mv, groups: [mv], say: STEP7_SAY.end });
   assertGoal(allDone(s), 'chặng 7');
   return { stage: 7, steps, start: s0, end: s };
 }

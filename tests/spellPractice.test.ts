@@ -17,7 +17,7 @@ describe('Bài tập thần chú trên Rubik ảo (bước 3–7)', () => {
         for (; n < 60 && !goalDone(goal, s); n++) {
           const h = hint(s)!;
           expect(h).toBeDefined();
-          if (h.kind === 'move') { expect(['U', 'y']).toContain(h.move.base); expect(Math.abs(h.move.turns)).toBe(1); s = applyMove(s, h.move); }
+          if (h.kind === 'move') { expect(goal === 6 ? ['U', 'y', 'z', 'D'] : ['U', 'y']).toContain(h.move.base); expect(Math.abs(h.move.turns)).toBe(1); s = applyMove(s, h.move); }
           else s = applyAlg(s, ALGS[h.key]);
         }
         expect(goalDone(goal, s)).toBe(true);

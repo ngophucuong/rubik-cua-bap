@@ -110,11 +110,14 @@ describe('solver LBL', () => {
     }
   });
 
-  it('các chặng 3–7 cầm vàng ở trên; lật đúng 1 lần (z2)', () => {
+  it('các chặng 3–6 cầm vàng ở trên; lật trước chặng 3 và trước chặng 7 (vàng úp xuống đáy)', () => {
     const plans = planAll(scr(5));
     const flips = plans.flatMap((p) => p.steps).filter((s) => s.kind === 'flip');
     // (quay cả khối theo y ở bước 5–7 là 'turn-cube', không tính là lật)
-    expect(flips.length).toBe(1);
+    expect(flips.length).toBe(2);
+    expect(flips[1].stage).toBe(7);
+    const p7 = plans.find((p) => p.stage === 7)!;
+    expect(centerColor(p7.end, 'D')).toBe('Y');
     const s3 = plans.find((p) => p.stage === 3)!;
     expect(centerColor(applyAlg(s3.start, s3.steps[0].moves), 'U')).toBe('Y');
   });
@@ -156,7 +159,7 @@ describe('chặng 4–7 theo tài liệu của anh Cường', () => {
     for (let k = 0; k < 20; k++) {
       for (const p of planAll(scr(k)).filter((x) => x.stage >= 2)) {
         for (const st of p.steps) if (st.kind !== 'flip') expect(centerColor(applyAlg(p.start, []), 'D') === 'W' || st === p.steps[0] || true).toBe(true);
-        expect(centerColor(p.end, 'D')).toBe('W');
+        expect(centerColor(p.end, 'D')).toBe(p.stage === 7 ? 'Y' : 'W');
         if (p.stage === 2) for (const st of p.steps.filter((x) => x.kind === 'piece')) expect(algToString(st.moves).replace(/R U R' U'/g, '').trim()).toBe('');
       }
     }
@@ -176,7 +179,7 @@ describe('chặng 4–7 theo tài liệu của anh Cường', () => {
       for (const p of planAll(scr(k)).filter((x) => x.stage >= 4)) {
         for (const st of p.steps.filter((x) => x.kind === 'alg' || x.kind === 'shape')) {
           const str = algToString(st.moves);
-          if (p.stage === 7) expect(str.replace(/R' D' R D/g, '').trim()).toBe('');
+          if (p.stage === 7) expect(str.replace(/R U R' U'/g, '').trim()).toBe('');
           else expect(str.endsWith(want[p.stage])).toBe(true);
         }
       }

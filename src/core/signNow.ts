@@ -12,7 +12,12 @@ export function signNow(stage: number, s: CubeState): string | undefined {
       return m.some((x, i) => x && m[(i + 1) % 4]) ? 'adj' : 'opp';
     }
     if (stage === 6) return yellowCorners(s).some((c) => cornerAtHome(s, c)) ? 'one' : 'none6';
-    if (stage === 7) { const Y = s[yellowFaceFacelets(s)[4]]; return s[8] === Y ? 'next' : 'twist'; }
+    if (stage === 7) {
+      const Y = s[yellowFaceFacelets(s)[4]];
+      if (s[4] === Y) return 'flip7';
+      if (s[3 * 9 + 4] !== Y) return undefined;
+      return s[1 * 9 + 6] === Y ? 'right' : s[2 * 9 + 8] === Y ? 'front' : 'next';
+    }
   } catch { /* khối chưa đúng đầu bước */ }
   return undefined;
 }

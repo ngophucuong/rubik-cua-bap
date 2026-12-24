@@ -24,7 +24,7 @@ const GOAL_SAY: Record<number, string> = {
   3: 'Con tìm bạn ở hàng trên không có màu vàng. Gạt hàng trên cho bạn ấy thành chữ T, quay cả khối cho chữ T ra trước, rồi chọn thần chú sang trái hay sang phải nhé.',
   4: 'Con nhìn mặt vàng: chấm, chữ L hay đường thẳng? Cầm đúng chỗ rồi bấm Thần chú số 4 nhé.',
   5: 'Con gạt hàng trên cho nhiều cánh vàng khớp màu nhất. Hai cánh kề nhau thì để ở sau và bên phải, rồi bấm Thần chú số 5 nhé.',
-  6: 'Con tìm góc vàng đã đúng nhà, quay cả khối cho góc ấy ở trên, bên phải, phía trước, rồi bấm Thần chú số 6. Sau đó dùng Thần chú số 7 để quay màu vàng lên trên.',
+  6: 'Con tìm góc vàng đã đúng nhà, quay cả khối cho góc ấy ở trên, bên phải, phía trước, rồi bấm Thần chú số 6. Sau đó lật cả khối cho vàng úp xuống đáy, giữ nguyên mặt trước, dùng Thần chú số 1 ở góc dưới, trước, phải: vàng nhìn sang phải thì 2 lần, nhìn ra trước thì 4 lần.',
 };
 const SHORT_GOAL: Record<number, string> = {
   1: 'Làm bông hoa cúc, rồi thả từng cánh xuống đáy',

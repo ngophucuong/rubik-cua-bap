@@ -288,12 +288,13 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(task, signNow(task, cube)))),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(task, signNow(task, cube))),
+          path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Xong bài!', `${name}: xong rồi. (${history.length} lượt)`, false)
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
-            : teacher(`Còn ${path.length} lượt`, `${says[0] ?? ''} Cầm Rubik: trắng ở dưới, vàng ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
+            : teacher(`Còn ${path.length} lượt`, `${says[0] ?? ''} Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
           pathRow(path, tags, 8),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {

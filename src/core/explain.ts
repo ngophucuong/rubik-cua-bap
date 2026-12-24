@@ -49,15 +49,16 @@ const STAGE_FORMULA: Partial<Record<StageId, string>> = {
   4: 'Thần chú số 4 lật các cánh vàng lên trên mà không đụng hai tầng dưới. Ở giữa chính là Thần chú số 1, bọc hai đầu bằng Mặt trước quay phải và Mặt trước quay trái.',
   5: 'Thần chú số 5 đổi chỗ các cánh vàng cho màu bên trùng với tâm. Hai tầng dưới vẫn y nguyên.',
   6: 'Thần chú số 6 đổi chỗ ba góc vòng quanh, góc ở trên bên phải phía trước đứng yên. Góc về đúng nhà khi nằm giữa ba tâm cùng màu với nó.',
-  7: 'Thần chú số 7 xoay góc tại chỗ. Giữa chừng hai tầng dưới trông như hỏng, đừng dừng lại: khi đủ 4 góc, mọi thứ tự về chỗ.',
+  7: 'Vàng úp xuống đáy, góc đang làm ở dưới, trước, phải. Thần chú số 1 làm 2 lần (vàng nhìn sang phải) hoặc 4 lần (vàng nhìn ra trước) thì góc xoay cho vàng úp xuống. Giữa chừng hai tầng trên trông như hỏng, đừng dừng lại: khi đủ 4 góc, mọi thứ tự về chỗ.',
 };
 
 /** Vì sao cả bước này (đọc trước khi làm). */
 export function stepWhy(s: CubeState, step: PlanStep): string {
-  if (step.kind === 'flip') return step.stage === 1 && /vàng lên/.test(step.say) ? 'Bông hoa cúc có nhụy vàng, nên cầm cho tâm vàng ở trên đỉnh.' : step.stage >= 2 ? 'Từ chặng này mặt trắng nằm dưới đáy, vàng ở trên đỉnh.' : 'Chữ thập trắng làm ở mặt trên, nên lật cho trắng lên trên.';
+  if (step.kind === 'flip') return step.stage === 1 && /vàng lên/.test(step.say) ? 'Bông hoa cúc có nhụy vàng, nên cầm cho tâm vàng ở trên đỉnh.' : step.stage === 7 ? 'Bước cuối úp vàng xuống đáy để dùng lại thần chú số 1 đã thuộc. Mặt trước giữ nguyên đến hết.' : step.stage >= 2 ? 'Từ chặng này mặt trắng nằm dưới đáy, vàng ở trên đỉnh.' : 'Chữ thập trắng làm ở mặt trên, nên lật cho trắng lên trên.';
   if (step.kind === 'turn-cube') return step.say;
   if (step.kind === 'petal') return 'Bông hoa cúc: nhụy vàng ở giữa, 4 cánh trắng xung quanh. Đưa từng bạn trắng lên mặt trên, màu trắng nhìn lên trời. Cánh đã có thì để yên trên mặt vàng.';
   if (step.kind === 'drop') return 'Cánh hoa đứng ngay trên tâm cùng màu thì xoay mặt đó 2 lần: cánh trắng chui xuống đáy, về đúng nhà dưới đáy.';
+  if (step.kind === 'turn-top' && step.stage === 7) return 'Chỉ xoay tầng đáy (mặt vàng) để đưa góc tiếp theo vào chỗ dưới, trước, phải. Không quay cả khối, mặt trước giữ nguyên.';
   if (step.kind === 'turn-top') return 'Gạt hàng trên cho màu các bạn khớp với tâm ở mặt bên.';
   if (step.target) return homeWhy(s, step.target).text + (STAGE_FORMULA[step.stage] && step.stage !== 1 ? ' ' + STAGE_FORMULA[step.stage] : '');
   return STAGE_FORMULA[step.stage] ?? step.say;
@@ -67,6 +68,7 @@ export function stepWhy(s: CubeState, step: PlanStep): string {
 export function moveWhy(s: CubeState, step: PlanStep, m: Move): MoveWhy {
   const nx = applyAlg(s, [m]);
   if (step.kind === 'flip' || step.kind === 'turn-cube' || 'xyz'.includes(m.base)) return { kind: 'flip-cube', text: m.base === 'y' ? 'Quay cả khối trong tay, không viên nào đổi chỗ với nhau.' : 'Lật cả khối, không viên nào đổi chỗ với nhau.', movesStar: false };
+  if (step.kind === 'turn-top' && step.stage === 7) return { kind: 'turn-top', text: 'Chỉ xoay tầng đáy, đưa góc tiếp theo vào chỗ dưới, trước, phải. Mặt trước giữ nguyên.', movesStar: false };
   if (step.kind === 'turn-top') return { kind: 'turn-top', text: 'Gạt hàng trên tới khi màu các bạn khớp với tâm bên dưới.', movesStar: false };
   if (step.kind === 'drop') return m.turns === 2
     ? { kind: 'home', text: 'Xoay mặt này 2 lần: cánh trắng chui xuống đáy, về đúng nhà.', movesStar: true }

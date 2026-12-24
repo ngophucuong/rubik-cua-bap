@@ -64,10 +64,14 @@ const F6: Sign[] = [
     see: 'Không góc nào có đủ 3 màu của 3 tâm quanh nó.', hold: 'Cầm sao cũng được.', act: 'Thần chú số 6 một lần, sẽ có một góc đúng chỗ.', code: "U R U' L' U R' U' L" },
 ];
 const F7: Sign[] = [
-  { id: 'twist', title: 'Góc trước-phải chưa có vàng ở trên', ll: { top: 'YYYYYYYYg', b: 'OOOO', l: 'BBBB', r: 'GGrG', f: 'RRyR' },
-    see: 'Góc ở trên, bên phải, phía trước: màu vàng chưa nhìn lên.', hold: 'Góc đó ở trên, bên phải, phía trước.', act: 'Lặp thần chú số 7 đến khi vàng nhìn lên (2 hoặc 4 lần). Hai tầng dưới trông như hỏng là bình thường.', code: "R' D' R D" },
-  { id: 'next', title: 'Góc này xong, còn góc khác', ll: { top: 'YYYYYYbYY', b: 'OOOO', l: 'BBrB', r: 'GGGG', f: 'yRRR' },
-    see: 'Góc trước-phải đã có vàng nhìn lên, còn góc khác chưa.', hold: 'Giữ nguyên tay cầm, không quay cả khối!', act: 'Chỉ gạt hàng trên cho góc chưa xong vào chỗ trên, bên phải, phía trước, rồi lặp thần chú số 7.', code: 'U' },
+  { id: 'flip7', title: 'Vàng đang ở trên: lật xuống đáy', ll: { top: 'YYYYYYYY.', b: 'OOOO', l: 'BBBB', r: '..GG', f: 'RR.R' },
+    see: 'Mặt vàng đang ở trên, còn góc vàng chưa xoay đúng.', hold: 'Lật cả khối cho vàng úp xuống đáy, mặt trước vẫn quay về phía con. Từ giờ giữ nguyên tay cầm đến hết!', act: 'Bấm 🔄 Lật cả khối.', code: 'z2' },
+  { id: 'right', title: 'Vàng nhìn sang phải: 2 lần', f2l: { top: 'WWWWWWWWW', front: 'RRRRRR..g', right: 'GGGGGGy..', left: 'BBBBBB...' },
+    see: 'Góc dưới, trước, phải (ngôi sao): màu vàng nhìn sang bên phải.', hold: 'Vàng úp đáy, mặt trước giữ nguyên. Góc đang làm luôn ở dưới, trước, phải.', act: 'Thần chú số 1 hai lần. Hai tầng trên trông như hỏng là bình thường.', code: "R U R' U' ×2" },
+  { id: 'front', title: 'Vàng nhìn ra trước: 4 lần', f2l: { top: 'WWWWWWWWW', front: 'RRRRRR..y', right: 'GGGGGGr..', left: 'BBBBBB...' },
+    see: 'Góc dưới, trước, phải (ngôi sao): màu vàng nhìn ra phía trước, về phía con.', hold: 'Vàng úp đáy, mặt trước giữ nguyên. Góc đang làm luôn ở dưới, trước, phải.', act: 'Thần chú số 1 bốn lần. Làm trọn đủ 4 lần dù thấy màu lạ.', code: "R U R' U' ×4" },
+  { id: 'next', title: 'Góc này xong: chỉ xoay tầng đáy', f2l: { top: 'WWWWWWWWW', front: 'RRRRRR..r', right: 'GGGGGGg..', left: 'BBBBBB...' },
+    see: 'Góc dưới, trước, phải không còn vàng ở trước hay ở phải: vàng đã úp xuống đáy.', hold: 'Giữ nguyên tay cầm, KHÔNG quay cả khối!', act: 'Chỉ xoay tầng đáy một nấc (Dưới sang phải) cho góc tiếp theo vào chỗ ngôi sao, rồi nhìn lại. Đủ 4 góc thì xoay tầng đáy cho khớp màu.', code: 'D' },
 ];
 export const SIGNS: Record<number, Sign[]> = { 1: F1, 2: F2, 3: F3, 4: F4, 5: F5, 6: F6, 7: F7 };
 
@@ -175,7 +179,7 @@ export function signsScreen(onBack: () => void, topBar: (t: string, b: () => voi
       topBar('Dấu hiệu nhận biết', onBack),
       h('div', { class: 'col scroll' },
         teacher('Nhìn hình, biết làm gì', 'Mỗi bước: con thấy hình gì, cầm thế nào, rồi đọc thần chú nào. Chạm vào thẻ để cô đọc. ⭐ là viên cần đưa, 🏠 là nhà, ô xám là chỗ không cần để ý. Hình khối nhìn chéo từ trên xuống, mặt trước quay về phía con.', false),
-        ...[1, 2, 3, 4, 5, 6, 7].flatMap((st) => [h('div', { class: 'signstage' }, STAGE_TITLE[st] + (st <= 3 ? ' (trắng ở dưới)' : ' (vàng ở trên)')), h('div', { class: 'signgrid' }, ...SIGNS[st].map((sg) => signCard(sg)))]),
+        ...[1, 2, 3, 4, 5, 6, 7].flatMap((st) => [h('div', { class: 'signstage' }, STAGE_TITLE[st] + (st <= 3 ? ' (trắng ở dưới)' : st === 7 ? ' (lật cho vàng úp xuống đáy)' : ' (vàng ở trên)')), h('div', { class: 'signgrid' }, ...SIGNS[st].map((sg) => signCard(sg)))]),
       ),
     ),
   };

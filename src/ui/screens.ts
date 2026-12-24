@@ -1022,7 +1022,7 @@ export function parentScreen(tab: 'cube' | 'progress' | 'settings' | 'guide' = '
       ['4', 'Chữ thập vàng', "Thần chú số 4: F R U R' U' F'"],
       ['5', 'Ghép màu cánh vàng', "Thần chú số 5: R U R' U R U2 R' U"],
       ['6', 'Góc vàng về đúng nhà', "Thần chú số 6: U R U' L' U R' U' L"],
-      ['7', 'Quay màu vàng của góc lên trên', "Thần chú số 7: Phải xuống – Dưới sang trái – Phải lên – Dưới sang phải (R' D' R D)"],
+      ['7', 'Xoay góc vàng: úp vàng xuống đáy, giữ nguyên mặt trước', "Thần chú số 1 ở góc dưới-trước-phải: vàng nhìn sang phải 2 lần, nhìn ra trước 4 lần; giữa các góc chỉ xoay tầng đáy (R U R' U')"],
     ];
     const tbl = h('table', { class: 'prog' }, h('thead', {}, h('tr', {}, ...['Bước', 'Bé làm gì', 'Thần chú (ký hiệu cho bố mẹ)'].map((x) => h('th', {}, x)))), h('tbody', {}, ...rows.map((r) => h('tr', {}, ...r.map((c) => h('td', {}, c))))));
     const tips = [

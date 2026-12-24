@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.20.0 – 24/12/2026
+- Bước 7 (xoay góc vàng) đổi sang cách dễ nhớ (anh Cường đề nghị, lưu ý vị trí cầm): lật cả khối cho vàng úp xuống đáy, mặt trước giữ nguyên đến hết. Nhìn góc dưới – trước – phải: vàng nhìn sang phải thì thần chú số 1 (R U R' U') hai lần, vàng nhìn ra trước thì bốn lần, không thấy vàng ở trước hay phải là góc xong. Giữa các góc chỉ xoay tầng đáy, không quay cả khối. Thay cho thần chú số 7 (R' D' R D). Đã kiểm trên máy: vàng phải luôn 2 lần, vàng trước luôn 4 lần.
+- Áp dụng ở Học, Rubik ảo bài 7, Bài tập tuỳ biến bài 7 (có nút 🔄 Lật cả khối), thẻ Mẹo, bảng hướng dẫn cho bố mẹ và thẻ Dấu hiệu nhận biết bước 7 (4 thẻ hình 3D: lật vàng xuống, vàng phải 2 lần, vàng trước 4 lần, góc xong thì chỉ xoay tầng đáy). KIỂM TRA ở bài 7 chỉ ra dấu hiệu đang thấy.
+
 ## 2.19.1 – 24/12/2026
 - Hình dấu hiệu nhận biết vẽ thành khối 3D nhìn chéo từ trên (anh Cường: "dạng 3D dễ hình dung với bé hơn kiểu mở hộp"). Mặt trước quay về phía con, 2 tầng dưới tô đúng màu ở bước 4–7. Bước 5 vẽ 2 khối: phía trước và quay ra sau, để thấy đủ 4 cánh. Chữ T đỉnh trùng tâm trái vẽ khối nhìn từ bên trái.
 

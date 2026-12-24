@@ -19,7 +19,7 @@ const BASE: Record<number, Meo> = {
   4: { code: "F R U R' U' F'", title: 'Mẹo tầng 4: Chữ thập vàng', chuan: 'Vàng ở trên. Chữ L để ở sau bên trái. Đường thẳng để nằm ngang.', cong: 'Thần chú số 4: Mặt trước quay phải, thần chú số 1, Mặt trước quay trái.' },
   5: { code: "R U R' U R U2 R' U", title: 'Mẹo tầng 4: Khớp cạnh vàng', chuan: 'Gạt hàng trên cho 2 cạnh cạnh nhau khớp màu với tâm, quay cả khối để 2 cạnh đó ở phía sau và bên phải.', cong: 'Thần chú số 5.' },
   6: { code: "U R U' L' U R' U' L", title: 'Mẹo tầng 5: Góc vàng về chỗ', chuan: 'Góc đúng chỗ khi nằm giữa 3 tâm cùng màu, vàng nhìn đâu cũng được. Để góc đã đúng chỗ ở trên bên phải phía trước.', cong: 'Thần chú số 6, lặp đến khi cả 4 góc đúng chỗ.' },
-  7: { code: "R' D' R D", title: 'Mẹo tầng 5: Xoay góc vàng', chuan: 'Góc cần xoay ở trên bên phải phía trước.', cong: 'Thần chú số 7, lặp đến khi vàng nhìn lên (2 hoặc 4 lần). Rồi chỉ gạt hàng trên, không quay cả khối. Phần dưới trông như hỏng là bình thường.' },
+  7: { code: "R U R' U' (2 hoặc 4 lần) · D", title: 'Mẹo tầng 5: Xoay góc vàng', chuan: 'Lật cả khối: vàng úp xuống đáy, mặt trước giữ nguyên đến hết. Góc cần nhìn ở dưới, trước, phải.', cong: 'Vàng nhìn sang phải: thần chú số 1 hai lần. Vàng nhìn ra trước: bốn lần. Không thấy vàng ở trước và phải: góc xong. Giữa các góc chỉ xoay tầng đáy, không quay cả khối. Hai tầng trên trông như hỏng là bình thường.' },
 };
 
 /** Khối sau khi lật cho mặt đầu (màu đầu của viên) xuống dưới, như sổ mẹo cầm. */
@@ -83,8 +83,8 @@ export function meoFor(task: number, s?: CubeState, colors?: Color[], m?: LLMode
   }
   if (task === 7 && m) {
     const n = m.cornerTwist.filter((t) => t !== 0).length;
-    if (!n) return { ...b, where: 'Vàng đã nhìn lên ở cả 4 góc.', how: 'Gạt hàng trên cho khớp màu là xong.' };
-    return { ...b, where: 'Còn góc có vàng nhìn ra mặt bên.', how: 'Gạt hàng trên đưa góc đó vào trên bên phải phía trước, làm thần chú số 7 đến khi vàng nhìn lên. Làm tiếp góc sau, không quay cả khối.' };
+    if (!n) return { ...b, where: 'Vàng đã cùng một mặt ở cả 4 góc.', how: 'Xoay tầng vàng cho khớp màu là xong.' };
+    return { ...b, where: 'Còn góc có vàng nhìn ra mặt bên.', how: 'Úp vàng xuống đáy. Xoay tầng đáy đưa góc đó vào dưới, trước, phải, làm thần chú số 1 (2 hoặc 4 lần). Làm tiếp góc sau, không quay cả khối.' };
   }
   return b;
 }
