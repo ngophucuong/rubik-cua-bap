@@ -217,7 +217,7 @@ export function oneSpellScreen(onBack: () => void, opts: { goal?: number } = {})
 
   const moveBtn = (m: Move) =>
     h('button', {
-      class: 'padbtn' + (same(hintMove(), m) ? ' hint' : ''),
+      'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (same(hintMove(), m) ? ' hint' : ''),
       'aria-label': label(m),
       disabled: won || busy ? true : undefined,
       on: { click: () => turn(m) },

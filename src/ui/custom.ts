@@ -190,7 +190,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')), ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(mid ? 3 : meoTask)) : []),
-          path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
+          path[0] && path[0].base === 'z' ? h('button', { 'data-move': 'z2', class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Về nhà rồi!', `Viên ${names(colors)} đã nằm đúng ${homeText}. (${history.length} lượt)`, false)
@@ -198,7 +198,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
           done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => { const kk = [colors, ...keep, ...midKnown]; return isoCube(st, { size: 62, keep: (i2) => kk.some((cs) => { const f = findPiece(st, cs); return !!f && [...f.faceletOf.values()].includes(i2); }) }); }),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
-              class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
+              'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
               'aria-label': moveShort(m), disabled: done || busy ? true : undefined, on: { click: () => turn(m) },
             }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m)), h('b', { class: 'padcode' }, moveCode(m))))),
           h('div', { class: 'row' },
@@ -292,7 +292,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')), ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(task, signNow(task, cube))),
-          path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
+          path[0] && path[0].base === 'z' ? h('button', { 'data-move': 'z2', class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Xong bài!', `${name}: xong rồi. (${history.length} lượt)`, false)
@@ -301,7 +301,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
           done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (s) => { let k = known; for (const m of un!.u.spell ? plan.moves.slice(idx, un!.u.end) : un!.rest) k = applyMove(k, m); return isoCube(s, { size: 62, keep: (i) => k[i] === KNOWN }); }),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
-              class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
+              'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
               'aria-label': moveShort(m), disabled: done || busy ? true : undefined, on: { click: () => turn(m) },
             }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m)), h('b', { class: 'padcode' }, moveCode(m))))),
           h('div', { class: 'row' },

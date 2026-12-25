@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 2.23.1 (25/12/2026)
+- Phím tắt trên máy tính cho Rubik ảo, Bài tập tuỳ biến và các bàn xoay khác: R L U D F = lượt thuận, Shift + chữ = lượt ngược (R'); Y / Shift+Y = quay cả khối; Z = nút 🔄 Lật cả khối. Nhận theo vị trí phím nên đúng cả khi bật bộ gõ tiếng Việt hay Caps Lock.
+
 ## 2.23.0 (25/12/2026)
 - Làm gọn menu (anh Cường chọn "Làm cả gói như hình"). Trang chủ có 3 nút lớn: Học, Bài tập, Tìm đường về nhà.
 - Bài tập còn 4 ô to: Bài tập tuỳ biến, Rubik ảo 7 tầng (bấm vào chọn tầng, nút Nhật ký ở trên), Dấu hiệu và chỗ hay lạc, Hiểu Rubik (9 bài nền tảng + Đưa ngôi sao lên tầng + Túi mẹo).

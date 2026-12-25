@@ -252,7 +252,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')),
           ...stageExtras(tags[0], () => meoFor(stage), meoOpen, () => { meoOpen = !meoOpen; check = undefined; render(); }, () => signList(stage, signNow(stage, cube))),
-          path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(FLIP) } }, '🔄 Lật cả khối') : null,
+          path[0] && path[0].base === 'z' ? h('button', { 'data-move': 'z2', class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(FLIP) } }, '🔄 Lật cả khối') : null,
           // bong bóng ngay trên khối (điện thoại ẩn dòng chữ nhỏ của cô): vì sao chạm sai, vì sao quay cả khối
           !check && picking && phase === 'star' && tap ? h('div', { class: 'card vbubble' + (tap.ok ? ' ok' : ' bad'), on: { click: () => { tap = undefined; render(); } } },
             h('div', { class: 'vbrow' }, tap.cols.length ? pieceIcon(tap.cols, 34) : h('b', {}, 'Tâm'), h('b', { class: 'eq' }, tap.ok ? '=' : '≠'), pieceIcon(target!, 34, 'home')),
@@ -271,7 +271,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
           picking && phase !== 'go' && !done ? homeRow : done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => isoCube(st, { size: 62, star: picking && target ? [...(PIECES.find((p) => p.facelets.length === target!.length && sameSet(p.facelets.map((i) => st[i]), target!))?.facelets ?? [])] : undefined })),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
-              class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
+              'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
               'aria-label': moveShort(m), disabled: done || busy ? true : undefined, on: { click: () => turn(m) },
             }, m.base === 'y' ? cubeTurnIcon(m) : moveIcon(m), h('span', { class: 'padlbl' }, m.base === 'y' ? (m.turns === 1 ? 'Cả khối ←' : 'Cả khối →') : moveShort(m)), h('b', { class: 'padcode' }, moveCode(m))))),
           done

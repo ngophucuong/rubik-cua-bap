@@ -73,7 +73,7 @@ export function movePad(o: { hint?: Move; disabled?: boolean; onTurn: (m: Move) 
   return h('div', { class: 'pad', role: 'group', 'aria-label': 'Các lượt xoay' },
     ...PAD_MOVES.map((m) =>
       h('button', {
-        class: 'padbtn' + (o.hint && o.hint.base === m.base && o.hint.turns === m.turns ? ' hint' : ''),
+        'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (o.hint && o.hint.base === m.base && o.hint.turns === m.turns ? ' hint' : ''),
         'aria-label': moveSay(m),
         disabled: o.disabled ? true : undefined,
         on: { click: () => { say(moveSpoken(m)); o.onTurn(m); } },
@@ -81,3 +81,24 @@ export function movePad(o: { hint?: Move; disabled?: boolean; onTurn: (m: Move) 
     ),
   );
 }
+
+/**
+ * Phím tắt trên máy tính (anh Cường 25/12): chữ cái = lượt thuận (R), Shift + chữ = lượt ngược (R').
+ * Dùng e.code (vị trí phím) nên vẫn đúng khi bật bộ gõ tiếng Việt hay Caps Lock. Phím bấm hộ nút đang hiện trên màn,
+ * nên đi qua đúng đường của nút (giọng cô, kiểm tra, mũi tên gợi ý). Z hoặc Shift+Z = nút 🔄 Lật cả khối.
+ */
+const KEY_BASES = 'RLUDFBXYZ';
+function onKey(e: KeyboardEvent) {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const t = e.target as HTMLElement | null;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  const m = /^Key([A-Z])$/.exec(e.code);
+  if (!m || !KEY_BASES.includes(m[1])) return;
+  const base = m[1] === 'X' || m[1] === 'Y' || m[1] === 'Z' ? m[1].toLowerCase() : m[1];
+  const want = base === 'z' ? ['z2'] : [base + (e.shiftKey ? "'" : '')];
+  const btn = [...document.querySelectorAll<HTMLButtonElement>('button[data-move]')].find((b) => want.includes(b.dataset.move ?? '') && !b.disabled && b.offsetParent !== null);
+  if (!btn) return;
+  e.preventDefault();
+  btn.click();
+}
+if (typeof document !== 'undefined') document.addEventListener('keydown', onKey);
