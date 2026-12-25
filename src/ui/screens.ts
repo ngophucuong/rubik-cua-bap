@@ -96,6 +96,7 @@ export function homeScreen(): Screen {
       { class: 'home-hero' },
       h('button', { class: 'hero-btn learn', 'aria-label': 'Học', on: { click: startLearning } }, isoCube(load().cube.state, { size: 220 }), h('span', { class: 'row' }, icon('book'), 'Học')),
       h('button', { class: 'hero-btn play', 'aria-label': 'Bài tập', on: { click: () => show(practiceScreen()) } }, svgStarHouse(), h('span', { class: 'row' }, icon('star'), 'Bài tập')),
+      h('button', { class: 'hero-btn lost', 'aria-label': 'Tìm đường về nhà', on: { click: findWayHome } }, icon('route', 'iso'), h('span', { class: 'row' }, 'Tìm đường về nhà')),
     ),
   );
   setTimeout(() => say('Chào Bắp! Hôm nay mình học hay chơi bài tập?'), 200);
@@ -471,17 +472,11 @@ export function practiceScreen(): Screen {
   const tipsDone = (load().tipsDone ?? []).length;
   // ô 1–7 là Rubik ảo: ✓ khi đã có lần chơi xong tầng đó (nhật ký)
   const vdone = new Set((load().virtLog ?? []).filter((e) => e.result === 'done').map((e) => e.stage as number));
-  const goals: { id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog' | 'signs'; name: string; img: () => Element }[] = [
+  const goals: { id: 'virt' | 'tips' | 'custom' | 'signs'; name: string; img: () => Element }[] = [
     { id: 'custom', name: 'Bài tập tuỳ biến: giải dần 6 mặt', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎯') },
-    { id: 'tips', name: `Bài nền tảng (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
-    { id: 'bag', name: `Túi mẹo (${(load().memos ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🎒') },
-    { id: 'layer', name: 'Đưa ngôi sao lên tầng (cạnh, góc)', img: () => icon('star', 'iso') },
-    ...[1, 2, 3, 4, 5, 6, 7].map((g) => ({ id: g as StageId, name: STAGE7_NAME[g], img: () => goalImage(g as StageId, 130) })),
+    { id: 'virt', name: `Rubik ảo 7 tầng (${vdone.size}/7)`, img: () => goalImage(1, 130) },
     { id: 'signs', name: 'Dấu hiệu và chỗ hay lạc (nhìn hình)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🔎') },
-    { id: 'vlog', name: `Nhật ký Rubik ảo (${(load().virtLog ?? []).length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '📒') },
-    { id: 'all', name: 'Giải cả Rubik', img: () => h('div', { class: 'row', style: 'gap:4px;align-items:center' }, isoCube(applyAlg(solvedState(), "R U F' L2 D B R' U2"), { size: 70, label: 'Đang xáo' }), h('span', { style: 'font-size:24px;font-weight:900;color:#D35400' }, '➜'), isoCube(solvedState(), { size: 70, label: 'Xếp xong' })) },
-    { id: 'lost', name: 'Con bị lạc – tìm đường về nhà', img: () => icon('route', 'iso') },
-    { id: 'one', name: 'Chỉ một thần chú (sau chữ thập trắng)', img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '🔁') },
+    { id: 'tips', name: `Hiểu Rubik: nền tảng, lên tầng, túi mẹo (${tipsDone}/${TIPS.length})`, img: () => h('span', { class: 'tipemoji xl', 'aria-hidden': 'true' }, '💡') },
   ];
   const el = h(
     'div',
@@ -490,17 +485,10 @@ export function practiceScreen(): Screen {
     teacher('Hôm nay con muốn làm gì?'),
     h(
       'div',
-      { class: 'grid-tiles' },
+      { class: 'grid-tiles four' },
       ...goals.map((g) =>
-        h(
-          'button',
-          {
-            class: 'tile' + (typeof g.id === 'number' && vdone.has(g.id) ? ' done' : ''),
-            'aria-label': g.name + (typeof g.id === 'number' ? (vdone.has(g.id) ? ' (đã xong trên Rubik ảo)' : ' (Rubik ảo)') : ''),
-            on: { click: () => openGoal(g.id) },
-          },
-          typeof g.id !== 'number' ? h('span', { class: 'num', style: 'background:#2FA34A' }, '★') : h('span', { class: 'num' }, String(g.id)),
-          typeof g.id === 'number' && vdone.has(g.id) ? h('span', { class: 'tbadge ok' }, icon('check')) : null,
+        h('button', { class: 'tile', 'aria-label': g.name, on: { click: () => openGoal(g.id) } },
+          h('span', { class: 'num', style: 'background:#2FA34A' }, '★'),
           g.img(),
           h('span', {}, g.name),
         ),
@@ -510,45 +498,47 @@ export function practiceScreen(): Screen {
   return { el };
 }
 
-function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'custom' | 'one' | 'vlog' | 'signs', realOnly = false) {
-  if (id === 'custom') return openCustom();
-  if (id === 'one') return show(oneSpellScreen(() => show(practiceScreen())));
-  if (id === 'bag') return show(memoBagScreen(() => show(practiceScreen())));
-  if (id === 'tips') return show(tipsListScreen(() => show(practiceScreen())));
-  if (id === 'layer') return show(layerPracticeScreen(() => show(practiceScreen())));
-  const s = load().cube.state;
-  const cur = currentStage(s);
+function openGoal(id: 'virt' | 'tips' | 'custom' | 'signs') {
   const back = () => show(practiceScreen());
-  if (id === 'lost') {
-    show(captureScreen(s, back, (actual) => {
-      setCube(actual);
-      log({ type: 'reenter', state: actual.join('') });
-      const c = currentStage(actual);
-      if (c === 8) celebrate('Rubik đã về nhà hết rồi!', 3, back);
-      else if (c <= 2) show(homeFindScreen(c === 1 ? 'edge' : 'corner', back));
-      else learnStage(c as StageId, back, true);
-    }));
-    return;
-  }
-  if (id === 'all') {
-    if (cur === 8) return show(scrambleScreen(back));
-    return learnStage(cur as StageId, back, true);
-  }
-  if (id === 'vlog') return show(virtualLogScreen(back));
+  if (id === 'custom') return openCustom();
+  if (id === 'tips') return show(tipsListScreen(back));
+  if (id === 'virt') return show(virtualMenuScreen());
   if (id === 'signs') return show(signsScreen(back, topBar, teacher, (st) => show(signFlowScreen(st, () => openGoal('signs')))));
-  if (typeof id === 'number' && !realOnly) return openVirtual(id);
-  if (cur === 8) {
-    say('Rubik đã xếp xong rồi. Mình xáo trộn trước nhé!');
-    return show(scrambleScreen(back));
-  }
-  const curGoal = goalOf(cur);
-  if (id !== curGoal) return show(goalGateScreen(id, curGoal));
-  runGoal(curGoal, cur as StageId);
+}
+
+/** Tìm đường về nhà (trang chủ): chụp lại Rubik thật, cô tìm đường tiếp từ chặng khối đang ở. */
+function findWayHome() {
+  const back = () => show(homeScreen());
+  show(captureScreen(load().cube.state, back, (actual) => {
+    setCube(actual);
+    log({ type: 'reenter', state: actual.join('') });
+    const c = currentStage(actual);
+    if (c === 8) celebrate('Rubik đã về nhà hết rồi!', 3, back);
+    else if (c <= 2) show(homeFindScreen(c === 1 ? 'edge' : 'corner', back));
+    else learnStage(c as StageId, back, true);
+  }));
+}
+
+/** Rubik ảo 7 tầng: một ô trong Bài tập, bấm vào chọn tầng; nhật ký lần chơi ở nút trên cùng. */
+function virtualMenuScreen(): Screen {
+  const vdone = new Set((load().virtLog ?? []).filter((e) => e.result === 'done').map((e) => e.stage as number));
+  const el = h('div', { class: 'screen' },
+    topBar('Rubik ảo 7 tầng', () => show(practiceScreen()), h('button', { class: 'pill', on: { click: () => show(virtualLogScreen(() => show(virtualMenuScreen()))) } }, icon('book'), h('span', {}, `Nhật ký (${(load().virtLog ?? []).length})`))),
+    teacher('Con muốn chơi tầng nào?', 'Khối ảo đã xong sẵn các tầng trước. Con tự xoay cho xong tầng đó. Tầng có ✓ là con đã chơi xong.'),
+    h('div', { class: 'grid-tiles' },
+      ...[1, 2, 3, 4, 5, 6, 7].map((g) => h('button', { class: 'tile' + (vdone.has(g) ? ' done' : ''), 'aria-label': STAGE7_NAME[g] + (vdone.has(g) ? ' (đã xong)' : ''), on: { click: () => openVirtual(g as StageId) } },
+        h('span', { class: 'num' }, String(g)),
+        vdone.has(g) ? h('span', { class: 'tbadge ok' }, icon('check')) : null,
+        goalImage(g as StageId, 130),
+        h('span', {}, STAGE7_NAME[g]))),
+    ),
+  );
+  return { el };
 }
 
 /** Rubik ảo 7 tầng (anh Cường 24/12): khối ảo đã xong các tầng trước, bé tự xoay tầng của bài. */
 function openVirtual(st: StageId) {
-  const back = () => show(practiceScreen());
+  const back = () => show(virtualMenuScreen());
   show(virtualStageScreen(st, back, () => openVirtual(st), st < 7 ? () => openVirtual((st + 1) as StageId) : undefined, () => goalImage(st, 96)));
 }
 
@@ -568,93 +558,6 @@ function openCustom(init?: CustomSetup) {
 function openCustomFull(init?: CustomSetup) {
   const open = (st: CustomSetup) => show(customPlayScreen({ ...st, kind: undefined }, () => openCustomFull({ up: st.up, front: st.front })));
   show(customSetupScreen(() => openCustom(), open, init));
-}
-
-/** Bài 1 và 3–6: chọn chơi trên Rubik ảo (luôn mở) hay làm cùng cô trên Rubik thật. */
-function goalModeScreen(g: number): Screen {
-  const back = () => show(practiceScreen());
-  say(g === 1 ? 'Bài 1: tạo chữ thập trắng. Con làm bông hoa cúc trên Rubik ảo, hay chọn nhà, tìm bạn?' : `Bài ${g}: ${GOAL_NAME[g].toLowerCase()}. Con chọn cách chơi nhé.`);
-  const el = h('div', { class: 'screen' },
-    topBar(`Bài ${g}: ${GOAL_NAME[g]}`, back),
-    h('div', { class: 'col scroll', style: 'align-items:center' },
-      explainOnTap(h('div', { class: 'card', style: 'display:flex;justify-content:center' }, goalImg(g, 120)), () => `Mục tiêu: ${GOAL_NAME[g].toLowerCase()}`),
-      h('div', { class: 'modes' },
-        g === 2 ? null : h('button', { class: 'modebtn', on: { click: () => show(spellPracticeScreen(g, () => show(goalModeScreen(g)), goalImg)) } },
-          h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, g === 1 ? '🌼' : '🎮'), h('b', {}, g === 1 ? 'Bông hoa cúc' : 'Rubik ảo'), h('small', {}, g === 1 ? 'Rubik ảo, cách Cơ bản: vàng ở trên' : 'Con tự gạt, quay khối, bấm thần chú')),
-        h('button', { class: 'modebtn', on: { click: () => openGoal(g as StageId, true) } },
-          h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, g === 1 ? '🏠' : '🧊'), h('b', {}, g === 1 ? 'Chọn nhà, tìm bạn' : 'Rubik thật'), h('small', {}, g === 1 ? 'Nâng cao: trắng ở trên, Rubik thật hoặc ảo' : 'Làm cùng cô trên Rubik của con')),
-        g >= 2
-          ? h('button', { class: 'modebtn', on: { click: () => show(oneSpellScreen(() => show(goalModeScreen(g)), { goal: g })) } },
-              h('span', { class: 'modeemoji', 'aria-hidden': 'true' }, '🔁'), h('b', {}, 'Chỉ một thần chú'), h('small', {}, 'Rubik ảo, chỉ dùng tay phải và tay trái'))
-          : null,
-      ),
-    ),
-  );
-  return { el };
-}
-
-/** Mở đúng bài của mục tiêu; xong thì sang màn "Bài tiếp theo". */
-function runGoal(g: number, cur: StageId) {
-  const back = () => show(practiceScreen());
-  const done = () => show(nextGoalScreen(g));
-  if (g === 1) return show(homeFindScreen('edge', back, done));
-  if (g === 2) return show(homeFindScreen('corner', back, done));
-  // bài 6 = chặng 6 rồi 7; các bài khác đúng một chặng
-  learnStage(cur, back, g === 6, done);
-}
-
-/** Bấm bài chưa tới (khóa) hoặc đã xong: nói rõ bằng hình, không dẫn nhầm sang bài khác. */
-function goalGateScreen(want: number, curGoal: number): Screen {
-  const back = () => show(practiceScreen());
-  const locked = want > curGoal;
-  const path = locked ? Array.from({ length: want - curGoal + 1 }, (_, k) => curGoal + k) : [];
-  if (locked) say(`Muốn ${GOAL_NAME[want].toLowerCase()}, con cần ${GOAL_NAME[curGoal].toLowerCase()} trước nhé!`);
-  else say(`Bài này Rubik của con đã xong rồi! Bài tiếp theo là ${GOAL_NAME[curGoal].toLowerCase()}.`);
-  const el = h('div', { class: 'screen' },
-    topBar(locked ? 'Bài này cần làm bài trước' : 'Bài này xong rồi', back),
-    h('div', { class: 'col scroll', style: 'align-items:center' },
-      locked
-        ? teacher(`Muốn làm bài ${want}, con làm bài ${curGoal} trước nhé!`, 'Rubik của con đang ở bài có ngón tay 👉. Làm lần lượt từng bài.')
-        : teacher(`Bài ${want} con làm xong rồi ✓`, `Rubik của con đã qua bài này. Bài tiếp theo là bài ${curGoal}.`),
-      locked
-        ? h('div', { class: 'card gpath', role: 'img', 'aria-label': `Đường đi: ${path.map((g) => 'bài ' + g).join(', ')}` },
-            ...path.flatMap((g, k) => [
-              k ? h('span', { class: 'garrow', 'aria-hidden': 'true' }, '➜') : null,
-              h('div', { class: 'gstep' + (g === curGoal ? ' now' : g === want ? ' want' : '') }, h('span', { class: 'num' }, String(g)), goalImg(g, 90), g === curGoal ? h('b', {}, '👉 Làm ngay') : g === want ? h('b', {}, '🔒') : null),
-            ]))
-        : h('div', { class: 'card gpath' }, h('div', { class: 'gstep done' }, h('span', { class: 'num' }, String(want)), goalImg(want, 90), h('b', {}, '✓')), h('span', { class: 'garrow' }, '➜'), h('div', { class: 'gstep now' }, h('span', { class: 'num' }, String(curGoal)), goalImg(curGoal, 90), h('b', {}, '👉'))),
-      h('button', { class: 'big', on: { click: () => openGoal(curGoal as StageId) } }, icon('play'), `Làm bài ${curGoal}: ${GOAL_NAME[curGoal]}`),
-      locked ? null : h('button', { class: 'pill outline', on: { click: () => show(scrambleScreen(back)) } }, icon('shuffle'), 'Xáo Rubik để luyện lại từ đầu'),
-      h('button', { class: 'pill outline', on: { click: back } }, icon('back'), 'Về Bài tập'),
-    ),
-  );
-  return { el };
-}
-
-/** Sau khi xong một bài: luôn có bước tiếp rõ ràng. */
-function nextGoalScreen(doneGoal: number): Screen {
-  const back = () => show(practiceScreen());
-  const cur = currentStage(load().cube.state);
-  const finished = cur === 8;
-  const next = finished ? 0 : goalOf(cur);
-  const el = h('div', { class: 'screen' },
-    topBar('Làm tiếp nhé!', back),
-    h('div', { class: 'col scroll', style: 'align-items:center' },
-      teacher(finished ? 'Rubik xếp xong rồi! 🎉' : `Xong bài ${doneGoal}! Bài tiếp theo là bài ${next}.`, finished ? 'Xáo Rubik để chơi lại nhé.' : GOAL_NAME[next]),
-      finished
-        ? h('div', { class: 'card gpath' }, isoCube(solvedState(), { size: 120, label: 'Xếp xong' }))
-        : h('div', { class: 'card gpath' },
-            h('div', { class: 'gstep done' }, h('span', { class: 'num' }, String(doneGoal)), goalImg(doneGoal, 90), h('b', {}, '✓')),
-            h('span', { class: 'garrow', 'aria-hidden': 'true' }, '➜'),
-            h('div', { class: 'gstep now' }, h('span', { class: 'num' }, String(next)), goalImg(next, 90), h('b', {}, '👉'))),
-      finished
-        ? h('button', { class: 'big', on: { click: () => show(scrambleScreen(back)) } }, icon('shuffle'), 'Xáo Rubik')
-        : h('button', { class: 'big', on: { click: () => openGoal(next as StageId) } }, icon('play'), `Làm bài ${next}`),
-      h('button', { class: 'pill outline', on: { click: back } }, icon('back'), 'Về Bài tập'),
-    ),
-  );
-  say(finished ? 'Rubik xếp xong rồi!' : `Giỏi quá! Bài tiếp theo: ${GOAL_NAME[next].toLowerCase()}.`);
-  return { el };
 }
 
 // ---------------------------------------------------------------------------
@@ -1031,7 +934,7 @@ export function parentScreen(tab: 'cube' | 'progress' | 'settings' | 'guide' = '
       'Mỗi ngày một bước, 10–15 phút là đủ. Bé mệt thì dừng.',
       'Bố có thể làm sẵn các bước trước để bé tập riêng bước mới. Ví dụ bố xong mặt trắng, bé chỉ làm bước 3.',
       'Đọc to thần chú khi xoay giúp bé nhớ nhanh hơn. Trò "Ảo thuật 6 lần": làm thần chú số 1 sáu lần, Rubik về như cũ.',
-      'Lỡ rối quá thì quay lại từ bước gần nhất còn nguyên, không cần làm lại từ đầu (nút "Con bị lạc").',
+      'Lỡ rối quá thì bấm "Tìm đường về nhà" ở trang chủ, chụp lại khối: cô dẫn tiếp từ bước gần nhất còn nguyên, không cần làm lại từ đầu.',
       'Bước 7: giữa chừng hai hàng dưới trông như hỏng, đó là bình thường. Đừng dừng lại và đừng xoay cả khối.',
       'Khối Rubik loại xoay trơn, nhẹ tay sẽ dễ hơn nhiều cho tay nhỏ của bé.',
     ];
@@ -1041,6 +944,9 @@ export function parentScreen(tab: 'cube' | 'progress' | 'settings' | 'guide' = '
       tbl,
       h('h2', { style: 'margin:0' }, 'Mẹo tập cùng bé'),
       h('ul', { style: 'margin:0;padding-left:1.2em' }, ...tips.map((t) => h('li', {}, t))),
+      h('h2', { style: 'margin:0' }, 'Cách giải khác: chỉ một thần chú'),
+      h('p', { class: 'muted', style: 'margin:0' }, "Giải cả khối chỉ bằng R U R' U' và bản tay trái, đường dài hơn. App đã cất khỏi Bài tập cho gọn (25/12); bố mẹ mở ở đây khi muốn cho bé thử."),
+      h('button', { class: 'big blue', on: { click: () => show(oneSpellScreen(() => show(parentScreen('guide')))) } }, h('span', { 'aria-hidden': 'true' }, '🔁'), 'Mở Chỉ một thần chú'),
     );
   } else if (tab === 'progress') {
     const tbl = h('table', { class: 'prog' }, h('thead', {}, h('tr', {}, ...['Chặng', 'Sao', 'Đã học', 'Có trợ giúp', 'Tự làm', 'Lạc', 'Tự sửa', 'Thời gian'].map((x) => h('th', {}, x)))));

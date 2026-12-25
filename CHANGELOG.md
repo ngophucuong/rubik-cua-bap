@@ -1,5 +1,11 @@
 # Nhật ký thay đổi
 
+## 2.23.0 (25/12/2026)
+- Làm gọn menu (anh Cường chọn "Làm cả gói như hình"). Trang chủ có 3 nút lớn: Học, Bài tập, Tìm đường về nhà.
+- Bài tập còn 4 ô to: Bài tập tuỳ biến, Rubik ảo 7 tầng (bấm vào chọn tầng, nút Nhật ký ở trên), Dấu hiệu và chỗ hay lạc, Hiểu Rubik (9 bài nền tảng + Đưa ngôi sao lên tầng + Túi mẹo).
+- Bỏ ô "Giải cả Rubik" (trùng nút Học). "Chỉ một thần chú" cất vào Góc bố mẹ → Cách tập.
+- Dọn mã các màn cũ không còn đường vào (chọn Rubik ảo/Rubik thật cho bài, khoá bài, bài tiếp).
+
 ## 2.22.0 (25/12/2026)
 - Tầng giữa "2 ra, 2 về": mỗi thần chú 4 lượt tách thành 2 lượt đưa ra và 2 lượt đưa về. Luồng "Cô hỏi" tầng giữa nay 6 bước nhỏ (gạt trên, tay phải 2 ra, 2 về, quay khối, tay trái 2 ra, 2 về), mỗi bước có hình "Được rồi" để so. Dòng thần chú trên màn chơi ghi thêm "· 2 ra" / "· 2 về".
 - "Con bị lạc?": 11 lỗi hay gặp ở bước 1, 2, 3, 4, 5, 7, mỗi lỗi một hình 3D, nói con thấy gì và cách gỡ. Nằm trong mục "Dấu hiệu và chỗ hay lạc" và trong nút Mẹo của Rubik ảo, Bài tập tuỳ biến (không thêm ô mới).

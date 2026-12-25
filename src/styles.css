@@ -748,3 +748,12 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .signhead.lost, .signscreen .signstage.lost { color: #B23A2E; }
 .lostlist { margin-top: 8px; }
 .card.sign .signpic.emo { font-size: 64px; width: 110px; justify-content: center; }
+/* trang chủ 3 nút (25/12): Học, Bài tập, Tìm đường về nhà */
+.home-hero { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-aspect-ratio: 1/1) { .home-hero { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr 1fr; } .hero-btn svg.iso { width: min(26vmin, 200px); } }
+.hero-btn.lost { background: #1E9E6A; box-shadow: 0 8px 0 #12704A; }
+.hero-btn.lost svg.iso { color: #fff; stroke: #fff; }
+/* Bài tập 4 ô (25/12): ô to, vừa một màn */
+.grid-tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-aspect-ratio: 5/4) { .grid-tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 700px) { .grid-tiles.four .tile { min-height: 38vh; justify-content: center; font-size: clamp(18px, 2.6vmin, 24px); } .grid-tiles.four .tipemoji.xl { font-size: min(16vh, 130px); } .grid-tiles.four .tile > svg, .grid-tiles.four .tile > span > svg { width: min(22vh, 180px); height: auto; } }

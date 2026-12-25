@@ -17,6 +17,7 @@ import { movePad, moveSpoken } from './pad';
 import { show, type Screen } from './router';
 import { virtualHomeScreen } from './virtualHome';
 import { memoBagScreen, memoCard, memoChip } from './memos';
+import { layerPracticeScreen } from './layerPractice';
 
 const CENTERS = [4, 13, 22, 31, 40, 49];
 /** Thần chú số 1 (tài liệu của anh Cường) và lượt hô của trò Cô bảo */
@@ -233,14 +234,19 @@ function markDone(id: string) {
 export function tipsListScreen(onBack: () => void): Screen {
   const done = new Set(load().tipsDone ?? []);
   const el = h('div', { class: 'screen' },
-    topBar('Bài nền tảng', onBack, h('button', { class: 'pill', on: { click: () => show(memoBagScreen(() => show(tipsListScreen(onBack)))) } }, h('span', { 'aria-hidden': 'true' }, '🎒'), h('span', {}, 'Túi mẹo'))),
-    teacher('Học điều cơ bản trước nhé! Mỗi bài: cô làm mẫu, rồi con thử.'),
+    topBar('Hiểu Rubik', onBack),
+    teacher('Học điều cơ bản trước nhé! Mỗi bài: cô làm mẫu, rồi con thử. Cuối cùng có bài đưa ngôi sao lên tầng và túi mẹo con đã học.'),
     h('div', { class: 'grid-tiles tips' },
       ...TIPS.map((t, i) => h('button', { class: 'tile' + (done.has(t.id) ? ' done' : ''), 'aria-label': `Mẹo ${i + 1}: ${t.title}${done.has(t.id) ? ' (đã xong)' : ''}`, on: { click: () => show(tipScreen(i, onBack)) } },
         h('span', { class: 'num' }, String(i + 1)),
         done.has(t.id) ? h('span', { class: 'tbadge ok' }, icon('check')) : null,
         h('span', { class: 'tipemoji', 'aria-hidden': 'true' }, t.emoji),
         h('span', {}, t.title))),
+      // gộp vào Hiểu Rubik (anh Cường 25/12 chọn làm gọn menu): bài lên tầng và túi mẹo
+      h('button', { class: 'tile', 'aria-label': 'Đưa ngôi sao lên tầng (cạnh, góc)', on: { click: () => show(layerPracticeScreen(() => show(tipsListScreen(onBack)))) } },
+        h('span', { class: 'num', style: 'background:#2FA34A' }, '★'), icon('star', 'iso'), h('span', {}, 'Đưa ngôi sao lên tầng (cạnh, góc)')),
+      h('button', { class: 'tile', 'aria-label': 'Túi mẹo', on: { click: () => show(memoBagScreen(() => show(tipsListScreen(onBack)))) } },
+        h('span', { class: 'num', style: 'background:#2FA34A' }, '★'), h('span', { class: 'tipemoji', 'aria-hidden': 'true' }, '🎒'), h('span', {}, `Túi mẹo (${(load().memos ?? []).length})`)),
     ),
   );
   return { el };
