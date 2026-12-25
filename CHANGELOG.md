@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.25.0 (25/12/2026)
+- Nút "🙈 Luyện" đổi thành nút thu gọn / mở rộng hàng lượt (▲ Thu gọn / ▼ Mở rộng). Thu gọn thì ẩn các lượt, mũi tên trên khối và công thức; bấm 💡 Gợi ý mới hiện lượt kế.
+- Rubik ảo 7 tầng chơi nối một vòng: xong bài nào bấm "Tầng tiếp" thì bài sau giữ nguyên khối (màu, trạng thái) vừa xong. Chỉ "Xáo khối mới" mới ra khối khác. Vào thẳng một bài từ menu thì vẫn tạo khối đã xong sẵn các tầng trước. Có test chạy 40 khối nối 1→7, xen kẽ cầm lại khối.
+
 ## 2.24.0 (25/12/2026)
 - Hàng "Bước nhỏ: các lượt" hiện đủ các lượt khi màn còn chỗ (máy tính, iPad); chỉ ghi "+n" khi thật sự thiếu chỗ.
 - Nút "🙈 Luyện" ngay trên hàng lượt (Rubik ảo, Bài tập tuỳ biến): ẩn các lượt, ẩn mũi tên trên khối và ẩn công thức trên nhãn thần chú để bé tự nhớ; bấm 💡 Gợi ý mới hiện lượt kế. Bấm "👀 Hiện lượt" để xem lại. App nhớ lựa chọn trên máy.

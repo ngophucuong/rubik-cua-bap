@@ -41,8 +41,13 @@ const sameSet = (a: Color[], b: Color[]) => a.length === b.length && a.every((c)
 const HOME_SAY = 'Con chọn một nhà còn trống nhé. Chưa biết chọn nhà nào thì bấm Gợi ý.';
 const STAR_SAY = 'Giờ con tìm ngôi sao: chạm vào viên có đủ màu của nhà trên khối. Kéo khối để xem các mặt phía sau.';
 
-export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: () => void, onNext?: () => void, goalPic?: () => Node): Screen {
-  const start = makeStageStart(stage);
+/**
+ * init: khối bé vừa xong ở bài trước (anh Cường 25/12: "một vòng luyện tập từ bài 1, nếu không bấm xáo lại thì lên bài tiếp
+ * giữ nguyên trạng thái màu bài trước"). Không có init (vào thẳng từ menu) thì tạo khối đã xong sẵn các tầng trước.
+ * onNext nhận khối hiện tại để bài sau đi tiếp đúng khối đó.
+ */
+export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: () => void, onNext?: (cube: CubeState) => void, goalPic?: () => Node, init?: CubeState): Screen {
+  const start = init ?? makeStageStart(stage);
   let cube: CubeState = start;
   let history: CubeState[] = [];
   let made: Move[] = [];
@@ -278,7 +283,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
             ? h('div', { class: 'row' },
                 h('button', { class: 'tool grow', on: { click: () => onBack() } }, icon('undo'), h('span', { class: 'padlbl' }, 'Về Bài tập')),
                 h('button', { class: 'tool grow', on: { click: onAgain } }, h('span', { class: 'bulb', 'aria-hidden': 'true' }, '🔀'), h('span', { class: 'padlbl' }, 'Xáo khối mới')),
-                onNext ? h('button', { class: 'tool grow hot', on: { click: onNext } }, icon('play'), h('span', { class: 'padlbl' }, 'Tầng tiếp')) : null,
+                onNext ? h('button', { class: 'tool grow hot', on: { click: () => onNext(cube) } }, icon('play'), h('span', { class: 'padlbl' }, 'Tầng tiếp')) : null,
               )
             : picking && phase !== 'go'
             ? h('div', { class: 'row' },

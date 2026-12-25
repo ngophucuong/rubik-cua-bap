@@ -536,10 +536,16 @@ function virtualMenuScreen(): Screen {
   return { el };
 }
 
-/** Rubik ảo 7 tầng (anh Cường 24/12): khối ảo đã xong các tầng trước, bé tự xoay tầng của bài. */
-function openVirtual(st: StageId) {
+/** Rubik ảo 7 tầng (anh Cường 24/12): khối ảo đã xong các tầng trước, bé tự xoay tầng của bài.
+ *  Bấm "Tầng tiếp" thì bài sau giữ nguyên khối vừa xong (25/12), cho đủ một vòng 1→7; "Xáo khối mới" mới đổi khối. */
+function openVirtual(st: StageId, init?: CubeState) {
   const back = () => show(virtualMenuScreen());
-  show(virtualStageScreen(st, back, () => openVirtual(st), st < 7 ? () => openVirtual((st + 1) as StageId) : undefined, () => goalImage(st, 96)));
+  const next = (c: CubeState) => {
+    const cur = currentStage(c);
+    if (cur === 8) return celebrate('Con đã giải xong cả khối Rubik ảo!', 3, back);
+    openVirtual(cur as StageId, c);
+  };
+  show(virtualStageScreen(st, back, () => openVirtual(st), st < 7 ? next : undefined, () => goalImage(st, 96), init));
 }
 
 /** Bài tập tuỳ biến: bố mẹ đặt bài, xong thì quay lại màn đặt với lựa chọn cũ. */

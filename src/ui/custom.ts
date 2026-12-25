@@ -869,13 +869,13 @@ export function unitNow(moves: Move[], idx: number, cube: CubeState): UnitNow | 
   return { u, no: no + 1, count: units.length, rep, rest, restTags: tags.slice(idx, stop), title, after };
 }
 /** Hàng bước nhỏ: các lượt của lần đang làm, rồi hình "làm xong được". */
-/** Chế độ Luyện (anh Cường 25/12): ẩn hàng lượt và mũi tên để bé tự nhớ, bấm Gợi ý mới hiện. Lưu trên máy. */
+/** Thu gọn / mở rộng hàng lượt (anh Cường 25/12, trước là nút Luyện): thu gọn thì ẩn hàng lượt, mũi tên và công thức để bé tự nhớ, bấm Gợi ý mới hiện. Lưu trên máy. */
 export const isPractice = () => load().settings.practice === true;
 export function togglePractice() {
   const d = load();
   d.settings.practice = !isPractice();
   save(d);
-  say(d.settings.practice ? 'Chế độ luyện: con tự nhớ các lượt. Quên thì bấm Gợi ý nhé.' : 'Cô hiện lại các lượt cho con.', true);
+  say(d.settings.practice ? 'Cô thu gọn các lượt: con tự nhớ nhé. Quên thì bấm Gợi ý.' : 'Cô mở rộng, hiện lại các lượt cho con.', true);
 }
 
 /** Hiện các lượt vừa đủ bề ngang (anh Cường 25/12: "hiện đủ nếu khoảng trống cho phép"), chỉ ghi +n khi thiếu chỗ. */
@@ -904,13 +904,13 @@ export function unitRow(un: UnitNow | undefined, cube: CubeState, afterPic: (s: 
   if (!un) return h('div', { class: 'unitrow' });
   const practice = isPractice();
   const toggle = onPractice
-    ? h('button', { class: 'practbtn' + (practice ? ' on' : ''), 'aria-label': practice ? 'Đang luyện: bấm để hiện lại các lượt' : 'Luyện: ẩn các lượt để con tự nhớ', on: { click: () => { togglePractice(); onPractice(); } } }, practice ? '👀 Hiện lượt' : '🙈 Luyện')
+    ? h('button', { class: 'practbtn' + (practice ? ' on' : ''), 'aria-expanded': practice ? 'false' : 'true', 'aria-label': practice ? 'Mở rộng: hiện lại các lượt và mũi tên' : 'Thu gọn: ẩn các lượt để con tự nhớ', on: { click: () => { togglePractice(); onPractice(); } } }, practice ? '▼ Mở rộng' : '▲ Thu gọn')
     : null;
   if (practice) {
     return h('div', { class: 'unitrow practice', 'aria-label': un.title },
       h('div', { class: 'unitmoves' },
         h('div', { class: 'unithead' }, h('small', {}, `Bước nhỏ ${un.no}/${un.count}${un.u.spell && un.u.reps > 1 ? ` · lần ${un.rep}/${un.u.reps}` : ''} · còn ${un.rest.length} lượt`)),
-        h('div', { class: 'practmsg' }, '🙈 Con tự nhớ các lượt nhé. Quên thì bấm 💡 Gợi ý.')),
+        h('div', { class: 'practmsg' }, 'Đã thu gọn: con tự nhớ các lượt. Quên thì bấm 💡 Gợi ý.')),
       toggle,
       h('div', { class: 'unitafter', role: 'img', 'aria-label': 'Làm xong bước này được như hình' }, h('small', {}, 'Xong được'), afterPic(un.after)),
     );
