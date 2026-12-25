@@ -764,3 +764,8 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .practbtn.on { background: #3B2A7A; color: #fff; border-color: #3B2A7A; }
 .practmsg { font-weight: 800; font-size: 14px; color: #3B2A7A; padding: 8px 2px; }
 @media (max-width: 640px) { .practbtn { font-size: 12px; padding: 5px 8px; } .practmsg { font-size: 12.5px; } }
+/* chọn sao bằng nút, đổi nhà khi đang đưa (25/12) */
+.starpick { flex-wrap: wrap; }
+.starpick .hpbtn { flex: 1 1 70px; max-width: 96px; }
+.hpbtn.bad { border-color: #E06464; box-shadow: 0 0 0 3px #F8D0D0; }
+.play .stage3d .rehome { position: absolute; top: 62px; left: 8px; border-radius: 999px; padding: 6px 12px; background: #fff; border: 2px solid #CFE0FF; font-weight: 900; font-size: 13px; color: #2F6FEB; z-index: 3; }

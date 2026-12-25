@@ -18,10 +18,10 @@ import { load, save } from '../store';
 import { h, clear } from './dom';
 import { icon } from './icons';
 import { signList, signNow } from './signs';
-import { explainOnTap, holdBadge, pieceIcon, teacher, topBar } from './components';
+import { explainOnTap, holdBadge, pieceIcon, teacher, topBar, muteButton } from './components';
 import { isoCube } from './iso';
 import { moveIcon } from './pad';
-import type { Screen } from './router';
+import { show, type Screen } from './router';
 
 const ORDER: Color[] = ['W', 'Y', 'R', 'O', 'G', 'B'];
 const OPP: Record<Color, Color> = { W: 'Y', Y: 'W', R: 'O', O: 'R', G: 'B', B: 'G' };
@@ -188,7 +188,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
       h('span', { class: 'gpart' }, icon('star'), pieceIcon(colors, 40)), h('span', { class: 'eq' }, '➜'), h('span', { class: 'gpart' }, pieceIcon(colors, 40, 'home'))),
     () => `Đưa viên ${names(colors)} về ${homeText}. Các ô xám là chỗ cô không biết màu.`);
     root.append(
-      topBar('Bài tập tuỳ biến', onBack),
+      topBar('Bài tập tuỳ biến', onBack, ...restartBtn(() => show(customPlayScreen(setup, onBack, onNext)))),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')), ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(mid ? 3 : meoTask)) : []),
           path[0] && path[0].base === 'z' ? h('button', { 'data-move': 'z2', class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
@@ -290,7 +290,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
     const g = explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Mục tiêu: ${name}` }, goalPic ? goalPic() : h('b', {}, name)),
       () => `Mục tiêu: ${name.toLowerCase()}. Các ô xám là chỗ chưa cần nhìn.`);
     root.append(
-      topBar('Bài tập tuỳ biến', onBack),
+      topBar('Bài tập tuỳ biến', onBack, ...restartBtn(() => show(customLLPlayScreen(setup, onBack, goalPic, onNext)))),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')), ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(task, signNow(task, cube))),
           path[0] && path[0].base === 'z' ? h('button', { 'data-move': 'z2', class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
@@ -869,6 +869,11 @@ export function unitNow(moves: Move[], idx: number, cube: CubeState): UnitNow | 
   return { u, no: no + 1, count: units.length, rep, rest, restTags: tags.slice(idx, stop), title, after };
 }
 /** Hàng bước nhỏ: các lượt của lần đang làm, rồi hình "làm xong được". */
+/** Nút "Làm lại" trên thanh trên (anh Cường 25/12): về đúng khối lúc bắt đầu bài, khác Hoàn tác (lùi 1 lượt) và Xáo khối mới. */
+export function restartBtn(again: () => void): Node[] {
+  return [muteButton(), h('button', { class: 'pill restart', 'aria-label': 'Làm lại bài này từ đầu', on: { click: () => { say('Làm lại từ đầu bài này nhé.', true); again(); } } }, icon('replay'), h('span', {}, 'Làm lại'))];
+}
+
 /** Thu gọn / mở rộng hàng lượt (anh Cường 25/12, trước là nút Luyện): thu gọn thì ẩn hàng lượt, mũi tên và công thức để bé tự nhớ, bấm Gợi ý mới hiện. Lưu trên máy. */
 export const isPractice = () => load().settings.practice === true;
 export function togglePractice() {

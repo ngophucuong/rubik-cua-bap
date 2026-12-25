@@ -3,7 +3,7 @@
  * Màn chơi giống Bài tập tuỳ biến (đường đi có đánh dấu thần chú, ký hiệu, 💡 Mẹo, Gợi ý, Cô làm mẫu),
  * thêm nút KIỂM TRA giữa chừng và nhật ký từng lần chơi.
  */
-import { PIECES, applyMove, centerColor, type Color, type CubeState, type Move } from '../core/cube';
+import { PIECES, applyMove, centerColor, type Color, type CubeState, type Move, type Vec3 } from '../core/cube';
 import { easiestHome, stagePieces, targetPath } from '../core/virtualTarget';
 import { homeFacelets, pieceHome, planStage, whiteOf, type StageId } from '../core/solver';
 import { makeStageStart } from '../core/spellPractice';
@@ -20,12 +20,12 @@ import { icon } from './icons';
 import { pieceIcon, teacher, topBar } from './components';
 import { moveIcon } from './pad';
 import { cubeTurnIcon } from './spellPractice';
-import { OFF_SAY, detour, isPractice, stageExtras, unitNow, unitRow, type SpellTag } from './custom';
+import { OFF_SAY, detour, isPractice, restartBtn, stageExtras, unitNow, unitRow, type SpellTag } from './custom';
 import { isoCube } from './iso';
 import { holdBadge } from './components';
 import { meoFor, yWhy } from './meo';
 import { SIGNS, signCard, signList, signNow } from './signs';
-import type { Screen } from './router';
+import { show, type Screen } from './router';
 
 export const STAGE7_NAME: Record<number, string> = {
   1: 'Tạo chữ thập trắng', 2: 'Hoàn thành mặt trắng', 3: 'Hoàn thành tầng giữa', 4: 'Tạo chữ thập vàng',
@@ -248,14 +248,32 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
           on: { click: () => chooseHome(cs) },
         }, at ? pieceIcon(cs, 38) : pieceIcon(cs, 38, 'home'), h('small', {}, at ? '✓' : names(cs)));
       }));
+    // chọn sao bằng nút (anh Cường 25/12: "cần nút chọn nhà và chọn sao thủ công"): mỗi viên cùng loại chưa về nhà là một nút, ghi chỗ nằm
+    const posName = (p: Vec3) => {
+      const row = p[1] === 1 ? 'Hàng trên' : p[1] === 0 ? 'Hàng giữa' : 'Hàng dưới';
+      const side = [p[2] === 1 ? 'trước' : p[2] === -1 ? 'sau' : '', p[0] === -1 ? 'trái' : p[0] === 1 ? 'phải' : ''].filter(Boolean).join('-');
+      return `${row}, ${side}`;
+    };
+    const starCands = picking && phase === 'star' && target
+      ? PIECES.filter((pc) => pc.facelets.length === target!.length).map((pc) => ({ pc, cols: pc.facelets.map((i) => cube[i]) }))
+          .filter(({ cols }) => sameSet(cols, target!) || !pieceHome(cube, cols))
+          .sort((a, b) => b.pc.pos[1] - a.pc.pos[1] || b.pc.pos[2] - a.pc.pos[2] || a.pc.pos[0] - b.pc.pos[0])
+      : [];
+    const starRow = h('div', { class: 'homepick starpick', role: 'group', 'aria-label': 'Chọn ngôi sao' },
+      ...starCands.map(({ pc, cols }) => h('button', {
+        class: 'hpbtn' + (tap && tap.cols.length && sameSet(tap.cols, cols) ? (tap.ok ? ' sel' : ' bad') : '') + (starHint && sameSet(cols, target!) ? ' hint' : ''),
+        'aria-label': `Viên ở ${posName(pc.pos)}: ${names(cols)}`, disabled: busy ? true : undefined,
+        on: { click: () => onStarPick(pc.facelets[0]) },
+      }, pieceIcon(cols, 34), h('small', {}, posName(pc.pos)))));
     const pickTeacher = () => phase === 'home'
       ? teacher('🏠 Chọn nhà', `Còn ${left.length} nhà trống. Con chọn một nhà, rồi tìm ngôi sao hợp nhà đó.`, false)
       : tap ? teacher(tap.ok ? '⭐ Đúng ngôi sao rồi!' : 'Chưa phải ngôi sao', tap.msg, false)
-      : teacher('⭐ Tìm ngôi sao', `Chạm vào viên có màu ${names(target!)} trên khối. Kéo khối để xem phía sau.`, false);
+      : teacher('⭐ Tìm ngôi sao', `Tìm viên có màu ${names(target!)}: chạm vào nó trên khối, hoặc bấm nút có viên đó ở dưới. Kéo khối để xem phía sau.`, false);
     root.append(
-      topBar('Rubik ảo: ' + name, () => { record('quit'); onBack(); }),
+      topBar('Rubik ảo: ' + name, () => { record('quit'); onBack(); }, ...(history.length ? restartBtn(() => { record('quit'); show(virtualStageScreen(stage, onBack, onAgain, onNext, goalPic, start)); }) : [])),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard,
+          picking && phase === 'go' && target && !done ? h('button', { class: 'rehome', disabled: busy ? true : undefined, on: { click: () => { phase = 'home'; target = undefined; tap = undefined; hint = undefined; plan = { keys: [], moves: [], says: [] }; view.onPick = undefined; say(HOME_SAY, true); render(); } } }, '🏠 Chọn nhà khác') : null, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')),
           ...stageExtras(tags[0], () => meoFor(stage), meoOpen, () => { meoOpen = !meoOpen; check = undefined; render(); }, () => signList(stage, signNow(stage, cube))),
           path[0] && path[0].base === 'z' ? h('button', { 'data-move': 'z2', class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(FLIP) } }, '🔄 Lật cả khối') : null,
           // bong bóng ngay trên khối (điện thoại ẩn dòng chữ nhỏ của cô): vì sao chạm sai, vì sao quay cả khối
@@ -273,7 +291,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
             : yw ? teacher(`${un?.title ?? ''} · ${path[0].turns === 1 ? 'Cả khối ←' : 'Cả khối →'}`, yw.join(' '), false)
             : teacher(un?.title ?? '', `${says[0] ?? ''} Tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
-          picking && phase !== 'go' && !done ? homeRow : done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => isoCube(st, { size: 62, star: picking && target ? [...(PIECES.find((p) => p.facelets.length === target!.length && sameSet(p.facelets.map((i) => st[i]), target!))?.facelets ?? [])] : undefined }), render),
+          picking && phase === 'home' && !done ? homeRow : picking && phase === 'star' && !done ? starRow : done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => isoCube(st, { size: 62, star: picking && target ? [...(PIECES.find((p) => p.facelets.length === target!.length && sameSet(p.facelets.map((i) => st[i]), target!))?.facelets ?? [])] : undefined }), render),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),

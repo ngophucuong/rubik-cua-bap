@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.26.0 (25/12/2026)
+- Rubik ảo tầng 1–3: chọn sao bằng nút. Sau khi chọn nhà, dưới khối có hàng nút, mỗi nút là một viên cùng loại chưa về nhà, ghi chỗ nằm (ví dụ "Hàng trên, trước"). Bấm sai thì cô nói vì sao; vẫn chạm trực tiếp trên khối được.
+- Đang đưa viên về nhà có nút "🏠 Chọn nhà khác" để tự đổi.
+- Nút "↺ Làm lại" trên thanh trên (Rubik ảo, Bài tập tuỳ biến): về đúng khối lúc bắt đầu bài đang chơi (bài nối từ bài trước thì về lúc vừa sang bài). Khác Hoàn tác (lùi 1 lượt) và Xáo khối mới.
+
 ## 2.25.0 (25/12/2026)
 - Nút "🙈 Luyện" đổi thành nút thu gọn / mở rộng hàng lượt (▲ Thu gọn / ▼ Mở rộng). Thu gọn thì ẩn các lượt, mũi tên trên khối và công thức; bấm 💡 Gợi ý mới hiện lượt kế.
 - Rubik ảo 7 tầng chơi nối một vòng: xong bài nào bấm "Tầng tiếp" thì bài sau giữ nguyên khối (màu, trạng thái) vừa xong. Chỉ "Xáo khối mới" mới ra khối khác. Vào thẳng một bài từ menu thì vẫn tạo khối đã xong sẵn các tầng trước. Có test chạy 40 khối nối 1→7, xen kẽ cầm lại khối.
