@@ -1,5 +1,13 @@
 # Nhật ký thay đổi
 
+## 2.21.0 – 25/12/2026
+- Học hỏi cách dạy từng trường hợp (anh Cường đề nghị, nhấn mạnh đánh dấu cách cầm, cách xoay; hình tự vẽ từ khối ảo, không lấy hình hay chữ của nơi khác).
+- Tầng giữa đổi sang thần chú hai tay: sang phải = gạt trên sang trái · thần chú số 1 (tay phải) · quay cả khối sang trái · thần chú tay trái; sang trái là gương. Chỉ cần thần chú số 1 và bản tay trái. Đã kiểm trên máy: hai tầng dưới ra giống hệt công thức cũ.
+- Góc trắng: góc ngay trên nhà, nhìn ô trắng biết đọc thần chú số 1 mấy lần: nhìn sang phải 1 lần, nhìn lên 3 lần, nhìn ra trước 5 lần (đã kiểm trên máy). Cô nói đúng câu này khi dẫn, thẻ dấu hiệu tách thành 3 hình.
+- Màn chơi (Rubik ảo, Bài tập tuỳ biến) không còn hàng mấy chục lượt và "Còn 53 lượt": chỉ hiện bước nhỏ đang làm (thần chú nào, lần mấy/mấy, các lượt của lần này) và hình "Xong được" của bước nhỏ đó.
+- Đánh dấu cách cầm: hình khối nhỏ "Cầm" (màu trên, trước, phải) luôn ở góc khối 3D. Đánh dấu cách xoay: mũi tên lượt kế tiếp luôn vẽ trên đúng tầng của khối 3D.
+- Mới: "Cô hỏi – con chọn hình" (trong Dấu hiệu nhận biết, bước 2 và 3): cô hỏi → bé chạm hình giống khối → hình cách cầm → từng cụm lượt xoay, mỗi lượt một hình có tầng xoay tô tím và mũi tên, cuối cụm có hình "Được rồi" → nhìn lại.
+
 ## 2.20.0 – 24/12/2026
 - Bước 7 (xoay góc vàng) đổi sang cách dễ nhớ (anh Cường đề nghị, lưu ý vị trí cầm): lật cả khối cho vàng úp xuống đáy, mặt trước giữ nguyên đến hết. Nhìn góc dưới – trước – phải: vàng nhìn sang phải thì thần chú số 1 (R U R' U') hai lần, vàng nhìn ra trước thì bốn lần, không thấy vàng ở trước hay phải là góc xong. Giữa các góc chỉ xoay tầng đáy, không quay cả khối. Thay cho thần chú số 7 (R' D' R D). Đã kiểm trên máy: vàng phải luôn 2 lần, vàng trước luôn 4 lần.
 - Áp dụng ở Học, Rubik ảo bài 7, Bài tập tuỳ biến bài 7 (có nút 🔄 Lật cả khối), thẻ Mẹo, bảng hướng dẫn cho bố mẹ và thẻ Dấu hiệu nhận biết bước 7 (4 thẻ hình 3D: lật vàng xuống, vàng phải 2 lần, vàng trước 4 lần, góc xong thì chỉ xoay tầng đáy). KIỂM TRA ở bài 7 chỉ ra dấu hiệu đang thấy.

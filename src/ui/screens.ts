@@ -41,6 +41,7 @@ import { spellPracticeScreen } from './spellPractice';
 import { oneSpellScreen } from './oneSpell';
 import { STAGE7_NAME, virtualLogScreen, virtualStageScreen } from './virtualStage';
 import { signsScreen } from './signs';
+import { signFlowScreen } from './signFlow';
 import { customLLPlayScreen, customPlayScreen, customQuickScreen, customSetupScreen, type CustomSetup } from './custom';
 import { makeStageStart } from '../core/spellPractice';
 import { layerPracticeScreen } from './layerPractice';
@@ -534,7 +535,7 @@ function openGoal(id: StageId | 'all' | 'lost' | 'layer' | 'tips' | 'bag' | 'cus
     return learnStage(cur as StageId, back, true);
   }
   if (id === 'vlog') return show(virtualLogScreen(back));
-  if (id === 'signs') return show(signsScreen(back, topBar, teacher));
+  if (id === 'signs') return show(signsScreen(back, topBar, teacher, (st) => show(signFlowScreen(st, () => openGoal('signs')))));
   if (typeof id === 'number' && !realOnly) return openVirtual(id);
   if (cur === 8) {
     say('Rubik đã xếp xong rồi. Mình xáo trộn trước nhé!');
@@ -1017,8 +1018,8 @@ export function parentScreen(tab: 'cube' | 'progress' | 'settings' | 'guide' = '
     // Theo tài liệu "Hướng dẫn giải Rubik 3x3 cho bé" (anh Cường, 21/12/2026)
     const rows: [string, string, string][] = [
       ['1', 'Bông hoa cúc → chữ thập trắng', 'Tự xoay, không cần thần chú'],
-      ['2', 'Bốn góc trắng', "Thần chú số 1: Lên – Trái – Xuống – Phải (R U R' U'), làm nhiều lần"],
-      ['3', 'Hàng giữa', "Sang trái: U' L' U L U F U' F' · Sang phải: U R U' R' U' F' U F"],
+      ['2', 'Bốn góc trắng: góc ngay trên nhà, nhìn ô trắng', "Thần chú số 1 (R U R' U'): ô trắng nhìn sang phải 1 lần, nhìn lên 3 lần, nhìn ra trước 5 lần"],
+      ['3', 'Hàng giữa: chữ T ra trước, màu đỉnh giống tâm bên nào thì làm bên đó', "Sang phải: U · R U R' U' · y · L' U' L U — Sang trái: U' · L' U' L U · y' · R U R' U' (chỉ thần chú số 1 và bản tay trái)"],
       ['4', 'Chữ thập vàng', "Thần chú số 4: F R U R' U' F'"],
       ['5', 'Ghép màu cánh vàng', "Thần chú số 5: R U R' U R U2 R' U"],
       ['6', 'Góc vàng về đúng nhà', "Thần chú số 6: U R U' L' U R' U' L"],

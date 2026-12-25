@@ -17,7 +17,8 @@ import { say } from '../voice';
 import { h, clear } from './dom';
 import { icon } from './icons';
 import { signList, signNow } from './signs';
-import { explainOnTap, pieceIcon, teacher, topBar } from './components';
+import { explainOnTap, holdBadge, pieceIcon, teacher, topBar } from './components';
+import { isoCube } from './iso';
 import { moveIcon } from './pad';
 import type { Screen } from './router';
 
@@ -176,24 +177,25 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
     const path = done ? [] : pathNow();
     const idx = plan.moves.length - path.length;
     const tags: SpellTag[] = path.length ? spellTags(plan.moves).slice(idx) : [];
+    const un = done ? undefined : unitNow(plan.moves, idx, cube);
     const spKey = tags[0] && tags[0].i === 0 ? `${tags[0].name}@${idx}@${plan.keys[0]}` : '';
     if (spKey && spKey !== lastSpell) { lastSpell = spKey; say(SPELL_SAY[tags[0]!.name]); }
     view.setState(cube);
     view.setMarks({ star: [...findPiece(cube, colors)!.faceletOf.values()], home: [...homeFacelets(cube, colors).values()], focus: [...CENTERS, ...[...keep, ...midKnown].filter((cs) => mid || atHome(cube, cs)).flatMap((cs) => [...findPiece(cube, cs)!.faceletOf.values()])] });
-    view.showArrow(busy ? undefined : hint);
+    view.showArrow(busy ? undefined : hint ?? path[0]);
     const goal = explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Đưa viên ${names(colors)} về ${homeText}` },
       h('span', { class: 'gpart' }, icon('star'), pieceIcon(colors, 40)), h('span', { class: 'eq' }, '➜'), h('span', { class: 'gpart' }, pieceIcon(colors, 40, 'home'))),
     () => `Đưa viên ${names(colors)} về ${homeText}. Các ô xám là chỗ cô không biết màu.`);
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(mid ? 3 : meoTask)) : []),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goal, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')), ...(meoTask || mid ? stageExtras(tags[0], () => meoFor(mid ? 3 : meoTask, cube, colors), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(mid ? 3 : meoTask)) : []),
           path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Về nhà rồi!', `Viên ${names(colors)} đã nằm đúng ${homeText}. (${history.length} lượt)`, false)
-            : teacher(`Còn ${path.length} lượt`, `Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.${keepText}`, false),
-          pathRow(done ? [] : path, tags, 7),
+            : teacher(un?.title ?? '', `Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.${keepText}`, false),
+          done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => { const kk = [colors, ...keep, ...midKnown]; return isoCube(st, { size: 62, keep: (i2) => kk.some((cs) => { const f = findPiece(st, cs); return !!f && [...f.faceletOf.values()].includes(i2); }) }); }),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
@@ -280,22 +282,23 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
     const { moves: path, says } = done ? { moves: [], says: [] } : pathNow();
     const idx = plan.moves.length - path.length;
     const tags: SpellTag[] = path.length ? spellTags(plan.moves).slice(idx) : [];
+    const un = done ? undefined : unitNow(plan.moves, idx, cube);
     view.setState(cube);
     view.setMarks({ focus: known.map((c, i) => (c === KNOWN ? i : -1)).filter((i) => i >= 0) });
-    view.showArrow(busy ? undefined : hint);
+    view.showArrow(busy ? undefined : hint ?? path[0]);
     const g = explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Mục tiêu: ${name}` }, goalPic ? goalPic() : h('b', {}, name)),
       () => `Mục tiêu: ${name.toLowerCase()}. Các ô xám là chỗ chưa cần nhìn.`);
     root.append(
       topBar('Bài tập tuỳ biến', onBack),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(task, signNow(task, cube))),
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, g, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')), ...stageExtras(tags[0], () => meoFor(task, start, undefined, setup.ll), meoOpen, () => { meoOpen = !meoOpen; render(); }, () => signList(task, signNow(task, cube))),
           path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(path[0]) } }, '🔄 Lật cả khối') : null),
         h('div', { class: 'col' },
           done
             ? teacher('🎉 Xong bài!', `${name}: xong rồi. (${history.length} lượt)`, false)
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
-            : teacher(`Còn ${path.length} lượt`, `${says[0] ?? ''} Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
-          pathRow(path, tags, 8),
+            : teacher(un?.title ?? '', `${says[0] ?? ''} Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
+          done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (s) => { let k = known; for (const m of un!.u.spell ? plan.moves.slice(idx, un!.u.end) : un!.rest) k = applyMove(k, m); return isoCube(s, { size: 62, keep: (i) => k[i] === KNOWN }); }),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
@@ -805,4 +808,66 @@ function whereWhy(base: CubeState, placed: CubeState, cs: Color[], facelet: numb
       : ['✗', `Viên này ở trên mặt ${COLOR_NAME[cs[0]]} nhưng nhầm góc: ô hông ${COLOR_NAME[side]} đang nằm trên tâm ${COLOR_NAME[under]}, khác màu.`];
   }
   return ['⭐', `Viên này đang ở mặt ${FACE_NAME[FACELETS[facelet].face]}, chưa lên mặt ${COLOR_NAME[cs[0]]}.`];
+}
+
+// ---------------------------------------------------------------------------
+// Bước nhỏ (anh Cường 25/12: "từng step sẽ được gì, theo bộ thần chú nào; vẽ mấy chục lượt thì Bắp dễ lạc và nản").
+// Bé chỉ thấy bước nhỏ đang làm: thần chú nào, lần mấy, các lượt của lần này, và hình "làm xong được".
+// ---------------------------------------------------------------------------
+export interface Unit { start: number; end: number; name: string; reps: number; repLen: number; spell: boolean }
+const prepName = (ms: Move[]): string =>
+  ms.every((m) => m.base === 'y' || m.base === 'x' || m.base === 'z') ? (ms.some((m) => m.base === 'z') ? 'Lật cả khối' : 'Cầm lại: quay cả khối')
+  : ms.every((m) => m.base === 'U') ? 'Gạt hàng trên'
+  : ms.every((m) => m.base === 'D') ? 'Xoay tầng đáy'
+  : ms.every((m) => m.base === 'F') ? (ms.length === 2 && ms[0].turns === ms[1].turns ? 'Mặt trước 2 lần: cánh về nhà' : 'Xoay mặt trước')
+  : 'Đưa viên về vị trí chuẩn';
+/** Chia đường đi thành bước nhỏ: các lần lặp liền nhau của cùng một thần chú là một bước; lượt lẻ giữa các thần chú là một bước chuẩn bị. */
+export function unitsOf(moves: Move[], tags: SpellTag[]): Unit[] {
+  const out: Unit[] = [];
+  let i = 0;
+  while (i < moves.length) {
+    const t = tags[i];
+    if (t && t.i === 0) {
+      let reps = 0, j = i;
+      while (j < moves.length && tags[j] && tags[j]!.name === t.name && tags[j]!.i === 0 && tags[j]!.n === t.n) { reps++; j += t.n; }
+      out.push({ start: i, end: j, name: t.name, reps, repLen: t.n, spell: true });
+      i = j;
+    } else {
+      let j = i;
+      const cat = (m: Move) => ('xyz'.includes(m.base) ? 'c' : m.base === 'U' || m.base === 'D' || m.base === 'F' ? m.base : 'o');
+      while (j < moves.length && !(tags[j] && tags[j]!.i === 0) && j - i < 6 && cat(moves[j]) === cat(moves[i])) j++;
+      if (j === i) j = i + 1;
+      out.push({ start: i, end: j, name: prepName(moves.slice(i, j)), reps: 1, repLen: j - i, spell: false });
+      i = j;
+    }
+  }
+  return out;
+}
+export interface UnitNow { u: Unit; no: number; count: number; rep: number; rest: Move[]; restTags: SpellTag[]; title: string; after: CubeState }
+/** Bước nhỏ đang làm tại vị trí idx của đường đi đầy đủ. */
+export function unitNow(moves: Move[], idx: number, cube: CubeState): UnitNow | undefined {
+  if (idx >= moves.length) return undefined;
+  const tags = spellTags(moves);
+  const units = unitsOf(moves, tags);
+  const no = units.findIndex((u) => idx >= u.start && idx < u.end);
+  if (no < 0) return undefined;
+  const u = units[no];
+  const rep = u.spell ? Math.floor((idx - u.start) / u.repLen) + 1 : 1;
+  // các lượt còn lại của lần này (thần chú) hoặc của bước chuẩn bị
+  const stop = u.spell ? u.start + rep * u.repLen : u.end;
+  const rest = moves.slice(idx, stop);
+  let after = cube;
+  for (const m of moves.slice(idx, u.end)) after = applyMove(after, m);
+  const title = u.spell ? `✨ ${u.name}${u.reps > 1 ? ` · lần ${rep}/${u.reps}` : ''}` : `👉 ${u.name}`;
+  return { u, no: no + 1, count: units.length, rep, rest, restTags: tags.slice(idx, stop), title, after };
+}
+/** Hàng bước nhỏ: các lượt của lần đang làm, rồi hình "làm xong được". */
+export function unitRow(un: UnitNow | undefined, cube: CubeState, afterPic: (s: CubeState) => Node) {
+  if (!un) return h('div', { class: 'unitrow' });
+  return h('div', { class: 'unitrow', 'aria-label': un.title },
+    h('div', { class: 'unitmoves' },
+      h('div', { class: 'unithead' }, h('small', {}, `Bước nhỏ ${un.no}/${un.count}: ${un.u.spell ? (un.u.reps > 1 ? `lần ${un.rep}/${un.u.reps}, ` : '') + 'các lượt của lần này' : 'các lượt'}`)),
+      pathRow(un.rest, un.restTags, 6)),
+    h('div', { class: 'unitafter', role: 'img', 'aria-label': 'Làm xong bước này được như hình' }, h('small', {}, 'Xong được'), afterPic(un.after)),
+  );
 }

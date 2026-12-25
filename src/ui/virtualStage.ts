@@ -20,7 +20,9 @@ import { icon } from './icons';
 import { pieceIcon, teacher, topBar } from './components';
 import { moveIcon } from './pad';
 import { cubeTurnIcon } from './spellPractice';
-import { OFF_SAY, detour, pathRow, stageExtras, type SpellTag } from './custom';
+import { OFF_SAY, detour, stageExtras, unitNow, unitRow, type SpellTag } from './custom';
+import { isoCube } from './iso';
+import { holdBadge } from './components';
 import { meoFor, yWhy } from './meo';
 import { SIGNS, signCard, signList, signNow } from './signs';
 import type { Screen } from './router';
@@ -221,7 +223,8 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
     const hf = (cs: Color[]) => [...homeFacelets(cube, cs).values()];
     const starF = (cs: Color[]) => PIECES.find((p) => p.facelets.length === cs.length && sameSet(p.facelets.map((i) => cube[i]), cs))!.facelets;
     view.setMarks(picking && target && !done ? { home: hf(target), star: phase === 'go' || starHint ? starF(target) : tap && tap.cols.length && !tap.ok ? undefined : tap?.ok ? starF(target) : undefined } : picking && phase === 'home' && suggest && !done ? { home: hf(suggest) } : {});
-    view.showArrow(busy ? undefined : hint);
+    view.showArrow(busy ? undefined : hint ?? path[0]);
+    const un = done || !path.length ? undefined : unitNow(plan.moves, idx, cube);
     // lượt tiếp theo là quay cả khối: cô nói vì sao (anh Cường 24/12)
     const yw = done || busy ? undefined : yWhy(path[0], stage);
     const yKey = yw ? `${idx}@${plan.keys[0]}` : '';
@@ -247,7 +250,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
     root.append(
       topBar('Rubik ảo: ' + name, () => { record('quit'); onBack(); }),
       h('div', { class: 'split' },
-        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard,
+        h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')),
           ...stageExtras(tags[0], () => meoFor(stage), meoOpen, () => { meoOpen = !meoOpen; check = undefined; render(); }, () => signList(stage, signNow(stage, cube))),
           path[0] && path[0].base === 'z' ? h('button', { class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(FLIP) } }, '🔄 Lật cả khối') : null,
           // bong bóng ngay trên khối (điện thoại ẩn dòng chữ nhỏ của cô): vì sao chạm sai, vì sao quay cả khối
@@ -263,9 +266,9 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
             ? teacher('🎉 Xong tầng!', `${name}: xong rồi. (${history.length} lượt)`, false)
             : picking && phase !== 'go' ? pickTeacher()
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
-            : yw ? teacher(`Còn ${path.length} lượt · ${path[0].turns === 1 ? 'Cả khối ←' : 'Cả khối →'}`, yw.join(' '), false)
-            : teacher(`Còn ${path.length} lượt`, `${says[0] ?? ''} Tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
-          picking && phase !== 'go' && !done ? homeRow : pathRow(path, tags, 8),
+            : yw ? teacher(`${un?.title ?? ''} · ${path[0].turns === 1 ? 'Cả khối ←' : 'Cả khối →'}`, yw.join(' '), false)
+            : teacher(un?.title ?? '', `${says[0] ?? ''} Tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
+          picking && phase !== 'go' && !done ? homeRow : done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => isoCube(st, { size: 62, star: picking && target ? [...(PIECES.find((p) => p.facelets.length === target!.length && sameSet(p.facelets.map((i) => st[i]), target!))?.facelets ?? [])] : undefined })),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),

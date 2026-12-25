@@ -710,3 +710,37 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .card.sign .signpic.two { gap: 2px; }
 .card.sign.wide { flex-direction: column; align-items: stretch; }
 .card.sign.wide .signpic { justify-content: center; }
+/* Bước nhỏ: chỉ hiện lần thần chú đang làm và hình "xong được" */
+.unitrow { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 6px 8px; }
+.unitmoves { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.unithead { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+.unithead b { font-size: 15px; color: #3B2A7A; }
+.unithead small { font-size: 11px; color: #55607A; font-weight: 800; white-space: nowrap; }
+.unitmoves .cpath { justify-content: flex-start; }
+.unitafter { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.unitafter small { font-size: 10px; font-weight: 800; color: #2E7D32; }
+.unitafter svg { width: 62px; height: 62px; }
+.stage3d .holdmini { position: absolute; right: 10px; top: 54px; z-index: 2; transform: scale(.85); transform-origin: right top; }
+@media (max-width: 640px) { .unitafter svg { width: 52px; height: 52px; } .unithead b { font-size: 14px; } }
+/* Cô hỏi – con chọn hình */
+.flowbody { gap: 10px; }
+.flowcases { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.card.flowcase { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid #D5DCEA; cursor: pointer; }
+.card.flowcase b { font-size: 15px; text-align: center; }
+.card.flowhold { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.flowholdtxt { display: flex; flex-direction: column; gap: 6px; font-weight: 700; max-width: 360px; }
+.flowholdtxt small { color: #55607A; }
+.card.flowturn { display: flex; flex-direction: column; gap: 8px; }
+.flowframes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.flowframe { position: relative; display: flex; flex-direction: column; align-items: center; background: #F6F8FD; border: 2px solid #E3E8F2; border-radius: 12px; padding: 4px; }
+.flowframe b { font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: #3B2A7A; }
+.flowframe small { font-size: 11px; font-weight: 800; }
+.flowframe .fn { position: absolute; left: 4px; top: 2px; font-size: 11px; font-weight: 900; color: #fff; background: #6D3FD1; border-radius: 999px; padding: 0 6px; }
+.flowgain { display: flex; align-items: center; gap: 8px; justify-content: center; flex-wrap: wrap; background: #EFFAF1; border-radius: 12px; padding: 6px; }
+.flowgain small { display: block; text-align: center; font-weight: 900; color: #2E7D32; }
+.flowgain .gaintxt { font-weight: 800; max-width: 220px; }
+.flowdots { display: flex; gap: 6px; justify-content: center; }
+.flowdots .fd { width: 12px; height: 12px; border-radius: 50%; background: #D5DCEA; }
+.flowdots .fd.ok { background: #8FD3A8; }
+.flowdots .fd.on { background: var(--orange); transform: scale(1.3); }
+.signflowbtn { margin: 4px 0; }

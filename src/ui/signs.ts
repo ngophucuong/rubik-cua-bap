@@ -24,8 +24,12 @@ const F1: Sign[] = [
     see: 'Viên có trắng nhưng trắng nhìn ra phía trước, không nhìn lên.', hold: 'Trắng ở dưới đáy.', act: 'Xoay 1 nấc mặt có màu trắng nhìn ra cho viên xuống tầng giữa, rồi đưa lên thành cánh hoa.', code: 'F …' },
 ];
 const F2: Sign[] = [
-  { id: 'above', title: 'Góc nằm ngay trên nhà', f2l: { top: '....Y...g', front: '..w.R...h', left: '....B....', right: 'r...G.h..' },
-    see: 'Góc có màu trắng ở tầng trên, nằm ngay trên nhà của nó.', hold: 'Trắng ở dưới đáy, nhà ở góc trước bên phải.', act: 'Lặp thần chú số 1 đến khi góc vào nhà, trắng úp xuống đáy (1, 3 hoặc 5 lần).', code: "R U R' U'" },
+  { id: 'above-r', title: 'Ô trắng nhìn sang phải: 1 lần', f2l: { top: '....Y...g', front: '..r.R...h', left: '....B....', right: 'w...G.h..' },
+    see: 'Góc ngay trên nhà, ô trắng nhìn sang bên phải.', hold: 'Trắng ở dưới đáy, nhà ở góc trước bên phải.', act: 'Thần chú số 1 một lần: góc chui xuống nhà.', code: "R U R' U'" },
+  { id: 'above-u', title: 'Ô trắng nhìn lên trên: 3 lần', f2l: { top: '....Y...w', front: '..g.R...h', left: '....B....', right: 'r...G.h..' },
+    see: 'Góc ngay trên nhà, ô trắng nhìn lên trên.', hold: 'Trắng ở dưới đáy, nhà ở góc trước bên phải.', act: 'Thần chú số 1 ba lần.', code: "R U R' U' ×3" },
+  { id: 'above-f', title: 'Ô trắng nhìn ra trước: 5 lần', f2l: { top: '....Y...r', front: '..w.R...h', left: '....B....', right: 'g...G.h..' },
+    see: 'Góc ngay trên nhà, ô trắng nhìn ra phía trước, về phía con.', hold: 'Trắng ở dưới đáy, nhà ở góc trước bên phải.', act: 'Thần chú số 1 năm lần.', code: "R U R' U' ×5" },
   { id: 'not-above', title: 'Góc chưa ở trên nhà', f2l: { top: '....Y.g..', front: 'w...R...h', left: '..r.B....', right: '....G.h..' },
     see: 'Góc có trắng ở tầng trên nhưng chưa nằm trên nhà.', hold: 'Quay cả khối cho nhà ra trước bên phải.', act: 'Gạt hàng trên cho góc nằm ngay trên nhà, rồi lặp thần chú số 1.', code: "U … R U R' U'" },
   { id: 'stuck', title: 'Góc kẹt ở tầng dưới', f2l: { top: '....Y....', front: '....R...w', left: '....B....', right: '....G.g..' },
@@ -33,11 +37,11 @@ const F2: Sign[] = [
 ];
 const F3: Sign[] = [
   { id: 't-right', title: 'Chữ T, đỉnh trùng tâm bên phải', f2l: { top: '....Y..g.', front: '.r..Rh...', left: '....B....', right: '...hG....' },
-    see: 'Viên không có vàng đứng trên tâm cùng màu thành chữ T. Màu trên đỉnh trùng tâm bên phải.', hold: 'Chữ T ở mặt trước.', act: 'Thần chú sang phải.', code: "U R U' R' U' F' U F" },
+    see: 'Viên không có vàng đứng trên tâm cùng màu thành chữ T. Màu trên đỉnh trùng tâm bên phải.', hold: 'Chữ T ở mặt trước.', act: 'Thần chú sang phải: gạt trên sang trái, thần chú số 1 tay phải, quay cả khối sang trái, thần chú tay trái.', code: "U · R U R' U' · y · L' U' L U" },
   { id: 't-left', view: 'left', title: 'Chữ T, đỉnh trùng tâm bên trái', f2l: { top: '....Y..b.', front: '.r.hR....', left: '....Bh...', right: '....G....' },
-    see: 'Chữ T ở mặt trước. Màu trên đỉnh trùng tâm bên trái.', hold: 'Chữ T ở mặt trước.', act: 'Thần chú sang trái.', code: "U' L' U L U F U' F'" },
+    see: 'Chữ T ở mặt trước. Màu trên đỉnh trùng tâm bên trái.', hold: 'Chữ T ở mặt trước.', act: 'Thần chú sang trái: gạt trên sang phải, thần chú tay trái, quay cả khối sang phải, thần chú số 1 tay phải.', code: "U' · L' U' L U · y' · R U R' U'" },
   { id: 'mid-stuck', title: 'Viên kẹt ở tầng giữa', f2l: { top: '....Y....', front: '....Rg...', left: '....B....', right: '...rG....' },
-    see: 'Viên tầng giữa nằm sai chỗ hoặc bị lật, không còn viên nào ở trên để làm chữ T.', hold: 'Quay cả khối cho viên đó ra trước bên phải.', act: 'Làm thần chú sang phải 1 lần cho viên lên tầng trên, rồi tìm chữ T.', code: "U R U' R' U' F' U F" },
+    see: 'Viên tầng giữa nằm sai chỗ hoặc bị lật, không còn viên nào ở trên để làm chữ T.', hold: 'Quay cả khối cho viên đó ra trước bên phải.', act: 'Làm thần chú sang phải 1 lần cho viên lên tầng trên, rồi tìm chữ T.', code: "U · R U R' U' · y · L' U' L U" },
 ];
 const F4: Sign[] = [
   { id: 'dot', title: 'Chỉ có chấm vàng', ll: { top: '....Y....', b: '...O', l: '...B', r: '...G', f: '...R' },
@@ -173,13 +177,13 @@ const STAGE_TITLE: Record<number, string> = {
   1: '1. Chữ thập trắng', 2: '2. Góc trắng', 3: '3. Tầng giữa', 4: '4. Chữ thập vàng', 5: '5. Khớp màu cánh vàng', 6: '6. Góc vàng về chỗ', 7: '7. Xoay góc vàng',
 };
 /** Màn xem tất cả dấu hiệu của 7 bước. */
-export function signsScreen(onBack: () => void, topBar: (t: string, b: () => void) => HTMLElement, teacher: (a: string, b: string, s: boolean) => HTMLElement) {
+export function signsScreen(onBack: () => void, topBar: (t: string, b: () => void) => HTMLElement, teacher: (a: string, b: string, s: boolean) => HTMLElement, openFlow?: (st: number) => void) {
   return {
     el: h('div', { class: 'screen signscreen' },
       topBar('Dấu hiệu nhận biết', onBack),
       h('div', { class: 'col scroll' },
         teacher('Nhìn hình, biết làm gì', 'Mỗi bước: con thấy hình gì, cầm thế nào, rồi đọc thần chú nào. Chạm vào thẻ để cô đọc. ⭐ là viên cần đưa, 🏠 là nhà, ô xám là chỗ không cần để ý. Hình khối nhìn chéo từ trên xuống, mặt trước quay về phía con.', false),
-        ...[1, 2, 3, 4, 5, 6, 7].flatMap((st) => [h('div', { class: 'signstage' }, STAGE_TITLE[st] + (st <= 3 ? ' (trắng ở dưới)' : st === 7 ? ' (lật cho vàng úp xuống đáy)' : ' (vàng ở trên)')), h('div', { class: 'signgrid' }, ...SIGNS[st].map((sg) => signCard(sg)))]),
+        ...[1, 2, 3, 4, 5, 6, 7].flatMap((st) => [h('div', { class: 'signstage' }, STAGE_TITLE[st] + (st <= 3 ? ' (trắng ở dưới)' : st === 7 ? ' (lật cho vàng úp xuống đáy)' : ' (vàng ở trên)')), openFlow && (st === 2 || st === 3) ? h('button', { class: 'big green signflowbtn', on: { click: () => openFlow(st) } }, '▶ Cô hỏi – con chọn hình giống khối') : null, h('div', { class: 'signgrid' }, ...SIGNS[st].map((sg) => signCard(sg)))]),
       ),
     ),
   };

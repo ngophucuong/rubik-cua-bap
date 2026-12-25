@@ -682,8 +682,11 @@ const U_TURNS: Macro[] = ['U', "U'", 'U2'].map((a) => ({ name: a, moves: parseAl
 export const ALGS = {
   /** Thần chú số 1: Lên – Trái – Xuống – Phải */
   sexy: "R U R' U'",
-  middleRight: "U R U' R' U' F' U F",
-  middleLeft: "U' L' U L U F U' F'",
+  /** Thần chú sang phải (anh Cường 25/12, cách hai tay): gạt trên, thần chú số 1 tay phải, quay cả khối sang trái, thần chú tay trái.
+   *  Hai tầng dưới ra giống hệt công thức cũ U R U' R' U' F' U F (đã kiểm trên máy). */
+  middleRight: "U R U R' U' y L' U' L U",
+  /** Thần chú sang trái: gương của sang phải. Cũ: U' L' U L U F U' F' */
+  middleLeft: "U' L' U' L U y' R U R' U'",
   yellowCross: "F R U R' U' F'",
   /** Thần chú số 5: ghép màu cánh vàng */
   edges5: "R U R' U R U2 R' U",
@@ -758,6 +761,7 @@ function splitAlg(n: number): number[] {
   if (n === 7) return [4, 3];
   if (n === 8) return [4, 4];
   if (n === 9) return [4, 5];
+  if (n === 10) return [1, 4, 1, 4]; // thần chú sang phải/trái hai tay: gạt trên · tay một · quay khối · tay kia
   if (n === 11) return [4, 4, 3];
   return [];
 }
@@ -1062,6 +1066,12 @@ function yToFrontRight(pos: readonly number[]): number {
   })!;
 }
 
+/** Góc trắng ngay trên nhà: nhìn ô trắng để biết đọc thần chú số 1 mấy lần (anh Cường 25/12, đã kiểm trên máy). */
+export const CORNER_SAY: Record<number, string> = {
+  1: 'Ô trắng của góc nhìn sang bên phải: đọc Thần chú số 1 một lần, góc chui xuống nhà.',
+  3: 'Ô trắng của góc nhìn lên trên: đọc Thần chú số 1 ba lần, góc chui xuống nhà.',
+  5: 'Ô trắng của góc nhìn ra phía trước: đọc Thần chú số 1 năm lần, góc chui xuống nhà.',
+};
 function planStage2(s0: CubeState): StagePlan {
   const steps: PlanStep[] = [];
   let s = ensureYellowUp(s0, steps, 2);
@@ -1080,7 +1090,7 @@ function planStage2(s0: CubeState): StagePlan {
       const all: Move[] = []; let t = s; let n = 0;
       while (!pieceHome(t, top) && n < 6) { t = applyAlg(t, SEXY); all.push(...SEXY); n++; }
       assertGoal(pieceHome(t, top), 'góc trắng (thần chú số 1)');
-      steps.push({ stage: 2, kind: 'piece', target: top, moves: all, groups: chunk(all, Array(n).fill(4)), say: `Đọc Thần chú số 1: Lên – Trái – Xuống – Phải, ${n} lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.` });
+      steps.push({ stage: 2, kind: 'piece', target: top, moves: all, groups: chunk(all, Array(n).fill(4)), say: CORNER_SAY[n] ?? `Đọc Thần chú số 1: Lên – Trái – Xuống – Phải, ${n} lần, đến khi góc chui xuống và màu trắng nằm dưới đáy.` });
       s = t;
     } else {
       // góc trắng ở dưới đáy nhưng sai chỗ hoặc quay sai: cầm cho góc ở dưới, bên phải, phía trước
