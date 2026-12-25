@@ -757,3 +757,10 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .grid-tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-aspect-ratio: 5/4) { .grid-tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 700px) { .grid-tiles.four .tile { min-height: 38vh; justify-content: center; font-size: clamp(18px, 2.6vmin, 24px); } .grid-tiles.four .tipemoji.xl { font-size: min(16vh, 130px); } .grid-tiles.four .tile > svg, .grid-tiles.four .tile > span > svg { width: min(22vh, 180px); height: auto; } }
+/* Hàng lượt vừa bề ngang + chế độ Luyện (25/12) */
+.unitmoves .cpath.fit { flex-wrap: nowrap; overflow: hidden; }
+.unitmoves .cpath.fit .cstep { flex-shrink: 0; }
+.practbtn { flex-shrink: 0; align-self: center; border-radius: 999px; padding: 6px 10px; font-weight: 900; font-size: 13px; background: #F1ECFF; color: #3B2A7A; border: 2px solid #D9CCFF; white-space: nowrap; }
+.practbtn.on { background: #3B2A7A; color: #fff; border-color: #3B2A7A; }
+.practmsg { font-weight: 800; font-size: 14px; color: #3B2A7A; padding: 8px 2px; }
+@media (max-width: 640px) { .practbtn { font-size: 12px; padding: 5px 8px; } .practmsg { font-size: 12.5px; } }

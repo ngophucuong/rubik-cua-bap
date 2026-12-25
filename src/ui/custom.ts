@@ -14,6 +14,7 @@ import { PAD_MOVES } from '../core/layers';
 import { COLOR_NAME } from '../core/validate';
 import { CubeView, COLOR_CSS } from '../three/CubeView';
 import { say } from '../voice';
+import { load, save } from '../store';
 import { h, clear } from './dom';
 import { icon } from './icons';
 import { signList, signNow } from './signs';
@@ -182,7 +183,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
     if (spKey && spKey !== lastSpell) { lastSpell = spKey; say(SPELL_SAY[tags[0]!.name]); }
     view.setState(cube);
     view.setMarks({ star: [...findPiece(cube, colors)!.faceletOf.values()], home: [...homeFacelets(cube, colors).values()], focus: [...CENTERS, ...[...keep, ...midKnown].filter((cs) => mid || atHome(cube, cs)).flatMap((cs) => [...findPiece(cube, cs)!.faceletOf.values()])] });
-    view.showArrow(busy ? undefined : hint ?? path[0]);
+    view.showArrow(busy ? undefined : hint ?? (isPractice() ? undefined : path[0]));
     const goal = explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Đưa viên ${names(colors)} về ${homeText}` },
       h('span', { class: 'gpart' }, icon('star'), pieceIcon(colors, 40)), h('span', { class: 'eq' }, '➜'), h('span', { class: 'gpart' }, pieceIcon(colors, 40, 'home'))),
     () => `Đưa viên ${names(colors)} về ${homeText}. Các ô xám là chỗ cô không biết màu.`);
@@ -195,7 +196,7 @@ export function customPlayScreen(setup: CustomSetup, onBack: () => void, onNext?
           done
             ? teacher('🎉 Về nhà rồi!', `Viên ${names(colors)} đã nằm đúng ${homeText}. (${history.length} lượt)`, false)
             : teacher(un?.title ?? '', `Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.${keepText}`, false),
-          done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => { const kk = [colors, ...keep, ...midKnown]; return isoCube(st, { size: 62, keep: (i2) => kk.some((cs) => { const f = findPiece(st, cs); return !!f && [...f.faceletOf.values()].includes(i2); }) }); }),
+          done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => { const kk = [colors, ...keep, ...midKnown]; return isoCube(st, { size: 62, keep: (i2) => kk.some((cs) => { const f = findPiece(st, cs); return !!f && [...f.faceletOf.values()].includes(i2); }) }); }, render),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
@@ -285,7 +286,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
     const un = done ? undefined : unitNow(plan.moves, idx, cube);
     view.setState(cube);
     view.setMarks({ focus: known.map((c, i) => (c === KNOWN ? i : -1)).filter((i) => i >= 0) });
-    view.showArrow(busy ? undefined : hint ?? path[0]);
+    view.showArrow(busy ? undefined : hint ?? (isPractice() ? undefined : path[0]));
     const g = explainOnTap(h('div', { class: 'card goal ov-goal', role: 'img', 'aria-label': `Mục tiêu: ${name}` }, goalPic ? goalPic() : h('b', {}, name)),
       () => `Mục tiêu: ${name.toLowerCase()}. Các ô xám là chỗ chưa cần nhìn.`);
     root.append(
@@ -298,7 +299,7 @@ export function customLLPlayScreen(setup: CustomSetup, onBack: () => void, goalP
             ? teacher('🎉 Xong bài!', `${name}: xong rồi. (${history.length} lượt)`, false)
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
             : teacher(un?.title ?? '', `${says[0] ?? ''} Cầm Rubik: tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
-          done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (s) => { let k = known; for (const m of un!.u.spell ? plan.moves.slice(idx, un!.u.end) : un!.rest) k = applyMove(k, m); return isoCube(s, { size: 62, keep: (i) => k[i] === KNOWN }); }),
+          done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (s) => { let k = known; for (const m of un!.u.spell ? plan.moves.slice(idx, un!.u.end) : un!.rest) k = applyMove(k, m); return isoCube(s, { size: 62, keep: (i) => k[i] === KNOWN }); }, render),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
@@ -330,7 +331,7 @@ export function pathRow(path: Move[], tags: SpellTag[], max: number) {
 /** Trên khối 3D: nhãn thần chú đang làm, và nút 💡 Mẹo mở thẻ mẹo của tầng. */
 export function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void, signs?: () => Node): (Node | null)[] {
   return [
-    tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}${phaseOf(tag)}`, h('code', {}, SPELL_CODE[tag.name] ?? '')) : null,
+    tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}${phaseOf(tag)}`, isPractice() ? null : h('code', {}, SPELL_CODE[tag.name] ?? '')) : null,
     h('button', { class: 'meobtn' + (open ? ' on' : ''), 'aria-label': 'Mẹo của tầng này', on: { click: toggle } }, open ? '✕' : '💡 Mẹo'),
     open ? h('div', { class: 'meopop' }, meoCard(meo(), true), signs ? signs() : null) : null,
   ];
@@ -868,12 +869,63 @@ export function unitNow(moves: Move[], idx: number, cube: CubeState): UnitNow | 
   return { u, no: no + 1, count: units.length, rep, rest, restTags: tags.slice(idx, stop), title, after };
 }
 /** Hàng bước nhỏ: các lượt của lần đang làm, rồi hình "làm xong được". */
-export function unitRow(un: UnitNow | undefined, cube: CubeState, afterPic: (s: CubeState) => Node) {
+/** Chế độ Luyện (anh Cường 25/12): ẩn hàng lượt và mũi tên để bé tự nhớ, bấm Gợi ý mới hiện. Lưu trên máy. */
+export const isPractice = () => load().settings.practice === true;
+export function togglePractice() {
+  const d = load();
+  d.settings.practice = !isPractice();
+  save(d);
+  say(d.settings.practice ? 'Chế độ luyện: con tự nhớ các lượt. Quên thì bấm Gợi ý nhé.' : 'Cô hiện lại các lượt cho con.', true);
+}
+
+/** Hiện các lượt vừa đủ bề ngang (anh Cường 25/12: "hiện đủ nếu khoảng trống cho phép"), chỉ ghi +n khi thiếu chỗ. */
+function fitPath(row: HTMLElement) {
+  const steps = [...row.querySelectorAll<HTMLElement>('.cstep')];
+  const more = row.querySelector<HTMLElement>('.cmore');
+  if (!more || !steps.length) return;
+  steps.forEach((s) => { s.style.display = ''; });
+  more.style.display = 'none';
+  const W = row.clientWidth;
+  if (!W) return;
+  const gap = 4;
+  const widths = steps.map((s) => s.offsetWidth + gap);
+  const total = widths.reduce((a, b) => a + b, 0);
+  if (total <= W + gap) return;
+  let used = 44; // chỗ cho "+n"
+  let n = 0;
+  while (n < steps.length && used + widths[n] <= W + gap) used += widths[n++];
+  n = Math.max(1, n);
+  steps.forEach((s, k) => { s.style.display = k < n ? '' : 'none'; });
+  more.textContent = `+${steps.length - n}`;
+  more.style.display = '';
+}
+
+export function unitRow(un: UnitNow | undefined, cube: CubeState, afterPic: (s: CubeState) => Node, onPractice?: () => void) {
   if (!un) return h('div', { class: 'unitrow' });
+  const practice = isPractice();
+  const toggle = onPractice
+    ? h('button', { class: 'practbtn' + (practice ? ' on' : ''), 'aria-label': practice ? 'Đang luyện: bấm để hiện lại các lượt' : 'Luyện: ẩn các lượt để con tự nhớ', on: { click: () => { togglePractice(); onPractice(); } } }, practice ? '👀 Hiện lượt' : '🙈 Luyện')
+    : null;
+  if (practice) {
+    return h('div', { class: 'unitrow practice', 'aria-label': un.title },
+      h('div', { class: 'unitmoves' },
+        h('div', { class: 'unithead' }, h('small', {}, `Bước nhỏ ${un.no}/${un.count}${un.u.spell && un.u.reps > 1 ? ` · lần ${un.rep}/${un.u.reps}` : ''} · còn ${un.rest.length} lượt`)),
+        h('div', { class: 'practmsg' }, '🙈 Con tự nhớ các lượt nhé. Quên thì bấm 💡 Gợi ý.')),
+      toggle,
+      h('div', { class: 'unitafter', role: 'img', 'aria-label': 'Làm xong bước này được như hình' }, h('small', {}, 'Xong được'), afterPic(un.after)),
+    );
+  }
+  const all = un.rest.length;
+  const row = h('div', { class: 'cpath fit', 'aria-label': `Đường đi: ${all} lượt` }, ...un.rest.map((m, k) =>
+    h('span', { class: 'cstep' + (k === 0 ? ' now' : '') + (un.restTags[k] ? ' sp' : '') + (un.restTags[k] && un.restTags[k]!.i === 0 ? ' sp0' : '') }, m.base === 'y' || m.base === 'z' ? cubeTurnIcon(m, 34) : moveIcon(m, 34), h('b', { class: 'mcode' }, moveCode(m)), h('small', {}, moveShort(m)))),
+    h('span', { class: 'cmore', style: 'display:none' }, ''));
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => fitPath(row)).observe(row);
+  requestAnimationFrame(() => fitPath(row));
   return h('div', { class: 'unitrow', 'aria-label': un.title },
     h('div', { class: 'unitmoves' },
       h('div', { class: 'unithead' }, h('small', {}, `Bước nhỏ ${un.no}/${un.count}: ${un.u.spell ? (un.u.reps > 1 ? `lần ${un.rep}/${un.u.reps}, ` : '') + 'các lượt của lần này' : 'các lượt'}`)),
-      pathRow(un.rest, un.restTags, 6)),
+      row),
+    toggle,
     h('div', { class: 'unitafter', role: 'img', 'aria-label': 'Làm xong bước này được như hình' }, h('small', {}, 'Xong được'), afterPic(un.after)),
   );
 }

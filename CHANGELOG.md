@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 2.24.0 (25/12/2026)
+- Hàng "Bước nhỏ: các lượt" hiện đủ các lượt khi màn còn chỗ (máy tính, iPad); chỉ ghi "+n" khi thật sự thiếu chỗ.
+- Nút "🙈 Luyện" ngay trên hàng lượt (Rubik ảo, Bài tập tuỳ biến): ẩn các lượt, ẩn mũi tên trên khối và ẩn công thức trên nhãn thần chú để bé tự nhớ; bấm 💡 Gợi ý mới hiện lượt kế. Bấm "👀 Hiện lượt" để xem lại. App nhớ lựa chọn trên máy.
+
 ## 2.23.1 (25/12/2026)
 - Phím tắt trên máy tính cho Rubik ảo, Bài tập tuỳ biến và các bàn xoay khác: R L U D F = lượt thuận, Shift + chữ = lượt ngược (R'); Y / Shift+Y = quay cả khối; Z = nút 🔄 Lật cả khối. Nhận theo vị trí phím nên đúng cả khi bật bộ gõ tiếng Việt hay Caps Lock.
 

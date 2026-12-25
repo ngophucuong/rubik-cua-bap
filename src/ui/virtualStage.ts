@@ -20,7 +20,7 @@ import { icon } from './icons';
 import { pieceIcon, teacher, topBar } from './components';
 import { moveIcon } from './pad';
 import { cubeTurnIcon } from './spellPractice';
-import { OFF_SAY, detour, stageExtras, unitNow, unitRow, type SpellTag } from './custom';
+import { OFF_SAY, detour, isPractice, stageExtras, unitNow, unitRow, type SpellTag } from './custom';
 import { isoCube } from './iso';
 import { holdBadge } from './components';
 import { meoFor, yWhy } from './meo';
@@ -223,7 +223,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
     const hf = (cs: Color[]) => [...homeFacelets(cube, cs).values()];
     const starF = (cs: Color[]) => PIECES.find((p) => p.facelets.length === cs.length && sameSet(p.facelets.map((i) => cube[i]), cs))!.facelets;
     view.setMarks(picking && target && !done ? { home: hf(target), star: phase === 'go' || starHint ? starF(target) : tap && tap.cols.length && !tap.ok ? undefined : tap?.ok ? starF(target) : undefined } : picking && phase === 'home' && suggest && !done ? { home: hf(suggest) } : {});
-    view.showArrow(busy ? undefined : hint ?? path[0]);
+    view.showArrow(busy ? undefined : hint ?? (isPractice() ? undefined : path[0]));
     const un = done || !path.length ? undefined : unitNow(plan.moves, idx, cube);
     // lượt tiếp theo là quay cả khối: cô nói vì sao (anh Cường 24/12)
     const yw = done || busy ? undefined : yWhy(path[0], stage);
@@ -268,7 +268,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
             : yw ? teacher(`${un?.title ?? ''} · ${path[0].turns === 1 ? 'Cả khối ←' : 'Cả khối →'}`, yw.join(' '), false)
             : teacher(un?.title ?? '', `${says[0] ?? ''} Tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
-          picking && phase !== 'go' && !done ? homeRow : done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => isoCube(st, { size: 62, star: picking && target ? [...(PIECES.find((p) => p.facelets.length === target!.length && sameSet(p.facelets.map((i) => st[i]), target!))?.facelets ?? [])] : undefined })),
+          picking && phase !== 'go' && !done ? homeRow : done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => isoCube(st, { size: 62, star: picking && target ? [...(PIECES.find((p) => p.facelets.length === target!.length && sameSet(p.facelets.map((i) => st[i]), target!))?.facelets ?? [])] : undefined }), render),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },
             ...[...PAD_MOVES.filter((m) => m.base !== 'B'), { base: 'y', turns: 1 } as Move, { base: 'y', turns: -1 } as Move].map((m) => h('button', {
               'data-move': m.base + (m.turns < 0 ? "'" : m.turns === 2 ? '2' : ''), class: 'padbtn' + (hint && hint.base === m.base && hint.turns === m.turns ? ' hint' : ''),
