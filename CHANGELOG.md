@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.22.0 (25/12/2026)
+- Tầng giữa "2 ra, 2 về": mỗi thần chú 4 lượt tách thành 2 lượt đưa ra và 2 lượt đưa về. Luồng "Cô hỏi" tầng giữa nay 6 bước nhỏ (gạt trên, tay phải 2 ra, 2 về, quay khối, tay trái 2 ra, 2 về), mỗi bước có hình "Được rồi" để so. Dòng thần chú trên màn chơi ghi thêm "· 2 ra" / "· 2 về".
+- "Con bị lạc?": 11 lỗi hay gặp ở bước 1, 2, 3, 4, 5, 7, mỗi lỗi một hình 3D, nói con thấy gì và cách gỡ. Nằm trong mục "Dấu hiệu và chỗ hay lạc" và trong nút Mẹo của Rubik ảo, Bài tập tuỳ biến (không thêm ô mới).
+- Có test kiểm: chữ L ở sau-phải làm thần chú số 4 vẫn ra chữ L.
+
 ## 2.21.0 – 25/12/2026
 - Học hỏi cách dạy từng trường hợp (anh Cường đề nghị, nhấn mạnh đánh dấu cách cầm, cách xoay; hình tự vẽ từ khối ảo, không lấy hình hay chữ của nơi khác).
 - Tầng giữa đổi sang thần chú hai tay: sang phải = gạt trên sang trái · thần chú số 1 (tay phải) · quay cả khối sang trái · thần chú tay trái; sang trái là gương. Chỉ cần thần chú số 1 và bản tay trái. Đã kiểm trên máy: hai tầng dưới ra giống hệt công thức cũ.

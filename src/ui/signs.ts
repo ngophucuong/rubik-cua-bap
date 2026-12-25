@@ -13,7 +13,7 @@ import { say } from '../voice';
 type Faces = { top: string; front?: string; left?: string; right?: string };
 /** Tầng trên nhìn từ trên xuống: mặt trên + hàng trên và tâm của 4 mặt bên (b, l, r, f: 3 ô hàng trên rồi tâm, theo hình vẽ). */
 type LL = { top: string; b: string; l: string; r: string; f: string };
-export interface Sign { id: string; title: string; see: string; hold: string; act: string; code?: string; f2l?: Faces; ll?: LL; view?: 'right' | 'left'; back?: boolean }
+export interface Sign { id: string; title: string; see: string; hold: string; act: string; code?: string; f2l?: Faces; ll?: LL; view?: 'right' | 'left'; back?: boolean; emoji?: string }
 
 const F1: Sign[] = [
   { id: 'petal', title: 'Cánh hoa đứng trên tâm cùng màu', f2l: { top: '....Y..w.', front: '.r..R..h.', left: '....B....', right: '....G....' },
@@ -78,6 +78,39 @@ const F7: Sign[] = [
     see: 'Góc dưới, trước, phải không còn vàng ở trước hay ở phải: vàng đã úp xuống đáy.', hold: 'Giữ nguyên tay cầm, KHÔNG quay cả khối!', act: 'Chỉ xoay tầng đáy một nấc (Dưới sang phải) cho góc tiếp theo vào chỗ ngôi sao, rồi nhìn lại. Đủ 4 góc thì xoay tầng đáy cho khớp màu.', code: 'D' },
 ];
 export const SIGNS: Record<number, Sign[]> = { 1: F1, 2: F2, 3: F3, 4: F4, 5: F5, 6: F6, 7: F7 };
+/** Con bị lạc: lỗi hay gặp ở từng bước, mỗi lỗi một hình và cách gỡ (ý từ trang Pure Cube /fix, tự viết lại theo cách giải của app). */
+const L1: Sign[] = [
+  { id: 'knock', title: 'Lên cánh mới, cánh cũ bị rơi', f2l: { top: '.w.wY....', front: '...wR....', left: '....Bo...', right: '....G....' },
+    see: 'Định xoay mặt hông cho cánh trắng lên, nhưng chỗ ngay trên nó đã có cánh trắng khác.', hold: 'Vàng ở trên.', act: 'Trước khi xoay mặt hông, gạt hàng trên cho chỗ đó trống (không có cánh trắng), rồi mới đưa cánh lên.', code: 'U … rồi xoay mặt hông' },
+  { id: 'cross-off', title: 'Chữ thập trắng xong mà màu hông lệch', f2l: { top: '....Y....', front: '....R..g.', left: '....B....', right: '....G....' },
+    see: 'Mặt trắng ở dưới có dấu cộng, nhưng màu bên hông một cánh khác màu tâm ngay trên nó.', hold: 'Quay cả khối cho cánh lệch ở phía trước.', act: 'Mặt trước quay 2 lần cho cánh lên lại hàng trên. Gạt hàng trên đến khi màu hông trùng tâm, rồi quay mặt đó 2 lần.', code: 'F2 · U … · F2' },
+];
+const L2: Sign[] = [
+  { id: 'corner-off', title: 'Góc trắng úp đáy mà màu hông lệch', f2l: { top: '....Y....', front: '....R...b', left: '....B....', right: '....G.o..' },
+    see: 'Trắng đã úp xuống đáy nhưng 2 màu hông của góc khác 2 tâm bên cạnh: góc nằm nhầm nhà.', hold: 'Quay cả khối cho góc đó ra trước bên phải, trắng ở dưới.', act: 'Thần chú số 1 một lần cho góc lên hàng trên. Gạt hàng trên cho góc nằm trên đúng nhà, rồi đếm 1, 3 hay 5 lần như dấu hiệu.', code: "R U R' U' · U … · R U R' U'" },
+];
+const L3: Sign[] = [
+  { id: 'all-yellow', title: 'Hàng trên viên nào cũng có vàng', f2l: { top: '.Y.YYY.Y.', front: '....Rg...', left: '....B....', right: '...rG....' },
+    see: 'Không tìm được chữ T vì mọi viên cạnh ở hàng trên đều có vàng. Còn viên tầng giữa nằm sai chỗ hoặc bị lật.', hold: 'Quay cả khối cho viên sai ra trước bên phải.', act: 'Làm thần chú sang phải 1 lần cho viên sai bật lên hàng trên. Rồi gạt hàng trên tìm chữ T ngược.', code: "U · R U R' U' · y · L' U' L U" },
+  { id: 'flipped', title: 'Viên vào nhà mà 2 màu bị ngược', f2l: { top: '....Y....', front: '....Rg...', left: '....B....', right: '...rG....' },
+    see: 'Viên đã vào tầng giữa nhưng màu nằm ngược: đỏ nhìn sang phải, xanh nhìn ra trước. Thường do nhìn nhầm màu đỉnh, làm nhầm bên.', hold: 'Quay cả khối cho viên đó ra trước bên phải.', act: 'Làm thần chú sang phải 1 lần cho viên lên hàng trên. Tạo lại chữ T ngược, nhìn kỹ màu đỉnh trùng tâm bên nào rồi làm bên đó.', code: "U · R U R' U' · y · L' U' L U" },
+];
+const L4: Sign[] = [
+  { id: 'L-wrong', title: 'Có chữ L mà làm mãi vẫn chữ L', ll: { top: '.Y..YY...', b: '...O', l: '...B', r: '...G', f: '...R' },
+    see: 'Chữ L đang ở phía sau bên phải. Cầm thế này thì làm thần chú số 4 bao nhiêu lần cũng vẫn ra chữ L.', hold: 'Gạt hàng trên cho chữ L nằm ở phía sau bên trái.', act: 'Cầm đúng chỗ rồi làm thần chú số 4: ra đường ngang. Làm thêm 1 lần: ra dấu cộng.', code: "U … F R U R' U' F'" },
+];
+const L5: Sign[] = [
+  { id: 'adj-wrong', back: true, title: '2 cánh khớp nằm sai phía', ll: { top: '.Y.YYY.Y.', b: '.G.O', l: '.B.B', r: '.O.G', f: '.R.R' },
+    see: '2 cánh khớp màu đang ở phía trước và bên trái. Làm thần chú số 5 lúc này sẽ lạc.', hold: 'Quay cả khối cho 2 cánh khớp ra phía sau và bên phải.', act: 'Cầm đúng rồi mới làm thần chú số 5.', code: "y2 · R U R' U R U2 R' U" },
+];
+const L7: Sign[] = [
+  { id: 'messy', title: 'Hai tầng trên rối tung giữa chừng', f2l: { top: 'WWRWWWWGW', front: 'RRYRRBRR.', right: 'GOGGGGy..', left: 'BBBBBB...' },
+    see: 'Đang xoay góc vàng thì mặt trắng và tầng giữa trông như hỏng.', hold: 'Giữ nguyên tay cầm, vàng vẫn úp đáy.', act: 'Bình thường! Làm đủ 2 hoặc 4 lần thần chú cho góc đó, chỉ xoay tầng đáy giữa các góc. Xong cả 4 góc là hai tầng trên tự lành.', code: "R U R' U' · D" },
+  { id: 'regrip', emoji: '🙌', title: 'Lỡ quay cả khối hoặc buông tay giữa chừng', see: 'Đang dở một góc thì con xoay cả khối, hoặc đặt khối xuống và quên mặt nào ở trước.', hold: 'Vàng úp đáy, quay lại đúng mặt trước lúc nãy nếu con còn nhớ.', act: 'Nhớ được thì làm tiếp cho đủ số lần. Không nhớ thì vào Con bị lạc – tìm đường về nhà, chụp lại khối để cô tìm đường mới.' },
+  { id: 'twisted', emoji: '🧩', title: 'Xong 4 góc mà hai tầng trên vẫn hỏng', see: 'Đã làm hết 4 góc mà mặt trắng chưa lành lại.', hold: '', act: 'Thường là đếm nhầm số lần. Chụp lại khối để cô tìm đường. Nếu chỉ còn đúng 1 góc bị xoay lệch, có thể ai đó đã vặn góc bằng tay: nhờ bố vặn lại cho đúng.' },
+];
+export const LOST: Record<number, Sign[]> = { 1: L1, 2: L2, 3: L3, 4: L4, 5: L5, 6: [], 7: L7 };
+
 
 const fill = (ch: string) => {
   if (ch === '.' ) return '#D5DAE4';
@@ -150,27 +183,35 @@ export function signSvg(sg: Sign, size = 120): HTMLElement {
     html = isoSvg({ U: F.top, F: F.front, R: F.right, L: F.left }, sg.view ?? 'right', size);
   }
   const el = h('span', { class: 'signpic' + (sg.back ? ' two' : ''), 'aria-hidden': 'true' });
+  if (!html && sg.emoji) { el.textContent = sg.emoji; el.classList.add('emo'); return el; }
   el.innerHTML = html;
   return el;
 }
 
 /** Một thẻ dấu hiệu: hình + 3 câu "thấy / cầm / làm". Chạm thì cô đọc. */
-export function signCard(sg: Sign, now = false): HTMLElement {
-  const read = () => { say(sg.title, true); say('Con thấy: ' + sg.see); if (sg.hold) say('Cầm: ' + sg.hold); say('Làm: ' + sg.act); };
-  return h('div', { class: 'card sign' + (now ? ' now' : '') + (sg.back ? ' wide' : ''), role: 'button', tabindex: '0', 'aria-label': sg.title, on: { click: read } },
+export function signCard(sg: Sign, now = false, lost = false): HTMLElement {
+  const read = () => { say(sg.title, true); say('Con thấy: ' + sg.see); if (sg.hold) say('Cầm: ' + sg.hold); say((lost ? 'Cách gỡ: ' : 'Làm: ') + sg.act); };
+  return h('div', { class: 'card sign' + (lost ? ' lost' : '') + (now ? ' now' : '') + (sg.back ? ' wide' : ''), role: 'button', tabindex: '0', 'aria-label': sg.title, on: { click: read } },
     signSvg(sg, sg.back ? 210 : 120),
     h('div', { class: 'signtxt' },
       h('b', {}, (now ? '👉 ' : '') + sg.title),
       h('div', {}, h('span', { class: 'mk' }, '👀 '), sg.see),
       sg.hold ? h('div', {}, h('span', { class: 'mk' }, '✋ '), sg.hold) : null,
-      h('div', {}, h('span', { class: 'mk' }, '✨ '), sg.act),
+      h('div', {}, h('span', { class: 'mk' }, lost ? '🛠️ ' : '✨ '), sg.act),
       sg.code ? h('code', {}, sg.code) : null,
     ));
 }
 /** Các thẻ dấu hiệu của một bước; dấu hiệu đang thấy lên đầu, có 👉. */
 export function signList(stage: number, now?: string): HTMLElement {
   const list = [...SIGNS[stage]].sort((a, b) => Number(b.id === now) - Number(a.id === now));
-  return h('div', { class: 'signs' }, h('div', { class: 'signhead' }, '🔎 Dấu hiệu: con thấy hình gì? Cầm thế nào? Làm gì?'), ...list.map((sg) => signCard(sg, sg.id === now)));
+  return h('div', {}, h('div', { class: 'signs' }, h('div', { class: 'signhead' }, '🔎 Dấu hiệu: con thấy hình gì? Cầm thế nào? Làm gì?'), ...list.map((sg) => signCard(sg, sg.id === now))), lostList(stage));
+}
+
+/** Phần "Con bị lạc?" của một bước: lỗi hay gặp và cách gỡ. */
+export function lostList(stage: number): HTMLElement | null {
+  const list = LOST[stage] ?? [];
+  if (!list.length) return null;
+  return h('div', { class: 'signs lostlist' }, h('div', { class: 'signhead lost' }, '😟 Con bị lạc? Lỗi hay gặp và cách gỡ'), ...list.map((sg) => signCard(sg, false, true)));
 }
 
 const STAGE_TITLE: Record<number, string> = {
@@ -180,10 +221,10 @@ const STAGE_TITLE: Record<number, string> = {
 export function signsScreen(onBack: () => void, topBar: (t: string, b: () => void) => HTMLElement, teacher: (a: string, b: string, s: boolean) => HTMLElement, openFlow?: (st: number) => void) {
   return {
     el: h('div', { class: 'screen signscreen' },
-      topBar('Dấu hiệu nhận biết', onBack),
+      topBar('Dấu hiệu và chỗ hay lạc', onBack),
       h('div', { class: 'col scroll' },
         teacher('Nhìn hình, biết làm gì', 'Mỗi bước: con thấy hình gì, cầm thế nào, rồi đọc thần chú nào. Chạm vào thẻ để cô đọc. ⭐ là viên cần đưa, 🏠 là nhà, ô xám là chỗ không cần để ý. Hình khối nhìn chéo từ trên xuống, mặt trước quay về phía con.', false),
-        ...[1, 2, 3, 4, 5, 6, 7].flatMap((st) => [h('div', { class: 'signstage' }, STAGE_TITLE[st] + (st <= 3 ? ' (trắng ở dưới)' : st === 7 ? ' (lật cho vàng úp xuống đáy)' : ' (vàng ở trên)')), openFlow && (st === 2 || st === 3) ? h('button', { class: 'big green signflowbtn', on: { click: () => openFlow(st) } }, '▶ Cô hỏi – con chọn hình giống khối') : null, h('div', { class: 'signgrid' }, ...SIGNS[st].map((sg) => signCard(sg)))]),
+        ...[1, 2, 3, 4, 5, 6, 7].flatMap((st) => [h('div', { class: 'signstage' }, STAGE_TITLE[st] + (st <= 3 ? ' (trắng ở dưới)' : st === 7 ? ' (lật cho vàng úp xuống đáy)' : ' (vàng ở trên)')), openFlow && (st === 2 || st === 3) ? h('button', { class: 'big green signflowbtn', on: { click: () => openFlow(st) } }, '▶ Cô hỏi – con chọn hình giống khối') : null, h('div', { class: 'signgrid' }, ...SIGNS[st].map((sg) => signCard(sg))), (LOST[st] ?? []).length ? h('div', { class: 'signstage lost' }, '😟 Con bị lạc ở bước ' + st + '?') : null, (LOST[st] ?? []).length ? h('div', { class: 'signgrid' }, ...LOST[st].map((sg) => signCard(sg, false, true))) : null]),
       ),
     ),
   };

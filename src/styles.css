@@ -744,3 +744,7 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .flowdots .fd.ok { background: #8FD3A8; }
 .flowdots .fd.on { background: var(--orange); transform: scale(1.3); }
 .signflowbtn { margin: 4px 0; }
+.card.sign.lost { border-color: #F3C4C4; background: #FFF7F5; }
+.signhead.lost, .signscreen .signstage.lost { color: #B23A2E; }
+.lostlist { margin-top: 8px; }
+.card.sign .signpic.emo { font-size: 64px; width: 110px; justify-content: center; }

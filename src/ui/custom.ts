@@ -330,10 +330,16 @@ export function pathRow(path: Move[], tags: SpellTag[], max: number) {
 /** Trên khối 3D: nhãn thần chú đang làm, và nút 💡 Mẹo mở thẻ mẹo của tầng. */
 export function stageExtras(tag: SpellTag, meo: () => Meo, open: boolean, toggle: () => void, signs?: () => Node): (Node | null)[] {
   return [
-    tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}`, h('code', {}, SPELL_CODE[tag.name] ?? '')) : null,
+    tag ? h('div', { class: 'spellnow', 'aria-live': 'polite' }, `✨ ${tag.name} · lượt ${tag.i + 1}/${tag.n}${phaseOf(tag)}`, h('code', {}, SPELL_CODE[tag.name] ?? '')) : null,
     h('button', { class: 'meobtn' + (open ? ' on' : ''), 'aria-label': 'Mẹo của tầng này', on: { click: toggle } }, open ? '✕' : '💡 Mẹo'),
     open ? h('div', { class: 'meopop' }, meoCard(meo(), true), signs ? signs() : null) : null,
   ];
+}
+/** "2 ra, 2 về": thần chú 4 lượt là 2 lượt đưa ra, 2 lượt đưa về; thần chú tầng giữa hai tay gồm gạt trên, 2 ra 2 về, quay khối, 2 ra 2 về. */
+export function phaseOf(tag: { name: string; i: number; n: number }): string {
+  if (tag.n === 4 && (tag.name === 'Thần chú số 1' || tag.name === 'Thần chú tay trái')) return tag.i < 2 ? ' · 2 ra' : ' · 2 về';
+  if (tag.n === 10) return [' · gạt trên', ' · 2 ra', ' · 2 ra', ' · 2 về', ' · 2 về', ' · quay khối', ' · 2 ra', ' · 2 ra', ' · 2 về', ' · 2 về'][tag.i] ?? '';
+  return '';
 }
 const SPELL_CODE: Record<string, string> = Object.fromEntries(SPELLS.map((sp) => [sp.name, sp.alg]));
 export const SPELL_SAY: Record<string, string> = {

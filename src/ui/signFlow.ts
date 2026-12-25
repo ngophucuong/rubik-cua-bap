@@ -20,17 +20,22 @@ interface Flow { stage: number; title: string; ask: string; keepY: number; cases
 // khối mẫu: vàng trên, trắng dưới, xanh lá ở trước
 const BASE = applyAlg(solvedState(), 'z2');
 const pieceOf = (s: CubeState, idxs: number[]): Color[] => idxs.map((i) => s[i]);
+// "2 ra, 2 về": mỗi thần chú 4 lượt là 2 lượt đưa ra rồi 2 lượt đưa về; sau mỗi nửa có hình để bé so.
 const RIGHT_CL: Cluster[] = [
-  { name: 'Gạt hàng trên sang trái', alg: 'U', gain: 'Viên tránh khỏi chỗ nhà một chút.' },
-  { name: 'Thần chú số 1 (tay phải)', alg: "R U R' U'", gain: 'Nhà ở trước-phải được mở ra.' },
+  { name: 'Gạt hàng trên sang trái', alg: 'U', gain: 'Viên tránh sang bên, nhường chỗ cho tay phải.' },
+  { name: 'Tay phải: 2 ra', alg: 'R U', gain: 'Nửa đầu thần chú số 1: đưa ra. So khối với hình.' },
+  { name: 'Tay phải: 2 về', alg: "R' U'", gain: 'Nửa sau: đưa về. Xong thần chú số 1.' },
   { name: 'Quay cả khối sang trái', alg: 'y', gain: 'Nhà giờ ở trước-trái, ngay trước tay trái.' },
-  { name: 'Thần chú tay trái', alg: "L' U' L U", gain: 'Viên chui vào nhà.' },
+  { name: 'Tay trái: 2 ra', alg: "L' U'", gain: 'Nửa đầu thần chú tay trái: đưa ra.' },
+  { name: 'Tay trái: 2 về', alg: 'L U', gain: 'Viên chui vào nhà, hai tầng dưới nguyên vẹn.' },
 ];
 const LEFT_CL: Cluster[] = [
-  { name: 'Gạt hàng trên sang phải', alg: "U'", gain: 'Viên tránh khỏi chỗ nhà một chút.' },
-  { name: 'Thần chú tay trái', alg: "L' U' L U", gain: 'Nhà ở trước-trái được mở ra.' },
+  { name: 'Gạt hàng trên sang phải', alg: "U'", gain: 'Viên tránh sang bên, nhường chỗ cho tay trái.' },
+  { name: 'Tay trái: 2 ra', alg: "L' U'", gain: 'Nửa đầu thần chú tay trái: đưa ra. So khối với hình.' },
+  { name: 'Tay trái: 2 về', alg: 'L U', gain: 'Nửa sau: đưa về. Xong thần chú tay trái.' },
   { name: 'Quay cả khối sang phải', alg: "y'", gain: 'Nhà giờ ở trước-phải, ngay trước tay phải.' },
-  { name: 'Thần chú số 1 (tay phải)', alg: "R U R' U'", gain: 'Viên chui vào nhà.' },
+  { name: 'Tay phải: 2 ra', alg: 'R U', gain: 'Nửa đầu thần chú số 1: đưa ra.' },
+  { name: 'Tay phải: 2 về', alg: "R' U'", gain: 'Viên chui vào nhà, hai tầng dưới nguyên vẹn.' },
 ];
 function middleFlow(): Flow {
   const r = applyAlg(BASE, invertAlg(parseAlg(ALGS.middleRight)));
@@ -41,9 +46,9 @@ function middleFlow(): Flow {
     stage: 3, title: 'Tầng giữa', keepY: 0,
     ask: 'Con tìm chữ T ở mặt trước. Màu trên đỉnh viên chữ T giống tâm bên nào?',
     cases: [
-      { id: 'right', label: 'Giống tâm bên phải', pic: r, piece: pieceOf(r, [7, 19]), hold: 'Vàng ở trên. Chữ T ở mặt trước, ngay trước mặt con.', clusters: RIGHT_CL, done: 'Viên đã vào nhà bên phải. Hai tầng dưới vẫn nguyên.' },
-      { id: 'left', label: 'Giống tâm bên trái', pic: l, piece: pieceOf(l, [7, 19]), hold: 'Vàng ở trên. Chữ T ở mặt trước, ngay trước mặt con.', clusters: LEFT_CL, done: 'Viên đã vào nhà bên trái. Hai tầng dưới vẫn nguyên.' },
-      { id: 'stuck', label: 'Không có chữ T, viên kẹt ở giữa', pic: stuck0, piece: [], hold: 'Vàng ở trên. Quay cả khối cho chỗ kẹt ra trước-phải.', clusters: [{ name: 'Quay cả khối sang phải', alg: "y'", gain: 'Chỗ kẹt ở trước-phải.' }, ...RIGHT_CL.map((c, i) => (i === 3 ? { ...c, gain: 'Viên kẹt bật lên hàng trên.' } : c))], done: 'Viên kẹt đã lên hàng trên. Giờ con tìm chữ T như trường hợp trên.' },
+      { id: 'right', label: 'Giống tâm bên phải', pic: r, piece: pieceOf(r, [7, 19]), hold: 'Vàng ở trên. Chữ T ngược ở mặt trước (cột giữa và hàng dưới cùng màu).', clusters: RIGHT_CL, done: 'Viên đã vào nhà bên phải. Hai tầng dưới vẫn nguyên.' },
+      { id: 'left', label: 'Giống tâm bên trái', pic: l, piece: pieceOf(l, [7, 19]), hold: 'Vàng ở trên. Chữ T ngược ở mặt trước (cột giữa và hàng dưới cùng màu).', clusters: LEFT_CL, done: 'Viên đã vào nhà bên trái. Hai tầng dưới vẫn nguyên.' },
+      { id: 'stuck', label: 'Không có chữ T, viên kẹt ở giữa', pic: stuck0, piece: [], hold: 'Vàng ở trên. Quay cả khối cho chỗ kẹt ra trước-phải.', clusters: [{ name: 'Quay cả khối sang phải', alg: "y'", gain: 'Chỗ kẹt ở trước-phải.' }, ...RIGHT_CL.map((c, i) => (i === 5 ? { ...c, gain: 'Viên kẹt bật lên hàng trên.' } : c))], done: 'Viên kẹt đã lên hàng trên. Giờ con tìm chữ T như trường hợp trên.' },
     ],
   };
 }

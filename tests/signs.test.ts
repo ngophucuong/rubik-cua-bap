@@ -42,3 +42,18 @@ describe('Bước 7 mới: vàng úp đáy, thần chú số 1', () => {
     }
   });
 });
+
+describe('Con bị lạc: các lời gỡ phải đúng trên khối', () => {
+  it('chữ L ở sau-phải: thần chú số 4 vẫn ra chữ L; ở sau-trái thì ra đường ngang', async () => {
+    const { applyAlg, solvedState } = await import('../src/core/cube');
+    const { ALGS } = await import('../src/core/solver');
+    const inv = "F U R U' R' F'";
+    const edges = (s: readonly string[]) => [1, 3, 5, 7].map((i) => (s[i] === 'Y' ? 'Y' : '.')).join('');
+    const backLeft = applyAlg(applyAlg(applyAlg(solvedState(), 'z2'), inv), inv);
+    expect(edges(backLeft)).toBe('YY..');
+    expect(edges(applyAlg(backLeft, ALGS.yellowCross))).toBe('.YY.');
+    const backRight = applyAlg(backLeft, 'U');
+    expect(edges(backRight)).toBe('Y.Y.');
+    expect(edges(applyAlg(backRight, ALGS.yellowCross))).toBe('Y.Y.');
+  });
+});
