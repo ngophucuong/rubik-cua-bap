@@ -220,6 +220,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
 
   function render() {
     clear(root);
+    root.classList.toggle('picking-star', phase === 'star');
     const done = goal(cube);
     const { moves: path, says } = done ? { moves: [], says: [] } : pathNow();
     const idx = plan.moves.length - path.length;
@@ -267,21 +268,25 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
       }, pieceIcon(cols, 34), h('small', {}, posName(pc.pos)))));
     const pickTeacher = () => phase === 'home'
       ? teacher('🏠 Chọn nhà', `Còn ${left.length} nhà trống. Con chọn một nhà, rồi tìm ngôi sao hợp nhà đó.`, false)
-      : tap ? teacher(tap.ok ? '⭐ Đúng ngôi sao rồi!' : 'Chưa phải ngôi sao', tap.msg, false)
+      : tap ? teacher(tap.ok ? '⭐ Đúng ngôi sao rồi!' : 'Chưa phải ngôi sao', tap.msg, false, {
+          cls: tap.ok ? 'ok' : 'bad', replay: () => say(tap!.msg, true),
+          pic: h('span', { class: 'tapcmp' }, tap.cols.length ? pieceIcon(tap.cols, 34) : h('b', {}, 'Tâm'), h('b', {}, tap.ok ? '=' : '≠'), pieceIcon(target!, 34, 'home')),
+        })
       : teacher('⭐ Tìm ngôi sao', `Tìm viên có màu ${names(target!)}: chạm vào nó trên khối, hoặc bấm nút có viên đó ở dưới. Kéo khối để xem phía sau.`, false);
+    // lượt tiếp theo là quay cả khối: hình, việc cần làm và vì sao nằm trong ô của cô, không đè lên khối (anh Cường 26/12)
+    const yTeacher = (y: string[]) => {
+      const [what, sees] = y[0].split(': ');
+      return teacher(what, h('span', {}, h('span', { class: 'wide' }, `${sees[0].toUpperCase()}${sees.slice(1)} `), y[1], h('span', { class: 'wide' }, ` ${y[2]}`)), false, {
+        cls: 'y', pic: cubeTurnIcon(path[0]), replay: () => y.forEach((x, k) => say(x, k === 0)),
+      });
+    };
     root.append(
-      topBar('Rubik ảo: ' + name, () => { record('quit'); onBack(); }, ...(history.length ? restartBtn(() => { record('quit'); show(virtualStageScreen(stage, onBack, onAgain, onNext, goalPic, start)); }) : [])),
+      topBar(h('span', {}, h('span', { class: 'tpre' }, 'Rubik ảo: '), name), () => { record('quit'); onBack(); }, ...(history.length ? restartBtn(() => { record('quit'); show(virtualStageScreen(stage, onBack, onAgain, onNext, goalPic, start)); }) : [])),
       h('div', { class: 'split' },
         h('section', { class: 'stage3d', 'aria-label': 'Rubik 3D' }, gl, goalCard,
-          picking && phase === 'go' && target && !done ? h('button', { class: 'rehome', disabled: busy ? true : undefined, on: { click: () => { phase = 'home'; target = undefined; tap = undefined; hint = undefined; plan = { keys: [], moves: [], says: [] }; view.onPick = undefined; say(HOME_SAY, true); render(); } } }, '🏠 Chọn nhà khác') : null, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')),
+          picking && phase === 'go' && target && !done ? h('button', { class: 'rehome', 'aria-label': 'Chọn nhà khác', disabled: busy ? true : undefined, on: { click: () => { phase = 'home'; target = undefined; tap = undefined; hint = undefined; plan = { keys: [], moves: [], says: [] }; view.onPick = undefined; say(HOME_SAY, true); render(); } } }, '🏠 ', h('span', { class: 'wide' }, 'Chọn nhà khác'), h('span', { class: 'narrow' }, 'Đổi nhà')) : null, h('div', { class: 'holdmini' }, holdBadge(centerColor(cube, 'U'), centerColor(cube, 'F'), centerColor(cube, 'R'), 'Cầm')),
           ...stageExtras(tags[0], () => meoFor(stage), meoOpen, () => { meoOpen = !meoOpen; check = undefined; render(); }, () => signList(stage, signNow(stage, cube))),
           path[0] && path[0].base === 'z' ? h('button', { 'data-move': 'z2', class: 'flipbtn' + (hint && hint.base === 'z' ? ' hint' : ''), disabled: busy ? true : undefined, on: { click: () => turn(FLIP) } }, '🔄 Lật cả khối') : null,
-          // bong bóng ngay trên khối (điện thoại ẩn dòng chữ nhỏ của cô): vì sao chạm sai, vì sao quay cả khối
-          !check && picking && phase === 'star' && tap ? h('div', { class: 'card vbubble' + (tap.ok ? ' ok' : ' bad'), on: { click: () => { tap = undefined; render(); } } },
-            h('div', { class: 'vbrow' }, tap.cols.length ? pieceIcon(tap.cols, 34) : h('b', {}, 'Tâm'), h('b', { class: 'eq' }, tap.ok ? '=' : '≠'), pieceIcon(target!, 34, 'home')),
-            h('div', {}, tap.msg)) : null,
-          !check && yw ? h('div', { class: 'card vbubble y' },
-            h('div', { class: 'vbrow' }, cubeTurnIcon(path[0]), h('b', {}, yw[0])), h('div', {}, yw[1]), h('small', {}, '🙂 ' + yw[2])) : null,
           check ? h('div', { class: 'meopop' }, h('div', { class: 'card checkcard', on: { click: () => { check = undefined; render(); } } }, h('b', {}, check.title), ...check.lines.map((l) => h('div', {}, l)), h('small', {}, 'Chạm để đóng')), check.sign ? signCard(check.sign, true) : null) : null,
         ),
         h('div', { class: 'col' },
@@ -289,7 +294,7 @@ export function virtualStageScreen(stage: StageId, onBack: () => void, onAgain: 
             ? teacher('🎉 Xong tầng!', `${name}: xong rồi. (${history.length} lượt)`, false)
             : picking && phase !== 'go' ? pickTeacher()
             : !path.length ? teacher('Con bấm Hoàn tác nhé', 'Khối đang khác đường cô tính. Bấm Hoàn tác để quay lại.', false)
-            : yw ? teacher(`${un?.title ?? ''} · ${path[0].turns === 1 ? 'Cả khối ←' : 'Cả khối →'}`, yw.join(' '), false)
+            : yw ? yTeacher(yw)
             : teacher(un?.title ?? '', `${says[0] ?? ''} Tâm ${COLOR_NAME[centerColor(cube, 'U')]} ở trên, tâm ${COLOR_NAME[centerColor(cube, 'F')]} hướng vào con.`, false),
           picking && phase === 'home' && !done ? homeRow : picking && phase === 'star' && !done ? starRow : done ? h('div', { class: 'unitrow' }) : unitRow(un, cube, (st) => isoCube(st, { size: 62, star: picking && target ? [...(PIECES.find((p) => p.facelets.length === target!.length && sameSet(p.facelets.map((i) => st[i]), target!))?.facelets ?? [])] : undefined }), render),
           h('div', { class: 'pad cpad', role: 'group', 'aria-label': 'Các lượt xoay' },

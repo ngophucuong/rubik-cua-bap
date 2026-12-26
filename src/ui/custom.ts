@@ -890,8 +890,8 @@ function fitPath(row: HTMLElement) {
   if (!more || !steps.length) return;
   steps.forEach((s) => { s.style.display = ''; });
   more.style.display = 'none';
-  const W = row.clientWidth;
-  if (!W) return;
+  const W = row.clientWidth - 6; // trừ lề chừa cho viền cam của lượt đang làm
+  if (W <= 0) return;
   const gap = 4;
   const widths = steps.map((s) => s.offsetWidth + gap);
   const total = widths.reduce((a, b) => a + b, 0);

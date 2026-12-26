@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## 2.26.1 (26/12/2026)
+- Màn chơi trên điện thoại (Rubik ảo, Bài tập tuỳ biến): lời giải thích "vì sao quay cả khối" và "vì sao chưa đúng ngôi sao" chuyển vào ô của cô, không còn che khối Rubik và mũi tên. iPad cũng vậy.
+- Tiêu đề hiện đủ chữ; ký hiệu R, U'… nằm cạnh hình, không đè lên mũi tên; viền cam của lượt đang làm không bị cắt; nhãn thần chú nằm dưới khối; mũi tên "Lật cả khối" hiện đủ đầu mũi tên.
+- Đang tìm ngôi sao trên điện thoại: ẩn các nút xoay để khối to hơn và hàng nút dưới cùng không bị cắt.
+
 ## 2.26.0 (25/12/2026)
 - Rubik ảo tầng 1–3: chọn sao bằng nút. Sau khi chọn nhà, dưới khối có hàng nút, mỗi nút là một viên cùng loại chưa về nhà, ghi chỗ nằm (ví dụ "Hàng trên, trước"). Bấm sai thì cô nói vì sao; vẫn chạm trực tiếp trên khối được.
 - Đang đưa viên về nhà có nút "🏠 Chọn nhà khác" để tự đổi.
