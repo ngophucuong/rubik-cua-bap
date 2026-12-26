@@ -689,13 +689,6 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .hpbtn.on { opacity: .55; background: #E8F7EE; border-color: #8FD3A8; }
 .hpbtn.hint { border-color: var(--orange); box-shadow: 0 0 0 3px #FFD9B8; }
 .hpbtn.sel { border-color: var(--blue, #2F6FEB); box-shadow: 0 0 0 3px #CFE0FF; }
-.stage3d .vbubble { position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 3; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; font-weight: 700; line-height: 1.3; padding: 8px 10px; border: 2px solid #F0B429; background: #FFFBEB; }
-.stage3d .vbubble.bad { border-color: #E57373; background: #FFF1F1; }
-.stage3d .vbubble.ok { border-color: #4CAF50; background: #EFFAF1; }
-.stage3d .vbubble .vbrow { display: flex; align-items: center; gap: 8px; }
-.stage3d .vbubble .vbrow .mvicon, .stage3d .vbubble .vbrow svg { width: 34px; height: 34px; flex-shrink: 0; }
-.stage3d .vbubble small { color: #55607A; font-size: 12px; }
-@media (min-width: 900px) { .stage3d .vbubble { left: auto; width: 380px; font-size: 15px; } }
 /* Dấu hiệu nhận biết bằng hình */
 .signs { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
 .signhead { font-weight: 900; font-size: 14px; color: #3B2A7A; }
@@ -769,3 +762,54 @@ video.cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit:
 .starpick .hpbtn { flex: 1 1 70px; max-width: 96px; }
 .hpbtn.bad { border-color: #E06464; box-shadow: 0 0 0 3px #F8D0D0; }
 .play .stage3d .rehome { position: absolute; top: 62px; left: 8px; border-radius: 999px; padding: 6px 12px; background: #fff; border: 2px solid #CFE0FF; font-weight: 900; font-size: 13px; color: #2F6FEB; z-index: 3; }
+/* 2.26.1: màn chơi trên điện thoại (26/12) */
+/* viền cam của lượt đang làm không bị cắt mép */
+.unitmoves .cpath.fit { padding: 3px; margin: -3px; }
+/* lời cô có hình, hiện đủ chữ cả trên điện thoại, không đè lên khối */
+.teacher .facepic { flex-shrink: 0; display: flex; }
+.teacher .facepic .mvicon { width: 52px; height: 52px; }
+.tapcmp { display: inline-flex; align-items: center; gap: 3px; }
+.card.teacher.rich { border: 2px solid #F0B429; background: #FFFBEB; }
+.card.teacher.rich.bad { border-color: #E57373; background: #FFF1F1; }
+.card.teacher.rich.ok { border-color: #4CAF50; background: #EFFAF1; }
+/* chữ dài cho iPad, chữ ngắn cho điện thoại */
+.narrow { display: none; }
+/* nhãn thần chú nằm dưới khối, không che khối */
+.play .stage3d:has(.spellnow) .gl { margin-bottom: 44px; }
+@media (max-width: 640px) {
+  .play .top { gap: 8px; }
+  .play .top .round, .play .top .restart { width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%; flex-shrink: 0; }
+  .play .top h1 { white-space: normal; font-size: 18px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .play .top .tpre { display: none; }
+  .play .teacher { gap: 10px; }
+  .play .teacher.rich .sub, .picking-star .teacher .sub { display: block; font-size: 13.5px; line-height: 1.3; margin-top: 2px; }
+  .play .wide { display: none; }
+  .play .narrow { display: inline; }
+  .play .teacher .facepic .mvicon { width: 44px; height: 44px; }
+  /* đang tìm ngôi sao thì chưa cần xoay: nhường chỗ cho khối và các nút chọn sao */
+  .picking-star .cpad { display: none; }
+  /* ký hiệu nằm cạnh hình, không đè lên mũi tên */
+  .customp .cpad .padbtn { flex-direction: row; gap: 1px; padding: 2px; }
+  .customp .cpad .padbtn .mvicon { width: 32px; height: 32px; flex-shrink: 0; }
+  .customp .cpad .padcode { position: static; align-self: flex-start; min-width: 13px; margin-top: 2px; text-align: left; }
+  /* các lượt đã có ký hiệu ở hàng "Bước nhỏ", nhãn trên khối chỉ giữ một dòng */
+  .stage3d .spellnow code { display: none; }
+}
+/* điện thoại thấp (iPhone SE): giữ đủ nút trong màn */
+@media (max-width: 640px) and (max-height: 700px) {
+  .play .split > .stage3d { min-height: 26vh; }
+  .picking-star .teacher:not(.rich) .sub { display: none; }
+  .starpick .hpbtn { padding: 1px 4px; }
+  .starpick .hpbtn .piece3d { width: 27px; height: 27px; }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  .play .teacher.rich.y .sub { display: none; }
+  .play .teacher.rich p { font-size: 15px; }
+  .play .teacher.rich .sub { font-size: 12px; line-height: 1.2; }
+  .stage3d .spellnow { font-size: 11px; padding: 3px 8px; }
+  .play .stage3d:has(.spellnow) .gl { margin-bottom: 30px; }
+  .starpick { gap: 4px; }
+  .starpick .hpbtn { flex-basis: 60px; }
+  .starpick .hpbtn .piece3d { width: 20px; height: 20px; }
+  .starpick .hpbtn small { font-size: 9px; }
+}

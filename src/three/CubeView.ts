@@ -313,6 +313,12 @@ export class CubeView {
       this.scene.remove(this.layerBox);
       this.layerBox = undefined;
     }
+    // mũi tên lật cả khối (x, z) vòng rộng ra ngoài khối: lùi camera cho thấy cả đầu mũi tên
+    const wide = m && (m.base === 'z' || m.base === 'x') ? 3.9 : 0;
+    if (wide !== this.arrowFit) {
+      this.arrowFit = wide;
+      this.resize();
+    }
     if (!m) return;
     const g = moveGeometry(m);
     // viền tím quanh tầng sẽ xoay
@@ -411,6 +417,7 @@ export class CubeView {
 
   /** bán kính cần vừa khung (khối + mũi tên). Màn chơi chỉ có mũi tên trên mặt nên dùng nhỏ hơn để khối to hơn. */
   private fit = 3.0;
+  private arrowFit = 0;
   setFit(r: number) {
     this.fit = r;
     this.resize();
@@ -426,7 +433,7 @@ export class CubeView {
     // Khối (bán kính 2.6) cộng mũi tên (tới 2.9) phải vừa cả chiều ngang lẫn chiều dọc.
     const vHalf = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
-    this.camDist = this.fit / Math.sin(Math.min(vHalf, hHalf));
+    this.camDist = Math.max(this.fit, this.arrowFit) / Math.sin(Math.min(vHalf, hHalf));
     this.controls.minDistance = this.controls.maxDistance = this.camDist;
     this.camera.position.setLength(this.camDist);
   }

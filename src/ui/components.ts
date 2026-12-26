@@ -6,7 +6,7 @@ import { load, save } from '../store';
 import { h, svg } from './dom';
 import { icon } from './icons';
 
-export function topBar(title: string, onBack?: () => void, ...right: (Node | null)[]) {
+export function topBar(title: string | Node, onBack?: () => void, ...right: (Node | null)[]) {
   return h(
     'header',
     { class: 'top' },
@@ -40,14 +40,16 @@ export function muteButton(cls = 'round') {
 }
 
 /** Lời cô: chữ to + nút loa đọc lại. Chữ chỉ là phụ, hình và giọng là chính. */
-export function teacher(text: string, sub?: string, autoSay = true) {
-  if (autoSay) setTimeout(() => say(text + (sub ? '. ' + sub : '')), 60);
+/** rich: hình thay chữ "Cô", lời giải thích hiện cả trên điện thoại (màn khác ẩn dòng nhỏ), và cách cô nói lại khi bấm loa. */
+export function teacher(text: string, sub?: string | Node, autoSay = true, rich?: { cls?: string; pic?: Node; replay: () => void }) {
+  const spoken = text + (typeof sub === 'string' && sub ? '. ' + sub : '');
+  if (autoSay) setTimeout(() => say(spoken), 60);
   return h(
     'div',
-    { class: 'card teacher' },
-    h('div', { class: 'face', 'aria-hidden': 'true' }, 'Cô'),
+    { class: 'card teacher' + (rich ? ' rich ' + (rich.cls ?? '') : '') },
+    rich?.pic ? h('div', { class: 'facepic', 'aria-hidden': 'true' }, rich.pic) : h('div', { class: 'face', 'aria-hidden': 'true' }, 'Cô'),
     h('div', { class: 'grow' }, h('p', {}, text), sub ? h('div', { class: 'sub' }, sub) : null),
-    h('button', { class: 'round blue', 'aria-label': 'Nghe cô nói lại', on: { click: () => say(text + (sub ? '. ' + sub : ''), true) } }, icon('speaker')),
+    h('button', { class: 'round blue', 'aria-label': 'Nghe cô nói lại', on: { click: () => (rich ? rich.replay() : say(spoken, true)) } }, icon('speaker')),
   );
 }
 
